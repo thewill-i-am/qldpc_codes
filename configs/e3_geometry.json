@@ -1,0 +1,50 @@
+{
+  "phase": "E3",
+  "scope": "Deterministic four-island BB8 local motif; no PDE solve, optimization or full-device claim",
+  "hardware_contract": "configs/hardware.yaml",
+  "spacing_um": [100, 80, 120, 160],
+  "repeats_per_spacing": 2,
+  "process_policy": "Fresh Python process for every build; fixed versions, one thread, PYTHONHASHSEED=0; no artifact reuse",
+  "tolerances": {
+    "coordinate_abs_mm": 0.000001,
+    "area_abs_mm2": 0.000000001,
+    "volume_abs_mm3": 0.00000001,
+    "canonical_coordinate_grid_mm": 0.000001,
+    "relative_material_parameter_error": 0
+  },
+  "reproducibility": {
+    "canonical_geometry": "exact SHA256 after normalizing polygon orientation/order and snapping only to the predeclared 1 nm grid",
+    "placement_and_terminal_map": "exact JSON equality",
+    "solver_configuration": "exact JSON equality after replacing only Model.Mesh and Problem.Output absolute paths",
+    "mesh": "Both serialized meshes must independently satisfy topology, material-volume and terminal-surface checks; raw byte equality is additionally reported, not required for G3",
+    "images_and_logs": "Not scientific identity criteria"
+  },
+  "required_checks": [
+    "frozen_inputs_and_pinned_external_sources",
+    "four_identified_signal_islands_and_clearances",
+    "independent_cross_shape_dimensions_and_units",
+    "single_ground_no_shorts_and_open_junction_gaps",
+    "controlled_spacing_and_rigid_intended_pairs",
+    "baseline_id_and_layer_mapping",
+    "serialized_mesh_positive_tetrahedra_and_manifold_faces",
+    "explicit_materials_volumes_and_enclosure_bounds",
+    "terminal_triangles_cover_the_correct_conductor_polygons",
+    "outer_boundary_faces_and_ground_attributes_complete",
+    "palace_dry_run_for_every_export",
+    "independent_repeat_geometry_mapping_and_config_identity",
+    "resource_limits_and_immutable_record_integrity"
+  ],
+  "resource_limits": {
+    "threads": 1,
+    "address_space_gib_per_subprocess": 8,
+    "wall_seconds_per_subprocess": 600,
+    "disk_mib_per_build": 500,
+    "disk_mib_campaign": 2048,
+    "mesh_max_nodes": 150000,
+    "mesh_max_tetrahedra": 500000,
+    "minimum_available_ram_gib": 10,
+    "minimum_free_disk_gib": 3
+  },
+  "failure_policy": "Stop on failed admission or required validation; retain partial outputs. Any code/criteria change needs a new run ID and registration, without weakening the original gate.",
+  "g3_pass_means": "Regenerable local geometry and unambiguous material/terminal/connectivity interfaces; not electrical functionality, EM convergence, gate fidelity or physical QEC"
+}

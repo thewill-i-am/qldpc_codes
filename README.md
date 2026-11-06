@@ -24,7 +24,9 @@ All active documentation, experiment notes and plot labels are in **English**.
 - [Frozen software study contract](docs/STUDY_CONTRACT.md).
 - [Part 2 hardware contract](docs/HARDWARE_CONTRACT.md) and [research evidence](docs/E2_RESEARCH_NOTES.md).
 - [Part 2 executed smoke checks and limitations](docs/experiments/E2_physical_realization/note.md).
-- Working branch: **`research/part-2-physical-realization`**.
+- [Part 3 registered geometry protocol](docs/PART_3_GEOMETRY.md).
+- [Completed Part 3 geometry study and E4 handoff](docs/experiments/E3_2026-11-06_deterministic-motif/note.md).
+- Working branch: **`research/part-3-deterministic-geometry`**.
 
 The local starter verifies BB8 matrices and distance, generates a two-transmon
 geometry prototype, and runs a Z-only code-capacity development experiment.
@@ -47,6 +49,14 @@ ran, and the new motif exported and solved at pilot resolution. The contract is
 in `configs/hardware.yaml`; physical tools live in an isolated `.venv-physics/`.
 The coarse charge/energy discrepancy and an exchange-target miss remain documented;
 EM convergence, gate fidelity and physical QEC are not validated.
+
+**Part 3 / E3: COMPLETE / G3 PASS for the local motif.** Eight fresh-process
+builds cover nominal 100 µm and spacing variants 80/120/160 µm, each repeated
+independently. All 552 registered campaign/artifact checks pass; geometry,
+terminal/configuration maps and raw mesh bytes match within every repeat pair.
+The saved meshes contain 17,475–17,746 nodes and 94,423–95,941 tetrahedra.
+No PDE solve was performed in E3. E4 starts from the exact nominal mesh/config
+identified in `docs/experiments/E3_2026-11-06_deterministic-motif/e4_handoff.json`.
 
 ## Environment and commands
 
@@ -131,8 +141,8 @@ Use distinct `--output` directories to retain previous runs.
 
 ## Remaining scientific work
 
-With the software baseline and local geometry-ready contract complete, independently
-regenerate the motif and resolve numerical EM accuracy, construct the scheduled Hamiltonian, validate a reduced
+With the software baseline, local contract and deterministic geometry complete,
+resolve numerical EM accuracy, construct the scheduled Hamiltonian, validate a reduced
 channel, inject traceable circuit faults, and estimate logical-rate ratios with
 controls and uncertainty. Compare BP+LSD separately. Translate coupling to spacing
 only after validating the geometry–coupling relation.
@@ -151,13 +161,16 @@ environment despite the historical record using 2.3.3; no dependency upgrade was
 
 ## Responsibilities
 
-### Start Part 3 in the physical environment
+### Reproduce Part 3 in the physical environment
 
 ```bash
-.venv-physics/bin/python scripts/run_e2_smoke.py motif --run-id P3-01-nominal-geometry
+.venv-physics/bin/python scripts/run_e3_geometry.py --run-id E3_my_reproduction
 ```
 
-This exports the contracted geometry and mesh and performs a Palace dry-run.
+This registers a new run, independently builds and audits all four spacings twice,
+and runs eight Palace configuration checks. Use a new run ID each time.
+Part 4's next task is the fixed-geometry numerical EM investigation using the
+versioned E4 handoff; the known E2 numerical diagnostics remain unresolved.
 Public reference checkouts are ignored under `external/`; source revisions,
 licenses, data queries and used-file hashes are versioned under `data/`.
 `environment/requirements-physics.txt` freezes the isolated Python dependencies.
@@ -186,7 +199,7 @@ git log --oneline
 
 Remote repository: https://github.com/thewill-i-am/qldpc_codes
 
-`main` contains the completed Part 1 baseline. Part 2 work is on
-`research/part-2-physical-realization`. Commit author: William Aguilar-Calvo
+`main` contains the merged Part 1 and Part 2 work. Part 3 work is on
+`research/part-3-deterministic-geometry`. Commit author: William Aguilar-Calvo
 (`wil-20-01@live.com`). VS Code's Source Control view (`Ctrl+Shift+G`) can
 review and record changes.

@@ -60,6 +60,12 @@ actual database rows and bounded solver checks support geometry readiness only.
 Coarse EM numerical diagnostics and an electrical design-target miss are retained;
 EM convergence and gate/channel/physical-QEC validation remain open.
 
+**E3 update:** local G3 passed in
+[`E3_2026-11-06_deterministic-motif`](docs/experiments/E3_2026-11-06_deterministic-motif/note.md):
+four spacings × two independent builds, 552 passing registered checks, identical
+geometry/maps/configuration and raw meshes for every repeat pair. This closes
+deterministic local geometry, not EM accuracy or electrical functionality.
+
 ## 3. Dependency hierarchy
 
 ```text
@@ -172,6 +178,9 @@ check shorts, collisions and preservation of intended interactions.
 **Deliverables:** geometry manifest, ID map, export and reproducibility evidence.
 **G3:** deterministic regeneration and unambiguous physical connectivity.
 Local-motif scope must remain distinct from full-device physical validation.
+**Status: COMPLETE / local G3 PASS.** The registered protocol is
+`docs/PART_3_GEOMETRY.md`; exact E4 input paths/hashes are in the completed
+record's `e4_handoff.json`.
 
 ### Part 4 / E4 — Extract and converge capacitances
 
@@ -268,11 +277,13 @@ safe spacing or generalization beyond BB8 is claimed.
 
 ## 5. Immediate work order
 
-Parts 1 and local E2 geometry readiness are complete. The next milestone is
-Part 3 deterministic regeneration of the contracted four-node motif, followed
-by the planned numerical-resolution work before optimization or gate claims.
-Use the Part 3 command in `docs/HARDWARE_CONTRACT.md`. Do not import further
-studies or artifacts from the earlier project; preserve the software baseline.
+Parts 1, local E2 readiness and local E3 deterministic geometry are complete.
+The next milestone is Part 4: investigate the fixed-geometry capacitance/charge
+calculation, then mesh/order and separate domain sensitivity using the E3 handoff.
+The E2 numerical discrepancy and exchange-target miss remain unresolved. Do not
+optimize geometry or claim gate quality before the relevant numerical gates pass.
+Do not import further studies or artifacts from the earlier project; preserve
+the software baseline and physical contract.
 
 Use passed exit criteria rather than an arbitrary completion percentage. An
 imported result, read-only verification, fresh rebuild and new sampling run are
