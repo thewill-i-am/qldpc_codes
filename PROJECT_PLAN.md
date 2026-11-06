@@ -1,0 +1,263 @@
+# Hierarchical Research Plan — BB [[8,2,2]] Only
+
+**William Aguilar Calvo and Dan Fiumara · ECSE 6969**
+
+**Scope revision:** November 6, 2026, following the project owner's instruction.
+
+## 1. Study scope and governing sources
+
+This project studies **only the reduced BB/generalized-bicycle [[8,2,2]] code**,
+using its exactly equivalent 2×2 periodic toric construction. The eight encoded
+data carriers must not be confused with the total circuit size: the reference
+syndrome circuit uses **8 data qubits and 8 check ancillas**. Additional physical
+couplers, if chosen, do not change the code parameters.
+
+The research question is: how does geometry-induced correlated coupling affect
+BB8 logical memory failure, compared with a fixed baseline and a matched-marginal
+independent control? Spacing guidance is conditional on physical-model validation.
+
+### Sources and precedence
+
+1. The owner's current instruction fixes the code to **[[8,2,2]] only**.
+2. `C:\Users\aguilw\Downloads\Progress_Check_William_Dan (1).pdf` provides
+   the physical-model, channel-validation, QEC-control and statistical methodology.
+3. The earlier repository supplies reusable BB8 implementation and experiment
+   records. Its corrected baseline is identified in
+   [Part 1](docs/PART_1_BB8_BASELINE.md).
+
+**Explicit amendment to the PDF:** its larger-code published-benchmark
+reproduction requirement is removed from this project's deliverables and exit
+criteria. Bravyi et al. remains background literature, not a reproduction claim
+or prerequisite. No larger BB code or cross-code generalization is in scope.
+The BB8/Tomita–Svore model remains a documented transfer to this reduced code;
+it is not presented as reproduction of the larger Nature benchmarks.
+
+This plan supersedes `PLAN_DEL_PROYECTO.md`. All active documentation, experiment
+notes, plot labels and user-facing project text are written in English.
+
+## 2. Current state: distinguish this project from prior work
+
+| Component | This repository | Earlier repository |
+|---|---|---|
+| BB8 matrices and exact distance | Verified | Corrected baseline available; exact matrix identity checked here. |
+| Canonical logical operators | Not adopted locally | Saved operators pass this project's commutation/pairing audit. |
+| Four-layer syndrome schedule | Not integrated locally | Coverage and disjointness independently checked here. |
+| Memory circuits and detector models | Not integrated locally | X/Z memory and descriptive-control DEMs regenerated and matched here. |
+| Baseline Monte Carlo | Only a Z-only code-capacity prototype | Six historical 20,000-shot runs; not rerun here. |
+| Geometry | Two-transmon tooling prototype | Additional BB8 geometry/EM work exists; requires a separate scope-specific review. |
+| Physical channel and logical effect | Not validated | Prior local results do not automatically establish a transferable BB8 channel. |
+
+**Current milestone:** Part 1 reference discovery and read-only audit are complete;
+baseline import, environment qualification and local reproduction are pending.
+The audit is not a claim that Part 1 is complete.
+
+## 3. Dependency hierarchy
+
+```text
+Part 0 / E0: Scope, conventions and experiment contract
+ ├── Part 1 / E1: Adopt and reproduce the corrected BB8 baseline ──────┐
+ │    ├── code, logical operators and shared IDs                     │
+ │    └── schedule, memory circuits, baseline noise and decoder      │
+ └── Part 2 / E2: Physical realization contract ← E1 connectivity     │
+       └── Part 3 / E3: Deterministic geometry and provenance         │
+            └── Part 4 / E4: Converged capacitance extraction         │
+                 └── Part 5 / E5: Hamiltonian and dynamics ← E1 ─────┤
+                      └── Part 6 / E6: Reduced-channel validation    │
+                           └── Part 7 / E7: Circuit injection ←─────┘
+                                └── Part 8 / E8: Logical-rate study
+                                     └── Part 9 / E9: Spacing/report
+```
+
+Physical-contract drafting can run alongside Part 1. Final geometry needs fixed
+connectivity; scheduled dynamics needs fixed operation ordering and timing.
+Scientific correlated-noise sampling requires both the reproduced baseline and
+an appropriately validated channel. Preparatory code does not close those gates.
+
+## 4. Parts, deliverables and exit criteria
+
+### Part 0 / E0 — Freeze the BB8 study contract
+
+**Owners:** both. **Input:** amended scope and corrected BB8 reference.
+
+0.1. Record the code, qubit/check IDs, logical-observable convention and memory
+bases. Use the historical three-round X-memory experiment as the initial
+reproduction target; distinguish Z-memory circuit validation from X-memory sampling.
+
+0.2. Define pL as any measured logical-observable prediction failure per complete
+memory experiment. Document initial/final boundaries and separately labeled
+per-observable or alternative-round results.
+
+0.3. Record fixed variables, varied parameters, units and provenance. Distinguish
+capacitance, angular coupling λ or ω, duration and Pauli probability q.
+
+0.4. Define the statistical design: control arms, precision objective, stopping
+rule and crossover interpretation. Freeze final confirmatory settings before
+collecting the corresponding results.
+
+**Deliverables:** `docs/STUDY_CONTRACT.md` and machine-readable settings, to be created.
+**G0:** scope and conventions are explicit; unresolved downstream choices have
+owners and are resolved before use. The BB8-only scope is already fixed.
+
+### Part 1 / E1 — Reuse and reproduce the corrected BB8 baseline
+
+**Owner:** Dan; joint review. **Dependency:** relevant E0 conventions.
+**Branch:** `research/part-1-bb8-baseline`.
+
+1.1. Identify the corrected reference and preserve its provenance. **Read-only
+audit completed:** see [the detailed reuse and acceptance plan](docs/PART_1_BB8_BASELINE.md).
+
+1.2. Import a minimal, byte-preserved baseline snapshot with checksums. Keep its
+historical results separate from newly executed results. Resolve historical
+versus current validator source versions before claiming an exact source replay.
+
+1.3. Qualify builders and decoders in the requested environment. The current
+starter depends on NumPy 1.26.4; the historical record used NumPy 2.3.3 and
+qLDPC 0.3.3. Compatibility must be checked before selecting an adaptation.
+
+1.4. Integrate code/logicals, shared IDs, four-layer schedule and X/Z memory
+circuits. Rebuild and compare manifests/DEMs; verify 24 single-data Pauli
+syndrome cases and the complete baseline-noise location inventory.
+
+1.5. Reproduce the registered X-memory SI1000/BP+OSD baseline with frozen
+effective settings, counts, seeds and confidence intervals. Treat BP+LSD and
+generic depolarizing results as separately labeled secondary/descriptive arms.
+
+**Deliverables:** adopted baseline snapshot, executable local interface,
+environment report, rebuild evidence, registered reproduction record.
+**G1:** local circuit/decoder checks pass and a justified, predeclared statistical
+reproduction criterion is met. Historical passing checks alone do not close G1.
+
+### Part 2 / E2 — Specify a concrete physical realization
+
+**Owner:** William, with Dan's schedule interface. **Dependencies:** E0 and E1 graph;
+fixed schedule/timing before final temporal-model approval.
+
+2.1. Choose the physical realization of each check–data interaction: native gate,
+coupler/bus structure and its connection to the abstract operation.
+2.2. Define materials, substrate, layers, grounds, terminals, junctions and boundaries.
+2.3. Declare frequencies, anharmonicities, pulses, operation durations and allowed
+recalibration. Define the intended functionality that must survive geometry changes.
+2.4. Define spacing/overlap measurements and choose the first representative motif.
+
+**Deliverable:** `docs/HARDWARE_CONTRACT.md` and settings, to be created.
+**G2:** a complete simulation-ready realization with explicit assumptions and
+units. The historical 165 ns round is a simulation setting, not measured BB8 hardware.
+
+### Part 3 / E3 — Generate deterministic BB8 geometry
+
+**Owner:** William. **Dependencies:** E2 and fixed E1 connectivity.
+
+3.1. Link all physical objects and intended interactions to shared BB8 IDs.
+3.2. Select a local motif with documented environment and boundary approximations.
+3.3. Generate nominal and varied spacing/overlap cases at fixed connectivity;
+check shorts, collisions and preservation of intended interactions.
+3.4. Export geometry and terminal definitions suitable for volume meshing.
+
+**Deliverables:** geometry manifest, ID map, export and reproducibility evidence.
+**G3:** deterministic regeneration and unambiguous physical connectivity.
+Local-motif scope must remain distinct from full-device physical validation.
+
+### Part 4 / E4 — Extract and converge capacitances
+
+**Owner:** William. **Dependency:** E3.
+
+4.1. Locate and verify Palace; qualify a simple electrostatic reference case.
+4.2. Generate material-aware volume meshes and explicit terminal/reference boundaries.
+4.3. Extract Maxwell capacitance matrices; validate order, units, symmetry,
+sign conventions, energy and reference treatment.
+4.4. Establish mesh and domain convergence separately using predeclared tolerances.
+4.5. Evaluate a small controlled set of geometries, retaining intended as well
+as unintended coupling information.
+
+**Deliverables:** meshes, configurations, logs, matrices and convergence tables.
+**G4:** geometry-dependent effects are resolved against numerical uncertainty.
+Solver convergence alone is not mesh/domain convergence.
+
+### Part 5 / E5 — Construct the Hamiltonian and scheduled dynamics
+
+**Owner:** William. **Dependencies:** E2, E4 and E1 schedule.
+
+5.1. Declare the circuit Hamiltonian, junction parameters, truncations and controls.
+5.2. Derive relevant interaction terms from the circuit; retain ZZ only where
+justified and do not discard significant exchange or other mechanisms.
+5.3. Simulate the actual operation context and a no-parasitic control; define
+error relative to the intended evolution.
+5.4. Check basis/time-step convergence, limiting cases and leakage where modeled.
+
+**Deliverables:** Hamiltonian specification, reproducible dynamics and channels
+indexed by physical motif and schedule location.
+**G5:** validated C → H → evolution mapping. Static capacitance is not a fault probability.
+
+### Part 6 / E6 — Validate the reduced noise channel
+
+**Owners:** both. **Dependencies:** E5 and E1 circuit context.
+
+6.1. Specify reduction, retained mechanisms and omitted coherent/leakage effects.
+6.2. Predeclare observables, tolerance and parameter range, including detector
+singles/pairs and selected logical events in a tractable representative context.
+6.3. Compare coherent dynamics and the reduced channel across relevant repeated
+operations, coupling strengths and durations.
+6.4. Retain failures and restrict the model to its demonstrated validity range.
+
+**Deliverables:** reduced-channel library and validation report.
+**G6:** declared observables agree within tolerance in the intended study range.
+For isolated H/ℏ = ωZZ ZZ/2, qZZ = sin²(ωZZ t/2) is a twirling identity,
+not evidence of repeated-cycle equivalence.
+
+### Part 7 / E7 — Integrate physics-derived circuit faults
+
+**Owner:** Dan; physical review by William. **Dependencies:** G1 and G6.
+
+7.1. Map each fault to qubits, round, layer and exact Stim insertion position.
+7.2. Build baseline, correlated and matched-marginal independent arms with the
+same code, schedule and baseline noise. Verify composed marginal probabilities
+when mechanisms overlap.
+7.3. Check detector/logical signatures, multi-detector events, zero-coupling
+recovery and absence of double-counted noise.
+7.4. Run an integration pilot and freeze the confirmatory protocol.
+
+**Deliverables:** circuit variants, provenance map and integration checks.
+**G7:** known signatures are correct and removing the added channel recovers the baseline.
+
+### Part 8 / E8 — Estimate logical risk and compare decoders
+
+**Owners:** Dan and joint analysis. **Dependency:** G7.
+
+8.1. Freeze the validated coupling grid, rounds, BP+OSD configuration, assumed
+noise knowledge, stopping rule and statistical methods.
+8.2. Record failures, shots, seeds, pL values and pL(λ)/pL(0) for the control arms.
+8.3. Report 95% uncertainty for rates and ratios, handling a shared baseline,
+zero observed failures and multiple-point searches explicitly.
+8.4. Evaluate pL(λ) ≥ 2pL(0) only with supporting statistical evidence; report
+unobserved or unresolved crossovers honestly.
+8.5. Compare BP+LSD separately on the same BB8 study; distinguish correlation
+effects from decoder-model mismatch.
+
+**Deliverables:** canonical result tables, uncertainty plots and decoder comparison.
+**G8:** reproducible, statistically supported conclusions inside the validated range.
+
+### Part 9 / E9 — Spacing interpretation and final report
+
+**Owners:** both. **Dependencies:** E4–E6 and E8.
+
+9.1. Validate the geometry–coupling relation and intended-function constraints.
+9.2. Translate to pL(s, overlap) only where justified, propagating numerical/model
+uncertainty and avoiding unsupported inversion of nonmonotonic relations.
+9.3. Prepare the report, presentation and reproducibility package with explicit
+limits on coherent effects, leakage, timing, materials and transfer assumptions.
+
+**Deliverables:** report and presentation; spacing guidance if supported.
+**G9:** every conclusion has a traceable evidence chain. No threshold, universal
+safe spacing or generalization beyond BB8 is claimed.
+
+## 5. Immediate work order
+
+1. Finish the BB8 study contract using the corrected reference conventions.
+2. Preserve the minimal baseline snapshot and resolve the validator-version difference.
+3. Check builder/decoder compatibility with the requested venv.
+4. Rebuild locally and reproduce the BB8 baseline before physical fault studies.
+5. In parallel, draft the hardware contract and review reusable physical artifacts.
+
+Use passed exit criteria rather than an arbitrary completion percentage. An
+imported result, read-only verification, fresh rebuild and new sampling run are
+different evidence levels and must stay separately labeled.

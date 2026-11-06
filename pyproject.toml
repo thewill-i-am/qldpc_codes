@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qldpc-correlated-noise"
+version = "0.1.0"
+description = "Geometry-informed correlated-noise research for superconducting BB codes"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "stim>=1.16", "ldpc>=2.4"]
+
+[project.optional-dependencies]
+geometry = ["quantum-metal==0.8.1"]
+test = ["pytest>=8"]
+
+[project.scripts]
+qldpc-study = "qldpc_study.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
