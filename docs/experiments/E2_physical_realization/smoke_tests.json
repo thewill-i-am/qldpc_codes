@@ -1,0 +1,1615 @@
+[
+  {
+    "status": "PASS",
+    "case": "spheres",
+    "commands": [
+      {
+        "command": [
+          "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+          "--serial",
+          "--dry-run",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-01-palace-spheres/spheres.json"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise/results/e2/E2-01-palace-spheres",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 0.117843525018543
+      },
+      {
+        "command": [
+          "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+          "--serial",
+          "-nt",
+          "1",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-01-palace-spheres/spheres.json"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise/results/e2/E2-01-palace-spheres",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 25.606092108995654
+      }
+    ],
+    "solve": "PASS",
+    "em_converged": "NOT RUN",
+    "gate_validated": "NOT RUN",
+    "physical_qec": "NOT RUN",
+    "run_id": "E2-01-palace-spheres",
+    "registration": {
+      "case": "spheres",
+      "at": "2026-11-06T10:17:46.790031+00:00",
+      "config_sha256": "32552b3a63e96edcb2a6977348f515c8b89a126d8d444127bf3782d669886c69",
+      "memory_gib": 8,
+      "wall_seconds_per_command": 600,
+      "disk_mib": 500,
+      "threads": 1,
+      "cache": false,
+      "scope": "tooling only; no EM convergence or physical gate assertion",
+      "solve_requested": true
+    },
+    "files": {
+      "dryrun.execution.json": "4a979fba7d3b308781b21495bc400c47c79abf838a2b3d25596c185de96e5d9d",
+      "dryrun.resources.txt": "8075a4eeccb1c785af5a55876ee65f9a409c6c7afc22580abf3d647cf78f2477",
+      "dryrun.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dryrun.stdout.log": "43bdf5fbb552cc4d6df1772e6c184be3ea32fa4b658a1ce8221ed328b282416e",
+      "matrix_checks.json": "985c69780d9b5537c0d2792d21c70d2b8269100585e6f4874bf49603b88eb7b2",
+      "postpro/domain-E.csv": "635b0012e8a666d2586dbb463371e4e29e68464dd5f7ed2b5d0b3b2fc1f5469e",
+      "postpro/error-indicators.csv": "50805321555b67681a64e69aca4035087b2de1efc53101eb6d18126369747566",
+      "postpro/gridfunction/electrostatic/E_000001.gf.000000": "60fff7689d62a185014d7e32e95247e8fc402bc7d30176dbf431e13bfae10572",
+      "postpro/gridfunction/electrostatic/E_000002.gf.000000": "a40643e5b766fd2aa2e82fd2572fd5e1741efae333de3b1fa8158cb90f2733be",
+      "postpro/gridfunction/electrostatic/U_e_000001.gf.000000": "0bb4ee26f02d98dfe2fbec8d315e06c4b9bff85df03b697f6d447cac3ec34422",
+      "postpro/gridfunction/electrostatic/U_e_000002.gf.000000": "44882f1f7df792aade6add95cd4e4f21bb3eaf69dbfb3893911a5a4f62ef14f6",
+      "postpro/gridfunction/electrostatic/V_000001.gf.000000": "2c3a446d9d77251db57dd71fe8250d93b8ddb847cf5ac92ba5bc7c1d33682667",
+      "postpro/gridfunction/electrostatic/V_000002.gf.000000": "b3c28a5e7f8df617b82a678b1819f60198443f6bd521cae2417077d9f9f084b1",
+      "postpro/gridfunction/electrostatic/indicator.gf.000000": "56a7b501e54391f3ae5e6242de9b6a9cfb4023d93ff09f0388df74c715fdc776",
+      "postpro/gridfunction/electrostatic/mesh.000000": "084dbe1254b8758a4cfc106a3f2762c1765931f9219558276c2be634dc8f3938",
+      "postpro/gridfunction/electrostatic/rank.gf.000000": "32cb2826e6bb2a50783aee7fdc6117a249bae7f960bf34fbb511162638f9077d",
+      "postpro/palace.json": "dba19dab0978252507c1c5866f24228a307b2d8a7c0fc4170a511cd06909d8e7",
+      "postpro/paraview/electrostatic/Cycle000001/data.pvtu": "4db5ad239109341eece5ba87b9082d4c138030ace49f7ec0132b474c12bca0d3",
+      "postpro/paraview/electrostatic/Cycle000001/proc000000.vtu": "352c20cbe96fa000b749a9a56d340b682b148d457bd1082ee2c75b039fe218d5",
+      "postpro/paraview/electrostatic/Cycle000002/data.pvtu": "4db5ad239109341eece5ba87b9082d4c138030ace49f7ec0132b474c12bca0d3",
+      "postpro/paraview/electrostatic/Cycle000002/proc000000.vtu": "8169c749d5048e2c823435ef7fea209cf2cf9a0f3ce6002d3ff3536e5aba430e",
+      "postpro/paraview/electrostatic/Cycle000003/data.pvtu": "4fb36b367569382a4aec82438a2d3ad4a3fc401121ccb200a02d7a766ba930a7",
+      "postpro/paraview/electrostatic/Cycle000003/proc000000.vtu": "6749b2d0b62343850714d1c1eb23017629036e9baad3a20886d1ea5e98f84633",
+      "postpro/paraview/electrostatic/electrostatic.pvd": "6f45312308bd91b9ece9d9845da5e5fb675931090c6ebad4f09fa9249bb2f3b3",
+      "postpro/paraview/electrostatic_boundary/Cycle000001/data.pvtu": "de26b3c49a1d08f9d48df75edc4307b5dec136ff9a2f03302f10fb1d85c887f2",
+      "postpro/paraview/electrostatic_boundary/Cycle000001/proc000000.vtu": "2de347e5ec04f521557a094894a505242f2947f856aec35db86ec302167b8ddd",
+      "postpro/paraview/electrostatic_boundary/Cycle000002/data.pvtu": "de26b3c49a1d08f9d48df75edc4307b5dec136ff9a2f03302f10fb1d85c887f2",
+      "postpro/paraview/electrostatic_boundary/Cycle000002/proc000000.vtu": "c6219ede5393e726af6386c6d4a529b84c5ae388dcd206e55b7d549b9d5749ba",
+      "postpro/paraview/electrostatic_boundary/electrostatic_boundary.pvd": "c45bccbc5e55771cfa9cad26a64cff510dc72e3bf88be98a767067316fdcd917",
+      "postpro/probe-E.csv": "aa5baca5dfc4b19e614f36634948777f62876ecf9aacd24a80c91d15e01c2efb",
+      "postpro/surface-F.csv": "74bbf08b172e9e629bee53f7cafc689c010d2ab6ef9f7c14a16c2c6f502e07ad",
+      "postpro/terminal-C.csv": "ff1a26df9564fc04ccc2200f2e913f985626431dfd4d230dd2a0e81a98a3997f",
+      "postpro/terminal-Cinv.csv": "6362ee02d8b53a81c099fb149ea135c36adcc6e97fa7336fc752a75aa879574a",
+      "postpro/terminal-Cm.csv": "55e8043e3169cdc47e5e81ef1a26419862f20c3105ef3b411de90a25b99afd31",
+      "postpro/terminal-V.csv": "bb3180817b04fe8490682554cfd095070ce5f19386eedadddbddbdbf4f3a0061",
+      "registration.json": "e6d779a2185ece57d8401435a05d010796b8593cc0b367590586dc0dd056bec5",
+      "solve.execution.json": "c3057a58dc2720fb0444987d0fb5aa84862b1674054e692fe2e313ad9787cbe4",
+      "solve.resources.txt": "d9cd093df2b343b190c2dadd00515c0c34111dd8a636e3d6d3bf6de5df74fe5f",
+      "solve.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "solve.stdout.log": "c15dade3866bcdeaad7cc267ae44bd511f4a21aae9e762006243e5d100ceef40",
+      "spheres.json": "9addf8bf592161a8ab4b27e75af7128c5a3d642ccfebd9c64208df74e75b6744",
+      "summary.json": "c9ab1a4bc133b758b5a6419def2d1b670bc7e1b5d11ccba6867a7a1400b201d8"
+    },
+    "total_bytes": 41239219,
+    "resources": {
+      "dryrun.resources.txt": "\tCommand being timed: \"/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace --serial --dry-run /home/aguilw/qldpc-correlated-noise/results/e2/E2-01-palace-spheres/spheres.json\"\n\tUser time (seconds): 0.02\n\tSystem time (seconds): 0.03\n\tPercent of CPU this job got: 83%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.07\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 33312\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 3\n\tMinor (reclaiming a frame) page faults: 5200\n\tVoluntary context switches: 98\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 1136\n\tFile system outputs: 8\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+      "solve.resources.txt": "\tCommand being timed: \"/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace --serial -nt 1 /home/aguilw/qldpc-correlated-noise/results/e2/E2-01-palace-spheres/spheres.json\"\n\tUser time (seconds): 24.76\n\tSystem time (seconds): 0.78\n\tPercent of CPU this job got: 99%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:25.58\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 680848\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 2\n\tMinor (reclaiming a frame) page faults: 196040\n\tVoluntary context switches: 101\n\tInvoluntary context switches: 70\n\tSwaps: 0\n\tFile system inputs: 17384\n\tFile system outputs: 80768\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    "matrix_checks.json": {
+      "C_F": [
+        [
+          1.237445610524e-12,
+          -4.77097573953e-13
+        ],
+        [
+          -4.77097573953e-13,
+          2.478413460189e-12
+        ]
+      ],
+      "C_inverse_per_F": [
+        [
+          872902168041.0323,
+          168034717919.47574
+        ],
+        [
+          168034717919.47577,
+          435830814192.2722
+        ]
+      ],
+      "symmetry_relative": 0.0,
+      "eigenvalues_F": [
+        1.075227551171343e-12,
+        2.640631519541657e-12
+      ],
+      "diagnostic_voltage_V": [
+        0.5,
+        1.0
+      ],
+      "energy_J": 1.1553386444335e-12,
+      "checks": {
+        "finite": true,
+        "positive_diagonal": true,
+        "nonpositive_off_diagonal": true,
+        "reciprocal": true,
+        "positive_energy": true,
+        "documented_example_5percent_envelope": true
+      },
+      "analytic_relative_errors": [
+        [
+          0.005629832740358208,
+          0.0353222780967099
+        ],
+        [
+          0.0353222780967099,
+          0.01927601534869011
+        ]
+      ]
+    }
+  },
+  {
+    "status": "FAIL",
+    "case": "upstream",
+    "error": "Geometry/export failed; see retained logs",
+    "commands": [
+      {
+        "command": [
+          "/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python",
+          "/home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py",
+          "--case",
+          "upstream",
+          "--mesh",
+          "--output",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-02-sqd-xmon-export/export"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise",
+        "returncode": 1,
+        "status": "FAIL",
+        "wall_seconds": 1.8716596320155077
+      }
+    ],
+    "em_converged": "NOT RUN",
+    "gate_validated": "NOT RUN",
+    "physical_qec": "NOT RUN",
+    "run_id": "E2-02-sqd-xmon-export",
+    "registration": {
+      "case": "upstream",
+      "at": "2026-11-06T10:17:46.933981+00:00",
+      "config_sha256": "32552b3a63e96edcb2a6977348f515c8b89a126d8d444127bf3782d669886c69",
+      "memory_gib": 8,
+      "wall_seconds_per_command": 600,
+      "disk_mib": 500,
+      "threads": 1,
+      "cache": false,
+      "scope": "tooling only; no EM convergence or physical gate assertion",
+      "solve_requested": false
+    },
+    "files": {
+      "export.execution.json": "3743cf020862b99311d64fafb82305826ea0a8a20f48b49ad6333be1612e10dc",
+      "export.resources.txt": "e80d2550d90445a4d23191fbf7c21857b83950e5ac3f319caf47a8003cd12db7",
+      "export.stderr.log": "fe6425f0c4db2f34f1827d21202784b4bb2856654ed9d827ecb132190758fd2a",
+      "export.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "registration.json": "5888d8a81035409c9ca5e1ef202ee63791e183ed5cafa1708b1ac948db6a3b5d",
+      "summary.json": "c1e334bf61e492fec517412f8278247588ebbca14ccccc960600c0aca216f185"
+    },
+    "total_bytes": 4247,
+    "resources": {
+      "export.resources.txt": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python /home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py --case upstream --mesh --output /home/aguilw/qldpc-correlated-noise/results/e2/E2-02-sqd-xmon-export/export\"\n\tUser time (seconds): 1.51\n\tSystem time (seconds): 0.33\n\tPercent of CPU this job got: 99%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:01.86\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 211632\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 3\n\tMinor (reclaiming a frame) page faults: 37893\n\tVoluntary context switches: 30\n\tInvoluntary context switches: 7\n\tSwaps: 0\n\tFile system inputs: 22328\n\tFile system outputs: 824\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n"
+    }
+  },
+  {
+    "status": "PASS",
+    "case": "upstream",
+    "commands": [
+      {
+        "command": [
+          "/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python",
+          "/home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py",
+          "--case",
+          "upstream",
+          "--mesh",
+          "--output",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-03-sqd-xmon-headless/export"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 7.991322243004106
+      },
+      {
+        "command": [
+          "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+          "--serial",
+          "--dry-run",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-03-sqd-xmon-headless/export/xmon_cap_sim/xmon_cap_sim.json"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise/results/e2/E2-03-sqd-xmon-headless/export/xmon_cap_sim",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 0.06653808802366257
+      }
+    ],
+    "solve": "NOT RUN",
+    "em_converged": "NOT RUN",
+    "gate_validated": "NOT RUN",
+    "physical_qec": "NOT RUN",
+    "run_id": "E2-03-sqd-xmon-headless",
+    "registration": {
+      "case": "upstream",
+      "at": "2026-11-06T10:18:49.664289+00:00",
+      "config_sha256": "32552b3a63e96edcb2a6977348f515c8b89a126d8d444127bf3782d669886c69",
+      "memory_gib": 8,
+      "wall_seconds_per_command": 600,
+      "disk_mib": 500,
+      "threads": 1,
+      "cache": false,
+      "scope": "tooling only; no EM convergence or physical gate assertion",
+      "solve_requested": false
+    },
+    "files": {
+      "dryrun.execution.json": "23755e30c07c77965eab8011c1820af48628e8270a315097260d6ae58f41c57e",
+      "dryrun.resources.txt": "1ea858770c887b0c0324f8490cd81b850d8d5dea1b2c7d1c771cc0d742eb7048",
+      "dryrun.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dryrun.stdout.log": "3f913b4259f3fe317aad206a2ed134ff12fc2902245a7a5a1ef786d3eae62b12",
+      "export/export.json": "982cd77eaa424e5b477d01d773e14ffaa68ed0a67810a724b465703a785d484d",
+      "export/geometry.json": "0f0ddbf9641f980b400ddc30c187ccebec1b494b4f38bb069f302507adbd9b5c",
+      "export/geometry.png": "2c493af58b243e68694d984b5f2af49e27e74a15338d0dba2928fa20791dbeff",
+      "export/xmon_cap_sim/xmon_cap_sim.json": "36a13d47db3cc1a149c9cc373a995267041e802a06b11483a6cc669647a9bd81",
+      "export/xmon_cap_sim/xmon_cap_sim.msh": "a15c38f3a4f9e598d874702343bda824f6b0a0f2f79565539f6e3aed57433590",
+      "export.execution.json": "43dd01149e7f8a49a8735150775086fea0a62b34b3eb0b348aef735395a50893",
+      "export.resources.txt": "4818c955107535f9a9d6f8f4cd3c7d21b0b2f86c4be692ea8fa4e49fa4bbf4db",
+      "export.stderr.log": "47f2fcee8a6900bdfcc010c0612004a716258551c046285447a0f083b02e4b87",
+      "export.stdout.log": "f64cb5e553193b31282291cff1e6dbc123a21b37968307a80d0f94141cd4cc0d",
+      "registration.json": "5160870e1493fe5fc81952daace6cefde0e6566a48e19540337370ec83aeb835",
+      "summary.json": "4ec8121b8acef9458281a753c94d80cb2f008426994a999936e249984bcb1656"
+    },
+    "total_bytes": 7365676,
+    "resources": {
+      "dryrun.resources.txt": "\tCommand being timed: \"/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace --serial --dry-run /home/aguilw/qldpc-correlated-noise/results/e2/E2-03-sqd-xmon-headless/export/xmon_cap_sim/xmon_cap_sim.json\"\n\tUser time (seconds): 0.02\n\tSystem time (seconds): 0.03\n\tPercent of CPU this job got: 91%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.06\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 33236\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 5205\n\tVoluntary context switches: 97\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 8\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+      "export.resources.txt": "\tCommand being timed: \"/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python /home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py --case upstream --mesh --output /home/aguilw/qldpc-correlated-noise/results/e2/E2-03-sqd-xmon-headless/export\"\n\tUser time (seconds): 7.46\n\tSystem time (seconds): 0.47\n\tPercent of CPU this job got: 99%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:07.95\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 396932\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 4\n\tMinor (reclaiming a frame) page faults: 76211\n\tVoluntary context switches: 177\n\tInvoluntary context switches: 24\n\tSwaps: 0\n\tFile system inputs: 4560\n\tFile system outputs: 16224\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    }
+  },
+  {
+    "status": "PASS",
+    "case": "record",
+    "commands": [
+      {
+        "command": [
+          "/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python",
+          "/home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py",
+          "--case",
+          "record",
+          "--mesh",
+          "--output",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-04-database-record/export"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 2.875218361034058
+      },
+      {
+        "command": [
+          "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+          "--serial",
+          "--dry-run",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-04-database-record/export/record/record.json"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise/results/e2/E2-04-database-record/export/record",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 0.11648398102261126
+      }
+    ],
+    "solve": "NOT RUN",
+    "em_converged": "NOT RUN",
+    "gate_validated": "NOT RUN",
+    "physical_qec": "NOT RUN",
+    "run_id": "E2-04-database-record",
+    "registration": {
+      "case": "record",
+      "at": "2026-11-06T10:18:49.961825+00:00",
+      "config_sha256": "32552b3a63e96edcb2a6977348f515c8b89a126d8d444127bf3782d669886c69",
+      "memory_gib": 8,
+      "wall_seconds_per_command": 600,
+      "disk_mib": 500,
+      "threads": 1,
+      "cache": false,
+      "scope": "tooling only; no EM convergence or physical gate assertion",
+      "solve_requested": false
+    },
+    "files": {
+      "dryrun.execution.json": "d8bbb2a3896c1fabe5acfd87f58218920c8df6229a77c8f4bb36e562c2c4f565",
+      "dryrun.resources.txt": "b2b593671ca284a5e507fc5afc62ae24a6ac20ca0cdf77000bff450af105b08d",
+      "dryrun.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dryrun.stdout.log": "075b816d59a786d30bfb3ebd310f56f3917e82e0820fc03bdf4bef712fd32d1d",
+      "export/export.json": "cdc8c4bb4517b5e60fdf17ee6eded380adfbd24dda66f5215428c26962fe488a",
+      "export/geometry.json": "20b8aa5d95c6a9600a2efb5ccfb91bf47aa09ef8bc3eb725cc429a7a365c6127",
+      "export/geometry.png": "c9240a01ae5dfdc228f63d0ddec6c6bd1b0a4664bb709cbdcf6828d75d5dd301",
+      "export/mesh_inventory.json": "8f477557525c5ac065a16350fd1ac5b8674da8a166a3290f940e39598a653abd",
+      "export/record/record.json": "849047ccdc83e8551eedccba83d099ec3bdb68d3059263fe0d180b2cd2a4a8b0",
+      "export/record/record.msh": "513d35ba527c6dd1252e74ac8593931433538b2faf090d8d72caa858c06b11e9",
+      "export/sqd_export_config.json": "eef7ae08432a6113cb5ec42199e825382f0a7a313fbc2a973fb177fe6566aedb",
+      "export/terminals.json": "5c9ad7b445e42666cb94211bd0bd0c118cd497b1da0dc55b358b87e591d2d00a",
+      "export.execution.json": "62ee75d3fa1c93e24395c719609bea8285d5272a43060951d3d28ea51863f917",
+      "export.resources.txt": "9844361d27ba833f2b0349f3d8c26c38ef0f1793a4fe25b53344a2c43952f804",
+      "export.stderr.log": "47f2fcee8a6900bdfcc010c0612004a716258551c046285447a0f083b02e4b87",
+      "export.stdout.log": "ae3d73731c38a82b5b70ee476b0fbc754a5120c5990fc0330d71042b8a6cb1e0",
+      "registration.json": "32b4b5ba4946c0acd88a4f3794018b8cf49a66c83b4f14540a5a0184dd619e4f",
+      "summary.json": "1ec797f5c4b7d456ab4371097ba6903ff64d19701979ac328d39d8dfce6db840"
+    },
+    "total_bytes": 2959517,
+    "resources": {
+      "dryrun.resources.txt": "\tCommand being timed: \"/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace --serial --dry-run /home/aguilw/qldpc-correlated-noise/results/e2/E2-04-database-record/export/record/record.json\"\n\tUser time (seconds): 0.02\n\tSystem time (seconds): 0.03\n\tPercent of CPU this job got: 87%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.06\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 33236\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 5198\n\tVoluntary context switches: 100\n\tInvoluntary context switches: 1\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 8\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+      "export.resources.txt": "\tCommand being timed: \"/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python /home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py --case record --mesh --output /home/aguilw/qldpc-correlated-noise/results/e2/E2-04-database-record/export\"\n\tUser time (seconds): 2.54\n\tSystem time (seconds): 0.32\n\tPercent of CPU this job got: 99%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:02.86\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 335944\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 8\n\tMinor (reclaiming a frame) page faults: 60014\n\tVoluntary context switches: 83\n\tInvoluntary context switches: 9\n\tSwaps: 0\n\tFile system inputs: 2272\n\tFile system outputs: 5848\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    "export/mesh_inventory.json": {
+      "nodes": 12168,
+      "tetrahedra": 57656,
+      "element_types": [
+        4
+      ],
+      "physical_groups": [
+        {
+          "dimension": 2,
+          "tag": 1,
+          "name": "metal_0"
+        },
+        {
+          "dimension": 2,
+          "tag": 2,
+          "name": "metal_1"
+        },
+        {
+          "dimension": 2,
+          "tag": 3,
+          "name": "metal_2"
+        },
+        {
+          "dimension": 2,
+          "tag": 6,
+          "name": "x_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 7,
+          "name": "x_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 8,
+          "name": "y_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 9,
+          "name": "y_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 10,
+          "name": "z_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 11,
+          "name": "z_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 12,
+          "name": "gap_0"
+        },
+        {
+          "dimension": 2,
+          "tag": 13,
+          "name": "gap_1"
+        },
+        {
+          "dimension": 3,
+          "tag": 4,
+          "name": "air_box"
+        },
+        {
+          "dimension": 3,
+          "tag": 5,
+          "name": "dielectric_substrate"
+        }
+      ]
+    },
+    "export/terminals.json": {
+      "signals": {},
+      "ground_attributes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "original_ground_terminal_index": 1,
+      "convention": "Grounded physical plane plus outer enclosure; signal Maxwell matrix"
+    }
+  },
+  {
+    "status": "PASS",
+    "case": "motif",
+    "commands": [
+      {
+        "command": [
+          "/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python",
+          "/home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py",
+          "--case",
+          "motif",
+          "--mesh",
+          "--output",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-05-four-node-motif/export"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 3.0758293669787236
+      },
+      {
+        "command": [
+          "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+          "--serial",
+          "--dry-run",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-05-four-node-motif/export/motif/motif.json"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise/results/e2/E2-05-four-node-motif/export/motif",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 0.06581413804087788
+      },
+      {
+        "command": [
+          "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+          "--serial",
+          "-nt",
+          "1",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-05-four-node-motif/export/motif/motif.json"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise/results/e2/E2-05-four-node-motif/export/motif",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 6.337940150988288
+      }
+    ],
+    "solve": "PASS",
+    "em_converged": "NOT RUN",
+    "gate_validated": "NOT RUN",
+    "physical_qec": "NOT RUN",
+    "run_id": "E2-05-four-node-motif",
+    "registration": {
+      "case": "motif",
+      "at": "2026-11-06T10:19:08.237896+00:00",
+      "config_sha256": "32552b3a63e96edcb2a6977348f515c8b89a126d8d444127bf3782d669886c69",
+      "memory_gib": 8,
+      "wall_seconds_per_command": 600,
+      "disk_mib": 500,
+      "threads": 1,
+      "cache": false,
+      "scope": "tooling only; no EM convergence or physical gate assertion",
+      "solve_requested": true
+    },
+    "files": {
+      "dryrun.execution.json": "e8142264be16351c0eb92962114366420fdda71e944a609429ecae8dfcd6f6d6",
+      "dryrun.resources.txt": "24ee2d4bf38197cc3d9b188466f70bff30a7a242c21bcf0bf549d301c6762af9",
+      "dryrun.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dryrun.stdout.log": "acb3bd463b7de7a478e37275cc21d73f9be04f103d30427e7e6cd8ddcb8df8d0",
+      "export/export.json": "7bca54af514d59322c75b7ed60eaab13744862bb4f9ffa11dd995bb9ff041b22",
+      "export/geometry.json": "452d8e335554d25b0e82a8364e0338956b4a844a84243cdaadef0de3f9b4ae5b",
+      "export/geometry.png": "fad9f97971dc6e0b36854df3a3121ff995694bfcefd01839b8026845985f70e5",
+      "export/mesh_inventory.json": "3bb013401d4cc216b73a69b064ab9e031864f8df95f26471e917a97099d34899",
+      "export/motif/motif.json": "a769a3732c1ed156f10eee58f5c2e453536e588022c44118c59a5edcba8d04e7",
+      "export/motif/motif.msh": "2468429e0e363c254d8782ffe77b52453c219f95041e470b5957a63097924e80",
+      "export/motif/postpro/domain-E.csv": "6143968ee2f4985384327660e0811fc90536788544695828a08cd52938bafb25",
+      "export/motif/postpro/error-indicators.csv": "73dce5c82a1b64f363d962f7070548698ce9709624823977c9fa089e829fec3e",
+      "export/motif/postpro/palace.json": "589e9ccbc646f57f6af326481baf45db940d5d0b6f59d9ed638d568dce286cae",
+      "export/motif/postpro/surface-F.csv": "9fda4c125c2028a12f3817ec2c359af2f9dad051e18166fd8daf61617b64d44b",
+      "export/motif/postpro/terminal-C.csv": "17dd8b20791ab0bf7c0267442c4879fb7eb246c4fd421868788b8272b24fd4e1",
+      "export/motif/postpro/terminal-Cinv.csv": "eb49c3eed67abc8983043a78264ee889b8bb93d24bd51c2beb0f8fe2b74bbfb1",
+      "export/motif/postpro/terminal-Cm.csv": "c7193d98ec4801b13d38db7ab44db958c0ea455dabd56ac15ac7669cf8c0ad5a",
+      "export/motif/postpro/terminal-V.csv": "409af5326dc65f0276df7f739c07e3bf3d368164d08bb5f353ee4c8799374241",
+      "export/placement.json": "bef6834da5fb8c4a22e8950a5bb8cc779cb9bed2ed5ec983ac58b7bb98d4eb93",
+      "export/sqd_export_config.json": "beef1faadb362e0dff1360316d595052a679b3468ab2efad9470e2a0f59aa2b5",
+      "export/terminals.json": "74dbf04781d717a4928e20a5b254e9df1a63bb9e7b370e82c9420ef3bdb6e08d",
+      "export.execution.json": "65fc96c5f6f091871c7cbae0ef751dfb75df51cd692d42d7e759913bb55f5e49",
+      "export.resources.txt": "fccec53d3ef68bb161d9fdb32396f478f2470855bcc9f58cf89845c41a7b64c4",
+      "export.stderr.log": "c61192569301a263914aa44992adc01f1364496c8b2adb2c15a0561146ad33d2",
+      "export.stdout.log": "0b92e303e2da42b8446a6fbfc2eac2264180d60febff8dd4b4aebb9c9795d1ac",
+      "matrix_checks.json": "c197daa76b8d069140a403a353ec7ee039d81af7ee562a34ee7d9685b15c68d1",
+      "registration.json": "050103a2814e1a4304b6644297b42f623dd104a855011b90b5313fdcdfa65fe3",
+      "solve.execution.json": "4db150afee4e09a8f9d297776c0b4bf892e85e150f761b290f2c1b097b741517",
+      "solve.resources.txt": "5e451ce7c0ebaece6f24810310d73188dcbbdfc4b4f680346bbc4ab544663adf",
+      "solve.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "solve.stdout.log": "9435558a9c6d958ab4fda0a4848120b1e91321d74c2c06102913db29dd16948d",
+      "summary.json": "42facae95085627f020eea8211abb39dad5a34568ffe80916c6afe11f94618b0"
+    },
+    "total_bytes": 4996240,
+    "resources": {
+      "dryrun.resources.txt": "\tCommand being timed: \"/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace --serial --dry-run /home/aguilw/qldpc-correlated-noise/results/e2/E2-05-four-node-motif/export/motif/motif.json\"\n\tUser time (seconds): 0.01\n\tSystem time (seconds): 0.03\n\tPercent of CPU this job got: 91%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.06\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 33236\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 5211\n\tVoluntary context switches: 100\n\tInvoluntary context switches: 2\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 8\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+      "export.resources.txt": "\tCommand being timed: \"/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python /home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py --case motif --mesh --output /home/aguilw/qldpc-correlated-noise/results/e2/E2-05-four-node-motif/export\"\n\tUser time (seconds): 2.71\n\tSystem time (seconds): 0.35\n\tPercent of CPU this job got: 99%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:03.06\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 350988\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 66625\n\tVoluntary context switches: 51\n\tInvoluntary context switches: 11\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 9808\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+      "solve.resources.txt": "\tCommand being timed: \"/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace --serial -nt 1 /home/aguilw/qldpc-correlated-noise/results/e2/E2-05-four-node-motif/export/motif/motif.json\"\n\tUser time (seconds): 5.98\n\tSystem time (seconds): 0.31\n\tPercent of CPU this job got: 99%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:06.31\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 378504\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 112357\n\tVoluntary context switches: 98\n\tInvoluntary context switches: 22\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 176\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    "matrix_checks.json": {
+      "C_F": [
+        [
+          1.473431103844e-13,
+          -3.968517240686e-15,
+          -6.158412013745e-16,
+          -1.476924764333e-16
+        ],
+        [
+          -3.968517240686e-15,
+          1.471305332121e-13,
+          -1.441234251763e-16,
+          -6.221993546251e-16
+        ],
+        [
+          -6.158412013745e-16,
+          -1.441234251763e-16,
+          1.456949572332e-13,
+          -3.848194471705e-15
+        ],
+        [
+          -1.476924764333e-16,
+          -6.221993546251e-16,
+          -3.848194471705e-15,
+          1.469693668111e-13
+        ]
+      ],
+      "C_inverse_per_F": [
+        [
+          6791945932775.785,
+          183261443292.47583,
+          29111210499.27251,
+          8363443977.034845
+        ],
+        [
+          183261443292.47583,
+          6801760401155.077,
+          8274177205.2815695,
+          29196274056.227684
+        ],
+        [
+          29111210499.27252,
+          8274177205.28157,
+          6868538617857.182,
+          179907695094.05768
+        ],
+        [
+          8363443977.034845,
+          29196274056.227684,
+          179907695094.05768,
+          6808981644484.612
+        ]
+      ],
+      "symmetry_relative": 0.0,
+      "eigenvalues_F": [
+        1.4198047956359506e-13,
+        1.4371690180199718e-13,
+        1.5004325137799815e-13,
+        1.513973348972096e-13
+      ],
+      "diagnostic_voltage_V": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "energy_J": 1.335574291634283e-13,
+      "checks": {
+        "finite": true,
+        "positive_diagonal": true,
+        "nonpositive_off_diagonal": true,
+        "reciprocal": true,
+        "positive_energy": true
+      }
+    },
+    "export/mesh_inventory.json": {
+      "nodes": 20567,
+      "tetrahedra": 95066,
+      "element_types": [
+        4
+      ],
+      "physical_groups": [
+        {
+          "dimension": 2,
+          "tag": 1,
+          "name": "metal_0"
+        },
+        {
+          "dimension": 2,
+          "tag": 2,
+          "name": "metal_1"
+        },
+        {
+          "dimension": 2,
+          "tag": 3,
+          "name": "metal_2"
+        },
+        {
+          "dimension": 2,
+          "tag": 4,
+          "name": "metal_3"
+        },
+        {
+          "dimension": 2,
+          "tag": 5,
+          "name": "metal_4"
+        },
+        {
+          "dimension": 2,
+          "tag": 8,
+          "name": "x_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 9,
+          "name": "x_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 10,
+          "name": "y_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 11,
+          "name": "y_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 12,
+          "name": "z_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 13,
+          "name": "z_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 14,
+          "name": "gap_0"
+        },
+        {
+          "dimension": 2,
+          "tag": 15,
+          "name": "gap_1"
+        },
+        {
+          "dimension": 3,
+          "tag": 6,
+          "name": "air_box"
+        },
+        {
+          "dimension": 3,
+          "tag": 7,
+          "name": "dielectric_substrate"
+        }
+      ]
+    },
+    "export/terminals.json": {
+      "signals": {
+        "X0": [
+          5
+        ],
+        "D4": [
+          3
+        ],
+        "X1": [
+          4
+        ],
+        "D5": [
+          2
+        ]
+      },
+      "ground_attributes": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        1
+      ],
+      "original_ground_terminal_index": 1,
+      "convention": "Grounded physical plane plus outer enclosure; signal Maxwell matrix"
+    }
+  },
+  {
+    "status": "PASS",
+    "case": "upstream",
+    "commands": [
+      {
+        "command": [
+          "/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python",
+          "/home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py",
+          "--case",
+          "upstream",
+          "--mesh",
+          "--output",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-06-sqd-example-solve/export"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 7.439928763022181
+      },
+      {
+        "command": [
+          "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+          "--serial",
+          "--dry-run",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-06-sqd-example-solve/export/xmon_cap_sim/xmon_cap_sim.json"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise/results/e2/E2-06-sqd-example-solve/export/xmon_cap_sim",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 0.06618119403719902
+      },
+      {
+        "command": [
+          "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+          "--serial",
+          "-nt",
+          "1",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-06-sqd-example-solve/export/xmon_cap_sim/xmon_cap_sim.json"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise/results/e2/E2-06-sqd-example-solve/export/xmon_cap_sim",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 109.49750368396053
+      }
+    ],
+    "solve": "PASS",
+    "em_converged": "NOT RUN",
+    "gate_validated": "NOT RUN",
+    "physical_qec": "NOT RUN",
+    "run_id": "E2-06-sqd-example-solve",
+    "registration": {
+      "case": "upstream",
+      "at": "2026-11-06T10:19:39.689039+00:00",
+      "config_sha256": "32552b3a63e96edcb2a6977348f515c8b89a126d8d444127bf3782d669886c69",
+      "memory_gib": 8,
+      "wall_seconds_per_command": 600,
+      "disk_mib": 500,
+      "threads": 1,
+      "cache": false,
+      "scope": "tooling only; no EM convergence or physical gate assertion",
+      "solve_requested": true
+    },
+    "files": {
+      "dryrun.execution.json": "d329a24c72eec5447759fda19eef556db2a9c7bfd97404ea34449088f7025ddc",
+      "dryrun.resources.txt": "1c58c1adbf346290c8aff1db0febe5a381adc842404f0539d2546769b9327ec1",
+      "dryrun.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dryrun.stdout.log": "64a40c4309b5f05c66e99375557befa0aa16fac8c8ef84a3484ab9d1f78da277",
+      "export/export.json": "43127072433ec5d3a70c61fa2761fc122750d647ec1ad67fccd69f800d7aa3a3",
+      "export/geometry.json": "0f0ddbf9641f980b400ddc30c187ccebec1b494b4f38bb069f302507adbd9b5c",
+      "export/geometry.png": "2c493af58b243e68694d984b5f2af49e27e74a15338d0dba2928fa20791dbeff",
+      "export/xmon_cap_sim/postpro/domain-E.csv": "3333197ae5dbb402b54f841968b59f58d372a8eee0c3ddc50bc693aab2ac3d90",
+      "export/xmon_cap_sim/postpro/error-indicators.csv": "35fb6c1de1d189d403678dcf1433d8986b1e97b809abe75dab96d2d67ff6eafb",
+      "export/xmon_cap_sim/postpro/palace.json": "e38a3d18c0fa4f77662c66f77aac547db4964e236b23554c978d81a3f4c985a4",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic/Cycle000001/data.pvtu": "4db5ad239109341eece5ba87b9082d4c138030ace49f7ec0132b474c12bca0d3",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic/Cycle000001/proc000000.vtu": "083d884b19b4c5af7ae7614b577cb45ffc7a2818edf99fe0125ed4da51c3a7b0",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic/Cycle000002/data.pvtu": "4db5ad239109341eece5ba87b9082d4c138030ace49f7ec0132b474c12bca0d3",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic/Cycle000002/proc000000.vtu": "34c36aa4fbbbd49136b564a6cc6c7c99a2d3e7d1781854c01fa9aa35e4196eca",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic/Cycle000003/data.pvtu": "4db5ad239109341eece5ba87b9082d4c138030ace49f7ec0132b474c12bca0d3",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic/Cycle000003/proc000000.vtu": "ef1099dc24afdabd6dbb43eb06030381c1ce598c0fcc59f8a416f694d7253b60",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic/Cycle000004/data.pvtu": "4fb36b367569382a4aec82438a2d3ad4a3fc401121ccb200a02d7a766ba930a7",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic/Cycle000004/proc000000.vtu": "3582931747836b30f061149952677a5711979e2c15a1730667afaa4c217c7dd7",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic/electrostatic.pvd": "5dc553be660086e52084167ddee6f998fdb84d390fd053764e84cf22fd835735",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic_boundary/Cycle000001/data.pvtu": "de26b3c49a1d08f9d48df75edc4307b5dec136ff9a2f03302f10fb1d85c887f2",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic_boundary/Cycle000001/proc000000.vtu": "3be775ec5770d843066beb26b38d9ba0f46f96a20e02dcbc2731c310e1cc1ff4",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic_boundary/Cycle000002/data.pvtu": "de26b3c49a1d08f9d48df75edc4307b5dec136ff9a2f03302f10fb1d85c887f2",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic_boundary/Cycle000002/proc000000.vtu": "02d7f2bf6e16b74beb38455ed8a5edfb93d53ca6610e0912a7525a7e1a918cb2",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic_boundary/Cycle000003/data.pvtu": "de26b3c49a1d08f9d48df75edc4307b5dec136ff9a2f03302f10fb1d85c887f2",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic_boundary/Cycle000003/proc000000.vtu": "4c262ff3a143ccffda7f5b0fb4fd5104f27c25d3dbfc164853f45aa9a0b71a78",
+      "export/xmon_cap_sim/postpro/paraview/electrostatic_boundary/electrostatic_boundary.pvd": "67b5ca350e799b13936b7c3e0ecb1cfac4620774186fa46b4fdf6f8457fb63b3",
+      "export/xmon_cap_sim/postpro/surface-F.csv": "66f32b2ca4c116f398ac9c3cb0dc14ac5f4d07a1e85627953f7ea2caa2113a0e",
+      "export/xmon_cap_sim/postpro/terminal-C.csv": "a0135ebdbd341d9b20764c6f967a2478c260d88f54c12e58fa781d8adfb37b65",
+      "export/xmon_cap_sim/postpro/terminal-Cinv.csv": "90558c28aa0887f7e1010d54747ed915d25e04b663dfcf4a06d2329cb896c855",
+      "export/xmon_cap_sim/postpro/terminal-Cm.csv": "fff14706ee6513cacfa8441b0735db71cf4958c3f0e1ae33ce00d3877a09ff15",
+      "export/xmon_cap_sim/postpro/terminal-V.csv": "7f36deb6fe387e7a3a51cd73d2c21b3b019bf9d5ccbc9920cb9efe2b4a2ed9cd",
+      "export/xmon_cap_sim/xmon_cap_sim.json": "0829aeecd6a7f1f8aa693302bd307233000bb3a6d7eb657705dae23727d6fbb9",
+      "export/xmon_cap_sim/xmon_cap_sim.msh": "a15c38f3a4f9e598d874702343bda824f6b0a0f2f79565539f6e3aed57433590",
+      "export.execution.json": "e988a5636584fa7079562c324bfe68ac6c0fe4f16158bc0467b985cb1d305a28",
+      "export.resources.txt": "8538c3b83324a7516e30d55e1d13f457b3068297584365f14126ea8276a19132",
+      "export.stderr.log": "db0c79d75e24ed6b64c2148214a7974143b8bab296d7114c927c058e7b20f606",
+      "export.stdout.log": "285353ed22bf1e875ab7668d73574b734d0b8f7cf0252ccb7f177bc79d322d8a",
+      "matrix_checks.json": "8fc3e8a347fc2a2397d2b3ade050072e4a460ec39c969d011b385dde86fc9cb2",
+      "registration.json": "1c35f62667ea5dde9ffc94ede678ea6eed8a50bf418401a5d656de7995babd28",
+      "solve.execution.json": "e085eb56e753a7173295c598176bdff73bd78a4d5c2d504148304e81247b1931",
+      "solve.resources.txt": "e3652e7833e676c3519dc4fcd0daee73b3c09189f18ff78d5b51fcee11473db0",
+      "solve.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "solve.stdout.log": "d907b7faf8fbcfeaf53f2bb8e9d4a569666f7eeb14926183e8121457b9eaa569",
+      "summary.json": "46cb83eb330e3d7c04c94e2f83b68a332808d2612ba5dfcacdb73630a6da6e10"
+    },
+    "total_bytes": 183840302,
+    "resources": {
+      "dryrun.resources.txt": "\tCommand being timed: \"/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace --serial --dry-run /home/aguilw/qldpc-correlated-noise/results/e2/E2-06-sqd-example-solve/export/xmon_cap_sim/xmon_cap_sim.json\"\n\tUser time (seconds): 0.01\n\tSystem time (seconds): 0.02\n\tPercent of CPU this job got: 79%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.05\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 33164\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 5211\n\tVoluntary context switches: 99\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 8\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+      "export.resources.txt": "\tCommand being timed: \"/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python /home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py --case upstream --mesh --output /home/aguilw/qldpc-correlated-noise/results/e2/E2-06-sqd-example-solve/export\"\n\tUser time (seconds): 7.04\n\tSystem time (seconds): 0.36\n\tPercent of CPU this job got: 100%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:07.40\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 396472\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 76150\n\tVoluntary context switches: 106\n\tInvoluntary context switches: 18\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 14440\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+      "solve.resources.txt": "\tCommand being timed: \"/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace --serial -nt 1 /home/aguilw/qldpc-correlated-noise/results/e2/E2-06-sqd-example-solve/export/xmon_cap_sim/xmon_cap_sim.json\"\n\tUser time (seconds): 106.85\n\tSystem time (seconds): 2.53\n\tPercent of CPU this job got: 99%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 1:49.45\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 1595652\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 655239\n\tVoluntary context switches: 101\n\tInvoluntary context switches: 342\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 344952\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    "matrix_checks.json": {
+      "C_F": [
+        [
+          6.223460963059e-12,
+          -8.91147482268e-13,
+          -6.532028663101e-14,
+          -1.030906851694e-13,
+          -7.672985256046e-13
+        ],
+        [
+          -8.91147482268e-13,
+          9.420878471524e-13,
+          -3.337657180528e-23,
+          -2.637297797708e-22,
+          -1.626443930598e-15
+        ],
+        [
+          -6.532028663101e-14,
+          -3.337657180528e-23,
+          6.99885561029e-14,
+          -2.460228239208e-15,
+          -1.736404825312e-18
+        ],
+        [
+          -1.030906851694e-13,
+          -2.637297797708e-22,
+          -2.460228239208e-15,
+          1.184296814073e-13,
+          -9.72300939005e-16
+        ],
+        [
+          -7.672985256046e-13,
+          -1.626443930598e-15,
+          -1.736404825312e-18,
+          -9.72300939005e-16,
+          7.941606183323e-13
+        ]
+      ],
+      "C_inverse_per_F": [
+        [
+          223230462300.34857,
+          211533522032.9381,
+          215396613174.8502,
+          200568573884.25812,
+          216359052650.30923
+        ],
+        [
+          211533522032.9381,
+          1261925373575.5627,
+          204110837218.7349,
+          190076946833.15936,
+          207196092391.2518
+        ],
+        [
+          215396613174.85022,
+          204110837218.73492,
+          14506329231086.932,
+          490566489094.9551,
+          209161272701.40228
+        ],
+        [
+          200568573884.2581,
+          190076946833.15936,
+          490566489094.955,
+          8630291958692.228,
+          204740967462.37677
+        ],
+        [
+          216359052650.30927,
+          207196092391.2518,
+          209161272701.40228,
+          204740967462.3768,
+          1468907398606.5442
+        ]
+      ],
+      "symmetry_relative": 0.0,
+      "eigenvalues_F": [
+        6.86879240994357e-14,
+        1.1623540683663114e-13,
+        6.107572057978439e-13,
+        8.794657671306629e-13,
+        6.472981362189329e-12
+      ],
+      "diagnostic_voltage_V": [
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "energy_J": 3.957171768096327e-13,
+      "checks": {
+        "finite": true,
+        "positive_diagonal": true,
+        "nonpositive_off_diagonal": true,
+        "reciprocal": true,
+        "positive_energy": true
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "case": "motif",
+    "commands": [
+      {
+        "command": [
+          "/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python",
+          "/home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py",
+          "--case",
+          "motif",
+          "--mesh",
+          "--output",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-07-two-sided-charge/export"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 2.9756884870002978
+      },
+      {
+        "command": [
+          "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+          "--serial",
+          "--dry-run",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-07-two-sided-charge/export/motif/motif.json"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise/results/e2/E2-07-two-sided-charge/export/motif",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 0.06618704798165709
+      },
+      {
+        "command": [
+          "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+          "--serial",
+          "-nt",
+          "1",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-07-two-sided-charge/export/motif/motif.json"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise/results/e2/E2-07-two-sided-charge/export/motif",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 6.287995146005414
+      }
+    ],
+    "solve": "PASS",
+    "em_converged": "NOT RUN",
+    "gate_validated": "NOT RUN",
+    "physical_qec": "NOT RUN",
+    "run_id": "E2-07-two-sided-charge",
+    "registration": {
+      "case": "motif",
+      "at": "2026-11-06T10:24:42.270529+00:00",
+      "config_sha256": "6a637280eb1ee1798a04da44cd72bc29f95c86a89c91e0cfab7975b5ee0c7ffa",
+      "memory_gib": 8,
+      "wall_seconds_per_command": 600,
+      "disk_mib": 500,
+      "threads": 1,
+      "cache": false,
+      "scope": "tooling only; no EM convergence or physical gate assertion",
+      "solve_requested": true
+    },
+    "files": {
+      "dryrun.execution.json": "706af828624c90753d0f813e8dfdc2627a7427881c536494bc9dce60a51bf3cc",
+      "dryrun.resources.txt": "83a714555c439917de39d73cf1582f25c03b5a32d7c90a5ecb5130a0ff5276d2",
+      "dryrun.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dryrun.stdout.log": "866d3675e7c924ea01945c7f0912a5eb077ad01cdfb1b8ff0cc7a9f6c66bae7b",
+      "export/export.json": "ef87c132d0df82ba1299a47cd6240bc48199b91ffaf7b20c7ab68e1d92ca6ab6",
+      "export/geometry.json": "452d8e335554d25b0e82a8364e0338956b4a844a84243cdaadef0de3f9b4ae5b",
+      "export/geometry.png": "fad9f97971dc6e0b36854df3a3121ff995694bfcefd01839b8026845985f70e5",
+      "export/mesh_inventory.json": "3bb013401d4cc216b73a69b064ab9e031864f8df95f26471e917a97099d34899",
+      "export/motif/motif.json": "5e8dc75a042c1409799fef3e09445ba9c0a60765b5b6c0f59ae1e6ec748565d0",
+      "export/motif/motif.msh": "2468429e0e363c254d8782ffe77b52453c219f95041e470b5957a63097924e80",
+      "export/motif/postpro/domain-E.csv": "6143968ee2f4985384327660e0811fc90536788544695828a08cd52938bafb25",
+      "export/motif/postpro/error-indicators.csv": "73dce5c82a1b64f363d962f7070548698ce9709624823977c9fa089e829fec3e",
+      "export/motif/postpro/palace.json": "68452231a2af03f35a3e8ee280819575aeaba6dfb8e3da32e566e1897a50c4a2",
+      "export/motif/postpro/surface-F.csv": "25809dcf0a1b026d029a586433a64835f144cea22109ea87bcdc7bce9d439891",
+      "export/motif/postpro/terminal-C.csv": "17dd8b20791ab0bf7c0267442c4879fb7eb246c4fd421868788b8272b24fd4e1",
+      "export/motif/postpro/terminal-Cinv.csv": "eb49c3eed67abc8983043a78264ee889b8bb93d24bd51c2beb0f8fe2b74bbfb1",
+      "export/motif/postpro/terminal-Cm.csv": "c7193d98ec4801b13d38db7ab44db958c0ea455dabd56ac15ac7669cf8c0ad5a",
+      "export/motif/postpro/terminal-V.csv": "409af5326dc65f0276df7f739c07e3bf3d368164d08bb5f353ee4c8799374241",
+      "export/placement.json": "bef6834da5fb8c4a22e8950a5bb8cc779cb9bed2ed5ec983ac58b7bb98d4eb93",
+      "export/sqd_export_config.json": "beef1faadb362e0dff1360316d595052a679b3468ab2efad9470e2a0f59aa2b5",
+      "export/terminals.json": "74dbf04781d717a4928e20a5b254e9df1a63bb9e7b370e82c9420ef3bdb6e08d",
+      "export.execution.json": "e45dff3e8663ffa7b1f8cdd7a847dab8e73c9512b88aed95100d8a104a33f7bf",
+      "export.resources.txt": "9d1258bf9cf85075ec85e1a695e6d67f2303a2f3a49a97a71ce6f2d6d958cdb0",
+      "export.stderr.log": "265521420796d343c4e43c86f296b4eaa158cb8a45930778cd37ce5f0650f74b",
+      "export.stdout.log": "c8ec3da68ed1a49365839fd2a2692804263d95d8ccfac940df9978ba9acaf053",
+      "matrix_checks.json": "c197daa76b8d069140a403a353ec7ee039d81af7ee562a34ee7d9685b15c68d1",
+      "registration.json": "2886af03364010062dd19283091c5477e04b00ad1fa228bde50f7974f65f8ce3",
+      "solve.execution.json": "33726674f78131a507217e31381ee01914a6000115f6208e828177c7c5cde778",
+      "solve.resources.txt": "e9cce9286cd6393e09919e7609f7b34b4ce4e51f5e31285d19608f1f89dbf331",
+      "solve.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "solve.stdout.log": "2cd0809b66379d3925a830334448ff4fae6ef7d4975e7c00cf9bcec4e2d74d7e",
+      "summary.json": "68f11fc6b81a58e0fde3e08aa710f8e012134d0be5a27d3ef0cb68ae26f2dbd5"
+    },
+    "total_bytes": 4996403,
+    "resources": {
+      "dryrun.resources.txt": "\tCommand being timed: \"/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace --serial --dry-run /home/aguilw/qldpc-correlated-noise/results/e2/E2-07-two-sided-charge/export/motif/motif.json\"\n\tUser time (seconds): 0.01\n\tSystem time (seconds): 0.03\n\tPercent of CPU this job got: 81%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.06\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 33344\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 5196\n\tVoluntary context switches: 100\n\tInvoluntary context switches: 1\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 8\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+      "export.resources.txt": "\tCommand being timed: \"/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python /home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py --case motif --mesh --output /home/aguilw/qldpc-correlated-noise/results/e2/E2-07-two-sided-charge/export\"\n\tUser time (seconds): 2.63\n\tSystem time (seconds): 0.31\n\tPercent of CPU this job got: 100%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:02.94\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 349268\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 66677\n\tVoluntary context switches: 47\n\tInvoluntary context switches: 9\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 9808\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+      "solve.resources.txt": "\tCommand being timed: \"/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace --serial -nt 1 /home/aguilw/qldpc-correlated-noise/results/e2/E2-07-two-sided-charge/export/motif/motif.json\"\n\tUser time (seconds): 5.93\n\tSystem time (seconds): 0.31\n\tPercent of CPU this job got: 99%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:06.26\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 378396\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 112344\n\tVoluntary context switches: 102\n\tInvoluntary context switches: 17\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 176\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    "matrix_checks.json": {
+      "C_F": [
+        [
+          1.473431103844e-13,
+          -3.968517240686e-15,
+          -6.158412013745e-16,
+          -1.476924764333e-16
+        ],
+        [
+          -3.968517240686e-15,
+          1.471305332121e-13,
+          -1.441234251763e-16,
+          -6.221993546251e-16
+        ],
+        [
+          -6.158412013745e-16,
+          -1.441234251763e-16,
+          1.456949572332e-13,
+          -3.848194471705e-15
+        ],
+        [
+          -1.476924764333e-16,
+          -6.221993546251e-16,
+          -3.848194471705e-15,
+          1.469693668111e-13
+        ]
+      ],
+      "C_inverse_per_F": [
+        [
+          6791945932775.785,
+          183261443292.47583,
+          29111210499.27251,
+          8363443977.034845
+        ],
+        [
+          183261443292.47583,
+          6801760401155.077,
+          8274177205.2815695,
+          29196274056.227684
+        ],
+        [
+          29111210499.27252,
+          8274177205.28157,
+          6868538617857.182,
+          179907695094.05768
+        ],
+        [
+          8363443977.034845,
+          29196274056.227684,
+          179907695094.05768,
+          6808981644484.612
+        ]
+      ],
+      "symmetry_relative": 0.0,
+      "eigenvalues_F": [
+        1.4198047956359506e-13,
+        1.4371690180199718e-13,
+        1.5004325137799815e-13,
+        1.513973348972096e-13
+      ],
+      "diagnostic_voltage_V": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "energy_J": 1.335574291634283e-13,
+      "checks": {
+        "finite": true,
+        "positive_diagonal": true,
+        "nonpositive_off_diagonal": true,
+        "reciprocal": true,
+        "positive_energy": true
+      }
+    },
+    "export/mesh_inventory.json": {
+      "nodes": 20567,
+      "tetrahedra": 95066,
+      "element_types": [
+        4
+      ],
+      "physical_groups": [
+        {
+          "dimension": 2,
+          "tag": 1,
+          "name": "metal_0"
+        },
+        {
+          "dimension": 2,
+          "tag": 2,
+          "name": "metal_1"
+        },
+        {
+          "dimension": 2,
+          "tag": 3,
+          "name": "metal_2"
+        },
+        {
+          "dimension": 2,
+          "tag": 4,
+          "name": "metal_3"
+        },
+        {
+          "dimension": 2,
+          "tag": 5,
+          "name": "metal_4"
+        },
+        {
+          "dimension": 2,
+          "tag": 8,
+          "name": "x_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 9,
+          "name": "x_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 10,
+          "name": "y_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 11,
+          "name": "y_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 12,
+          "name": "z_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 13,
+          "name": "z_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 14,
+          "name": "gap_0"
+        },
+        {
+          "dimension": 2,
+          "tag": 15,
+          "name": "gap_1"
+        },
+        {
+          "dimension": 3,
+          "tag": 6,
+          "name": "air_box"
+        },
+        {
+          "dimension": 3,
+          "tag": 7,
+          "name": "dielectric_substrate"
+        }
+      ]
+    },
+    "export/terminals.json": {
+      "signals": {
+        "X0": [
+          5
+        ],
+        "D4": [
+          3
+        ],
+        "X1": [
+          4
+        ],
+        "D5": [
+          2
+        ]
+      },
+      "ground_attributes": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        1
+      ],
+      "original_ground_terminal_index": 1,
+      "convention": "Grounded physical plane plus outer enclosure; signal Maxwell matrix"
+    }
+  },
+  {
+    "status": "PASS",
+    "case": "motif",
+    "commands": [
+      {
+        "command": [
+          "/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python",
+          "/home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py",
+          "--case",
+          "motif",
+          "--mesh",
+          "--output",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-08-final-contract-export/export"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 2.9268588139675558
+      },
+      {
+        "command": [
+          "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+          "--serial",
+          "--dry-run",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-08-final-contract-export/export/motif/motif.json"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise/results/e2/E2-08-final-contract-export/export/motif",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 0.11653353698784485
+      }
+    ],
+    "solve": "NOT RUN",
+    "em_converged": "NOT RUN",
+    "gate_validated": "NOT RUN",
+    "physical_qec": "NOT RUN",
+    "run_id": "E2-08-final-contract-export",
+    "registration": {
+      "case": "motif",
+      "at": "2026-11-06T10:31:30.651110+00:00",
+      "config_sha256": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+      "source_hashes": {
+        "scripts/run_e2_smoke.py": "0d9ce6a34bffa8879771ba9ecaba09e74b0935285580f2da5fdfaa358971da55",
+        "scripts/e2_geometry.py": "fbae8e71bc91b6fe75eb271190a153198468912ead8fc692efd65a3be7cb72e3",
+        "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6"
+      },
+      "python": "3.11.16 (main, Sep  1 2026, 14:18:37) [Clang 22.1.3 ]",
+      "executable": "/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python",
+      "palace_binary_sha256": "6e064f45414a336b19e46acbe3613be7cb446d1764a4e15fd58731c101a12816",
+      "memory_gib": 8,
+      "wall_seconds_per_command": 600,
+      "disk_mib": 500,
+      "threads": 1,
+      "cache": false,
+      "scope": "tooling only; no EM convergence or physical gate assertion",
+      "solve_requested": false
+    },
+    "files": {
+      "dryrun.execution.json": "23ea6fa3b28e2fcfcd4544570a48f825c04f0748c33e08384df756c8c2e44e59",
+      "dryrun.resources.txt": "0e504ca19db632f67df97eea83541660a52fef174af40ee1a0342c8f0ca61bbd",
+      "dryrun.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dryrun.stdout.log": "fea3b6f5e1e75a4c3379027de899a3e1b028411199ab6b961f3f4cc68cc2a7fe",
+      "export/export.json": "eadc641d2ee16c71638c4da7c95c5cc47b2570f23e39c6833f0cdc02d548ff2e",
+      "export/geometry.json": "452d8e335554d25b0e82a8364e0338956b4a844a84243cdaadef0de3f9b4ae5b",
+      "export/geometry.png": "fad9f97971dc6e0b36854df3a3121ff995694bfcefd01839b8026845985f70e5",
+      "export/mesh_inventory.json": "3bb013401d4cc216b73a69b064ab9e031864f8df95f26471e917a97099d34899",
+      "export/motif/motif.json": "4e3a604407be623d9868e534e821575b3caeee89f1901b2552c763504f519718",
+      "export/motif/motif.msh": "2468429e0e363c254d8782ffe77b52453c219f95041e470b5957a63097924e80",
+      "export/placement.json": "bef6834da5fb8c4a22e8950a5bb8cc779cb9bed2ed5ec983ac58b7bb98d4eb93",
+      "export/sqd_export_config.json": "beef1faadb362e0dff1360316d595052a679b3468ab2efad9470e2a0f59aa2b5",
+      "export/terminals.json": "74dbf04781d717a4928e20a5b254e9df1a63bb9e7b370e82c9420ef3bdb6e08d",
+      "export.execution.json": "cfbed69e0a08b2052b407c9663f6cbf22c340ca79f7127a5beabf4294dd137d1",
+      "export.resources.txt": "30b83b0bf07b3eda3ecece72387189d64f6bf3941a8e3aad0fad0621846306c9",
+      "export.stderr.log": "0079c3a1ff1745908b6bea0ab1f1a1be953c401d2bd27e5af03546badf8fb589",
+      "export.stdout.log": "7ffbe9f03cf607062beb69f7682a7b3a4be8bfc6220a57c234598a6771044c23",
+      "registration.json": "c1811865f1db8e4c7de55a8aff04e14a241f0cfaf84b2960d17818a1d5eef724",
+      "summary.json": "8525166817afc6747d98f8c3d9af61a9e7f4926bde73997ec886a6d0cf65c352"
+    },
+    "total_bytes": 4982237,
+    "resources": {
+      "dryrun.resources.txt": "\tCommand being timed: \"/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace --serial --dry-run /home/aguilw/qldpc-correlated-noise/results/e2/E2-08-final-contract-export/export/motif/motif.json\"\n\tUser time (seconds): 0.02\n\tSystem time (seconds): 0.03\n\tPercent of CPU this job got: 90%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.07\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 33232\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 5202\n\tVoluntary context switches: 100\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 8\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+      "export.resources.txt": "\tCommand being timed: \"/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python /home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py --case motif --mesh --output /home/aguilw/qldpc-correlated-noise/results/e2/E2-08-final-contract-export/export\"\n\tUser time (seconds): 2.53\n\tSystem time (seconds): 0.33\n\tPercent of CPU this job got: 99%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:02.87\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 348532\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 66696\n\tVoluntary context switches: 41\n\tInvoluntary context switches: 7\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 9808\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    "export/mesh_inventory.json": {
+      "nodes": 20567,
+      "tetrahedra": 95066,
+      "element_types": [
+        4
+      ],
+      "physical_groups": [
+        {
+          "dimension": 2,
+          "tag": 1,
+          "name": "metal_0"
+        },
+        {
+          "dimension": 2,
+          "tag": 2,
+          "name": "metal_1"
+        },
+        {
+          "dimension": 2,
+          "tag": 3,
+          "name": "metal_2"
+        },
+        {
+          "dimension": 2,
+          "tag": 4,
+          "name": "metal_3"
+        },
+        {
+          "dimension": 2,
+          "tag": 5,
+          "name": "metal_4"
+        },
+        {
+          "dimension": 2,
+          "tag": 8,
+          "name": "x_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 9,
+          "name": "x_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 10,
+          "name": "y_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 11,
+          "name": "y_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 12,
+          "name": "z_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 13,
+          "name": "z_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 14,
+          "name": "gap_0"
+        },
+        {
+          "dimension": 2,
+          "tag": 15,
+          "name": "gap_1"
+        },
+        {
+          "dimension": 3,
+          "tag": 6,
+          "name": "air_box"
+        },
+        {
+          "dimension": 3,
+          "tag": 7,
+          "name": "dielectric_substrate"
+        }
+      ]
+    },
+    "export/terminals.json": {
+      "signals": {
+        "X0": [
+          5
+        ],
+        "D4": [
+          3
+        ],
+        "X1": [
+          4
+        ],
+        "D5": [
+          2
+        ]
+      },
+      "ground_attributes": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        1
+      ],
+      "original_ground_terminal_index": 1,
+      "convention": "Grounded physical plane plus outer enclosure; signal Maxwell matrix"
+    }
+  },
+  {
+    "status": "PASS",
+    "case": "motif",
+    "commands": [
+      {
+        "command": [
+          "/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python",
+          "/home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py",
+          "--case",
+          "motif",
+          "--mesh",
+          "--output",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-09-ownership-readback/export"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 3.126685543975327
+      },
+      {
+        "command": [
+          "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+          "--serial",
+          "--dry-run",
+          "/home/aguilw/qldpc-correlated-noise/results/e2/E2-09-ownership-readback/export/motif/motif.json"
+        ],
+        "cwd": "/home/aguilw/qldpc-correlated-noise/results/e2/E2-09-ownership-readback/export/motif",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 0.06597516103647649
+      }
+    ],
+    "solve": "NOT RUN",
+    "em_converged": "NOT RUN",
+    "gate_validated": "NOT RUN",
+    "physical_qec": "NOT RUN",
+    "run_id": "E2-09-ownership-readback",
+    "registration": {
+      "case": "motif",
+      "at": "2026-11-06T10:42:57.822450+00:00",
+      "config_sha256": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+      "source_hashes": {
+        "scripts/run_e2_smoke.py": "0d9ce6a34bffa8879771ba9ecaba09e74b0935285580f2da5fdfaa358971da55",
+        "scripts/e2_geometry.py": "07205eaf0bf580f812f1eab7b44fa5066dcd56b35f478850df0aadb76be8a983",
+        "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6"
+      },
+      "python": "3.11.16 (main, Sep  1 2026, 14:18:37) [Clang 22.1.3 ]",
+      "executable": "/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python",
+      "palace_binary_sha256": "6e064f45414a336b19e46acbe3613be7cb446d1764a4e15fd58731c101a12816",
+      "memory_gib": 8,
+      "wall_seconds_per_command": 600,
+      "disk_mib": 500,
+      "threads": 1,
+      "cache": false,
+      "scope": "tooling only; no EM convergence or physical gate assertion",
+      "solve_requested": false
+    },
+    "files": {
+      "dryrun.execution.json": "e12b7c50e2a5666d5befe0e723d9168906a51001817d85b3f08f03b96efe968c",
+      "dryrun.resources.txt": "55c3828b5a74adf664b7a77a703710cc185e596a3ca57bb6f9efde5bf34cfd6d",
+      "dryrun.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dryrun.stdout.log": "66e9ad278677f9975896d39a768a7b789c66fc570f2a8a08150602cd345ea610",
+      "export/export.json": "2ef82bc17dc288c7fa34d9dc5744c5acbc18bb032f0d6fa0855c672afb0de588",
+      "export/geometry.json": "1c9cde6b124eeffc9107a044f046225bce029655e043ae86e01b92ea76e82a71",
+      "export/geometry.png": "59f6eb023ad20e4e22e2e7f9b81c568ccf6694113a44b4b850dd2364405f67a1",
+      "export/mesh_inventory.json": "3bb013401d4cc216b73a69b064ab9e031864f8df95f26471e917a97099d34899",
+      "export/motif/motif.json": "50a410073154e5b26fdb40745fe4d27520d0172bfa2343f961918dd2292d3ce1",
+      "export/motif/motif.msh": "2468429e0e363c254d8782ffe77b52453c219f95041e470b5957a63097924e80",
+      "export/placement.json": "bef6834da5fb8c4a22e8950a5bb8cc779cb9bed2ed5ec983ac58b7bb98d4eb93",
+      "export/sqd_export_config.json": "beef1faadb362e0dff1360316d595052a679b3468ab2efad9470e2a0f59aa2b5",
+      "export/terminals.json": "74dbf04781d717a4928e20a5b254e9df1a63bb9e7b370e82c9420ef3bdb6e08d",
+      "export.execution.json": "1e06bde4545a9703378dc83f87ebd5508a469613c2686c2cb2070514a1121ad1",
+      "export.resources.txt": "63184288fb045b194975b700e6ca75a6525c92fe06252254636215245ac6a030",
+      "export.stderr.log": "31c14919e8797d3bf2133a44091b619212c6bbc1e131fecd767261bb225fad5e",
+      "export.stdout.log": "33ae4fa41a35fc859f6579584905a5cfab64bb0359134bc72188cceab153d16b",
+      "registration.json": "e185e1c259b52afacb1ec11db8535e93c77491927c6484698c0fbadac9bd6557",
+      "summary.json": "1c17d35000cae26adead69ca6aa042dd6b6da1295d68e69dcacbd1727b051313"
+    },
+    "total_bytes": 4973964,
+    "resources": {
+      "dryrun.resources.txt": "\tCommand being timed: \"/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace --serial --dry-run /home/aguilw/qldpc-correlated-noise/results/e2/E2-09-ownership-readback/export/motif/motif.json\"\n\tUser time (seconds): 0.02\n\tSystem time (seconds): 0.03\n\tPercent of CPU this job got: 86%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.06\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 33236\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 5195\n\tVoluntary context switches: 98\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 8\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+      "export.resources.txt": "\tCommand being timed: \"/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python /home/aguilw/qldpc-correlated-noise/scripts/e2_geometry.py --case motif --mesh --output /home/aguilw/qldpc-correlated-noise/results/e2/E2-09-ownership-readback/export\"\n\tUser time (seconds): 2.75\n\tSystem time (seconds): 0.34\n\tPercent of CPU this job got: 99%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:03.10\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 348740\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 66703\n\tVoluntary context switches: 39\n\tInvoluntary context switches: 7\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 9792\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    "export/mesh_inventory.json": {
+      "nodes": 20567,
+      "tetrahedra": 95066,
+      "element_types": [
+        4
+      ],
+      "physical_groups": [
+        {
+          "dimension": 2,
+          "tag": 1,
+          "name": "metal_0"
+        },
+        {
+          "dimension": 2,
+          "tag": 2,
+          "name": "metal_1"
+        },
+        {
+          "dimension": 2,
+          "tag": 3,
+          "name": "metal_2"
+        },
+        {
+          "dimension": 2,
+          "tag": 4,
+          "name": "metal_3"
+        },
+        {
+          "dimension": 2,
+          "tag": 5,
+          "name": "metal_4"
+        },
+        {
+          "dimension": 2,
+          "tag": 8,
+          "name": "x_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 9,
+          "name": "x_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 10,
+          "name": "y_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 11,
+          "name": "y_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 12,
+          "name": "z_neg"
+        },
+        {
+          "dimension": 2,
+          "tag": 13,
+          "name": "z_pos"
+        },
+        {
+          "dimension": 2,
+          "tag": 14,
+          "name": "gap_0"
+        },
+        {
+          "dimension": 2,
+          "tag": 15,
+          "name": "gap_1"
+        },
+        {
+          "dimension": 3,
+          "tag": 6,
+          "name": "air_box"
+        },
+        {
+          "dimension": 3,
+          "tag": 7,
+          "name": "dielectric_substrate"
+        }
+      ]
+    },
+    "export/terminals.json": {
+      "signals": {
+        "X0": [
+          5
+        ],
+        "D4": [
+          3
+        ],
+        "X1": [
+          4
+        ],
+        "D5": [
+          2
+        ]
+      },
+      "ground_attributes": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        1
+      ],
+      "original_ground_terminal_index": 1,
+      "convention": "Grounded physical plane plus outer enclosure; signal Maxwell matrix"
+    }
+  }
+]
