@@ -54,6 +54,12 @@ matched, 120,000 shots executed, and 13/13 local checks passed. See
 [the completed local record](docs/experiments/P1_2026-11-06_bb8-baseline-reproduction/note.md).
 Physical realization and physical-to-logical validation remain later milestones.
 
+**E2 update:** the local physical contract is now `READY_FOR_GEOMETRY`; see
+[`docs/HARDWARE_CONTRACT.md`](docs/HARDWARE_CONTRACT.md). Public references,
+actual database rows and bounded solver checks support geometry readiness only.
+Coarse EM numerical diagnostics and an electrical design-target miss are retained;
+EM convergence and gate/channel/physical-QEC validation remain open.
+
 ## 3. Dependency hierarchy
 
 ```text
@@ -147,7 +153,9 @@ coupler/bus structure and its connection to the abstract operation.
 recalibration. Define the intended functionality that must survive geometry changes.
 2.4. Define spacing/overlap measurements and choose the first representative motif.
 
-**Deliverable:** `docs/HARDWARE_CONTRACT.md` and settings, to be created.
+**Deliverables:** `docs/HARDWARE_CONTRACT.md`, `configs/hardware.yaml`,
+`docs/E2_RESEARCH_NOTES.md`, revision-pinned records in `data/`, and the
+executed E2 smoke record. **Status: READY_FOR_GEOMETRY (local motif).**
 **G2:** a complete simulation-ready realization with explicit assumptions and
 units. The historical 165 ns round is a simulation setting, not measured BB8 hardware.
 
@@ -260,11 +268,11 @@ safe spacing or generalization beyond BB8 is claimed.
 
 ## 5. Immediate work order
 
-Part 1 is complete. The next permitted research milestone is the BB8 physical
-realization contract in Part 2. Define it using the current project's requirements
-and cited device references; do not import further studies or artifacts from the
-earlier project. Maintain the completed software baseline while deciding native
-gates, physical materials, timing assumptions and the first motif.
+Parts 1 and local E2 geometry readiness are complete. The next milestone is
+Part 3 deterministic regeneration of the contracted four-node motif, followed
+by the planned numerical-resolution work before optimization or gate claims.
+Use the Part 3 command in `docs/HARDWARE_CONTRACT.md`. Do not import further
+studies or artifacts from the earlier project; preserve the software baseline.
 
 Use passed exit criteria rather than an arbitrary completion percentage. An
 imported result, read-only verification, fresh rebuild and new sampling run are

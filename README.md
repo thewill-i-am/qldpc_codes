@@ -22,7 +22,9 @@ All active documentation, experiment notes and plot labels are in **English**.
 - [Part 1: corrected BB8 baseline reuse and acceptance plan](docs/PART_1_BB8_BASELINE.md).
 - [Completed local baseline reproduction](docs/experiments/P1_2026-11-06_bb8-baseline-reproduction/note.md).
 - [Frozen software study contract](docs/STUDY_CONTRACT.md).
-- Working branch: **`research/part-1-bb8-baseline`**.
+- [Part 2 hardware contract](docs/HARDWARE_CONTRACT.md) and [research evidence](docs/E2_RESEARCH_NOTES.md).
+- [Part 2 executed smoke checks and limitations](docs/experiments/E2_physical_realization/note.md).
+- Working branch: **`research/part-2-physical-realization`**.
 
 The local starter verifies BB8 matrices and distance, generates a two-transmon
 geometry prototype, and runs a Z-only code-capacity development experiment.
@@ -36,6 +38,15 @@ venv. All 17 artifacts match the historical reference in both builds; all six
 Only the BB8 software baseline and its reproduction records were imported from
 the earlier repository. No further material from that project is authorized for
 reuse. Geometry, EM, dynamics, embeddings and repair studies were not imported.
+
+**Part 2 / E2: READY_FOR_GEOMETRY for the local four-node motif.** The primary
+model uses directly capacitively coupled, flux-tunable Xmon islands and an
+explicit serial H–CZ–H timing variant. Public repositories and five original
+SQuADDS records were inspected, the official Palace benchmark and SQDMetal example
+ran, and the new motif exported and solved at pilot resolution. The contract is
+in `configs/hardware.yaml`; physical tools live in an isolated `.venv-physics/`.
+The coarse charge/energy discrepancy and an exchange-target miss remain documented;
+EM convergence, gate fidelity and physical QEC are not validated.
 
 ## Environment and commands
 
@@ -120,22 +131,39 @@ Use distinct `--output` directories to retain previous runs.
 
 ## Remaining scientific work
 
-With the software baseline complete, define the physical realization, extract converged
-Palace capacitances, construct the scheduled Hamiltonian, validate a reduced
+With the software baseline and local geometry-ready contract complete, independently
+regenerate the motif and resolve numerical EM accuracy, construct the scheduled Hamiltonian, validate a reduced
 channel, inject traceable circuit faults, and estimate logical-rate ratios with
 controls and uncertainty. Compare BP+LSD separately. Translate coupling to spacing
 only after validating the geometry–coupling relation.
 
-No EM extraction, validated physical channel, spacing crossover or complete
-physical-to-logical result is established by this repository's starter runs.
+E2 contains small, explicitly unconverged electrostatic pilot extractions. No
+validated physical channel, spacing crossover or complete physical-to-logical
+result is established.
 The earlier repository's physics results are outside the authorized reuse scope.
 
-`doctor` finds Palace through PATH or `PALACE_BIN`. Palace was not on PATH in
-the initial session. Qiskit Dynamics was not installed in this venv; QuTiP was.
+`doctor` finds Palace through PATH or `PALACE_BIN`. E2 located the existing
+Spack Palace 0.16.0 build (`869ee5c`) and used it without rebuilding. Its exact
+path and binary hash are in the E2 evidence. Qiskit Dynamics was not installed
+in the QEC venv; QuTiP was.
 The BB8 builder and both decoders were qualified with NumPy 1.26.4 in this
 environment despite the historical record using 2.3.3; no dependency upgrade was needed.
 
 ## Responsibilities
+
+### Start Part 3 in the physical environment
+
+```bash
+.venv-physics/bin/python scripts/run_e2_smoke.py motif --run-id P3-01-nominal-geometry
+```
+
+This exports the contracted geometry and mesh and performs a Palace dry-run.
+Public reference checkouts are ignored under `external/`; source revisions,
+licenses, data queries and used-file hashes are versioned under `data/`.
+`environment/requirements-physics.txt` freezes the isolated Python dependencies.
+No dependency changes were made in the QEC venv.
+
+### Research roles
 
 **William:** geometry, EM extraction and physical modeling.
 **Dan:** QEC circuits, fault injection, sampling and decoders.
@@ -158,7 +186,7 @@ git log --oneline
 
 Remote repository: https://github.com/thewill-i-am/qldpc_codes
 
-`main` holds the initial project baseline. Part 1 work continues on
-`research/part-1-bb8-baseline`. Commit author: William Aguilar-Calvo
+`main` contains the completed Part 1 baseline. Part 2 work is on
+`research/part-2-physical-realization`. Commit author: William Aguilar-Calvo
 (`wil-20-01@live.com`). VS Code's Source Control view (`Ctrl+Shift+G`) can
 review and record changes.
