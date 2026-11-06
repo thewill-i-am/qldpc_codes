@@ -1,0 +1,13 @@
+check_id,stage,expected,observed,tolerance,status,artifact
+P0-C01,code,Independent toric certificate proves [[8;2;2]],GF(2) ranks give k=2; exhaustive Pauli distance=2; 8 minimum-weight logical Paulis,exact,PASS,qualification/toric-certificate.json
+P0-C02,schedule,32 interactions in four disjoint eight-pair layers,32 interactions; 4 layers; 8 disjoint pairs per layer,exact,PASS,qualification/validation.json
+P0-C03,syndrome,24 single-data Pauli syndrome cases pass,24/24 cases pass,exact,PASS,qualification/validation.json
+P0-C04,faults,2272 retained SI1000 mechanisms per basis in all six categories and no detector-free logical,2272 per basis; category counts 32/32/72/1440/528/168; zero detector-free logical,exact,PASS,qualification/fault-analysis.json
+P0-C05,dem,No detector-free logical mechanism and shortest graphlike error length two in both bases,zero detector-free logical DEM mechanisms; graphlike length 2 for X and Z,exact,PASS,qualification/validation.json
+P0-C06,timing,Four CNOT layers and 165 ns syndrome round with sourced durations,40+5+4x20+5+35=165 ns; 8 concurrent CNOTs per layer,exact,PASS,qualification/schedule-timing.json
+P0-C07,hardware,HAL and Song evidence scopes are frozen separately without unsupported conversion,HAL discrete routing and Song same-layer CPW recorded separately; Phase 2 blockers explicit,exact,PASS,qualification/hardware-stack.json
+P0-C08,decoder,Frozen constructor and effective BP+OSD and BP+LSD settings agree,max_iter=80; product_sum; parallel; OSD_0/0 and LSD_0/0 constructors retained,exact,PASS,qualification/decoders.json
+P0-C09,rebuild,Independent retained qualification tree is byte-identical,diff exit 0; both manifest hashes f34a29a245f0443d6e660e12a584384cde728925900ad7f43f7be857305847ec,exact,PASS,rebuild-comparison.txt
+P0-C10,sampling,All six preregistered 20000-shot repeats complete with Wilson intervals,6/6 repeats and 120000/120000 shots complete,exact,PASS,confirmation.json
+P0-C11,reproducibility,Absolute seeded-repeat difference is at most 0.01 in every arm,OSD 0.00265; LSD 0.00350; control 0.00045,0.01,PASS,confirmation.json
+P0-C12,record,Experiment record validator and scoped diff check pass,Validator passed; py_compile passed; no scoped whitespace diagnostics; registered source hashes unchanged,exact,PASS,validation.log

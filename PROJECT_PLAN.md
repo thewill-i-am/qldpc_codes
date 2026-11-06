@@ -21,8 +21,9 @@ independent control? Spacing guidance is conditional on physical-model validatio
 1. The owner's current instruction fixes the code to **[[8,2,2]] only**.
 2. `C:\Users\aguilw\Downloads\Progress_Check_William_Dan (1).pdf` provides
    the physical-model, channel-validation, QEC-control and statistical methodology.
-3. The earlier repository supplies reusable BB8 implementation and experiment
-   records. Its corrected baseline is identified in
+3. The earlier repository supplies only the corrected BB8 software baseline and
+   its reproduction records. No additional material is authorized for import.
+   Its corrected baseline is identified in
    [Part 1](docs/PART_1_BB8_BASELINE.md).
 
 **Explicit amendment to the PDF:** its larger-code published-benchmark
@@ -40,16 +41,18 @@ notes, plot labels and user-facing project text are written in English.
 | Component | This repository | Earlier repository |
 |---|---|---|
 | BB8 matrices and exact distance | Verified | Corrected baseline available; exact matrix identity checked here. |
-| Canonical logical operators | Not adopted locally | Saved operators pass this project's commutation/pairing audit. |
-| Four-layer syndrome schedule | Not integrated locally | Coverage and disjointness independently checked here. |
-| Memory circuits and detector models | Not integrated locally | X/Z memory and descriptive-control DEMs regenerated and matched here. |
-| Baseline Monte Carlo | Only a Z-only code-capacity prototype | Six historical 20,000-shot runs; not rerun here. |
-| Geometry | Two-transmon tooling prototype | Additional BB8 geometry/EM work exists; requires a separate scope-specific review. |
+| Canonical logical operators | Preserved and independently rebuilt | Matrix/logical certificates match the reference. |
+| Four-layer syndrome schedule | Integrated and validated | 32 interactions, four disjoint eight-pair layers. |
+| Memory circuits and detector models | Rebuilt twice with exact hash matches | X/Z memory and descriptive control retained. |
+| Baseline Monte Carlo | Six fresh 20,000-shot runs complete | All failure counts exactly match the historical same-seed runs. |
+| Geometry | Two-transmon tooling prototype | Earlier geometry/EM studies were not imported and are outside reuse scope. |
 | Physical channel and logical effect | Not validated | Prior local results do not automatically establish a transferable BB8 channel. |
 
-**Current milestone:** Part 1 reference discovery and read-only audit are complete;
-baseline import, environment qualification and local reproduction are pending.
-The audit is not a claim that Part 1 is complete.
+**Current milestone:** Part 1 / G1 is complete as a software-baseline milestone:
+minimal snapshot preserved, requested venv qualified, two independent builds
+matched, 120,000 shots executed, and 13/13 local checks passed. See
+[the completed local record](docs/experiments/P1_2026-11-06_bb8-baseline-reproduction/note.md).
+Physical realization and physical-to-logical validation remain later milestones.
 
 ## 3. Dependency hierarchy
 
@@ -94,7 +97,7 @@ capacitance, angular coupling λ or ω, duration and Pauli probability q.
 rule and crossover interpretation. Freeze final confirmatory settings before
 collecting the corresponding results.
 
-**Deliverables:** `docs/STUDY_CONTRACT.md` and machine-readable settings, to be created.
+**Deliverables:** `docs/STUDY_CONTRACT.md` and `configs/bb8_baseline.json` are in place.
 **G0:** scope and conventions are explicit; unresolved downstream choices have
 owners and are resolved before use. The BB8-only scope is already fixed.
 
@@ -109,10 +112,14 @@ audit completed:** see [the detailed reuse and acceptance plan](docs/PART_1_BB8_
 1.2. Import a minimal, byte-preserved baseline snapshot with checksums. Keep its
 historical results separate from newly executed results. Resolve historical
 versus current validator source versions before claiming an exact source replay.
+**Completed:** 33 baseline-only files preserved; the historical validator is
+excluded and replaced with explicitly registered local checks.
 
 1.3. Qualify builders and decoders in the requested environment. The current
 starter depends on NumPy 1.26.4; the historical record used NumPy 2.3.3 and
 qLDPC 0.3.3. Compatibility must be checked before selecting an adaptation.
+**Completed:** unchanged builders/decoders run successfully with NumPy 1.26.4;
+no package changes or source adaptations were needed.
 
 1.4. Integrate code/logicals, shared IDs, four-layer schedule and X/Z memory
 circuits. Rebuild and compare manifests/DEMs; verify 24 single-data Pauli
@@ -126,6 +133,7 @@ generic depolarizing results as separately labeled secondary/descriptive arms.
 environment report, rebuild evidence, registered reproduction record.
 **G1:** local circuit/decoder checks pass and a justified, predeclared statistical
 reproduction criterion is met. Historical passing checks alone do not close G1.
+**Status: PASS**, supported by two local builds and six fresh sampling repeats.
 
 ### Part 2 / E2 — Specify a concrete physical realization
 
@@ -252,11 +260,11 @@ safe spacing or generalization beyond BB8 is claimed.
 
 ## 5. Immediate work order
 
-1. Finish the BB8 study contract using the corrected reference conventions.
-2. Preserve the minimal baseline snapshot and resolve the validator-version difference.
-3. Check builder/decoder compatibility with the requested venv.
-4. Rebuild locally and reproduce the BB8 baseline before physical fault studies.
-5. In parallel, draft the hardware contract and review reusable physical artifacts.
+Part 1 is complete. The next permitted research milestone is the BB8 physical
+realization contract in Part 2. Define it using the current project's requirements
+and cited device references; do not import further studies or artifacts from the
+earlier project. Maintain the completed software baseline while deciding native
+gates, physical materials, timing assumptions and the first motif.
 
 Use passed exit criteria rather than an arbitrary completion percentage. An
 imported result, read-only verification, fresh rebuild and new sampling run are

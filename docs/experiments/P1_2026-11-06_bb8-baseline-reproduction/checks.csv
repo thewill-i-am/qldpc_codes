@@ -1,0 +1,14 @@
+check_id,expected,observed,status,artifact
+P1-01,Preserved reference snapshot integrity,33/33 preserved file hashes match,PASS,reference-integrity.json
+P1-02,All 17 first-build artifacts match the historical reference,17/17 historical artifact hashes match,PASS,build-comparison.json
+P1-03,All 17 independent-build artifacts match the first build,Independent local build matches historical and first-build artifact hashes,PASS,independent-build-comparison.json
+P1-04,Independent exact BB8 code and logical certificate,"Independent GF(2), logical quotient and exhaustive Pauli distance checks pass",PASS,qualification/toric-certificate.json
+P1-05,All 24 direct Pauli syndromes and four-layer coverage,24 syndromes; 32 interactions in four disjoint eight-pair layers,PASS,qualification/validation.json
+P1-06,All 2272 mechanisms per basis and no undetected single-fault logical,2272 per basis in all registered categories; no undetected single-fault logical,PASS,qualification/fault-analysis.json
+P1-07,Ideal X/Z circuits have zero detector and logical flips,100 ideal shots per memory basis: zero detector/logical flips,PASS,ideal-checks.json
+P1-08,Frozen effective BP+OSD/BP+LSD settings and observable map retained,Effective settings match reference; memory include positions retained,PASS,observable-map.json
+P1-09,Six fixed 20000-shot repeats complete,Six fixed repeats; 120000 total shots,PASS,confirmation.json
+P1-10,Within-arm seeded differences at most 0.01,"{""generic_depolarizing_bp_osd"": 0.0004500000000000025, ""primary_si1000_bp_lsd"": 0.003500000000000003, ""primary_si1000_bp_osd"": 0.0026499999999999996}",PASS,confirmation.json
+P1-11,Same-arm same-seed historical differences at most 0.01,"{""generic_depolarizing_bp_osd:73101"": 0.0, ""generic_depolarizing_bp_osd:73102"": 0.0, ""primary_si1000_bp_lsd:72101"": 0.0, ""primary_si1000_bp_lsd:72102"": 0.0, ""primary_si1000_bp_osd:71101"": 0.0, ""primary_si1000_bp_osd:71102"": 0.0}",PASS,historical-comparison.json
+P1-12,Registered sources/configuration remain unchanged,Registered source and input hashes compared,PASS,metadata.json
+P1-13,"Local record, Wilson intervals and generated-output hashes validate",All local gates pass; counts/intervals validated; output hashes retained,PASS,outputs.sha256.json

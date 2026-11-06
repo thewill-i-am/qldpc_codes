@@ -6,6 +6,11 @@
 
 **Review date:** November 6, 2026.
 
+**Current status: COMPLETE — local software-baseline gate G1 passed.**
+The initial discovery/audit below was followed by snapshot adoption, two fresh
+local builds and six fresh 20,000-shot repeats. See
+[the completed reproduction record](experiments/P1_2026-11-06_bb8-baseline-reproduction/note.md).
+
 ## 1. Purpose and completion boundary
 
 Part 1 means **E1, the BB8 QEC baseline**, in this project's hierarchy. It does
@@ -167,31 +172,41 @@ or register a versioned adaptation with an explicit diff and justification.
 Do not overwrite either source version. Builder, confirmation and schedule-audit
 scripts currently match their recorded hashes.
 
+**Adoption resolution:** the mismatched historical validator was not imported.
+The three matching baseline scripts were preserved unchanged. A separate local
+runner implements registered explicit validation; it does not claim an exact
+replay of the historical record validator. All 17 qualification artifacts
+nevertheless rebuild byte-identically in both local builds.
+
 ## 5. Part 1 work packages and acceptance gates
 
 | ID | Work package | Required result | State |
 |---|---|---|---|
 | P1.1 | Identify corrected reference | Canonical run, provenance and superseded records documented. | DONE |
 | P1.2 | Read-only audit | Integrity, matrix/logical algebra, schedule and saved DEM checks pass. | DONE |
-| P1.3 | Preserve minimal snapshot | Byte-preserved inputs/circuits, historical metadata, checksums and source attribution. | PENDING |
-| P1.4 | Qualify environment | Check historical builder and decoder dependencies in the requested venv; document any adaptation. | PENDING |
-| P1.5 | Integrate baseline interface | Shared IDs, memory-observable mapping, schedule/noise/settings remain consistent. | PENDING |
-| P1.6 | Rebuild and validate locally | Retained local output, manifest comparison, syndrome/noise-location checks. | PENDING |
-| P1.7 | Reproduce sampling | Registered seeds/shots, actual observed logical outcomes, counts and 95% intervals. | PENDING |
-| P1.8 | Review G1 | All applicable local checks pass; historical/imported/local results clearly separated. | PENDING |
+| P1.3 | Preserve minimal snapshot | Byte-preserved inputs/circuits, historical metadata, checksums and source attribution. | DONE: 33 files |
+| P1.4 | Qualify environment | Check historical builder and decoder dependencies in the requested venv; document any adaptation. | DONE: no package changes |
+| P1.5 | Integrate baseline interface | Shared IDs, memory-observable mapping, schedule/noise/settings remain consistent. | DONE: baseline CLI and observable map |
+| P1.6 | Rebuild and validate locally | Retained local output, manifest comparison, syndrome/noise-location checks. | DONE: both builds match all 17 artifacts |
+| P1.7 | Reproduce sampling | Registered seeds/shots, actual observed logical outcomes, counts and 95% intervals. | DONE: 120000 shots; exact historical counts |
+| P1.8 | Review G1 | All applicable local checks pass; historical/imported/local results clearly separated. | PASS: 13/13 local checks |
 
 ### Snapshot and environment rules
 
-Place the eventual preserved reference under a versioned input directory such
-as `reference/bb8-baseline/`, not ignored `results/`. Include only the necessary
-artifacts and attribution, not the earlier repository's entire output tree.
+The preserved reference is a versioned input directory,
+`reference/bb8-baseline/`, outside ignored `results/`. It contains only the
+necessary artifacts and attribution, not the earlier repository's output tree.
 Keep fresh execution outputs under uniquely named `results/<run-id>/` directories.
-The snapshot has not been copied during this documentation/audit task.
+The snapshot is now preserved under `reference/bb8-baseline/`, with all hashes
+and the exact imported-file allowlist in `PROVENANCE.json`. No geometry, EM,
+dynamics, embedding, repair or other study artifacts were imported. The owner
+has restricted reuse to this software baseline only.
 
 Historical tool versions: Python 3.11.16, qLDPC 0.3.3, Stim/Sinter 1.16.0,
-ldpc 2.4.1, NumPy 2.3.3 and SymPy 1.14.0. The current requested venv initially
-reported NumPy 1.26.4. Dependency compatibility must be established before
-installing or upgrading anything in that shared environment.
+ldpc 2.4.1, NumPy 2.3.3 and SymPy 1.14.0. The requested venv uses NumPy 1.26.4;
+both builders and decoders were successfully qualified without installing or
+upgrading dependencies. Exact artifact and count agreement was observed despite
+this recorded environment difference.
 
 ### Local reproduction record
 
@@ -210,8 +225,8 @@ expect identical Monte Carlo counts after dependency or implementation changes.
 Reusing this baseline can avoid rebuilding the BB8 schedule and noise inventory
 from scratch. It does not validate a native gate, a fabricated device, a reduced
 Pauli model or geometry-induced logical damage. The earlier physical studies
-need their own review before use in Parts 2–6.
+are outside the authorized reuse scope.
 
-**Next action:** complete the study contract, preserve the minimal reference
-snapshot and qualify the historical builder/decoder dependencies. Then perform
-a retained local rebuild before starting fresh baseline sampling.
+**Next action:** Part 1 is closed. The next research stage is the current
+project's physical realization contract (Part 2), with no additional imports
+from the earlier project.

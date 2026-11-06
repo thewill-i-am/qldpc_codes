@@ -1,0 +1,39 @@
+{
+  "design_status": "REGISTERED_BEFORE_CONFIRMATORY_RUN",
+  "question": "Does the corrected Tomita-Svore toric transfer provide a traceable and reproducible BB [[8,2,2]] Phase 0 software baseline under the frozen simulation contracts?",
+  "primary_outcome": "X-basis memory any-observable failure rate after three syndrome rounds under SI1000 p=0.001 with BP+OSD",
+  "secondary_outcome": "The same circuit and noise decoded with BP+LSD as a robustness arm",
+  "descriptive_control": "The same X-basis memory circuit under depolarizing p=0.001 with BP+OSD; no physical equivalence claim",
+  "arms": {
+    "primary_si1000_bp_osd": {"seeds": [71101, 71102], "shots_per_seed": 20000},
+    "primary_si1000_bp_lsd": {"seeds": [72101, 72102], "shots_per_seed": 20000},
+    "generic_depolarizing_bp_osd": {"seeds": [73101, 73102], "shots_per_seed": 20000}
+  },
+  "stopping_rule": "Exactly 20000 shots for each preregistered seed; no result-dependent stopping",
+  "uncertainty": "Two-sided 95% Wilson interval for each binomial estimate",
+  "reproducibility_rule": "Absolute difference between the two seeded estimates is at most 0.01 within each arm",
+  "multiple_testing": "No familywise significance claim; the seeded-repeat rule is a reproducibility gate and the secondary/control arms are labeled accordingly",
+  "hard_gates": [
+    "Independent GF(2) construction matches the qLDPC BB8 matrices and proves [[8,2,2]] by exhaustive Pauli search",
+    "All 32 Tanner interactions occur exactly once in four eight-pair matching layers with the registered CNOT directions",
+    "All 24 probability-one single-data Pauli syndromes match the registered matrices",
+    "All 2272 SI1000 Pauli mechanisms per basis are retained by location and category, including idle and measurement/reset waiting",
+    "No retained single SI1000 mechanism or detector error model mechanism causes a detector-free logical flip",
+    "Shortest graphlike error length is two in both memory bases; this is not labeled full circuit distance",
+    "Tomita-Svore SC_H timing sums to 165 ns per extraction round and records layer concurrency",
+    "HAL abstract routing and Song physical CPW scopes remain separate and all unsupported physical conversions remain blocked",
+    "Effective BP+OSD and BP+LSD settings match the frozen decoder contract",
+    "An independently generated retained qualification tree is byte-identical to the confirmatory tree"
+  ],
+  "frozen_scope": {
+    "code": "BB orders (2,2), A=1+x, B=1+y; [[8,2,2]]",
+    "schedule": "Tomita-Svore X top-left-right-bottom and Z top-right-left-bottom transferred by exact toric relabeling",
+    "rounds": 3,
+    "noise": "qldpc 0.3.3 SI1000NoiseModel p=0.001",
+    "decoder": "qualification/decoders.json",
+    "timing": "Tomita-Svore Table III SC_H simulation setting; not measured BB8 timing",
+    "hardware": "HAL abstract multilayer routing plus a separate Song same-layer CPW reference; no cross-scale conversion"
+  },
+  "interpretation_rule": "Passing qualifies a distance-two software workflow baseline only. It is not evidence of fault tolerance, a physical BB8 device, malignant layout motifs, or repair benefit.",
+  "source_freeze_rule": "The registered script hashes must match at execution; any source edit requires a new run."
+}

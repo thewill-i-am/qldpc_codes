@@ -1,0 +1,46 @@
+{
+  "status": "FROZEN_SIMULATION_TIMING_NOT_BB8_MEASUREMENT",
+  "architecture_setting": "Tomita-Svore SC_H (Helmer superconducting setting)",
+  "source": {
+    "citation": "Y. Tomita and K. M. Svore, Phys. Rev. A 90, 062320 (2014), Table III",
+    "doi": "10.1103/PhysRevA.90.062320",
+    "local_file": "papers/22_Tomita_Svore_2014_Low_Distance_Surface_Codes.pdf",
+    "local_sha256": "2984c967ac977db57d1c5793d0ab5385cdd5dc18d9b20bcb3b99453ed7fa21b7",
+    "evidence_class": "A: reported simulation parameters, not a BB8 measurement"
+  },
+  "layers": [
+    {
+      "operation": "syndrome_reset",
+      "count": 1,
+      "duration_ns": 40
+    },
+    {
+      "operation": "x_check_hadamard",
+      "count": 1,
+      "duration_ns": 5
+    },
+    {
+      "operation": "cnot",
+      "count": 4,
+      "duration_ns_each": 20
+    },
+    {
+      "operation": "x_check_hadamard",
+      "count": 1,
+      "duration_ns": 5
+    },
+    {
+      "operation": "syndrome_measurement",
+      "count": 1,
+      "duration_ns": 35
+    }
+  ],
+  "concurrency": "Eight disjoint operations execute concurrently in each CNOT layer",
+  "syndrome_round_duration_ns": 165,
+  "memory_experiment": {
+    "syndrome_rounds": 3,
+    "final_data_measurement_ns": 35,
+    "total_duration_ns": 530
+  },
+  "noise_relation": "SI1000 probabilities are fixed independently of these durations; timing is reserved for later schedule-aware physical mapping."
+}

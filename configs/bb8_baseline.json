@@ -1,0 +1,23 @@
+{
+  "scope": "BB [[8,2,2]] software baseline only",
+  "reference": "reference/bb8-baseline",
+  "parameters": [8, 2, 2],
+  "rounds": 3,
+  "primary_noise": {"name": "SI1000NoiseModel", "p": 0.001},
+  "outcome": "X-memory any-observable prediction failure per three-round experiment",
+  "shots_per_seed": 20000,
+  "primary_seeds": [71101, 71102],
+  "secondary_seeds": [72101, 72102],
+  "control_seeds": [73101, 73102],
+  "stopping_rule": "Exactly 20000 shots per seed, no outcome-dependent stopping",
+  "uncertainty": "Two-sided pointwise 95% Wilson intervals",
+  "acceptance": {
+    "all_17_rebuilt_artifact_hashes_match_reference": true,
+    "independent_local_rebuild_hashes_match": true,
+    "all_2272_si1000_mechanisms_per_basis_match": true,
+    "all_24_single_data_pauli_syndromes_pass": true,
+    "within_arm_seeded_estimate_difference_max": 0.01,
+    "same_arm_same_seed_estimate_difference_from_historical_max": 0.01
+  },
+  "interpretation": "Reproduction gates only; no decoder equivalence, physical-channel or crossover claim"
+}

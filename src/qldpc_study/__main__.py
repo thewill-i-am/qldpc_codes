@@ -21,6 +21,9 @@ def main():
     parser = argparse.ArgumentParser(description="BB [[8,2,2]] correlated-noise research starter")
     subs = parser.add_subparsers(dest="command", required=True)
     subs.add_parser("doctor", help="Report interpreter, dependencies and Palace location")
+    baseline = subs.add_parser("baseline", help="Register, rebuild and reproduce the frozen BB8 circuit baseline")
+    baseline.add_argument("action", choices=["register", "build", "sample", "validate"])
+    baseline.add_argument("run_directory", type=Path)
     code = subs.add_parser("code", help="Export BB8 CSS matrices and verify [[8,2,2]]")
     code.add_argument("--output", type=Path, default=Path("results/bb8/code"))
     geo = subs.add_parser("geometry", help="Build a Quantum Metal two-transmon motif")
@@ -33,7 +36,10 @@ def main():
     sweep.add_argument("--seed", type=int, default=2026)
     sweep.add_argument("--output", type=Path, default=Path("results/bb8/sweep"))
     args = parser.parse_args()
-    if args.command == "doctor":
+    if args.command == "baseline":
+        from .baseline import main as baseline_main
+        baseline_main(args.action, args.run_directory)
+    elif args.command == "doctor":
         print(json.dumps(dict(python=sys.executable, versions=versions(),
                               palace=shutil.which(os.environ.get("PALACE_BIN", "palace"))), indent=2))
     elif args.command == "geometry":

@@ -1,0 +1,40 @@
+{
+  "status": "FROZEN_PHASE0_SIMULATION_CONTRACT_NOT_PHYSICAL_VALIDATION",
+  "layout_architecture": {
+    "source": "Mathews et al., HAL, papers/02_Mathews_2026_HAL_qLDPC_Placement_Routing.pdf",
+    "source_sha256": "c6e032bd3982ae95de10709ff24b241dca2742fb2a108b482cc235bffe1c936a",
+    "qubit_tiers": 1,
+    "maximum_routing_tiers": 5,
+    "maximum_total_tiers": 6,
+    "tier_definition": "abstract pair of opposing signal layers in a flip-chip interface",
+    "tier_coordinates": "discrete labels; no physical z conversion",
+    "vertical_transitions": "abstract HAL face/tier switches; bump and TSV dimensions are not assigned"
+  },
+  "local_physical_reference": {
+    "source": "Song et al., arXiv:2606.02440v1, Appendices A2 and B",
+    "source_sha256": "355b1e08dd7531c66c834a1b01b40c1f01340b538fc6855f45150f7247808224",
+    "evidence_scope": "same-layer parallel CPW reference only; not a HAL coupler realization",
+    "substrate": {
+      "material": "high-resistivity silicon",
+      "thickness_um": 520,
+      "relative_permittivity": 11.45
+    },
+    "metal": {
+      "material": "niobium",
+      "thickness_nm": 120
+    },
+    "cpw": {
+      "trace_width_um": 10,
+      "gap_width_um": 5.5,
+      "published_parallel_overlap_mm": 5
+    },
+    "minimum_spacing_or_coupler_bounds": null,
+    "backside_package_and_transition_geometry": null
+  },
+  "separation_rule": "HAL coordinates, tier labels, lengths, and transitions are not converted into Song dimensions.",
+  "phase_limits": {
+    "phase0": "QEC circuit and SI1000 qualification only",
+    "phase1": "abstract connectivity-preserving placement/routing only",
+    "phase2": "blocked until physical scale, route selection, coupler meaning, transitions, and missing boundaries are preregistered"
+  }
+}

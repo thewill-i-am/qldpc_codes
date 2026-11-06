@@ -20,16 +20,22 @@ All active documentation, experiment notes and plot labels are in **English**.
 
 - [Hierarchical project plan and dependencies](PROJECT_PLAN.md).
 - [Part 1: corrected BB8 baseline reuse and acceptance plan](docs/PART_1_BB8_BASELINE.md).
+- [Completed local baseline reproduction](docs/experiments/P1_2026-11-06_bb8-baseline-reproduction/note.md).
+- [Frozen software study contract](docs/STUDY_CONTRACT.md).
 - Working branch: **`research/part-1-bb8-baseline`**.
 
 The local starter verifies BB8 matrices and distance, generates a two-transmon
 geometry prototype, and runs a Z-only code-capacity development experiment.
 
-The earlier repository contains a more complete corrected BB8 baseline. A
-read-only audit verified its artifact hashes, retained independent rebuild,
-matrix identity, logical algebra, schedule coverage and three circuit DEMs.
-**The baseline has not yet been imported, rebuilt or resampled in this project.**
-The next milestone is to adopt and reproduce it rather than recreate it from scratch.
+**Part 1 / G1 is complete as a software-baseline milestone.** The corrected BB8
+baseline was preserved locally, rebuilt twice and resampled in the requested
+venv. All 17 artifacts match the historical reference in both builds; all six
+20,000-shot results match the historical counts exactly. The local run passed
+**13/13 checks**, with zero failures or unrun gates.
+
+Only the BB8 software baseline and its reproduction records were imported from
+the earlier repository. No further material from that project is authorized for
+reuse. Geometry, EM, dynamics, embeddings and repair studies were not imported.
 
 ## Environment and commands
 
@@ -47,6 +53,21 @@ python -m qldpc_study sweep --shots 1000 --p 0.01 --q 0 0.001 0.005 0.01
 python -m pytest -q
 ```
 
+The circuit baseline has a separate registered interface from the development
+`sweep`. To reproduce it from the local snapshot, use a new run directory:
+
+```bash
+RUN=results/P1_my_bb8_reproduction
+python -m qldpc_study baseline register "$RUN"
+python -m qldpc_study baseline build "$RUN"
+python -m qldpc_study baseline sample "$RUN"
+```
+
+Registration freezes inputs, sources, environment, seeds, sample sizes and
+acceptance criteria. Build performs two independent reconstructions and the
+syndrome/noise-location checks. Sample executes 120,000 shots and validates
+the record. No access to the earlier repository is needed for these commands.
+
 No package installation is required for these commands. An optional editable
 installation, `python -m pip install -e . --no-deps`, registers `qldpc-study`
 in the shared environment.
@@ -60,8 +81,9 @@ python scripts/audit_reference_baseline.py \
 
 Its report is written to `results/reference-audit/audit.json`. It does not
 modify the source repository or run historical builders or Monte Carlo sampling.
-The current source-record validator differs from its registered historical hash;
-that discrepancy is documented in Part 1 and is separate from artifact integrity.
+The historical source-record validator was not imported because its current
+source differs from the recorded hash. The local reproduction uses its own
+explicit, registered checks and does not claim to rerun that validator.
 
 ## Implemented development tools
 
@@ -81,8 +103,15 @@ that discrepancy is documented in Part 1 and is separate from artifact integrity
   include counts, seeds, Wilson intervals and point-estimate baseline ratios.
   A zero-failure baseline yields a null ratio; ratio intervals are not implemented.
 - **Reference audit:** read-only SHA-256, algebra, schedule and saved-DEM checks.
-  Its PASS status means these scoped checks passed, not that baseline migration
-  or the physical-to-logical experiment is complete.
+  This was followed by a separate completed local reproduction.
+- **Circuit baseline:** preserved BB8 four-layer schedule, three-round X memory,
+  SI1000 p=0.001, product-sum BP+OSD (80 iterations), secondary BP+LSD and a
+  descriptive depolarizing control. X/Z circuits have 16 qubits, 16 detectors
+  and two logical observables. All 2,272 SI1000 mechanisms per memory basis are retained.
+
+Primary local reproduction results: 1,601/20,000 and 1,548/20,000 failures,
+giving pL=0.08005 and 0.07740 per three-round X-memory experiment. Full 95%
+intervals and secondary/control results are in the completed experiment record.
 
 BB8 starter outputs are under `results/bb8/`; geometry outputs are under
 `results/geometry/`. Older files under `results/code/` and `results/sweep/`
@@ -91,7 +120,7 @@ Use distinct `--output` directories to retain previous runs.
 
 ## Remaining scientific work
 
-Adopt the BB8 circuit baseline, define the physical realization, extract converged
+With the software baseline complete, define the physical realization, extract converged
 Palace capacitances, construct the scheduled Hamiltonian, validate a reduced
 channel, inject traceable circuit faults, and estimate logical-rate ratios with
 controls and uncertainty. Compare BP+LSD separately. Translate coupling to spacing
@@ -99,12 +128,12 @@ only after validating the geometry–coupling relation.
 
 No EM extraction, validated physical channel, spacing crossover or complete
 physical-to-logical result is established by this repository's starter runs.
-The earlier repository's physics results require independent scope-specific
-assessment before reuse.
+The earlier repository's physics results are outside the authorized reuse scope.
 
 `doctor` finds Palace through PATH or `PALACE_BIN`. Palace was not on PATH in
 the initial session. Qiskit Dynamics was not installed in this venv; QuTiP was.
-The historical BB8 builder environment also requires a compatibility review.
+The BB8 builder and both decoders were qualified with NumPy 1.26.4 in this
+environment despite the historical record using 2.3.3; no dependency upgrade was needed.
 
 ## Responsibilities
 
