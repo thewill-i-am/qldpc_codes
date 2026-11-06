@@ -1,0 +1,52 @@
+{
+  "run_id": "00_2026-09-30-bb8-toric-baseline-correction",
+  "phase": 0,
+  "date": "2026-09-30",
+  "status": "COMPLETE",
+  "registered_before_run": true,
+  "parent_run": "00_2026-09-29-bb8-toric-schedule-final",
+  "source_commit": "1542b999eb47203f1b10141d7a94e0c83e3c7793",
+  "source_worktree": "dirty; unrelated and pre-existing changes preserved",
+  "tool_versions": {
+    "python": "3.11.16",
+    "qldpc": "0.3.3",
+    "ldpc": "2.4.1",
+    "stim": "1.16.0",
+    "sinter": "1.16.0",
+    "numpy": "2.3.3",
+    "sympy": "1.14.0"
+  },
+  "input_hashes": {
+    "qualification_script": "1d260d555b5439b1da78f9f3c6875e0a64bf8a6393c56b7732d977dfe193c678",
+    "confirmation_script": "1f33c78bb8c8b6ad5d36b093594536bd8039783756d5bcbf2e6c84a48e1c9eaf",
+    "analysis_plan": "f2963e186eb6ccb9dffa366f5d889d80c940ad0205b83664e98f5e387bb7765a",
+    "tomita_svore_source": "2984c967ac977db57d1c5793d0ab5385cdd5dc18d9b20bcb3b99453ed7fa21b7",
+    "hal_source": "c6e032bd3982ae95de10709ff24b241dca2742fb2a108b482cc235bffe1c936a",
+    "song_source": "355b1e08dd7531c66c834a1b01b40c1f01340b538fc6855f45150f7247808224"
+  },
+  "source_hashes": {
+    "scripts/qualify_bb8_toric_schedule.py": "1d260d555b5439b1da78f9f3c6875e0a64bf8a6393c56b7732d977dfe193c678",
+    "scripts/run_phase0_confirmation.py": "1f33c78bb8c8b6ad5d36b093594536bd8039783756d5bcbf2e6c84a48e1c9eaf",
+    "scripts/audit_phase0_schedule.py": "1498888eb73caa72cc3e49555a13e27cd7e23513224d1d1dbc1415f9584ec00e",
+    "scripts/validate_experiment_record.py": "40a53b571531053347fab6da04693461e533681c375cb51834ecf3dc674fa9f2",
+    "papers/22_Tomita_Svore_2014_Low_Distance_Surface_Codes.pdf": "2984c967ac977db57d1c5793d0ab5385cdd5dc18d9b20bcb3b99453ed7fa21b7",
+    "papers/02_Mathews_2026_HAL_qLDPC_Placement_Routing.pdf": "c6e032bd3982ae95de10709ff24b241dca2742fb2a108b482cc235bffe1c936a",
+    "papers/12_Song_2026_Microwave_Crosstalk_Planar_Devices.pdf": "355b1e08dd7531c66c834a1b01b40c1f01340b538fc6855f45150f7247808224",
+    "analysis_plan.json": "f2963e186eb6ccb9dffa366f5d889d80c940ad0205b83664e98f5e387bb7765a"
+  },
+  "seeds": {
+    "primary_si1000_bp_osd": [71101, 71102],
+    "primary_si1000_bp_lsd": [72101, 72102],
+    "generic_depolarizing_bp_osd": [73101, 73102]
+  },
+  "shots_per_seed": 20000,
+  "qualification_manifest_sha256": "f34a29a245f0443d6e660e12a584384cde728925900ad7f43f7be857305847ec",
+  "check_summary": {"PASS": 12, "FAIL": 0, "NOT_RUN": 0},
+  "artifacts": {
+    "qualification": "qualification/",
+    "independent_rebuild": "independent-rebuild/qualification/",
+    "confirmation": "confirmation.json",
+    "checks": "checks.csv",
+    "metrics": "metrics.csv"
+  }
+}

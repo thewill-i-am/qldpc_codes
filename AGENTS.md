@@ -17,6 +17,10 @@
 - Preserve historical bytes and hashes if importing evidence. Record source
   repository, run ID, source commit, source modifications and tool versions.
 - Treat the earlier repository as read-only unless the owner requests changes there.
+- Reuse from that repository is limited to the corrected BB8 software baseline
+  already preserved under `reference/bb8-baseline/`. Do not import further
+  geometry, EM, dynamics, embedding, repair or other project material unless the
+  owner explicitly expands this scope.
 - Historical physics checks do not automatically validate a new hardware model,
   channel or logical-risk claim.
 
