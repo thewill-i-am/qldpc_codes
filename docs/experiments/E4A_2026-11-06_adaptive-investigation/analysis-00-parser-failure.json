@@ -1,0 +1,10 @@
+{
+  "status": "FAIL_IMPLEMENTATION",
+  "error": "Expected explicit linear 3D vertex coordinates",
+  "cause": "Saved MFEM v1.0 mesh uses nodes/H1_3D_P1, VDim=3, Ordering=1; parser initially supported only direct vertices section",
+  "source_sha256": "f92154a74242102d90833b7729c4dcb71d4810d20b9635ce15c4fa8789df9e7e",
+  "PDE_repeated": false,
+  "analysis_wall_seconds": 5.0,
+  "timing_note": "Elapsed parser failure was not instrumented; conservative five-second charge, not a measured runtime",
+  "next_action": "Add explicit linear nodal-coordinate readback, regression test, and new analysis version; keep EM solve unchanged"
+}

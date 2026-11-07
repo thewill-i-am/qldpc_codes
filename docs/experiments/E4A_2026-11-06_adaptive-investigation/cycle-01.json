@@ -1,0 +1,22 @@
+{
+  "cycle": 1,
+  "registered_at": "2026-11-06T14:04:27.398899+00:00",
+  "runner_sha256": "1078633f9a5c81be69060de0b8dd7bd1c6ca5966ac7cd1d106a8b95d125d2b80",
+  "hypotheses": [
+    "Local thin-edge/interface discretization dominates the remaining field-recovery indicator",
+    "Small numerical matrix perturbations are amplified mainly by the conditional spectrum rather than by ill-conditioned C inversion",
+    "The reported discrepancy is primarily an unrecognized units/terminal/postprocessing defect"
+  ],
+  "selected_test": "Output-only replay of completed p=3 on identical mesh to obtain the missing spatial all-terminal indicator, plus saved-matrix sensitivity and boundary-semantics audits",
+  "expected_discrimination": {
+    "edge_concentration": "Large indicator-squared fraction in a small edge/interface region supports localized refinement, not a certified observable-error bound",
+    "replay_change": "Any changed matrix beyond output precision weakens output-only equivalence and stops use of new fields",
+    "conditioning": "Well-conditioned C with large spectrum sensitivities weakens inverse-conditioning as the main explanation"
+  },
+  "fixed": "p=3, same raw mesh, CAD, materials, terminal/ground attrs, BCs, EJ and linear tolerance",
+  "changes": "Output format and one saved terminal field only; aggregate indicator still covers all four solves",
+  "estimate_seconds": 170,
+  "estimate_RSS_gib": 3.2,
+  "reserve_confirmation_seconds": 240,
+  "prior_source_findings": "v0.16.0 averages squared indicators over all terminal excitations; MaxSize is checked after solves"
+}

@@ -1,0 +1,363 @@
+{
+  "registered_at": "2026-11-06T12:21:49.698144+00:00",
+  "registered_before_solves": true,
+  "source_commit": "57395b5c32667c6c27485455bb1a067692c0a675",
+  "worktree": "?? configs/e4_convergence.json\n?? docs/PART_4_EM_CONVERGENCE.md\n?? scripts/e4_diagnostics.py\n?? scripts/e4_mesh.py\n?? scripts/run_e4_convergence.py\n?? tests/test_e4_diagnostics.py\n",
+  "input_source_hashes": {
+    "configs/e4_convergence.json": "244107786eb9f17d719474fb6959c1a224eadfc60ea9f4b4f660ae2766cfead7",
+    "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "docs/PART_4_EM_CONVERGENCE.md": "d769c73ba1b4c5164b4d6402ffcd7d758c92bbfd670d6ada70b9febee8a0c8ab",
+    "docs/experiments/E3_2026-11-06_deterministic-motif/e4_handoff.json": "516abc9b85c56f36dbbf6d6031afe68bed80441ab597fcc0b28f444ff1448a2d",
+    "scripts/run_e4_convergence.py": "00f9ee1fb673abdb5e018e22dba6ab98aadb51cac90ba855d02b1475909f6544",
+    "scripts/e4_mesh.py": "ab3a6868a67ac5c8cd7989d34fb798662201932d9553de04926ac45c543e8742",
+    "scripts/e4_diagnostics.py": "da7d2b7bb03fab4849ffcfc5294da6d1a5aa55f6515528d59065f04ec09c61d5",
+    "scripts/e2_geometry.py": "07205eaf0bf580f812f1eab7b44fa5066dcd56b35f478850df0aadb76be8a983",
+    "scripts/run_e2_smoke.py": "0d9ce6a34bffa8879771ba9ecaba09e74b0935285580f2da5fdfaa358971da55",
+    "scripts/validate_e3_geometry.py": "fbb0f05c548eeba66f8a4e24bc00759199ae60f51b9ea19a9f37b884c441d1e2",
+    "tests/test_e4_diagnostics.py": "94659cd240d333f3f67dca4ee4263e44d5ab3ac587eee906f2eed467f77a6c6d"
+  },
+  "environment": {
+    "python": "3.11.16 (main, Sep  1 2026, 14:18:37) [Clang 22.1.3 ]",
+    "executable": "/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "gmsh": "4.15.2",
+      "quantum-metal": "0.8.1",
+      "shapely": "2.2.0",
+      "PyYAML": "6.0.3"
+    }
+  },
+  "Palace_binary_sha256": "6e064f45414a336b19e46acbe3613be7cb446d1764a4e15fd58731c101a12816",
+  "Palace_source_commit": "869ee5ced4850384410a7aeebc7c25f4c01be161",
+  "Palace_source_files": {
+    "palace/drivers/electrostaticsolver.cpp": "ce364fa29e1374da852538239243ab3040aa74a9359eb9ed0f426d55e80935e1",
+    "palace/fem/coefficient.hpp": "9ec2ab1b4614622055bae89448b01d64126b653c76d2f7575ec18971b624dccc",
+    "palace/models/surfacepostoperator.cpp": "3d746e6fa84f5c251bd98d99d7630c2abcc98df22371d59291989558340036ba",
+    "palace/models/postoperatorcsv.cpp": "c46c761a685f19fd418d9877b6907453ed83d8d3d65a4756fe9e56932cf1f490"
+  },
+  "plan": {
+    "phase": "E4",
+    "scope": "Fixed-geometry electrostatic diagnostics and bounded numerical convergence; no gate dynamics or QEC sampling",
+    "hardware_contract": "configs/hardware.yaml",
+    "e3_handoff": "docs/experiments/E3_2026-11-06_deterministic-motif/e4_handoff.json",
+    "nominal_spacing_um": 100,
+    "mesh_lengths_um": [
+      12,
+      8,
+      5
+    ],
+    "fem_orders": [
+      1,
+      2
+    ],
+    "linear_tolerance": 1e-08,
+    "tight_linear_tolerance": 1e-10,
+    "domain_axes": [
+      "xy",
+      "top",
+      "bottom"
+    ],
+    "domain_factors": [
+      1.5,
+      2.0
+    ],
+    "domain_mesh_length_um": 8,
+    "domain_fem_order": 2,
+    "spacing_contrast_um": [
+      80,
+      160
+    ],
+    "contrast_policy": "Run at the two finest admitted p=2 meshes only if nominal mesh/order and domain numerical gates pass; no noise injection",
+    "resource_limits": {
+      "threads": 1,
+      "address_space_gib_per_subprocess": 8,
+      "wall_seconds_per_subprocess": 600,
+      "disk_mib_per_case": 500,
+      "disk_mib_campaign": 2048,
+      "mesh_max_nodes": 150000,
+      "mesh_max_tetrahedra": 500000,
+      "minimum_available_ram_gib": 10,
+      "minimum_free_disk_gib": 3,
+      "maximum_campaign_wall_seconds": 2700
+    },
+    "diagnostic_checks": {
+      "independent_P1_matrix_relative_tolerance": 1e-05,
+      "independent_P1_direct_flux_relative_tolerance": 0.0001,
+      "energy_and_reaction_identity_relative_tolerance": 1e-10,
+      "energy_voltage_closure_relative_tolerance": 1e-10,
+      "matrix_inverse_relative_tolerance": 1e-09,
+      "symmetry_relative_tolerance": 1e-10,
+      "positive_offdiagonal_absolute_tolerance_F": 1e-22
+    },
+    "conditional_static_model": {
+      "meaning": "Numerical sensitivity diagnostic under the already declared four-node capacitance/EJ Hamiltonian, not validated scheduled hardware",
+      "charge_cutoff": 18,
+      "retained_levels": [
+        3,
+        4,
+        5
+      ],
+      "spectator_state": "Other two nodes in dressed computational ground labels",
+      "lambda_over_2pi_Hz": "(E11-E10-E01+E00)/(2h), so H_ZZ/h=lambda_over_2pi*ZZ/2",
+      "minimum_assignment_weight": 0.5,
+      "unintended_pairs": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "numerical_acceptance": {
+      "declared_window_ns": 60,
+      "phase_error_budget_rad": {
+        "mesh_and_order": 0.005,
+        "domain": 0.003,
+        "linear_solver": 0.001,
+        "static_basis": 0.001
+      },
+      "mesh_requirement": "Three admitted resolutions at p=2; successive parameter changes must not increase. Use the maximum of the last p=2 mesh step and finest p=1 versus p=2 change as the mesh/order envelope.",
+      "domain_requirement": "All six independent padding-group/factor variations pass; sum the maximum per-group lambda movement as a conservative empirical domain envelope. The xy group is the single symmetric outer_xy_padding parameter in the hardware contract. Fixed local mesh policy, not identical remeshed tessellation.",
+      "contrast_requirement": "For a claimed nonzero geometry-induced lambda contrast, combined per-arm empirical numerical envelopes must be <=20% of the contrast. Otherwise report unresolved; never divide by a near-zero signal.",
+      "matrix_policy": "Report every C and inverse-C entry with absolute/relative changes. No universal percent or inherited 1 MHz gate. Propagate whole-matrix changes into declared static observables; these empirical envelopes are not rigorous error bounds or statistical confidence intervals.",
+      "charge_policy": "Compare pointwise flux with discrete variational reaction charge. A reproduced point-flux deficit is not corrected by multiplying C; preserve both outputs and examine h/p trends. Energy/reaction consistency does not itself establish mesh convergence."
+    },
+    "failure_policy": "Retain every attempt. A numerical-admission miss blocks G4 and downstream contrast claims. Independent predeclared diagnostics may continue if safe; no silent resource escalation, geometry fitting or threshold relaxation.",
+    "no_automatic_successor": true
+  },
+  "handoff": {
+    "inputs": [
+      {
+        "spacing_um": 100,
+        "preferred_for_E4": true,
+        "mesh": "results/e3/E3_2026-11-06_deterministic-motif/s100/repeat-1/export/motif/motif.msh",
+        "mesh_sha256": "2468429e0e363c254d8782ffe77b52453c219f95041e470b5957a63097924e80",
+        "config": "results/e3/E3_2026-11-06_deterministic-motif/s100/repeat-1/export/motif/motif.json",
+        "config_sha256": "b80d33f1e62489013c421b0019cb0ee0ccd829a3c4344bb9a87b1816cec03bba",
+        "geometry_sha256": "357a732daa675ef4218c4ddff4d03b8528adaf835485476ef52c40071cc01eb5",
+        "id_map": [
+          {
+            "qubit_id": "X0",
+            "stim_id": 8,
+            "component_id": 1,
+            "terminal_index": 1,
+            "boundary_attributes": [
+              5
+            ],
+            "junction_id": "JJ_EFFECTIVE_X0_GND"
+          },
+          {
+            "qubit_id": "D4",
+            "stim_id": 4,
+            "component_id": 2,
+            "terminal_index": 2,
+            "boundary_attributes": [
+              3
+            ],
+            "junction_id": "JJ_EFFECTIVE_D4_GND"
+          },
+          {
+            "qubit_id": "X1",
+            "stim_id": 9,
+            "component_id": 3,
+            "terminal_index": 3,
+            "boundary_attributes": [
+              4
+            ],
+            "junction_id": "JJ_EFFECTIVE_X1_GND"
+          },
+          {
+            "qubit_id": "D5",
+            "stim_id": 5,
+            "component_id": 4,
+            "terminal_index": 4,
+            "boundary_attributes": [
+              2
+            ],
+            "junction_id": "JJ_EFFECTIVE_D5_GND"
+          }
+        ]
+      },
+      {
+        "spacing_um": 80,
+        "preferred_for_E4": false,
+        "mesh": "results/e3/E3_2026-11-06_deterministic-motif/s80/repeat-1/export/motif/motif.msh",
+        "mesh_sha256": "9911bfa29b06e44a95eaa9966e8e7d0e8cecddd404a7d541a89c40af2c748984",
+        "config": "results/e3/E3_2026-11-06_deterministic-motif/s80/repeat-1/export/motif/motif.json",
+        "config_sha256": "406fafd46435895337364bcf6c6c536e903bdc0fc1960c9721fded3c84cb4578",
+        "geometry_sha256": "26dd519d1eb6fc7522a630b7de45376e442591292550da39a47fd1a21187ad91",
+        "id_map": [
+          {
+            "qubit_id": "X0",
+            "stim_id": 8,
+            "component_id": 1,
+            "terminal_index": 1,
+            "boundary_attributes": [
+              5
+            ],
+            "junction_id": "JJ_EFFECTIVE_X0_GND"
+          },
+          {
+            "qubit_id": "D4",
+            "stim_id": 4,
+            "component_id": 2,
+            "terminal_index": 2,
+            "boundary_attributes": [
+              3
+            ],
+            "junction_id": "JJ_EFFECTIVE_D4_GND"
+          },
+          {
+            "qubit_id": "X1",
+            "stim_id": 9,
+            "component_id": 3,
+            "terminal_index": 3,
+            "boundary_attributes": [
+              4
+            ],
+            "junction_id": "JJ_EFFECTIVE_X1_GND"
+          },
+          {
+            "qubit_id": "D5",
+            "stim_id": 5,
+            "component_id": 4,
+            "terminal_index": 4,
+            "boundary_attributes": [
+              2
+            ],
+            "junction_id": "JJ_EFFECTIVE_D5_GND"
+          }
+        ]
+      },
+      {
+        "spacing_um": 120,
+        "preferred_for_E4": false,
+        "mesh": "results/e3/E3_2026-11-06_deterministic-motif/s120/repeat-1/export/motif/motif.msh",
+        "mesh_sha256": "3ff448fc7250636beb95c5d43d1bbf8b6b41302675803b8422524cd0acbdba6d",
+        "config": "results/e3/E3_2026-11-06_deterministic-motif/s120/repeat-1/export/motif/motif.json",
+        "config_sha256": "c0e1ba0a2446d53c2b7768f891d89fffff16428083d59ee5ce9a5f467616de75",
+        "geometry_sha256": "6b87e8d310acae3d49109cfbd79b4d11f19a224ef133a86aa77191eacf1dba92",
+        "id_map": [
+          {
+            "qubit_id": "X0",
+            "stim_id": 8,
+            "component_id": 1,
+            "terminal_index": 1,
+            "boundary_attributes": [
+              5
+            ],
+            "junction_id": "JJ_EFFECTIVE_X0_GND"
+          },
+          {
+            "qubit_id": "D4",
+            "stim_id": 4,
+            "component_id": 2,
+            "terminal_index": 2,
+            "boundary_attributes": [
+              3
+            ],
+            "junction_id": "JJ_EFFECTIVE_D4_GND"
+          },
+          {
+            "qubit_id": "X1",
+            "stim_id": 9,
+            "component_id": 3,
+            "terminal_index": 3,
+            "boundary_attributes": [
+              4
+            ],
+            "junction_id": "JJ_EFFECTIVE_X1_GND"
+          },
+          {
+            "qubit_id": "D5",
+            "stim_id": 5,
+            "component_id": 4,
+            "terminal_index": 4,
+            "boundary_attributes": [
+              2
+            ],
+            "junction_id": "JJ_EFFECTIVE_D5_GND"
+          }
+        ]
+      },
+      {
+        "spacing_um": 160,
+        "preferred_for_E4": false,
+        "mesh": "results/e3/E3_2026-11-06_deterministic-motif/s160/repeat-1/export/motif/motif.msh",
+        "mesh_sha256": "89acfd13ffe3d53fcdcad1ffa585d5a5a5126f3880d935fc8ca6aaf5a5c5420d",
+        "config": "results/e3/E3_2026-11-06_deterministic-motif/s160/repeat-1/export/motif/motif.json",
+        "config_sha256": "63580b3aff97dc9d6feddb447aafb604d21fcf6c759cdc041c490da99891d664",
+        "geometry_sha256": "99df706ba640c3cdd166797b4ac2574f4b00abe921b1a8ad1a7612e5929ba9c3",
+        "id_map": [
+          {
+            "qubit_id": "X0",
+            "stim_id": 8,
+            "component_id": 1,
+            "terminal_index": 1,
+            "boundary_attributes": [
+              5
+            ],
+            "junction_id": "JJ_EFFECTIVE_X0_GND"
+          },
+          {
+            "qubit_id": "D4",
+            "stim_id": 4,
+            "component_id": 2,
+            "terminal_index": 2,
+            "boundary_attributes": [
+              3
+            ],
+            "junction_id": "JJ_EFFECTIVE_D4_GND"
+          },
+          {
+            "qubit_id": "X1",
+            "stim_id": 9,
+            "component_id": 3,
+            "terminal_index": 3,
+            "boundary_attributes": [
+              4
+            ],
+            "junction_id": "JJ_EFFECTIVE_X1_GND"
+          },
+          {
+            "qubit_id": "D5",
+            "stim_id": 5,
+            "component_id": 4,
+            "terminal_index": 4,
+            "boundary_attributes": [
+              2
+            ],
+            "junction_id": "JJ_EFFECTIVE_D5_GND"
+          }
+        ]
+      }
+    ],
+    "scope": "Use as immutable geometry/mesh inputs; new output directories for all E4 studies",
+    "required_next_checks": [
+      "Fixed-geometry charge versus energy diagnostic",
+      "Mesh/order sensitivity",
+      "Separate domain study"
+    ],
+    "inherited_unresolved_findings": [
+      "E2 charge-based self C differs from energy-based by approximately 58\u201359% on coarse mesh",
+      "E2 useful-exchange estimate approximately 61 MHz exceeded 5\u201340 MHz design target"
+    ],
+    "prohibition": "Do not infer convergence or tune geometry to mask unresolved numerical error"
+  },
+  "host": {
+    "available_ram_bytes": 27296952320,
+    "free_disk_bytes": 996529561600
+  }
+}

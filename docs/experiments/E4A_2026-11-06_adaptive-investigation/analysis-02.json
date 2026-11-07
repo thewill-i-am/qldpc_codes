@@ -1,0 +1,145 @@
+{
+  "source_script_sha256": "6ccdc0f6f1c06e376c67a36b5c94724b9a3b0e5852112493340f2e9243bdeded",
+  "spatial": {
+    "mesh_sha256": "d24ae8b36c3f1be07ca68cdf5769a446dada9095e09ef04f28f5c3ecfddfd259",
+    "indicator_sha256": "2fa1e8b17f85d450dcc796f19c1d9c2e93400b80bbb681bc5dda6ec554f73b9e",
+    "elements": 149680,
+    "nodes": 29823,
+    "geometry_order": 1,
+    "field_order": 3,
+    "indicator_norm": 0.31966489655714947,
+    "all_terminal_aggregation": "RMS of separately energy-normalized indicators; verified v0.16.0 source",
+    "edge_distance_concentration": {
+      "5": {
+        "element_fraction": 0.028033137359700696,
+        "volume_fraction": 4.254094957029177e-05,
+        "indicator_squared_fraction": 0.39783742460076527
+      },
+      "10": {
+        "element_fraction": 0.10016702298236237,
+        "volume_fraction": 0.0002401453329305347,
+        "indicator_squared_fraction": 0.7595603002727278
+      },
+      "20": {
+        "element_fraction": 0.22941608765366114,
+        "volume_fraction": 0.0008624186738584133,
+        "indicator_squared_fraction": 0.8993317226018452
+      },
+      "50": {
+        "element_fraction": 0.4629810261892036,
+        "volume_fraction": 0.0040834409768947325,
+        "indicator_squared_fraction": 0.999798137964935
+      },
+      "100": {
+        "element_fraction": 0.6096873329770176,
+        "volume_fraction": 0.014098220593720451,
+        "indicator_squared_fraction": 0.9999671020040197
+      }
+    },
+    "top_element_fraction_capture": {
+      "0.001": 0.10173683616131673,
+      "0.01": 0.5294244616890008,
+      "0.05": 0.9132419804108327,
+      "0.1": 0.9821173492675133
+    },
+    "material_indicator_fraction": {
+      "6": 0.8152353465316217,
+      "7": 0.18476465346837856
+    },
+    "dorfler_0p1": {
+      "threshold_from_saved_precision": 0.00778941,
+      "marked_elements": 147,
+      "marked_fraction": 0.0009820951362907535,
+      "indicator_squared_fraction": 0.10055301352049106,
+      "note": "Saved indicator has limited print precision; native exact-double marking may differ slightly"
+    },
+    "materials_present": [
+      6,
+      7
+    ],
+    "boundary_attributes_present": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      113
+    ],
+    "required_terminal_ground_attributes_present": true,
+    "material_volumes_mm3": {
+      "6": 7.660799999999971,
+      "7": 1.1199999999999721
+    },
+    "limitations": "Recovery indicator concentration is not a certified bound or proof that a particular mutual-C/conditional-interaction error is dominated by that region"
+  },
+  "mesh_conservation": {
+    "status": "PASS",
+    "checks": {
+      "material_attributes": true,
+      "boundary_attributes": true,
+      "material_volume": true,
+      "boundary_area": true,
+      "old_vertices_preserved": true,
+      "positive_tets": true
+    },
+    "max_old_vertex_distance_mm": 0.0,
+    "max_volume_change_mm3": 8.881784197001252e-16,
+    "max_boundary_area_change_mm2": 1.3877787807814457e-17,
+    "before": {
+      "min_signed_six_volume": 6.181236526892554e-07,
+      "material_volumes": {
+        "6": 7.66079999999997,
+        "7": 1.1199999999999721
+      },
+      "boundary_areas": {
+        "1": 7.387999999999999,
+        "2": 0.024300000000000006,
+        "3": 0.02430000000000001,
+        "4": 0.02430000000000001,
+        "5": 0.02430000000000001,
+        "8": 3.1359999999999997,
+        "9": 3.1359999999999992,
+        "10": 3.1359999999999992,
+        "11": 3.1359999999999992,
+        "12": 7.839999999999998,
+        "13": 7.839999999999999,
+        "14": 0.1044000000000001,
+        "15": 0.10440000000000009,
+        "113": 6.24
+      }
+    },
+    "after": {
+      "min_signed_six_volume": 7.971861895948779e-08,
+      "material_volumes": {
+        "6": 7.660799999999969,
+        "7": 1.1199999999999724
+      },
+      "boundary_areas": {
+        "1": 7.387999999999999,
+        "2": 0.02430000000000001,
+        "3": 0.024300000000000002,
+        "4": 0.024300000000000006,
+        "5": 0.02430000000000001,
+        "8": 3.1359999999999997,
+        "9": 3.1359999999999992,
+        "10": 3.1359999999999992,
+        "11": 3.1359999999999992,
+        "12": 7.839999999999998,
+        "13": 7.839999999999999,
+        "14": 0.10440000000000009,
+        "15": 0.10440000000000009,
+        "113": 6.24
+      }
+    },
+    "scope": "Native readback/material and boundary conservation, not numerical accuracy"
+  },
+  "analysis_wall_seconds": 1.1199118649819866
+}

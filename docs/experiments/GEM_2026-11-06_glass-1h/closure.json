@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "Palace_executions": 1,
+  "primary_terminal_solves_converged": 4,
+  "required_terminal_solves": 4,
+  "terminal_progress": [
+    {
+      "terminal": 1,
+      "node": "X0",
+      "started": true,
+      "primary_converged": true,
+      "PCG_iterations": 31,
+      "loop_elapsed_at_start_seconds": 1.1e-07,
+      "error_estimation_reached": true,
+      "error_estimation_returned": true,
+      "saved_energy_J": 1.164820104791e-10
+    },
+    {
+      "terminal": 2,
+      "node": "D4",
+      "started": true,
+      "primary_converged": true,
+      "PCG_iterations": 31,
+      "loop_elapsed_at_start_seconds": 249.0,
+      "error_estimation_reached": true,
+      "error_estimation_returned": true,
+      "saved_energy_J": 1.165008830933e-10
+    },
+    {
+      "terminal": 3,
+      "node": "X1",
+      "started": true,
+      "primary_converged": true,
+      "PCG_iterations": 31,
+      "loop_elapsed_at_start_seconds": 481.0,
+      "error_estimation_reached": true,
+      "error_estimation_returned": true,
+      "saved_energy_J": 1.16482029014e-10
+    },
+    {
+      "terminal": 4,
+      "node": "D5",
+      "started": true,
+      "primary_converged": true,
+      "PCG_iterations": 31,
+      "loop_elapsed_at_start_seconds": 739.0,
+      "error_estimation_reached": true,
+      "error_estimation_returned": true,
+      "saved_energy_J": 1.164869072063e-10
+    }
+  ],
+  "matrix_files_present": {
+    "terminal-C.csv": true,
+    "terminal-Cinv.csv": true,
+    "terminal-Cm.csv": true,
+    "terminal-V.csv": true
+  },
+  "full_matrix_status": "EXPORTED",
+  "matrix_checks_status": "PASS",
+  "wall_seconds": 1066.224093517987,
+  "sampled_peak_process_group_RSS_GiB": 2.885761260986328,
+  "final_log_stage": "Completed full matrix export",
+  "estimator_defaults": {
+    "EstimatorTol": 1e-06,
+    "EstimatorMaxIts": 10000,
+    "EstimatorMG": false,
+    "scope": "Defaults used by this registered configuration; independent of primary MaxIts=200"
+  },
+  "runtime_interpretation": "Completed run; see solver timing table for stage costs",
+  "cpu_accounting": "See solve.resources.txt",
+  "next_method_candidate": "Review completed timing and diagnostics before defining numerical-convergence comparisons",
+  "consulted_source_sha256": {
+    "external/palace/palace/drivers/electrostaticsolver.cpp": "ce364fa29e1374da852538239243ab3040aa74a9359eb9ed0f426d55e80935e1",
+    "external/palace/palace/linalg/errorestimator.cpp": "bb56cbd15040a9ea303c2575101559f0f1e6c0b2820b46dd198348a26754d3bb",
+    "external/palace/palace/utils/configfile.hpp": "969b3c2517190e7561a28da7274de7d235b3ed58757fc58dd888f1e73de00319",
+    "external/palace/palace/utils/configfile.cpp": "94464740df5e4421065544c171b294df38a90a8dae3066ce587cf8792a5ed248",
+    "external/palace/docs/src/config/solver.md": "f1502ecaab96adf5e7a1f443eefc21180404c872c141ce66d5ca1eeaa85a7021"
+  },
+  "G4": "NOT ESTABLISHED FOR NEW STACK",
+  "previous_G4": "NOT PASSED",
+  "remaining_conservative_allowance_seconds": 2623.4807680549566,
+  "budget_interpretation": "Remaining time is from the explicitly authorized retry allowance, including separate preflight/finalization; historical costs remain in registration"
+}

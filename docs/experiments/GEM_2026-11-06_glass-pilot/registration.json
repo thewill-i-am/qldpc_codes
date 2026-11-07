@@ -1,0 +1,89 @@
+{
+  "registered_at": "2026-11-06T18:01:42.408832+00:00",
+  "registered_before_PDE": true,
+  "plan": {
+    "scope": "One electrostatic pilot on the audited glass/top-ground geometry; full four-terminal Maxwell extraction",
+    "accepted_geometry_run": "results/glass_geometry/GG_2026-11-06_layered-02",
+    "variant": "BB8-glass-top-ground-v1",
+    "maximum_Palace_executions": 1,
+    "fixed": "Accepted mesh bytes, material permittivities, terminals, physical and numerical boundaries, p2, CG/BoomerAMG, tolerance 1e-8 and 200 iterations",
+    "allowed_configuration_changes": [
+      "Problem.Output",
+      "Problem.OutputFormats",
+      "Solver.Electrostatic.Save"
+    ],
+    "output": {
+      "GridFunction": true,
+      "Paraview": false,
+      "Save": 1,
+      "meaning": "Save one terminal field and the aggregate indicator to support later saved-data review without replaying the solve"
+    },
+    "limits": {
+      "threads": 1,
+      "address_space_gib": 8,
+      "seconds_per_configuration": 600,
+      "disk_mib_per_case": 500,
+      "mesh_max_nodes": 150000,
+      "mesh_max_tetrahedra": 500000,
+      "prospective_H1_dof_ceiling": 800000
+    },
+    "budget": {
+      "prior_E4_closure": "docs/experiments/E4A_2026-11-06_adaptive-investigation/closure.json",
+      "earlier_finalization_and_light_review_reservation_seconds": 180,
+      "pilot_finalization_reserve_seconds": 30,
+      "policy": "Do not reset the previous allowance. Deduct measured layered-geometry work and reserve the full prior 180 seconds for earlier finalization/light reviews; that reservation is conservative accounting, not a measured runtime. Cap this one new solve at 600 seconds."
+    },
+    "algebraic_checks": {
+      "energy_voltage_closure_relative_tolerance": 1e-10,
+      "matrix_inverse_relative_tolerance": 1e-09,
+      "symmetry_relative_tolerance": 1e-10,
+      "positive_offdiagonal_absolute_tolerance_F": 1e-22
+    },
+    "interpretation": "An execution/matrix-consistency PASS is not mesh/order/domain convergence. Retain direct-flux discrepancies without correcting the energy matrix. No old-versus-new stack difference is a numerical error estimate.",
+    "stopping_rule": "Stop after this one execution or its resource/solver failure. No automatic parameter changes, mesh scans, spectrum/dynamics evaluation or QEC sampling."
+  },
+  "input_source_hashes": {
+    "configs/glass_em_pilot.json": "5e1b2069e954bd142c7fb84ae192b76627b75e2c309a8c29978f1132ea255d1b",
+    "scripts/run_glass_em.py": "6f1e41786431f5e897b51ba71da6ec6bffb8ea3be94211775db094fbb6dd2e29",
+    "scripts/e4_diagnostics.py": "da7d2b7bb03fab4849ffcfc5294da6d1a5aa55f6515528d59065f04ec09c61d5",
+    "scripts/run_e2_smoke.py": "0d9ce6a34bffa8879771ba9ecaba09e74b0935285580f2da5fdfaa358971da55",
+    "scripts/run_e4_adaptive.py": "a31045c282c98ba0fde7d124301d3a45c71c8ca234654ebd7315324001613de5",
+    "scripts/run_e4_convergence.py": "00f9ee1fb673abdb5e018e22dba6ab98aadb51cac90ba855d02b1475909f6544",
+    "scripts/validate_e3_geometry.py": "fbb0f05c548eeba66f8a4e24bc00759199ae60f51b9ea19a9f37b884c441d1e2",
+    "configs/hardware_glass_top_ground_v1.yaml": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68",
+    "configs/glass_top_ground_geometry.json": "664a18504ca6fe8b6e63fa50aae731016b41e389fd0b8cee10ed36cbb5b7c191",
+    "docs/experiments/E4A_2026-11-06_adaptive-investigation/closure.json": "3ee487ea54c909a8e841b5df264faa0c285bfb35c1f7fd2ad92ebd8c7d4c93be"
+  },
+  "source_commit": "57395b5c32667c6c27485455bb1a067692c0a675",
+  "worktree": " M .gitattributes\n M PROJECT_PLAN.md\n M README.md\n M docs/experiments/INDEX.md\n?? configs/e4_adaptive.json\n?? configs/e4_convergence.json\n?? configs/e4_p3_pilot.json\n?? configs/glass_em_pilot.json\n?? configs/glass_top_ground_geometry.json\n?? configs/hardware_glass_top_ground_v1.yaml\n?? docs/PART_4_EM_CONVERGENCE.md\n?? docs/experiments/E4A_2026-11-06_adaptive-investigation/\n?? docs/experiments/E4P3_2026-11-06_fixed-mesh-pilot/\n?? docs/experiments/E4_2026-11-06_bounded-convergence/\n?? docs/experiments/GG_2026-11-06_layered-geometry/\n?? docs/models/\n?? docs/reviews/\n?? scripts/analyze_e4_adaptive.py\n?? scripts/build_e4_review.py\n?? scripts/collect_e4_adaptive_sources.py\n?? scripts/e4_diagnostics.py\n?? scripts/e4_mesh.py\n?? scripts/export_e4_adaptive.py\n?? scripts/export_e4_record.py\n?? scripts/export_glass_geometry_record.py\n?? scripts/glass_geometry.py\n?? scripts/run_e4_adaptive.py\n?? scripts/run_e4_convergence.py\n?? scripts/run_e4_p3_pilot.py\n?? scripts/run_glass_em.py\n?? scripts/run_glass_geometry.py\n?? scripts/validate_glass_geometry.py\n?? tests/test_e4_adaptive.py\n?? tests/test_e4_diagnostics.py\n?? tests/test_glass_geometry.py\n",
+  "accepted_config_sha256": "aebcd17f53bbc6b49d35ac49d502e1eb302b94c3205c4b4eb9e11935e9637c75",
+  "accepted_audit_sha256": "4f49662ad72bd3a05c2ed819270d0aa1199b192f24b9f8f942363eeab923dee4",
+  "mesh_sha256": "f6aa91ebfc0e7072c4f2734e5fcf05b2bb82c7f630e653f8d5440233bac83d85",
+  "config_sha256": "d123f3f733fe0ba5466dd03d2d521b81afeb39a8e0e39bc90620b413e026e3f2",
+  "Palace_binary_sha256": "6e064f45414a336b19e46acbe3613be7cb446d1764a4e15fd58731c101a12816",
+  "expected_H1_p2_dof": 370219,
+  "node_order": [
+    "X0",
+    "D4",
+    "X1",
+    "D5"
+  ],
+  "host": {
+    "available_ram_bytes": 27233779712,
+    "free_disk_bytes": 996254752768
+  },
+  "environment": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "gmsh": "4.15.2",
+    "PyYAML": "6.0.3"
+  },
+  "budget": {
+    "prior_E4_remaining_before_finalization_seconds": 992.4843148885411,
+    "measured_geometry_seconds": 9.927472498035058,
+    "previous_glass_pilot_seconds": 0,
+    "conservative_prior_finalization_reservation_seconds": 180,
+    "remaining_before_this_pilot_seconds": 802.5568423905061,
+    "current_finalization_reserve_seconds": 30
+  }
+}

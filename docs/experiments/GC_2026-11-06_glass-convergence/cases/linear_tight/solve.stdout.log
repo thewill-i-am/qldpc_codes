@@ -1,0 +1,318 @@
+>> /home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace-x86_64.bin /home/aguilw/qldpc-correlated-noise/results/glass_convergence/GC_2026-11-06_glass-convergence/cases/linear_tight/config.json
+
+_____________     _______
+_____   __   \____ __   /____ ____________
+____   /_/  /  __ ` /  /  __ ` /  ___/  _ \
+___   _____/  /_/  /  /  /_/  /  /__/  ___/
+  /__/     \___,__/__/\___,__/\_____\_____/
+
+Git changeset ID: 869ee5c
+Running with 1 MPI process
+Device configuration: cpu
+Memory configuration: host-std
+libCEED backend: /cpu/self/xsmm/blocked
+
+Finished partitioning mesh into 1 subdomain
+
+Characteristic length and time scales:
+ Lc = 5.000e-03 m, tc = 1.668e-02 ns
+
+Mesh curvature order: 1
+Mesh bounding box:
+ (Xmin, Ymin, Zmin) = (-2.460e-03, -2.500e-03, -1.280e-03) m
+ (Xmax, Ymax, Zmax) = (+2.460e-03, +2.500e-03, +1.002e-03) m
+
+Parallel Mesh Stats:
+
+                minimum     average     maximum       total
+ vertices         47760       47760       47760       47760
+ edges           322459      322459      322459      322459
+ faces           543662      543662      543662      543662
+ elements        268962      268962      268962      268962
+ neighbors            0           0           0
+
+            minimum     maximum
+ h       0.00108579    0.070903
+ kappa      1.93185     372.704
+
+Estimated current per-rank memory usage is: Min. 224.6M, Max. 224.6M, Avg. 224.6M, Total 224.6M
+Estimated current per-node memory usage is: Min. 224.6M, Max. 224.6M, Avg. 224.6M, Total 224.6M
+
+Configuring Dirichlet BC at attributes:
+ 101-102, 111-116, 1-4
+
+Assembling system matrices, number of global unknowns:
+ H1 (p = 2): 370219, ND (p = 2): 1732242, RT (p = 2): 2437872
+ Operator assembly level: Partial
+ Mesh geometries:
+  Tetrahedron: P = 20, Q = 11 (quadrature order = 4)
+
+Assembling multigrid hierarchy:
+ Level 0 (p = 1): 47760 unknowns
+ Level 1 (p = 2): 370219 unknowns
+
+Computing electrostatic fields for 4 terminal boundaries
+
+It 1/4: Index = 1 (elapsed time = 1.41e-07 s)
+
+  Residual norms for PCG solve
+  0 KSP residual norm ||r||_B = 1.009441e+01
+  1 KSP residual norm ||r||_B = 7.449566e-01
+  2 KSP residual norm ||r||_B = 1.157107e-01
+  3 KSP residual norm ||r||_B = 3.534195e-02
+  4 KSP residual norm ||r||_B = 1.359483e-02
+  5 KSP residual norm ||r||_B = 7.762447e-03
+  6 KSP residual norm ||r||_B = 3.141438e-03
+  7 KSP residual norm ||r||_B = 9.913568e-04
+  8 KSP residual norm ||r||_B = 7.711501e-04
+  9 KSP residual norm ||r||_B = 5.272413e-04
+ 10 KSP residual norm ||r||_B = 3.182235e-04
+ 11 KSP residual norm ||r||_B = 1.760482e-04
+ 12 KSP residual norm ||r||_B = 8.534156e-05
+ 13 KSP residual norm ||r||_B = 4.899479e-05
+ 14 KSP residual norm ||r||_B = 3.474027e-05
+ 15 KSP residual norm ||r||_B = 2.645282e-05
+ 16 KSP residual norm ||r||_B = 1.472697e-05
+ 17 KSP residual norm ||r||_B = 8.603332e-06
+ 18 KSP residual norm ||r||_B = 5.438838e-06
+ 19 KSP residual norm ||r||_B = 3.998544e-06
+ 20 KSP residual norm ||r||_B = 3.616848e-06
+ 21 KSP residual norm ||r||_B = 3.017186e-06
+ 22 KSP residual norm ||r||_B = 2.691248e-06
+ 23 KSP residual norm ||r||_B = 2.943193e-06
+ 24 KSP residual norm ||r||_B = 2.677653e-06
+ 25 KSP residual norm ||r||_B = 1.751065e-06
+ 26 KSP residual norm ||r||_B = 1.302055e-06
+ 27 KSP residual norm ||r||_B = 8.014606e-07
+ 28 KSP residual norm ||r||_B = 4.962754e-07
+ 29 KSP residual norm ||r||_B = 3.403633e-07
+ 30 KSP residual norm ||r||_B = 2.465512e-07
+ 31 KSP residual norm ||r||_B = 1.905131e-07
+ 32 KSP residual norm ||r||_B = 1.452629e-07
+ 33 KSP residual norm ||r||_B = 1.300299e-07
+ 34 KSP residual norm ||r||_B = 1.160658e-07
+ 35 KSP residual norm ||r||_B = 1.050712e-07
+ 36 KSP residual norm ||r||_B = 8.953311e-08
+ 37 KSP residual norm ||r||_B = 7.421976e-08
+ 38 KSP residual norm ||r||_B = 5.484758e-08
+ 39 KSP residual norm ||r||_B = 4.229196e-08
+ 40 KSP residual norm ||r||_B = 2.899777e-08
+ 41 KSP residual norm ||r||_B = 1.784807e-08
+ 42 KSP residual norm ||r||_B = 1.010781e-08
+ 43 KSP residual norm ||r||_B = 7.798135e-09
+ 44 KSP residual norm ||r||_B = 7.150252e-09
+ 45 KSP residual norm ||r||_B = 6.286730e-09
+ 46 KSP residual norm ||r||_B = 6.072918e-09
+ 47 KSP residual norm ||r||_B = 5.996909e-09
+ 48 KSP residual norm ||r||_B = 5.199017e-09
+ 49 KSP residual norm ||r||_B = 3.526272e-09
+ 50 KSP residual norm ||r||_B = 2.193777e-09
+PCG solver converged in 50 iterations (avg. reduction factor: 6.304e-01)
+ Sol. ||V|| = 5.787433e+01 (||RHS|| = 2.137391e+01)
+ Field energy E = 1.165e-10 J
+
+ Wrote fields to disk (grid function) for source 1
+ Updating solution error estimates
+
+It 2/4: Index = 2 (elapsed time = 2.60e+02 s)
+
+  Residual norms for PCG solve
+  0 KSP residual norm ||r||_B = 1.009634e+01
+  1 KSP residual norm ||r||_B = 7.448592e-01
+  2 KSP residual norm ||r||_B = 1.171386e-01
+  3 KSP residual norm ||r||_B = 3.523403e-02
+  4 KSP residual norm ||r||_B = 1.295705e-02
+  5 KSP residual norm ||r||_B = 7.355935e-03
+  6 KSP residual norm ||r||_B = 2.984592e-03
+  7 KSP residual norm ||r||_B = 9.971494e-04
+  8 KSP residual norm ||r||_B = 8.647901e-04
+  9 KSP residual norm ||r||_B = 6.025448e-04
+ 10 KSP residual norm ||r||_B = 3.312972e-04
+ 11 KSP residual norm ||r||_B = 1.620758e-04
+ 12 KSP residual norm ||r||_B = 7.764983e-05
+ 13 KSP residual norm ||r||_B = 4.849378e-05
+ 14 KSP residual norm ||r||_B = 3.665375e-05
+ 15 KSP residual norm ||r||_B = 2.720040e-05
+ 16 KSP residual norm ||r||_B = 1.504966e-05
+ 17 KSP residual norm ||r||_B = 8.279973e-06
+ 18 KSP residual norm ||r||_B = 5.040664e-06
+ 19 KSP residual norm ||r||_B = 3.896929e-06
+ 20 KSP residual norm ||r||_B = 3.592556e-06
+ 21 KSP residual norm ||r||_B = 3.034518e-06
+ 22 KSP residual norm ||r||_B = 2.751077e-06
+ 23 KSP residual norm ||r||_B = 2.837407e-06
+ 24 KSP residual norm ||r||_B = 2.671775e-06
+ 25 KSP residual norm ||r||_B = 1.781714e-06
+ 26 KSP residual norm ||r||_B = 1.192640e-06
+ 27 KSP residual norm ||r||_B = 7.848537e-07
+ 28 KSP residual norm ||r||_B = 5.345217e-07
+ 29 KSP residual norm ||r||_B = 3.546113e-07
+ 30 KSP residual norm ||r||_B = 2.753804e-07
+ 31 KSP residual norm ||r||_B = 2.218171e-07
+ 32 KSP residual norm ||r||_B = 1.611440e-07
+ 33 KSP residual norm ||r||_B = 1.379062e-07
+ 34 KSP residual norm ||r||_B = 1.296897e-07
+ 35 KSP residual norm ||r||_B = 1.184263e-07
+ 36 KSP residual norm ||r||_B = 1.055236e-07
+ 37 KSP residual norm ||r||_B = 8.622215e-08
+ 38 KSP residual norm ||r||_B = 5.774987e-08
+ 39 KSP residual norm ||r||_B = 4.149170e-08
+ 40 KSP residual norm ||r||_B = 2.926041e-08
+ 41 KSP residual norm ||r||_B = 1.821160e-08
+ 42 KSP residual norm ||r||_B = 1.110219e-08
+ 43 KSP residual norm ||r||_B = 8.338635e-09
+ 44 KSP residual norm ||r||_B = 8.666495e-09
+ 45 KSP residual norm ||r||_B = 9.063815e-09
+ 46 KSP residual norm ||r||_B = 8.029334e-09
+ 47 KSP residual norm ||r||_B = 6.916408e-09
+ 48 KSP residual norm ||r||_B = 5.141663e-09
+ 49 KSP residual norm ||r||_B = 3.331870e-09
+ 50 KSP residual norm ||r||_B = 2.149755e-09
+PCG solver converged in 50 iterations (avg. reduction factor: 6.301e-01)
+ Sol. ||V|| = 5.787139e+01 (||RHS|| = 2.137426e+01)
+ Field energy E = 1.165e-10 J
+ Updating solution error estimates
+
+It 3/4: Index = 3 (elapsed time = 5.00e+02 s)
+
+  Residual norms for PCG solve
+  0 KSP residual norm ||r||_B = 1.009462e+01
+  1 KSP residual norm ||r||_B = 7.442738e-01
+  2 KSP residual norm ||r||_B = 1.163314e-01
+  3 KSP residual norm ||r||_B = 3.625126e-02
+  4 KSP residual norm ||r||_B = 1.369679e-02
+  5 KSP residual norm ||r||_B = 7.756112e-03
+  6 KSP residual norm ||r||_B = 3.236457e-03
+  7 KSP residual norm ||r||_B = 9.907855e-04
+  8 KSP residual norm ||r||_B = 7.923125e-04
+  9 KSP residual norm ||r||_B = 5.363475e-04
+ 10 KSP residual norm ||r||_B = 3.140442e-04
+ 11 KSP residual norm ||r||_B = 1.725556e-04
+ 12 KSP residual norm ||r||_B = 8.230601e-05
+ 13 KSP residual norm ||r||_B = 4.732827e-05
+ 14 KSP residual norm ||r||_B = 3.359139e-05
+ 15 KSP residual norm ||r||_B = 2.548619e-05
+ 16 KSP residual norm ||r||_B = 1.479236e-05
+ 17 KSP residual norm ||r||_B = 8.834678e-06
+ 18 KSP residual norm ||r||_B = 5.454036e-06
+ 19 KSP residual norm ||r||_B = 3.961000e-06
+ 20 KSP residual norm ||r||_B = 3.575381e-06
+ 21 KSP residual norm ||r||_B = 3.093919e-06
+ 22 KSP residual norm ||r||_B = 2.861234e-06
+ 23 KSP residual norm ||r||_B = 3.124405e-06
+ 24 KSP residual norm ||r||_B = 2.669013e-06
+ 25 KSP residual norm ||r||_B = 1.729664e-06
+ 26 KSP residual norm ||r||_B = 1.235591e-06
+ 27 KSP residual norm ||r||_B = 8.302692e-07
+ 28 KSP residual norm ||r||_B = 5.546680e-07
+ 29 KSP residual norm ||r||_B = 3.520978e-07
+ 30 KSP residual norm ||r||_B = 2.410774e-07
+ 31 KSP residual norm ||r||_B = 1.708921e-07
+ 32 KSP residual norm ||r||_B = 1.323202e-07
+ 33 KSP residual norm ||r||_B = 1.164512e-07
+ 34 KSP residual norm ||r||_B = 1.014833e-07
+ 35 KSP residual norm ||r||_B = 9.277625e-08
+ 36 KSP residual norm ||r||_B = 7.828459e-08
+ 37 KSP residual norm ||r||_B = 6.777548e-08
+ 38 KSP residual norm ||r||_B = 5.363355e-08
+ 39 KSP residual norm ||r||_B = 4.370364e-08
+ 40 KSP residual norm ||r||_B = 2.943649e-08
+ 41 KSP residual norm ||r||_B = 1.720559e-08
+ 42 KSP residual norm ||r||_B = 9.723127e-09
+ 43 KSP residual norm ||r||_B = 6.814418e-09
+ 44 KSP residual norm ||r||_B = 5.946432e-09
+ 45 KSP residual norm ||r||_B = 5.495494e-09
+ 46 KSP residual norm ||r||_B = 5.065085e-09
+ 47 KSP residual norm ||r||_B = 5.230803e-09
+ 48 KSP residual norm ||r||_B = 4.525570e-09
+ 49 KSP residual norm ||r||_B = 3.106229e-09
+ 50 KSP residual norm ||r||_B = 1.988596e-09
+PCG solver converged in 50 iterations (avg. reduction factor: 6.291e-01)
+ Sol. ||V|| = 5.787108e+01 (||RHS|| = 2.137392e+01)
+ Field energy E = 1.165e-10 J
+ Updating solution error estimates
+
+It 4/4: Index = 4 (elapsed time = 7.53e+02 s)
+
+  Residual norms for PCG solve
+  0 KSP residual norm ||r||_B = 1.009492e+01
+  1 KSP residual norm ||r||_B = 7.433374e-01
+  2 KSP residual norm ||r||_B = 1.131705e-01
+  3 KSP residual norm ||r||_B = 3.377175e-02
+  4 KSP residual norm ||r||_B = 1.153086e-02
+  5 KSP residual norm ||r||_B = 6.319820e-03
+  6 KSP residual norm ||r||_B = 2.835661e-03
+  7 KSP residual norm ||r||_B = 1.045247e-03
+  8 KSP residual norm ||r||_B = 8.779391e-04
+  9 KSP residual norm ||r||_B = 6.172260e-04
+ 10 KSP residual norm ||r||_B = 3.218218e-04
+ 11 KSP residual norm ||r||_B = 1.419772e-04
+ 12 KSP residual norm ||r||_B = 7.345133e-05
+ 13 KSP residual norm ||r||_B = 4.949958e-05
+ 14 KSP residual norm ||r||_B = 3.806625e-05
+ 15 KSP residual norm ||r||_B = 2.667414e-05
+ 16 KSP residual norm ||r||_B = 1.297430e-05
+ 17 KSP residual norm ||r||_B = 7.600886e-06
+ 18 KSP residual norm ||r||_B = 5.025416e-06
+ 19 KSP residual norm ||r||_B = 4.078726e-06
+ 20 KSP residual norm ||r||_B = 3.423074e-06
+ 21 KSP residual norm ||r||_B = 2.810588e-06
+ 22 KSP residual norm ||r||_B = 2.698247e-06
+ 23 KSP residual norm ||r||_B = 2.762765e-06
+ 24 KSP residual norm ||r||_B = 2.483844e-06
+ 25 KSP residual norm ||r||_B = 1.685707e-06
+ 26 KSP residual norm ||r||_B = 1.170196e-06
+ 27 KSP residual norm ||r||_B = 8.071871e-07
+ 28 KSP residual norm ||r||_B = 4.906474e-07
+ 29 KSP residual norm ||r||_B = 3.136251e-07
+ 30 KSP residual norm ||r||_B = 2.712358e-07
+ 31 KSP residual norm ||r||_B = 2.195010e-07
+ 32 KSP residual norm ||r||_B = 1.609389e-07
+ 33 KSP residual norm ||r||_B = 1.399932e-07
+ 34 KSP residual norm ||r||_B = 1.311888e-07
+ 35 KSP residual norm ||r||_B = 1.272750e-07
+ 36 KSP residual norm ||r||_B = 9.990520e-08
+ 37 KSP residual norm ||r||_B = 7.978786e-08
+ 38 KSP residual norm ||r||_B = 5.520016e-08
+ 39 KSP residual norm ||r||_B = 4.180080e-08
+ 40 KSP residual norm ||r||_B = 2.836117e-08
+ 41 KSP residual norm ||r||_B = 1.642124e-08
+ 42 KSP residual norm ||r||_B = 1.073515e-08
+ 43 KSP residual norm ||r||_B = 8.459308e-09
+ 44 KSP residual norm ||r||_B = 8.644939e-09
+ 45 KSP residual norm ||r||_B = 9.094630e-09
+ 46 KSP residual norm ||r||_B = 8.305059e-09
+ 47 KSP residual norm ||r||_B = 7.132315e-09
+ 48 KSP residual norm ||r||_B = 4.939547e-09
+ 49 KSP residual norm ||r||_B = 3.134747e-09
+ 50 KSP residual norm ||r||_B = 2.013246e-09
+PCG solver converged in 50 iterations (avg. reduction factor: 6.293e-01)
+ Sol. ||V|| = 5.786740e+01 (||RHS|| = 2.137394e+01)
+ Field energy E = 1.165e-10 J
+ Updating solution error estimates
+
+Completed 0 iterations of adaptive mesh refinement (AMR):
+ Indicator norm = 4.756e-01, global unknowns = 370219
+ Max. iterations = 0, tol. = 1.000e-02
+
+Estimated peak per-rank memory usage is: Min. 2.9G, Max. 2.9G, Avg. 2.9G, Total 2.9G
+Estimated peak per-node memory usage is: Min. 2.9G, Max. 2.9G, Avg. 2.9G, Total 2.9G
+
+Elapsed Time Report (s)           Min.        Max.        Avg.
+==============================================================
+Initialization                   0.669       0.669       0.669
+  Mesh Preprocessing             2.348       2.348       2.348
+Operator Construction            2.418       2.418       2.418
+Linear Solve                    17.722      17.722      17.722
+  Setup                         15.330      15.330      15.330
+  Preconditioner               150.779     150.779     150.779
+  Coarse Solve                   0.918       0.918       0.918
+Estimation                       0.911       0.911       0.911
+  Construction                  68.036      68.036      68.036
+  Solve                        822.323     822.323     822.323
+Postprocessing                   1.320       1.320       1.320
+  Grid function                  5.500       5.500       5.500
+Disk IO                          0.736       0.736       0.736
+--------------------------------------------------------------
+Total                         1089.029    1089.029    1089.029
+

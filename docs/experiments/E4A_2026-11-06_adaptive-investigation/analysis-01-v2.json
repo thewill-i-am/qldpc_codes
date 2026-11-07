@@ -1,0 +1,356 @@
+{
+  "source_script_sha256": "6ccdc0f6f1c06e376c67a36b5c94724b9a3b0e5852112493340f2e9243bdeded",
+  "spatial": {
+    "mesh_sha256": "c781388ae9fe06ce46bec06f8e0443b16a543c55778371ca6d0fabe1b0b54610",
+    "indicator_sha256": "bdee315a3042bb848462433c3cf45e002c460aa3cc0b5e5dadb32dc03b7d1e03",
+    "elements": 95066,
+    "nodes": 19814,
+    "geometry_order": 1,
+    "field_order": 3,
+    "indicator_norm": 0.34874791891992024,
+    "all_terminal_aggregation": "RMS of separately energy-normalized indicators; verified v0.16.0 source",
+    "edge_distance_concentration": {
+      "5": {
+        "element_fraction": 0.015673321692297983,
+        "volume_fraction": 3.862501909803892e-05,
+        "indicator_squared_fraction": 0.33177971430097436
+      },
+      "10": {
+        "element_fraction": 0.07218143184734815,
+        "volume_fraction": 0.00023943428237102688,
+        "indicator_squared_fraction": 0.7686899031526501
+      },
+      "20": {
+        "element_fraction": 0.17733995329560515,
+        "volume_fraction": 0.0008597205644146807,
+        "indicator_squared_fraction": 0.9142559728723254
+      },
+      "50": {
+        "element_fraction": 0.4188142974354659,
+        "volume_fraction": 0.0040544767435024155,
+        "indicator_squared_fraction": 0.9996337581005486
+      },
+      "100": {
+        "element_fraction": 0.544095680895378,
+        "volume_fraction": 0.013941796115576846,
+        "indicator_squared_fraction": 0.9998905195166775
+      }
+    },
+    "top_element_fraction_capture": {
+      "0.001": 0.08826986923258395,
+      "0.01": 0.46188115481045844,
+      "0.05": 0.8888951819023256,
+      "0.1": 0.9721320294704617
+    },
+    "material_indicator_fraction": {
+      "6": 0.8152524097644608,
+      "7": 0.18474759023553897
+    },
+    "dorfler_0p1": {
+      "threshold_from_saved_precision": 0.00925646,
+      "marked_elements": 112,
+      "marked_fraction": 0.0011781288788841437,
+      "indicator_squared_fraction": 0.10050012042277594,
+      "note": "Saved indicator has limited print precision; native exact-double marking may differ slightly"
+    },
+    "materials_present": [
+      6,
+      7
+    ],
+    "boundary_attributes_present": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      113
+    ],
+    "required_terminal_ground_attributes_present": true,
+    "material_volumes_mm3": {
+      "6": 7.660799999999971,
+      "7": 1.1199999999999721
+    },
+    "limitations": "Recovery indicator concentration is not a certified bound or proof that a particular mutual-C/conditional-interaction error is dominated by that region"
+  },
+  "sensitivity": {
+    "reference": "h8_p2",
+    "reference_C_condition_number": 1.0575202903716454,
+    "pairs": [
+      "0-2",
+      "1-3",
+      "0-3",
+      "1-2"
+    ],
+    "perturbed_symmetric_entries": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "steps_F": [
+      1e-18,
+      5e-19
+    ],
+    "derivative_units": "Hz/F for lambda/(2pi)",
+    "jacobian": [
+      [
+        7.890374298095703e+20,
+        8.186106872558594e+19,
+        -1.0775634078979492e+22,
+        -1.1779418983459472e+21,
+        6.585350036621093e+17,
+        -1.0042912864685058e+21,
+        -1.0995016479492186e+20,
+        -8.077699432373046e+20,
+        -2.993209190368652e+20,
+        -2.1877712249755857e+19
+      ],
+      [
+        1.4476451873779295e+18,
+        -7.65465679168701e+19,
+        -3.118995952606201e+19,
+        5.8750431251525874e+20,
+        7.860830192565917e+20,
+        5.003251037597656e+20,
+        -9.261279020309447e+21,
+        -1.933802604675293e+18,
+        8.787398242950439e+19,
+        -8.017789344787597e+20
+      ],
+      [
+        8.231986999511718e+18,
+        1.7517395973205565e+19,
+        6.990538501739501e+19,
+        1.2209846210479735e+20,
+        7.299421310424804e+18,
+        1.2989120483398436e+18,
+        8.909415435791014e+19,
+        -1.064571475982666e+19,
+        1.538142395019531e+19,
+        -2.6938943862915036e+18
+      ],
+      [
+        1.1789234161376952e+19,
+        2.6773043632507322e+19,
+        1.1577293586730956e+20,
+        8.616289138793945e+18,
+        6.178646087646483e+18,
+        9.11120548248291e+19,
+        4.55737419128418e+19,
+        -1.3428748130798338e+19,
+        7.747591972351073e+18,
+        -2.399622917175293e+18
+      ]
+    ],
+    "step_consistency_relative": 2.340015328643766e-07,
+    "comparisons": {
+      "h5_p2": {
+        "C_condition_number": 1.0569768182324017,
+        "max_C_change_F": 2.0370762894999926e-15,
+        "actual_delta_lambda_over_2pi_Hz": [
+          49364.418254852295,
+          7332.180332183838,
+          53.69469928741455,
+          430.0769853591919
+        ],
+        "linearized_full_matrix_delta_Hz": [
+          48314.31984185623,
+          6802.5338146754075,
+          66.75089267435578,
+          419.52071408255506
+        ],
+        "max_linearization_residual_Hz": 1050.0984129960634,
+        "sum_absolute_contributions_Hz": [
+          3324867.348126219,
+          3284710.7913912153,
+          61486.35357501662,
+          71262.42759486655
+        ]
+      },
+      "domain_xy_1p5": {
+        "C_condition_number": 1.0577536045845721,
+        "max_C_change_F": 9.81407311999958e-17,
+        "actual_delta_lambda_over_2pi_Hz": [
+          58524.51386642456,
+          -103144.70845794678,
+          -457.3656539916992,
+          -37.37375736236572
+        ],
+        "linearized_full_matrix_delta_Hz": [
+          57077.11294530289,
+          -108241.4464818342,
+          -425.5926860095303,
+          18.806834500767877
+        ],
+        "max_linearization_residual_Hz": 5096.7380238874175,
+        "sum_absolute_contributions_Hz": [
+          79172.57348589174,
+          124776.15017922799,
+          2174.4175003048426,
+          2259.26692776631
+        ]
+      },
+      "domain_xy_2p0": {
+        "C_condition_number": 1.0576853204868915,
+        "max_C_change_F": 7.223952729999956e-17,
+        "actual_delta_lambda_over_2pi_Hz": [
+          -32866.99520492554,
+          -60073.37187099457,
+          -724.2304916381836,
+          -613.896312713623
+        ],
+        "linearized_full_matrix_delta_Hz": [
+          -33104.35274753432,
+          -61560.22830546138,
+          -714.8278048771615,
+          -604.233309185875
+        ],
+        "max_linearization_residual_Hz": 1486.856434466812,
+        "sum_absolute_contributions_Hz": [
+          111743.17708366092,
+          61823.963417698964,
+          1888.3349350800638,
+          2118.3592860527992
+        ]
+      },
+      "domain_top_1p5": {
+        "C_condition_number": 1.0576687072274547,
+        "max_C_change_F": 3.111322130001678e-17,
+        "actual_delta_lambda_over_2pi_Hz": [
+          69158.40004348755,
+          -6605.949318885803,
+          -1167.6971368789673,
+          -979.4456920623779
+        ],
+        "linearized_full_matrix_delta_Hz": [
+          68641.75155041002,
+          -6963.847915000646,
+          -1155.1003932956216,
+          -969.5667339090804
+        ],
+        "max_linearization_residual_Hz": 516.6484930775332,
+        "sum_absolute_contributions_Hz": [
+          71343.8900072318,
+          82778.07765480372,
+          1562.9480514170002,
+          1553.6555503816219
+        ]
+      },
+      "domain_top_2p0": {
+        "C_condition_number": 1.0578518358794573,
+        "max_C_change_F": 7.265679250001032e-17,
+        "actual_delta_lambda_over_2pi_Hz": [
+          78911.39487838745,
+          39425.30171775818,
+          -1613.652913093567,
+          -1483.7359466552734
+        ],
+        "linearized_full_matrix_delta_Hz": [
+          78193.72566786112,
+          39340.71060356033,
+          -1590.8876550118744,
+          -1468.508660183667
+        ],
+        "max_linearization_residual_Hz": 717.6692105263355,
+        "sum_absolute_contributions_Hz": [
+          108367.33004813471,
+          162789.653797645,
+          2917.2332625484,
+          3013.1901764598165
+        ]
+      },
+      "domain_bottom_1p5": {
+        "C_condition_number": 1.0580309669013428,
+        "max_C_change_F": 1.3669600009999124e-16,
+        "actual_delta_lambda_over_2pi_Hz": [
+          200915.73080062866,
+          21717.53764438629,
+          -1303.6555395126343,
+          -585.6977758407593
+        ],
+        "linearized_full_matrix_delta_Hz": [
+          193476.1770611622,
+          21538.986853773436,
+          -1272.543617511281,
+          -533.1325162104417
+        ],
+        "max_linearization_residual_Hz": 7439.553739466472,
+        "sum_absolute_contributions_Hz": [
+          205355.3259006135,
+          138422.11391013215,
+          4268.778743239378,
+          4280.856194155467
+        ]
+      },
+      "domain_bottom_2p0": {
+        "C_condition_number": 1.0580549140493245,
+        "max_C_change_F": 1.2989168180000617e-16,
+        "actual_delta_lambda_over_2pi_Hz": [
+          191718.6936454773,
+          28599.66381931305,
+          -3167.3331174850464,
+          -2866.6039142608643
+        ],
+        "linearized_full_matrix_delta_Hz": [
+          187980.3697005291,
+          27926.043705764438,
+          -3090.148305110919,
+          -2804.8292071184533
+        ],
+        "max_linearization_residual_Hz": 3738.323944948206,
+        "sum_absolute_contributions_Hz": [
+          299866.4154235078,
+          217180.15283563497,
+          5966.567432737775,
+          6392.126386666113
+        ]
+      }
+    },
+    "interpretation": "Directional derivative diagnostics only. Complete raw C matrices propagated without fitting/symmetrization. No probability model or confidence interval."
+  },
+  "analysis_wall_seconds": 3.463633618084714
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Exactly one fixed-mesh p=3 electrostatic solve; method-selection diagnostic only",
+  "parent_run": "E4_2026-11-06_bounded-convergence",
+  "source_case": "h12_p2",
+  "comparison_cases": ["h12_p2", "h5_p2"],
+  "mesh_sha256": "2468429e0e363c254d8782ffe77b52453c219f95041e470b5957a63097924e80",
+  "expected_tetrahedra": 95066,
+  "new_fem_order": 3,
+  "allowed_configuration_changes": ["Solver.Order", "Problem.Output"],
+  "fixed": "Mesh bytes, signal geometry, materials, terminal order, boundaries, solver type/tolerance, EJ and static model",
+  "limits": {"threads": 1, "address_space_gib": 8, "wall_seconds": 600, "disk_mib": 500},
+  "stopping_rule": "One new PDE solve; stop on completion or the existing resource limits. No retries, remeshing or automatic successor.",
+  "assessment": {
+    "comparison_reference": "The finest existing p=2 case is a comparator, not ground truth",
+    "material_agreement_improvement": "Both max absolute C disagreement and max unintended-lambda disagreement with h5_p2 reduced by at least 50% compared with h12_p2 versus h5_p2",
+    "efficiency": "New solver wall time and peak RSS no larger than the existing h5_p2 solve",
+    "phase_consistency": "Also report disagreement against the unchanged E4 0.005 rad mesh/order allocation over 60 ns; this is a diagnostic comparison, not a replacement G4 gate",
+    "gate_status": "A single p=3 result cannot establish mesh/domain convergence; original G4 failures remain unchanged"
+  }
+}

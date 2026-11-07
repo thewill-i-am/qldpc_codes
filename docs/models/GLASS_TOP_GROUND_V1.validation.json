@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "scope": "Specification, dimensional arithmetic and provenance only; not a mesh, EM, or material-accuracy validation",
+  "checks": {
+    "parameter_metadata": true,
+    "frozen_parent_hash": true,
+    "frozen_geometry_hash": true,
+    "saved_metal_footprint": true,
+    "saved_clearance_footprint": true,
+    "one_mm_buffer_all_four_sides": true,
+    "centered_chip": true,
+    "substrate_and_glass_contiguous": true,
+    "glass_thickness_and_top_ground": true,
+    "explicit_glass_model": true,
+    "common_layer_footprint": true,
+    "terminal_order_preserved": true,
+    "EJ_hypotheses_preserved": true,
+    "old_G4_evaluation_preserved": true,
+    "frozen_baseline_preserved": true,
+    "execution_status_explicit": true
+  },
+  "parameter_count": 17,
+  "clearance_margins_um": [
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0
+  ],
+  "source_sha256": {
+    "configs/hardware_glass_top_ground_v1.yaml": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68",
+    "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "docs/experiments/E3_2026-11-06_deterministic-motif/s100/geometry.json": "1c9cde6b124eeffc9107a044f046225bce029655e043ae86e01b92ea76e82a71",
+    "docs/experiments/E4_2026-11-06_bounded-convergence/evaluation.json": "3e2053a67307c85ae16f2247371ec5f916089c33366bb64ef941687661d08fc6"
+  },
+  "baseline_inputs_verified": 33,
+  "elapsed_seconds": 0.05372287007048726
+}

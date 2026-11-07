@@ -26,7 +26,17 @@ All active documentation, experiment notes and plot labels are in **English**.
 - [Part 2 executed smoke checks and limitations](docs/experiments/E2_physical_realization/note.md).
 - [Part 3 registered geometry protocol](docs/PART_3_GEOMETRY.md).
 - [Completed Part 3 geometry study and E4 handoff](docs/experiments/E3_2026-11-06_deterministic-motif/note.md).
-- Working branch: **`research/part-3-deterministic-geometry`**.
+- [Part 4 registered EM protocol](docs/PART_4_EM_CONVERGENCE.md).
+- [Part 4 bounded investigation and numerical blockers](docs/experiments/E4_2026-11-06_bounded-convergence/note.md).
+- [Single fixed-mesh p=3 pilot and stopping decision](docs/experiments/E4P3_2026-11-06_fixed-mesh-pilot/note.md).
+- [Adaptive E4 investigation, sources and methodological review](docs/experiments/E4A_2026-11-06_adaptive-investigation/note.md).
+- [Bounded G4 precision/sensitivity audit and compact EM review packet](docs/reviews/E4R_2026-11-06_precision-and-sensitivity/README.md).
+- [Prospective 2.2 um glass cover and top-ground model](docs/models/GLASS_TOP_GROUND_V1.md).
+- [Implemented layered geometry, mesh audit and Palace configuration](docs/experiments/GG_2026-11-06_layered-geometry/note.md).
+- [First glass-stack EM pilot: time-limited, three terminal solves completed](docs/experiments/GEM_2026-11-06_glass-pilot/note.md).
+- [Completed glass-stack extraction under the authorized one-hour cap](docs/experiments/GEM_2026-11-06_glass-1h/note.md).
+- [Glass-stack convergence comparisons and unresolved mesh/order sensitivity](docs/experiments/GC_2026-11-06_glass-convergence/note.md).
+- Working branch: **`research/part-4-em-convergence`**.
 
 The local starter verifies BB8 matrices and distance, generates a two-transmon
 geometry prototype, and runs a Z-only code-capacity development experiment.
@@ -57,6 +67,62 @@ terminal/configuration maps and raw mesh bytes match within every repeat pair.
 The saved meshes contain 17,475–17,746 nodes and 94,423–95,941 tetrahedra.
 No PDE solve was performed in E3. E4 starts from the exact nominal mesh/config
 identified in `docs/experiments/E3_2026-11-06_deterministic-motif/e4_handoff.json`.
+
+**Part 4 / E4: investigation executed, G4 NOT PASSED.** All 13 bounded solver
+cases completed successfully. An independent SI-unit P1 implementation reproduced
+both Palace's energy matrix and its lower direct-flux capacitance, while weak
+reaction charges matched energy. This identifies a discretization-sensitive
+normal-field estimate rather than a matrix-rescaling fix. The 12/8/5 µm, p=1/2
+study and separate padding tests still fail the registered mesh/order and domain
+phase budgets. Linear-solver and conditional static-basis checks pass. Spacing
+contrast and downstream physical stages remain unrun; the next task stays in E4.
+
+**One authorized p=3 pilot is now complete.** On the unchanged 12 µm mesh it
+ran in 140.5 s with 2.56 GiB peak solver RSS, improving agreement with the finest
+saved p=2 result at lower cost than that finest solve. Remaining interaction
+disagreement is 0.0352 rad versus the 0.005 rad diagnostic allocation. It is a
+provisional method candidate, not convergence. **The loop stopped after that
+single new solve; G4 remains NOT PASSED.**
+
+**Subsequently authorized adaptive investigation:** three cycles/configurations
+captured the all-terminal spatial indicator, executed one native local AMR step,
+and completed a reserved p=2 confirmation on the adapted mesh. Edge localization
+and conformity-closure cost are quantified; cross-order interaction changes
+remain above G4. Exit is **METHOD_OR_MODEL_REVIEW** because the finite grounded
+enclosure and artificial-domain interpretation need explicit separation. All
+original FAILs remain; no hardware or G4 criteria were changed. The next action
+is the boundary-target/protocol review in the linked record, not an automatic
+mesh extension. The cumulative resource clock included the earlier work.
+
+**Saved-evidence review:** the 13.263 kHz mesh/order target traces to a pilot-signal
+budget, but its required downstream precision is not yet demonstrated. Entry-wise
+attribution reveals strong cancellation between self-capacitance contributions.
+The compact review packet above requests scientific-precision, method and boundary
+decisions before another run. G4 remains NOT PASSED; no new solve was used for this review.
+
+**Subsequent owner-selected stack:** a 2.2 um glass layer and physical top ground,
+with a 1 mm buffer around the clearance openings, giving a 2.92 x 3.00 mm footprint.
+The separate variant uses an explicit generic-glass epsilon_r=4.0 assumption.
+The owner confirmed bare silicon exposed to vacuum underneath. Layered geometry
+is now implemented: 47,760 nodes, 268,962 tetrahedra, two cells through the glass,
+74 passing mesh checks and an accepted Palace dry-run. Explicit numerical outer
+boundaries are 1 mm beyond the finite stack in vacuum; their effect is untested.
+The first 600 s EM attempt is retained as RESOURCE_LIMIT. The owner then raised
+the cap to **one hour**; an otherwise identical restart completed in **17 min 46 s**,
+with four converged primary solves and all ten algebraic checks passing. The full
+matrix has diagonal entries around 618.4 fF. Direct-flux self estimates remain
+about 18.7% lower, and mesh/order/domain stability has not been established. The
+one-hour policy is explicit in `configs/glass_em_one_hour.json`; the older time
+limits remain historical records. G4 is not established for this new stack.
+
+**Glass-stack convergence check:** six new configurations completed under the
+one-hour per-run limit. Tighter linear tolerance and static truncation checks pass;
+vertical sensitivity is small. The two in-plane steps changed the conditional
+interaction by 38.7 and 88.2 Hz, while the finest p1/p2 difference was 915.2 Hz.
+These fit the old absolute phase allocation, but the registered non-increasing
+trend fails, and the last h step changes self/mutual C entries by up to 1.61%/5.93%.
+The combined mesh/order gate remains FAIL; conditional domain runs were deferred.
+See the linked record for the full matrix/order differences and precision caveat.
 
 ## Environment and commands
 
@@ -142,9 +208,10 @@ Use distinct `--output` directories to retain previous runs.
 ## Remaining scientific work
 
 With the software baseline, local contract and deterministic geometry complete,
-resolve numerical EM accuracy, construct the scheduled Hamiltonian, validate a reduced
-channel, inject traceable circuit faults, and estimate logical-rate ratios with
-controls and uncertainty. Compare BP+LSD separately. Translate coupling to spacing
+resolve E4's measured numerical blockers before constructing the scheduled
+Hamiltonian, validating a reduced channel, injecting traceable circuit faults,
+and estimating logical-rate ratios with controls and uncertainty. Compare BP+LSD
+separately. Translate coupling to spacing
 only after validating the geometry–coupling relation.
 
 E2 contains small, explicitly unconverged electrostatic pilot extractions. No
@@ -169,8 +236,11 @@ environment despite the historical record using 2.3.3; no dependency upgrade was
 
 This registers a new run, independently builds and audits all four spacings twice,
 and runs eight Palace configuration checks. Use a new run ID each time.
-Part 4's next task is the fixed-geometry numerical EM investigation using the
-versioned E4 handoff; the known E2 numerical diagnostics remain unresolved.
+Part 4's bounded investigation is recorded separately. Its numerical-admission
+gates failed. The single p=3 pilot and later explicitly authorized adaptive
+investigation are documented and finished; no refinement is running. The current
+boundary-target review is required before defining another domain test, with
+the original numerical failures preserved.
 Public reference checkouts are ignored under `external/`; source revisions,
 licenses, data queries and used-file hashes are versioned under `data/`.
 `environment/requirements-physics.txt` freezes the isolated Python dependencies.
@@ -199,7 +269,7 @@ git log --oneline
 
 Remote repository: https://github.com/thewill-i-am/qldpc_codes
 
-`main` contains the merged Part 1 and Part 2 work. Part 3 work is on
-`research/part-3-deterministic-geometry`. Commit author: William Aguilar-Calvo
+`main` contains the merged work through Part 3. Part 4 work is on
+`research/part-4-em-convergence`. Commit author: William Aguilar-Calvo
 (`wil-20-01@live.com`). VS Code's Source Control view (`Ctrl+Shift+G`) can
 review and record changes.

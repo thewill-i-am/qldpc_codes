@@ -1,0 +1,127 @@
+{
+  "recorded_at": "2026-11-06T15:13:21.093400+00:00",
+  "additional_consulted_files": {
+    "/home/aguilw/qldpc-correlated-noise/external/palace/palace/utils/dorfler.cpp": "cf46405026babdb11c1005b0f7fdd63782eb100673e49bad31cb40e9f14535f6",
+    "/home/aguilw/qldpc-correlated-noise/external/palace/palace/utils/geodata.cpp": "c47272e20ff193d3fcd4cfb59def964d063b3f1b8e5ed21bf27ca527a2d0c32c",
+    "/home/aguilw/spack/opt/spack/linux-zen2/mfem-4.9.0-7jhd3nohllkghryu4peo5tokk52qavq7/include/mfem/mesh/ncmesh.hpp": "85aa008b2301b4bee31c6bfd31b4f12bd9eabf2ea887e40a4f63e1bb33c55dbb"
+  },
+  "mfem_version": "4.9.0",
+  "mfem_license": "BSD-3 (installed header)",
+  "compatibility_note": "Installed NCMesh header supports tetrahedra, but no nonconforming successor was executed; current cases use conforming refinement and readback.",
+  "matrix_algebra_checks": {
+    "01-indicator-capture": {
+      "voltages_V": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      ],
+      "energies_J": [
+        5.693896262775e-14,
+        1.16495905546943e-13,
+        2.2381250248361457e-13,
+        1.0396088088489779e-13
+      ],
+      "note": "Matrix-level check only; not an independent field solve or discretization certificate",
+      "ground_charge_convention": "Ground is excluded from C; Qground=-sum(CV) is an algebraic reconstruction. Existing P1 reaction-charge balance is the separate verified discrete check."
+    },
+    "02-local-amr": {
+      "voltages_V": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      ],
+      "energies_J": [
+        5.666768115135e-14,
+        1.1585056283748899e-13,
+        2.2282100935635951e-13,
+        1.035092292612702e-13
+      ],
+      "note": "Matrix-level check only; not an independent field solve or discretization certificate",
+      "ground_charge_convention": "Ground is excluded from C; Qground=-sum(CV) is an algebraic reconstruction. Existing P1 reaction-charge balance is the separate verified discrete check."
+    },
+    "03-cross-order-confirmation": {
+      "voltages_V": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      ],
+      "energies_J": [
+        5.849759294665e-14,
+        1.19572190260703e-13,
+        2.297355285844189e-13,
+        1.0673500975301599e-13
+      ],
+      "note": "Matrix-level check only; not an independent field solve or discretization certificate",
+      "ground_charge_convention": "Ground is excluded from C; Qground=-sum(CV) is an algebraic reconstruction. Existing P1 reaction-charge balance is the separate verified discrete check."
+    }
+  },
+  "unavailable_sources": [
+    "R3 publisher HTML/PDF: HTTP 403",
+    "R3 mediaTUM landing page: bot challenge, not bypassed",
+    "R3 alternate repository landing: HTTP 404"
+  ],
+  "prior_g4_preserved": true
+}

@@ -1,0 +1,22 @@
+{
+  "cycle": 2,
+  "registered_at": "2026-11-06T14:20:22.441074+00:00",
+  "runner_sha256": "99eab8ff285cc093a494091fcf5af00466d63c518bb02b507f511030ba2929da",
+  "hypotheses": [
+    "Localized refinement reduces the field-recovery deficit at modest cost",
+    "Global recovery reduction does not materially stabilize the small interaction observable",
+    "Conforming closure or high-order memory defeats the bounded resource estimate"
+  ],
+  "selected_test": "One native conforming AMR step, p=3, theta=0.1; initial solve plus final solve, all four excitations each",
+  "evidence_analysis_sha256": "5f35044bf07b810acd97550f55f6dd12986e530577c7df0775cab2445120b08b",
+  "marked_elements_estimate": 112,
+  "prediction": "Recorded mark set covers about 10% of squared recovery indicator. Indicator decrease is informative but not certified C or lambda error.",
+  "resource_estimate": "Initial 136-140 s plus similar/slightly larger adapted solve: 300-360 s, estimated 3.2 GiB RSS; closure guarded",
+  "estimate_seconds": 360,
+  "reserve_confirmation_seconds": 240,
+  "remaining_seconds": 1436.4509510425269,
+  "fixed": "CAD/material/BC/terminal/EJ/flux model and field p=3",
+  "changed_family": "One indicator-driven local conforming h-refinement",
+  "decision_rule": "Retain actual C/inverse/conditional-lambda shifts, indicator change and cost. Do not change G4 or infer continuum accuracy from a smaller indicator.",
+  "final_confirmation": "Preselected p=2 on the resulting adapted mesh; no selection among explored results"
+}

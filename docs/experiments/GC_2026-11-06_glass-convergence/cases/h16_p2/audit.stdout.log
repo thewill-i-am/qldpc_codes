@@ -1,0 +1,59 @@
+{
+  "nodes": 55944,
+  "tetrahedra": 316020,
+  "material_metrics": {
+    "2": {
+      "name": "silicon",
+      "volume_mm3": 2.4528000000000003,
+      "tetrahedra": 93984
+    },
+    "3": {
+      "name": "glass",
+      "volume_mm3": 0.019272000000000004,
+      "tetrahedra": 23496
+    },
+    "1": {
+      "name": "vacuum",
+      "volume_mm3": 53.670048,
+      "tetrahedra": 198540
+    }
+  },
+  "glass_planes_um": [
+    0.0,
+    1.1,
+    2.2
+  ],
+  "geometric_H1_p2_dof": 434327,
+  "shape_metrics": {
+    "minimum_mean_ratio": 0.01208329690428079,
+    "maximum_edge_over_min_altitude": 303.02766320321666,
+    "mean_ratio_percentiles": [
+      0.02475177340127,
+      0.2739666486990241,
+      0.8569321138704905
+    ]
+  },
+  "boundary_roles": {
+    "physical_ground": [
+      101,
+      102
+    ],
+    "numerical_far_potential": [
+      111,
+      112,
+      113,
+      114,
+      115,
+      116
+    ],
+    "bare_interfaces": [
+      201,
+      202,
+      203,
+      204
+    ]
+  },
+  "mesh_sha256": "7b3a77018ca563337d6a0ef37904475413fc9b4a765fe0b64b2db6032c223b6f",
+  "status": "PASS",
+  "scope": "Serialized mesh/material/boundary implementation only; not EM convergence or hardware validation"
+}

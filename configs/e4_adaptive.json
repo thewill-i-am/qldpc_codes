@@ -1,0 +1,41 @@
+{
+  "scope": "Evidence-driven E4 successor; unchanged physical model and unchanged original G4 gates",
+  "parents": ["E4_2026-11-06_bounded-convergence", "E4P3_2026-11-06_fixed-mesh-pilot"],
+  "maximum_cycles": 4,
+  "maximum_new_palace_configurations": 10,
+  "cumulative_active_seconds": 2700,
+  "finalization_reserve_seconds": 180,
+  "limits": {"address_space_gib": 8, "seconds_per_configuration": 600, "disk_mib_per_case": 500, "disk_mib_total": 2048, "threads": 1, "mesh_max_tetrahedra": 500000, "mesh_max_nodes": 150000, "prospective_H1_dof_ceiling": 800000},
+  "cycle_1": {
+    "hypotheses": [
+      "Local thin-edge/interface discretization dominates the remaining field-recovery indicator",
+      "Small numerical matrix perturbations are amplified mainly by the conditional spectrum rather than by ill-conditioned C inversion",
+      "The reported discrepancy is primarily an unrecognized units/terminal/postprocessing defect"
+    ],
+    "test": "Output-only replay of completed p=3 on identical mesh to obtain the missing spatial all-terminal indicator, plus saved-matrix sensitivity and boundary-semantics audits",
+    "allowed_solver_changes": ["Problem.Output", "Problem.OutputFormats", "Solver.Electrostatic.Save"],
+    "capture": {"GridFunction": true, "Paraview": false, "Save": 1},
+    "cost_estimate_seconds": 170,
+    "cost_estimate_peak_rss_gib": 3.2,
+    "decision": "Require unchanged C against original p=3 before using new spatial data. Quantify indicator-squared concentration near conductor edges and gap/material interfaces, not merely peak field. Record C condition number and full-matrix propagation."
+  },
+  "conditional_cycle_2": {
+    "test": "At most one native, conforming AMR iteration at fixed p=3 and fixed CAD, only after spatial-indicator and resource admission",
+    "MaxIts": 1,
+    "Nonconformal": false,
+    "UpdateFraction": 0.1,
+    "MaxSize": 800000,
+    "SaveAdaptIterations": true,
+    "SaveAdaptMesh": true,
+    "note": "MaxSize is advisory after a solve in v0.16.0; a finite per-case guard stops excessive reported mesh/DoF growth. It is not treated as a pre-allocation guarantee."
+  },
+  "reserved_confirmation": {
+    "test": "A separately executed p=2 solve on the final adapted mesh, with no further refinement, if admission and remaining budget permit",
+    "purpose": "Predeclared cross-order confirmation independent of picking the best-looking explored result; not a continuum certificate",
+    "reserved_seconds": 240
+  },
+  "adaptive_decision_rule": "Register each cycle decision before its tests, using current evidence and measured costs. Do not launch all conditional branches in advance. Stop after two consecutive non-discriminating cycles, four cycles, ten configurations, a structural review blocker, or exhausted budget.",
+  "fixed": "CAD, materials, signal/ground/terminal meaning, EJ, fluxes, JJ capacitance and control assumptions",
+  "comparisons": "Report differences and empirical envelopes only; no certified-error or probabilistic confidence-interval interpretation",
+  "exit_states": ["SUCCESS", "PROGRESS_BUT_BLOCKED", "RESOURCE_LIMIT", "METHOD_OR_MODEL_REVIEW", "STALLED"]
+}

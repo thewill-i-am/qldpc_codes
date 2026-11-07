@@ -1,0 +1,134 @@
+{
+  "Problem": {
+    "Type": "Electrostatic",
+    "Verbose": 2,
+    "Output": "/home/aguilw/qldpc-correlated-noise/results/glass_convergence/GC_2026-11-06_glass-convergence/cases/h12_p2/export/postpro"
+  },
+  "Model": {
+    "Mesh": "/home/aguilw/qldpc-correlated-noise/results/glass_convergence/GC_2026-11-06_glass-convergence/cases/h12_p2/export/layered.msh",
+    "L0": 0.001,
+    "Refinement": {
+      "UniformLevels": 0,
+      "MaxIts": 0
+    },
+    "CrackInternalBoundaryElements": false,
+    "RefineCrackElements": false,
+    "AddInterfaceBoundaryElements": false
+  },
+  "Domains": {
+    "Materials": [
+      {
+        "Attributes": [
+          1
+        ],
+        "Permittivity": 1.0,
+        "Permeability": 1.0,
+        "LossTan": 0.0
+      },
+      {
+        "Attributes": [
+          2
+        ],
+        "Permittivity": 11.45,
+        "Permeability": 1.0,
+        "LossTan": 0.0
+      },
+      {
+        "Attributes": [
+          3
+        ],
+        "Permittivity": 4.0,
+        "Permeability": 1.0,
+        "LossTan": 0.0
+      }
+    ]
+  },
+  "Boundaries": {
+    "Ground": {
+      "Attributes": [
+        101,
+        102,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ]
+    },
+    "Terminal": [
+      {
+        "Index": 1,
+        "Attributes": [
+          1
+        ]
+      },
+      {
+        "Index": 2,
+        "Attributes": [
+          2
+        ]
+      },
+      {
+        "Index": 3,
+        "Attributes": [
+          3
+        ]
+      },
+      {
+        "Index": 4,
+        "Attributes": [
+          4
+        ]
+      }
+    ],
+    "Postprocessing": {
+      "SurfaceFlux": [
+        {
+          "Index": 1,
+          "Attributes": [
+            1
+          ],
+          "Type": "Electric",
+          "TwoSided": true
+        },
+        {
+          "Index": 2,
+          "Attributes": [
+            2
+          ],
+          "Type": "Electric",
+          "TwoSided": true
+        },
+        {
+          "Index": 3,
+          "Attributes": [
+            3
+          ],
+          "Type": "Electric",
+          "TwoSided": true
+        },
+        {
+          "Index": 4,
+          "Attributes": [
+            4
+          ],
+          "Type": "Electric",
+          "TwoSided": true
+        }
+      ]
+    }
+  },
+  "Solver": {
+    "Order": 2,
+    "Electrostatic": {
+      "Save": 0
+    },
+    "Linear": {
+      "Type": "BoomerAMG",
+      "KSPType": "CG",
+      "Tol": 1e-08,
+      "MaxIts": 200
+    }
+  }
+}

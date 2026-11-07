@@ -1,0 +1,25 @@
+{
+  "cycle": 3,
+  "registered_at": "2026-11-06T14:36:04.568777+00:00",
+  "runner_sha256": "a31045c282c98ba0fde7d124301d3a45c71c8ca234654ebd7315324001613de5",
+  "hypotheses": [
+    "Cross-order sensitivity remains above the existing interaction budget on the adapted mesh",
+    "The p=3 local result is stable against an independently solved lower-order approximation",
+    "Saved-mesh continuation introduces a representation or boundary mismatch"
+  ],
+  "selected_test": "Predeclared independent p=2 solve on the already-produced conforming AMR mesh; no further adaptation",
+  "evidence_sha256": "becf5f4812fdb20a6a9912167e20c52596eb1a14692f41ddb2a0664e57174f19",
+  "adapted_mesh_sha256": "d24ae8b36c3f1be07ca68cdf5769a446dada9095e09ef04f28f5c3ecfddfd259",
+  "fixed": "Same adapted vertex/element coordinates, material and terminal attrs, BCs and Hamiltonian inputs",
+  "changed_family": "Field polynomial order only; disable duplicate preprocessing of a saved already-cracked mesh",
+  "representation_options": {
+    "CrackInternalBoundaryElements": false,
+    "RefineCrackElements": false,
+    "AddInterfaceBoundaryElements": false
+  },
+  "source_for_options": "Palace v0.16.0 configfile.cpp:357-374 and geodata.cpp mesh preprocessing; native output is in original input length units",
+  "estimate_seconds": 240,
+  "estimate_RSS_gib": 2.2,
+  "remaining_seconds": 1065.3073250456364,
+  "decision_rule": "Compare complete C, inverse C and unchanged conditional lambda; preserve original 0.005 rad allocation and all previous FAILs. This confirmation was reserved before cycle 2, not chosen for favorable output."
+}

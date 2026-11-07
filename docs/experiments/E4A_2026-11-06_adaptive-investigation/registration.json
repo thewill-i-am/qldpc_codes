@@ -1,0 +1,194 @@
+{
+  "plan": {
+    "scope": "Evidence-driven E4 successor; unchanged physical model and unchanged original G4 gates",
+    "parents": [
+      "E4_2026-11-06_bounded-convergence",
+      "E4P3_2026-11-06_fixed-mesh-pilot"
+    ],
+    "maximum_cycles": 4,
+    "maximum_new_palace_configurations": 10,
+    "cumulative_active_seconds": 2700,
+    "finalization_reserve_seconds": 180,
+    "limits": {
+      "address_space_gib": 8,
+      "seconds_per_configuration": 600,
+      "disk_mib_per_case": 500,
+      "disk_mib_total": 2048,
+      "threads": 1,
+      "mesh_max_tetrahedra": 500000,
+      "mesh_max_nodes": 150000,
+      "prospective_H1_dof_ceiling": 800000
+    },
+    "cycle_1": {
+      "hypotheses": [
+        "Local thin-edge/interface discretization dominates the remaining field-recovery indicator",
+        "Small numerical matrix perturbations are amplified mainly by the conditional spectrum rather than by ill-conditioned C inversion",
+        "The reported discrepancy is primarily an unrecognized units/terminal/postprocessing defect"
+      ],
+      "test": "Output-only replay of completed p=3 on identical mesh to obtain the missing spatial all-terminal indicator, plus saved-matrix sensitivity and boundary-semantics audits",
+      "allowed_solver_changes": [
+        "Problem.Output",
+        "Problem.OutputFormats",
+        "Solver.Electrostatic.Save"
+      ],
+      "capture": {
+        "GridFunction": true,
+        "Paraview": false,
+        "Save": 1
+      },
+      "cost_estimate_seconds": 170,
+      "cost_estimate_peak_rss_gib": 3.2,
+      "decision": "Require unchanged C against original p=3 before using new spatial data. Quantify indicator-squared concentration near conductor edges and gap/material interfaces, not merely peak field. Record C condition number and full-matrix propagation."
+    },
+    "conditional_cycle_2": {
+      "test": "At most one native, conforming AMR iteration at fixed p=3 and fixed CAD, only after spatial-indicator and resource admission",
+      "MaxIts": 1,
+      "Nonconformal": false,
+      "UpdateFraction": 0.1,
+      "MaxSize": 800000,
+      "SaveAdaptIterations": true,
+      "SaveAdaptMesh": true,
+      "note": "MaxSize is advisory after a solve in v0.16.0; a finite per-case guard stops excessive reported mesh/DoF growth. It is not treated as a pre-allocation guarantee."
+    },
+    "reserved_confirmation": {
+      "test": "A separately executed p=2 solve on the final adapted mesh, with no further refinement, if admission and remaining budget permit",
+      "purpose": "Predeclared cross-order confirmation independent of picking the best-looking explored result; not a continuum certificate",
+      "reserved_seconds": 240
+    },
+    "adaptive_decision_rule": "Register each cycle decision before its tests, using current evidence and measured costs. Do not launch all conditional branches in advance. Stop after two consecutive non-discriminating cycles, four cycles, ten configurations, a structural review blocker, or exhausted budget.",
+    "fixed": "CAD, materials, signal/ground/terminal meaning, EJ, fluxes, JJ capacitance and control assumptions",
+    "comparisons": "Report differences and empirical envelopes only; no certified-error or probabilistic confidence-interval interpretation",
+    "exit_states": [
+      "SUCCESS",
+      "PROGRESS_BUT_BLOCKED",
+      "RESOURCE_LIMIT",
+      "METHOD_OR_MODEL_REVIEW",
+      "STALLED"
+    ]
+  },
+  "prior_cost": {
+    "original_E4_seconds": 974.150578742905,
+    "p3_seconds": 140.89370727539062,
+    "source_capture_seconds": 3.854037887067534,
+    "total_seconds": 1118.8983239053632
+  },
+  "registered_at": "2026-11-06T14:04:27.386753+00:00",
+  "registered_before_successor_PDE": true,
+  "source_commit": "57395b5c32667c6c27485455bb1a067692c0a675",
+  "source_worktree": " M .gitattributes\n M PROJECT_PLAN.md\n M README.md\n M docs/experiments/INDEX.md\n?? configs/e4_adaptive.json\n?? configs/e4_convergence.json\n?? configs/e4_p3_pilot.json\n?? docs/PART_4_EM_CONVERGENCE.md\n?? docs/experiments/E4P3_2026-11-06_fixed-mesh-pilot/\n?? docs/experiments/E4_2026-11-06_bounded-convergence/\n?? scripts/collect_e4_adaptive_sources.py\n?? scripts/e4_diagnostics.py\n?? scripts/e4_mesh.py\n?? scripts/export_e4_record.py\n?? scripts/run_e4_adaptive.py\n?? scripts/run_e4_convergence.py\n?? scripts/run_e4_p3_pilot.py\n?? tests/test_e4_diagnostics.py\n",
+  "input_source_hashes": {
+    "configs/e4_adaptive.json": "0dee2a70fdd7acd625965e3b4f077e27f51b3ae2c9812acb588440910ee5bfb5",
+    "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "configs/e4_convergence.json": "244107786eb9f17d719474fb6959c1a224eadfc60ea9f4b4f660ae2766cfead7",
+    "scripts/e4_diagnostics.py": "da7d2b7bb03fab4849ffcfc5294da6d1a5aa55f6515528d59065f04ec09c61d5",
+    "scripts/run_e2_smoke.py": "0d9ce6a34bffa8879771ba9ecaba09e74b0935285580f2da5fdfaa358971da55"
+  },
+  "initial_runner_sha256": "1078633f9a5c81be69060de0b8dd7bd1c6ca5966ac7cd1d106a8b95d125d2b80",
+  "runner_policy": "Explicit runner snapshot/hash per cycle; derived analysis changes do not require repeating unchanged EM solves",
+  "sources": {
+    "sources": [
+      {
+        "file": "R2_sqdmetal.pdf",
+        "url": "https://arxiv.org/pdf/2511.01220v1",
+        "retrieved_at": "2026-11-06T13:54:52.964375+00:00",
+        "http_status": 200,
+        "status": "FETCHED",
+        "sha256": "b33f927cb7428a895dbe032579c0b7f9aab63948e53b79f6bd0f12ddd98de225",
+        "bytes": 1035952,
+        "pages": 14
+      },
+      {
+        "file": "R3_reaction.pdf",
+        "url": "https://academic.oup.com/jom/article-pdf/doi/10.1093/jom/ufac006/43846735/ufac006.pdf",
+        "retrieved_at": "2026-11-06T13:54:53.591552+00:00",
+        "status": "UNAVAILABLE",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "file": "R3_metadata.json",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1093/jom/ufac006",
+        "retrieved_at": "2026-11-06T13:54:53.643545+00:00",
+        "http_status": 200,
+        "status": "FETCHED",
+        "sha256": "d20506b382ae961433492cdfcff7594b3c4782d398840f6e66bc1b1da1257c3b",
+        "bytes": 23647
+      },
+      {
+        "file": "R4_fringing.html",
+        "url": "https://doc.comsol.com/6.3/doc/com.comsol.help.models.acdc.capacitor_fringing_fields/capacitor_fringing_fields.html",
+        "retrieved_at": "2026-11-06T13:54:54.009758+00:00",
+        "http_status": 200,
+        "status": "FETCHED",
+        "sha256": "b723e00ba714ecb791c24c1d974364eafee4a31ecfd41197ddc1b920dab78f94",
+        "bytes": 124053
+      },
+      {
+        "file": "R5_surface_loss.html",
+        "url": "https://www.nature.com/articles/s41534-022-00530-6",
+        "retrieved_at": "2026-11-06T13:54:54.761849+00:00",
+        "http_status": 200,
+        "status": "FETCHED",
+        "sha256": "044f6cad57366011b665162788f0c955873ed7c8258060b92e4a05aa71329d82",
+        "bytes": 382297
+      },
+      {
+        "file": "R6_sesq.pdf",
+        "url": "https://arxiv.org/pdf/2603.28524v1",
+        "retrieved_at": "2026-11-06T13:54:55.923335+00:00",
+        "http_status": 200,
+        "status": "FETCHED",
+        "sha256": "e0170c2883f9a52a3a91ae22feda6d2db665240eaf57578b8d428c62a26c872c",
+        "bytes": 3000015,
+        "pages": 15
+      }
+    ],
+    "repositories": [
+      {
+        "name": "palace",
+        "url": "https://github.com/awslabs/palace.git",
+        "commit": "869ee5ced4850384410a7aeebc7c25f4c01be161",
+        "license": "Apache-2.0",
+        "worktree": "",
+        "files": {
+          "docs/src/config/model.md": "0f369f205f634df9f7b094846dcda10b9a70f8ab984443bbeac09976dfdc8fea",
+          "docs/src/examples/spheres.md": "b6c4006946730b4fc54946bc2a67c62db99c3d99bf48c0a1bdf2a2eef51e21b3",
+          "docs/src/reference.md": "833cb39deaef6b63fdf4c8a443cf0c017db587ecd6c99cce0c2f61c4478bc727",
+          "palace/drivers/basesolver.cpp": "0b1caf832a14c4ba23d989bf063acd418d19a86ab8064cbe891903ad33baaa88",
+          "palace/drivers/electrostaticsolver.cpp": "ce364fa29e1374da852538239243ab3040aa74a9359eb9ed0f426d55e80935e1",
+          "palace/fem/errorindicator.cpp": "934bcc00367c2ad0566bfe6b3f14602dd6ec75a114e9454195152f6a68cc5058",
+          "palace/linalg/errorestimator.cpp": "bb56cbd15040a9ea303c2575101559f0f1e6c0b2820b46dd198348a26754d3bb",
+          "palace/fem/coefficient.hpp": "9ec2ab1b4614622055bae89448b01d64126b653c76d2f7575ec18971b624dccc",
+          "palace/models/postoperator.cpp": "21a3ee9f2397fd468ae00bffdc4207b0e2320a1f82d20be9043217dc475c84b6",
+          "palace/models/postoperator.hpp": "57dc2e5a0fbd3de5364abbc017fbbff466bda47874cf7a38ec5ca61e38f53a76",
+          "palace/utils/configfile.cpp": "94464740df5e4421065544c171b294df38a90a8dae3066ce587cf8792a5ed248",
+          "scripts/schema/config-schema.json": "e7cd5dff02cbafd73ac1e5bba5850a35cb1b0a3248447f32d4fb62ee956bf3aa"
+        }
+      },
+      {
+        "name": "SQDMetal",
+        "url": "https://github.com/sqdlab/SQDMetal.git",
+        "commit": "75a7d021eeba6b83602f6c2f0cf420a1731c3f22",
+        "license": "Apache-2.0",
+        "worktree": "",
+        "files": {
+          "SQDMetal/PALACE/Model.py": "dd0108bddfffc8319f500b9f5b3f654e90299aebc4f4c3fcc89a0607a90a6a48",
+          "SQDMetal/PALACE/Utilities/GMSH_Geometry_Builder.py": "3b44b2fca41b1bb999facf629e09c1b3947434039bacbac1570ad55b14426a3a",
+          "SQDMetal/PALACE/Utilities/GMSH_Mesh_Builder.py": "489eaa0f6ef503c0e4517fa5a380d9d4cccd13170953469c7e4b04bd74552bee",
+          "LICENSE": "2972950017010f49845a4a883de241dd7b97240c7d07e6b04fde933c98e95b7b"
+        }
+      }
+    ],
+    "active_capture_seconds": 3.854037887067534,
+    "limits": "Public full text only; no authentication, bot challenge bypass, proprietary execution or new solver installation"
+  },
+  "parent_result_sha256": "7c570dac4299a6944019f91e6e7b9dad22420a0cdd41b3e97672117e2a0b764a",
+  "Palace_binary_sha256": "6e064f45414a336b19e46acbe3613be7cb446d1764a4e15fd58731c101a12816",
+  "active_Palace_processes": [],
+  "environment": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "gmsh": "4.15.2",
+    "PyYAML": "6.0.3"
+  },
+  "remaining_seconds_before_reserve": 1581.1016760946368
+}

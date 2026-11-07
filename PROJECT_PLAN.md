@@ -66,6 +66,26 @@ four spacings × two independent builds, 552 passing registered checks, identica
 geometry/maps/configuration and raw meshes for every repeat pair. This closes
 deterministic local geometry, not EM accuracy or electrical functionality.
 
+**E4 update:** the bounded investigation executed 13 solver cases successfully,
+but **G4 has not passed**. Independent P1, linear-solver and static-basis checks
+pass; mesh/order and domain numerical gates fail. See the
+[E4 record](docs/experiments/E4_2026-11-06_bounded-convergence/note.md).
+Spacing contrast and E5 onward remain blocked by numerical admission.
+
+**Single-pilot update:** the authorized fixed-mesh p=3 experiment completed
+successfully and improved cross-method agreement/cost against the finest saved
+p=2 comparator. Its 0.0352 rad interaction disagreement still exceeds the
+0.005 rad allocation; it does not close G4. See
+[the pilot report](docs/experiments/E4P3_2026-11-06_fixed-mesh-pilot/note.md).
+The numerical loop stopped after the one authorized solve.
+
+**Later authorized adaptive study:** three evidence-driven cycles/configurations
+produced spatial localization, one native AMR refinement and the reserved
+cross-order confirmation. G4 remains NOT PASSED. Exit is
+**METHOD_OR_MODEL_REVIEW**, with a proposed (not applied) clarification of physical
+enclosure versus numerical truncation; see
+[the integrated record](docs/experiments/E4A_2026-11-06_adaptive-investigation/note.md).
+
 ## 3. Dependency hierarchy
 
 ```text
@@ -197,6 +217,11 @@ as unintended coupling information.
 **Deliverables:** meshes, configurations, logs, matrices and convergence tables.
 **G4:** geometry-dependent effects are resolved against numerical uncertainty.
 Solver convergence alone is not mesh/domain convergence.
+**Status: OPEN / numerical gates BLOCKED.** The registered 12/8/5 µm and p=1/2
+campaign completed within budget; no resource/runtime failure explains the gate
+miss. The independent implementation localizes the charge/energy discrepancy to
+the direct normal-field versus variational-charge estimates. Further fixed-geometry
+order/edge-resolution work is required; do not optimize geometry to hide the error.
 
 ### Part 5 / E5 — Construct the Hamiltonian and scheduled dynamics
 
@@ -278,9 +303,50 @@ safe spacing or generalization beyond BB8 is claimed.
 ## 5. Immediate work order
 
 Parts 1, local E2 readiness and local E3 deterministic geometry are complete.
-The next milestone is Part 4: investigate the fixed-geometry capacitance/charge
-calculation, then mesh/order and separate domain sensitivity using the E3 handoff.
-The E2 numerical discrepancy and exchange-target miss remain unresolved. Do not
+Part 4's first bounded campaign is finished with failed numerical gates. Remain
+in E4. The one authorized fixed-mesh higher-order pilot is now complete and
+retained as a provisional method candidate. Do not automatically extend mesh/order
+studies. The later authorized adaptive investigation also remains numerically
+blocked and identifies a boundary-target interpretation requiring review.
+The next prioritized action is a focused review of the
+[compact saved-evidence packet](docs/reviews/E4R_2026-11-06_precision-and-sensitivity/README.md):
+justify G4's precision against the downstream scientific observable, use the signed
+capacitance-entry attribution to select a cost-justified method, and resolve the
+physical-versus-artificial boundary target. The existing 13.263 kHz allowance has
+a documented pilot-budget origin but no demonstrated downstream necessity yet.
+Any methodological revision and confirmation must be prospective, preserving all
+current G4 failures. Expert response is pending; no automatic new solve follows.
+The owner subsequently selected a [glass-covered top-ground variant](docs/models/GLASS_TOP_GROUND_V1.md):
+2.2 um glass, an explicit epsilon_r=4.0 generic-glass assumption, and a 1 mm buffer
+from the nominal clearance openings (2.92 x 3.00 mm footprint). This specifies the
+new upper stack, and the owner confirmed bare silicon exposed to vacuum below it.
+The [layered geometry implementation](docs/experiments/GG_2026-11-06_layered-geometry/note.md)
+now passes 74 serialized-mesh checks and Palace configuration validation. Its
+explicit vacuum exterior ends at numerical V=0 faces 1 mm beyond the stack; this
+is a finite-domain approximation whose influence remains untested. The next
+implementation check, one bounded EM pilot, has now been attempted. Three primary
+terminal solves converged, but the 600 s cap stopped the auxiliary error-estimation
+sequence before the fourth terminal and full matrix export. See the
+[RESOURCE_LIMIT record](docs/experiments/GEM_2026-11-06_glass-pilot/note.md).
+The owner explicitly raised the solver cap to one hour. An otherwise identical
+[restart](docs/experiments/GEM_2026-11-06_glass-1h/note.md) completed in 17 min 46 s,
+producing the full capacitance matrix and passing all ten algebraic checks. The
+original timeout remains preserved; the authorized time amendment supersedes the
+old cumulative-time restriction for this retry, with historical costs retained.
+No mesh scan or preconditioner change was needed for completion. Numerical-accuracy
+and scientific-precision review remain open; direct-flux self estimates differ from
+energy estimates by about 18.7%. The frozen vacuum-box
+contract and old E4 records remain the provenance of the completed experiments.
+
+The requested [glass-stack convergence study](docs/experiments/GC_2026-11-06_glass-convergence/note.md)
+has now completed six new configurations. Linear and static-basis checks pass.
+The absolute conditional-phase allocation is satisfied on the tested differences,
+but non-increasing h changes are not: 38.7 then 88.2 Hz. Self/mutual C still move
+by up to 1.61%/5.93% on the last h step, with larger p1/p2 matrix differences.
+The mesh/order gate is FAIL and conditional domain comparisons remain NOT RUN.
+The next methodological decision is an observable-justified precision target and
+a bounded nested/local in-plane test; no automatic mesh extension follows.
+The capacitance accuracy and exchange-target miss remain unresolved. Do not
 optimize geometry or claim gate quality before the relevant numerical gates pass.
 Do not import further studies or artifacts from the earlier project; preserve
 the software baseline and physical contract.
