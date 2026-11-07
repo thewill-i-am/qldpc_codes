@@ -126,6 +126,12 @@ See the linked record for the full matrix/order differences and precision caveat
 
 ## Environment and commands
 
+**Moved project / remote reference access:** the local project is now at
+`C:\Users\aguilw\qldpc-correlated-noise`. The exact h12/p2 mesh and raw reference
+are bundled for GitHub transfer; see [artifact restore and server setup](docs/GLASS_REFERENCE_TRANSFER.md)
+for checksums, the minimal Python environment (including PyYAML), and the
+distinction between the local Linux Palace installation and a target-host solver.
+
 Use the existing environment at `/home/aguilw/quantum-metal/.venv/`.
 From the project directory:
 
