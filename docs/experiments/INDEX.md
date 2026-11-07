@@ -19,6 +19,10 @@ Software-baseline completion does not advance physical-model or channel-validati
 
 ## Saved-evidence reviews
 
+The separate [exact-h12 glass p3 admission check](GP3_2026-11-06_exact-h12-admission/note.md)
+is **BLOCKED_RESOURCE_ADMISSION**: 2,269,540 H1 DoF versus the existing 800,000
+ceiling. Zero p3 field extractions were launched; p2/p3 comparisons remain NOT RUN.
+
 | Review | Scope | Status | Evidence |
 |---|---|---|---|
 | `E4R_2026-11-06_precision-and-sensitivity` | G4 budget provenance, signed capacitance-entry attribution and compact boundary/method brief | File review complete; expert response pending; G4 NOT PASSED; zero new EM/spectrum executions | [Review packet](../reviews/E4R_2026-11-06_precision-and-sensitivity/README.md), [contribution tables](../reviews/E4R_2026-11-06_precision-and-sensitivity/evidence/attribution.md). |

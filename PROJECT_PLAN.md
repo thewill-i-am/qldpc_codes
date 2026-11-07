@@ -346,6 +346,11 @@ by up to 1.61%/5.93% on the last h step, with larger p1/p2 matrix differences.
 The mesh/order gate is FAIL and conditional domain comparisons remain NOT RUN.
 The next methodological decision is an observable-justified precision target and
 a bounded nested/local in-plane test; no automatic mesh extension follows.
+The subsequently requested [controlled h12 glass p2/p3 diagnostic](docs/experiments/GP3_2026-11-06_exact-h12-admission/note.md)
+was checked against the same per-case limits. Exact-mesh H1 p3 dimension is
+2,269,540, above the 800,000 guard, so admission is blocked and no p3 solve was
+launched. This separate diagnostic changes none of the registered GC gate results;
+the requested p2/p3 observable comparisons remain unresolved.
 The capacitance accuracy and exchange-target miss remain unresolved. Do not
 optimize geometry or claim gate quality before the relevant numerical gates pass.
 Do not import further studies or artifacts from the earlier project; preserve
