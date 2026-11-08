@@ -1,0 +1,73 @@
+schema_version: 1
+kind: prospective_stack_specification
+variant_id: BB8-glass-top-ground-v1
+status: STACK_SPECIFIED_NOT_MESHED
+scope: Nominal four-island BB8 motif with a glass cover and physical top ground
+base_contract: configs/hardware.yaml
+base_contract_sha256: f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6
+interpretation: Explicit simplified stack hypothesis; no claim of a representative modern fabrication stack
+inheritance_policy: Named physical parameters only; not an executable overlay for the old vacuum-box builder
+
+geometry:
+  source_geometry: docs/experiments/E3_2026-11-06_deterministic-motif/s100/geometry.json
+  source_geometry_sha256: 1c9cde6b124eeffc9107a044f046225bce029655e043ae86e01b92ea76e82a71
+  terminal_order: [X0, D4, X1, D5]
+  nominal_pair_spacing: {value: 100, unit: um, role: fixed, evidence: inherited_geometry, source: base_contract, dependency: none}
+  signal_metal_footprint: {value: [860, 940], unit: um, role: derived, evidence: saved_polygon_bounds, source: source_geometry, dependency: nominal_pair_spacing}
+  clearance_footprint: {value: [920, 1000], unit: um, role: derived, evidence: saved_polygon_bounds, source: source_geometry, dependency: nominal_pair_spacing}
+  lateral_buffer: {value: 1000, unit: um, role: fixed, evidence: owner_selected_hypothesis, source: 'Owner requested 1 mm on each side; measured from clearance-opening bounds', dependency: clearance_footprint}
+  chip_size: {value: [2920, 3000], unit: um, role: derived, evidence: dimensional_arithmetic, source: 'clearance_footprint plus twice lateral_buffer', dependency: lateral_buffer}
+  chip_center: {value: [0, 0], unit: um, role: fixed, evidence: inherited_convention, source: base_contract, dependency: none}
+  ground_plane_z: {value: 0, unit: um, role: fixed, evidence: inherited_convention, source: base_contract, dependency: none}
+  plane_policy: Expand the substrate and surrounding coplanar ground to chip_size; retain the four signal polygons, clearance openings and symbolic JJ gaps
+
+stack:
+  substrate:
+    material: silicon
+    thickness: {value: 280, unit: um, role: fixed, evidence: inherited_hypothesis, source: base_contract, dependency: none}
+    relative_permittivity: {value: 11.45, unit: dimensionless, role: fixed, evidence: inherited_material_model, source: base_contract, dependency: none}
+    z_interval: {value: [-280, 0], unit: um, role: derived, evidence: layer_definition, source: substrate_thickness_and_ground_plane_z, dependency: substrate_thickness}
+    lateral_extent: chip_size
+  cover:
+    material: glass
+    material_model: Homogeneous isotropic generic-glass proxy; no specific composition or measured cryogenic dielectric data
+    thickness: {value: 2.2, unit: um, role: fixed, evidence: owner_selected_hypothesis, source: 'Owner selected glass with thickness 2.2 um', dependency: none}
+    relative_permittivity: {value: 4.0, unit: dimensionless, role: fixed, evidence: explicit_modeling_assumption, source: 'Generic-glass approximation selected for this variant; not a SQDMetal named-material value or a measurement', dependency: future_material_sensitivity}
+    relative_permeability: {value: 1.0, unit: dimensionless, role: fixed, evidence: nonmagnetic_approximation, source: ordinary_dielectric_model, dependency: none}
+    loss_tangent: {value: 0.0, unit: dimensionless, role: fixed, evidence: electrostatic_only_placeholder, source: 'No dielectric-loss or coherence prediction in this variant specification', dependency: future_loss_model}
+    z_interval: {value: [0, 2.2], unit: um, role: derived, evidence: layer_definition, source: cover_thickness_and_ground_plane_z, dependency: cover_thickness}
+    lateral_extent: chip_size
+    coverage: Continuous planarized glass across the full chip, including the island-clearance openings; no intervening vacuum gap
+  conductors:
+    em_representation: Zero-thickness ideal PEC sheets
+    signals: Four independent islands at z=0 with the inherited local shapes
+    coplanar_ground: Connected sheet at z=0 outside the inherited clearance openings
+    top_ground_z: {value: 2.2, unit: um, role: derived, evidence: layer_definition, source: cover_thickness, dependency: cover_thickness}
+    top_ground_extent: chip_size
+    ground_connection: Ideal common zero-potential reference for the coplanar and top ground sheets; no explicit ground vias or floating top electrode
+    thickness_convention: The 2.2 um separation is between modeled zero-thickness conductor planes
+
+boundaries:
+  ground_potential: {value: 0, unit: V, role: fixed, evidence: reference_convention, source: grounded_Maxwell_extraction, dependency: none}
+  signal_excitation: Excite each island independently, holding the other three signals and both ground sheets at zero; retain actual-voltage normalization
+  dielectric_interfaces: Continuity of potential and normal electric displacement where there is no conductor or free interface charge
+  top_plane_role: Physical top-ground hypothesis at z=2.2 um, not an artificial far-field roof
+  side_and_lower_exterior:
+    status: TO_BE_SPECIFIED_IN_LAYERED_MODEL_IMPLEMENTATION
+    policy: Define the exterior of the finite glass/silicon/ground footprint explicitly; do not silently inherit the original grounded side walls or bottom face
+
+retained_physics:
+  EJmax_over_h_GHz: {X0: 24, D4: 18, X1: 25, D5: 19}
+  idle_flux_Phi0: 0
+  junction_capacitance_total_fF: 0
+  readout_control_capacitive_load_fF: 0
+  qualification: These remain inherited hypotheses, not calibrated values; the additional ground changes the capacitance problem
+
+execution:
+  builder_support: NOT_IMPLEMENTED
+  mesh_generated: false
+  palace_executions: 0
+  next_implementation: Explicitly partition silicon, glass and exterior volumes; map the new top ground; define side/lower boundaries and audit thin-layer mesh quality before any solve
+  old_builder_note: scripts/e2_geometry.py hard-codes topping_material=vacuum and reads the frozen base contract; it does not consume this specification
+  resource_policy: Retain existing per-case resource limits; this specification does not reset the recorded campaign budget
+  evidence_policy: Preserve original E2/E3/E4 inputs and FAILs; results for the new stack require a new experiment identifier

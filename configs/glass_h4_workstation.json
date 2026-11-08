@@ -1,0 +1,17 @@
+{
+  "run_id": "GF_2026-11-07_h4-p3",
+  "authorization": "Owner requested 4 um after the 0.5 um preflight; one monitored p3 attempt, retaining all failures",
+  "forecast": "results/glass_convergence/GF_2026-11-07_h4-preflight",
+  "reference_run": "results/glass_convergence/GC_2026-11-07_workstation-02",
+  "field_order": 3,
+  "mpi_ranks": 6,
+  "limits": {
+    "seconds_per_solve": 43200,
+    "peak_group_rss_gib": 50,
+    "minimum_host_available_gib": 2,
+    "prospective_H1_dof_ceiling": 20000000
+  },
+  "comparison_policy": "Change near-edge in-plane length 12 to 4 um only, retaining the same fine-band width, vertical layers, physical stack, terminal order, EJ, Hamiltonian, Tol=1e-10, MaxIts=200, Jacobi estimator, AMR off and six MPI ranks. Report finite differences without treating the earlier non-increasing-change screen as a prerequisite for this requested solve.",
+  "admission": "Exact topology forecasts 12764710 H1 p3 DoF. Illustrative H1 scaling suggests 75.84 GiB summed RSS, above current capacity; this is an explicitly monitored resource-feasibility attempt, not a promise of completion. Stop at the RSS limit or 2 GiB host available-memory reserve.",
+  "stopping": "One p3 solve only after geometry audit and configuration validation. Preserve failures; no automatic coarsening, solver change, domain study or parameter tuning. Send a generic ntfy alert on completion or failure."
+}

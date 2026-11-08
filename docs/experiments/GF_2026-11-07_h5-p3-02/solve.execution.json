@@ -1,0 +1,33 @@
+{
+  "command": [
+    "systemd-run",
+    "--user",
+    "--wait",
+    "--pipe",
+    "--unit=qldpc-palace-h5-p3-02.service",
+    "--property=MemoryMax=42G",
+    "--property=MemorySwapMax=0",
+    "--property=OOMPolicy=kill",
+    "--property=KillMode=control-group",
+    "--property=WorkingDirectory=/home/dan/Documents/Research/qldpc_codes",
+    "--setenv=OMP_NUM_THREADS=1",
+    "--setenv=OPENBLAS_NUM_THREADS=1",
+    "--setenv=MKL_NUM_THREADS=1",
+    "/home/dan/spack/opt/spack/linux-zen5/palace-0.16.0-cx4gvwbwvyjiuhmbee6me7vi4zineuw2/bin/palace",
+    "--launcher",
+    "/home/dan/spack/opt/spack/linux-zen5/openmpi-5.0.10-v2wb5e2vz6dt2d3lh2fkw5kdew5nc2ci/bin/mpirun",
+    "-np",
+    "6",
+    "-nt",
+    "1",
+    "/home/dan/Documents/Research/qldpc_codes/results/glass_convergence/GF_2026-11-07_h5-p3-02/config.json"
+  ],
+  "returncode": 1,
+  "status": "FAIL",
+  "stop_reason": "OS-enforced solver cgroup memory limit",
+  "wall_seconds": 92.61603190598544,
+  "peak_process_group_RSS_bytes": 41447825408,
+  "peak_cgroup_memory_bytes": 41285447680,
+  "sampling_interval_seconds": 0.5,
+  "note": "Summed RSS is sampled over cgroup member processes; cgroup memory includes charged file cache. Solver has a separate kernel-enforced memory limit, outside controller and notification service."
+}

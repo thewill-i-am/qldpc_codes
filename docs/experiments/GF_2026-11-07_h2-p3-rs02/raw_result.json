@@ -1,0 +1,203 @@
+{
+  "status": "PASS",
+  "matrix": {
+    "C_F": [
+      [
+        5.835605733238e-13,
+        -1.030762384927e-15,
+        -2.414500953844e-16,
+        -6.828903775148e-17
+      ],
+      [
+        -1.030762384927e-15,
+        5.835578046284e-13,
+        -6.828950243958e-17,
+        -2.414516462156e-16
+      ],
+      [
+        -2.414500953844e-16,
+        -6.828950243958e-17,
+        5.835593751259e-13,
+        -1.030752952527e-15
+      ],
+      [
+        -6.828903775148e-17,
+        -2.414516462156e-16,
+        -1.030752952527e-15,
+        5.83560653318e-13
+      ]
+    ],
+    "C_inverse_per_F": [
+      [
+        1713623831138.0,
+        3027012000.844,
+        709731775.0857,
+        203036577.2197
+      ],
+      [
+        3027012000.844,
+        1713631961447.0,
+        203039341.1243,
+        709738140.982
+      ],
+      [
+        709731775.0857,
+        203039341.1243,
+        1713627349537.0,
+        3026975741.264
+      ],
+      [
+        203036577.2197,
+        709738140.982,
+        3026975741.264,
+        1713623596127.0
+      ]
+    ],
+    "C_charge_F": [
+      [
+        5.537661665653781e-13,
+        -9.51793681520766e-16,
+        -2.2843501663479277e-16,
+        -6.479159725558663e-17
+      ],
+      [
+        -9.515975530996747e-16,
+        5.537732569182222e-13,
+        -6.479193508896069e-17,
+        -2.284546203747293e-16
+      ],
+      [
+        -2.284530977607859e-16,
+        -6.479167795883119e-17,
+        5.537702805002029e-13,
+        -9.51578932485985e-16
+      ],
+      [
+        -6.479145382953223e-17,
+        -2.2843592607800216e-16,
+        -9.517843865769835e-16,
+        5.537641993726249e-13
+      ]
+    ],
+    "voltage_V": [
+      19.40954181355,
+      19.40954181355,
+      19.40954181355,
+      19.40954181355
+    ],
+    "energies_J": [
+      1.099224788416e-10,
+      1.099219573158e-10,
+      1.099222531429e-10,
+      1.099224939097e-10
+    ],
+    "energy_closure_relative": 6.386964648474636e-13,
+    "symmetry_relative": 0.0,
+    "inverse_consistency_relative": 2.1527171100584623e-13,
+    "minimum_eigenvalue_F": 5.822191030418568e-13,
+    "max_positive_offdiagonal_F": 0.0,
+    "row_sums_F": [
+      5.822200718057371e-13,
+      5.822173010948178e-13,
+      5.82218882575549e-13,
+      5.82220159681506e-13
+    ],
+    "charge_energy_absolute_difference_F": [
+      [
+        -2.9794406758421875e-14,
+        7.896870340623396e-17,
+        1.3015078749607208e-17,
+        3.4974404958933725e-18
+      ],
+      [
+        7.91648318273253e-17,
+        -2.978454771017777e-14,
+        3.497567350619304e-18,
+        1.2997025840870709e-17
+      ],
+      [
+        1.2996997623614072e-17,
+        3.497824480748806e-18,
+        -2.97890946256971e-14,
+        7.917402004101498e-17
+      ],
+      [
+        3.497583921947776e-18,
+        1.3015720137597846e-17,
+        7.896856595001655e-17,
+        -2.979645394537516e-14
+      ]
+    ],
+    "charge_energy_relative_difference": [
+      [
+        -0.05105623669659716,
+        -0.07661193749500922,
+        -0.053903804547629545,
+        -0.05121525520130167
+      ],
+      [
+        -0.07680221260007646,
+        -0.05103958420904692,
+        -0.051216764300103385,
+        -0.05382869011075304
+      ],
+      [
+        -0.05382891898602168,
+        -0.05122052959521195,
+        -0.051047238542385256,
+        -0.07681182949504194
+      ],
+      [
+        -0.05121735548063092,
+        -0.05390611470909454,
+        -0.07661250521419002,
+        -0.05105973779410752
+      ]
+    ],
+    "flux_reciprocity_relative": 3.5206981456042036e-07,
+    "solver_iterations": [
+      151,
+      151,
+      150,
+      150
+    ],
+    "all_terminal_solves_converged": true,
+    "H1_unknowns": [
+      44450560
+    ]
+  },
+  "algebraic_checks": {
+    "finite": true,
+    "four_terminals": true,
+    "H1_dimension": true,
+    "positive_energy": true,
+    "positive_rows": true,
+    "signs": true,
+    "symmetry": true,
+    "energy": true,
+    "inverse": true
+  },
+  "execution": {
+    "returncode": 0,
+    "stop_reason": null,
+    "wall_seconds": 62372.928176375106,
+    "wall_time_note": "Elapsed reconstructed from launcher process start ticks and monotonic handover interval.",
+    "peak_process_group_RSS_bytes_after_handover": 274609471488,
+    "peak_note": "Peak applies only after monitor handover; original monitor peak was not recovered.",
+    "sampling_interval_seconds": 1,
+    "command": [
+      "/home/rhome/fiumad/williamcalvo/spack/opt/spack/linux-skylake_avx512/openmpi-5.0.10-ebamp4hart65j263xemmcwipyoo4dsjy/bin/mpirun",
+      "-n",
+      "6",
+      "bash",
+      "-c",
+      "ulimit -v 50331648; exec \"$@\"",
+      "_",
+      "/home/rhome/fiumad/williamcalvo/spack/opt/spack/linux-skylake_avx512/palace-0.16.0-chre3if6nqdoikwqwnuxcxq6dwmgen6h/bin/palace-x86_64.bin",
+      "/home/rhome/fiumad/williamcalvo/qldpc_codes/results/glass_convergence/GF_2026-11-07_h2-p3-rs02/config.json"
+    ],
+    "time_limit_seconds": null,
+    "original_controller_pid": 1817775
+  },
+  "scope": "New server four-terminal numerical extraction; convergence, calibration and physical-to-logical validation remain open."
+}

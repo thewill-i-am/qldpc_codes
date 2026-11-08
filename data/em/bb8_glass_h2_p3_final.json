@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "status": "OWNER_ACCEPTED_FINAL",
+  "run_id": "GF_2026-11-07_h2-p3-rs02",
+  "model": "BB8-glass-top-ground-v1 nominal four-island motif",
+  "terminal_order": [
+    "X0",
+    "D4",
+    "X1",
+    "D5"
+  ],
+  "C_F": [
+    [
+      5.835605733238e-13,
+      -1.030762384927e-15,
+      -2.414500953844e-16,
+      -6.828903775148e-17
+    ],
+    [
+      -1.030762384927e-15,
+      5.835578046284e-13,
+      -6.828950243958e-17,
+      -2.414516462156e-16
+    ],
+    [
+      -2.414500953844e-16,
+      -6.828950243958e-17,
+      5.835593751259e-13,
+      -1.030752952527e-15
+    ],
+    [
+      -6.828903775148e-17,
+      -2.414516462156e-16,
+      -1.030752952527e-15,
+      5.83560653318e-13
+    ]
+  ],
+  "C_inverse_per_F": [
+    [
+      1713623831138.0,
+      3027012000.844,
+      709731775.0857,
+      203036577.2197
+    ],
+    [
+      3027012000.844,
+      1713631961447.0,
+      203039341.1243,
+      709738140.982
+    ],
+    [
+      709731775.0857,
+      203039341.1243,
+      1713627349537.0,
+      3026975741.264
+    ],
+    [
+      203036577.2197,
+      709738140.982,
+      3026975741.264,
+      1713623596127.0
+    ]
+  ],
+  "matrix_convention": "Energy-derived signed Maxwell capacitance: q=C V. Off-diagonal entries are negative; circuit mutual capacitance is -C_ij. Preserve the complete matrix and terminal order.",
+  "units": {
+    "C_F": "F",
+    "C_inverse_per_F": "1/F",
+    "near_edge_mesh_length_um": "um"
+  },
+  "near_edge_mesh_length_um": 2,
+  "field_order": 3,
+  "H1_degrees_of_freedom": 44450560,
+  "geometry_plan": "docs/experiments/GF_2026-11-07_h2-p3-rs02/geometry_plan.json",
+  "solver_configuration": "docs/experiments/GF_2026-11-07_h2-p3-rs02/config.json",
+  "physics_contract": "configs/hardware_glass_top_ground_v1.yaml",
+  "physics_contract_sha256": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68",
+  "static_circuit_contract": "configs/hardware.yaml",
+  "static_circuit_contract_sha256": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+  "palace_changeset": "869ee5c",
+  "palace_binary_sha256": "443542b32613aabcced357c6a57d455c341bb373d561b432283b487f5fc591dd",
+  "mesh_sha256": "74df7c0d017539bac9bb02883e6a0f477801806f4b13552a7c9aa6275cf941e8",
+  "source_result": "docs/experiments/GF_2026-11-07_h2-p3-rs02/raw_result.json",
+  "source_result_sha256": "f897f89a70b5c16f05754a85fdcaf1f5554cc52a7945f6a415b27df5300a7248",
+  "acceptance_record": "docs/experiments/GF_2026-11-07_h2-p3-rs02/owner_acceptance.json",
+  "acceptance_record_sha256": "7957f647107030a028865023bd91c03cc03e20214f80ab401d177ec8a76a6333",
+  "selection": "Owner-selected final nominal EM input. h12/p3 is historical context, not a dependency or acceptance condition.",
+  "validation_scope": "Extraction and algebraic checks pass. No new claim of certified continuum convergence, hardware calibration, gate/channel validity or physical QEC risk.",
+  "remote_raw_directory": "/home/rhome/fiumad/williamcalvo/qldpc_codes/results/glass_convergence/GF_2026-11-07_h2-p3-rs02",
+  "bulk_storage": "Ignored results/ on rs02; do not add mesh/grid-function files to ordinary Git."
+}
