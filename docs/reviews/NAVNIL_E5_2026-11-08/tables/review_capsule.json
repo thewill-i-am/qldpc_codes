@@ -1,0 +1,1758 @@
+{
+  "accepted_EM": {
+    "schema_version": 1,
+    "status": "OWNER_ACCEPTED_FINAL",
+    "run_id": "GF_2026-11-07_h2-p3-rs02",
+    "model": "BB8-glass-top-ground-v1 nominal four-island motif",
+    "terminal_order": [
+      "X0",
+      "D4",
+      "X1",
+      "D5"
+    ],
+    "C_F": [
+      [
+        5.835605733238e-13,
+        -1.030762384927e-15,
+        -2.414500953844e-16,
+        -6.828903775148e-17
+      ],
+      [
+        -1.030762384927e-15,
+        5.835578046284e-13,
+        -6.828950243958e-17,
+        -2.414516462156e-16
+      ],
+      [
+        -2.414500953844e-16,
+        -6.828950243958e-17,
+        5.835593751259e-13,
+        -1.030752952527e-15
+      ],
+      [
+        -6.828903775148e-17,
+        -2.414516462156e-16,
+        -1.030752952527e-15,
+        5.83560653318e-13
+      ]
+    ],
+    "C_inverse_per_F": [
+      [
+        1713623831138.0,
+        3027012000.844,
+        709731775.0857,
+        203036577.2197
+      ],
+      [
+        3027012000.844,
+        1713631961447.0,
+        203039341.1243,
+        709738140.982
+      ],
+      [
+        709731775.0857,
+        203039341.1243,
+        1713627349537.0,
+        3026975741.264
+      ],
+      [
+        203036577.2197,
+        709738140.982,
+        3026975741.264,
+        1713623596127.0
+      ]
+    ],
+    "matrix_convention": "Energy-derived signed Maxwell capacitance: q=C V. Off-diagonal entries are negative; circuit mutual capacitance is -C_ij. Preserve the complete matrix and terminal order.",
+    "units": {
+      "C_F": "F",
+      "C_inverse_per_F": "1/F",
+      "near_edge_mesh_length_um": "um"
+    },
+    "near_edge_mesh_length_um": 2,
+    "field_order": 3,
+    "H1_degrees_of_freedom": 44450560,
+    "geometry_plan": "docs/experiments/GF_2026-11-07_h2-p3-rs02/geometry_plan.json",
+    "solver_configuration": "docs/experiments/GF_2026-11-07_h2-p3-rs02/config.json",
+    "physics_contract": "configs/hardware_glass_top_ground_v1.yaml",
+    "physics_contract_sha256": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68",
+    "static_circuit_contract": "configs/hardware.yaml",
+    "static_circuit_contract_sha256": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "palace_changeset": "869ee5c",
+    "palace_binary_sha256": "443542b32613aabcced357c6a57d455c341bb373d561b432283b487f5fc591dd",
+    "mesh_sha256": "74df7c0d017539bac9bb02883e6a0f477801806f4b13552a7c9aa6275cf941e8",
+    "source_result": "docs/experiments/GF_2026-11-07_h2-p3-rs02/raw_result.json",
+    "source_result_sha256": "f897f89a70b5c16f05754a85fdcaf1f5554cc52a7945f6a415b27df5300a7248",
+    "acceptance_record": "docs/experiments/GF_2026-11-07_h2-p3-rs02/owner_acceptance.json",
+    "acceptance_record_sha256": "7957f647107030a028865023bd91c03cc03e20214f80ab401d177ec8a76a6333",
+    "selection": "Owner-selected final nominal EM input. h12/p3 is historical context, not a dependency or acceptance condition.",
+    "validation_scope": "Extraction and algebraic checks pass. No new claim of certified continuum convergence, hardware calibration, gate/channel validity or physical QEC risk.",
+    "remote_raw_directory": "/home/rhome/fiumad/williamcalvo/qldpc_codes/results/glass_convergence/GF_2026-11-07_h2-p3-rs02",
+    "bulk_storage": "Ignored results/ on rs02; do not add mesh/grid-function files to ordinary Git."
+  },
+  "protocol": {
+    "scope": "Part 5 fixed accepted nominal EM matrix to four-mode closed-system Hamiltonian and scheduled dynamics",
+    "em_artifact": "data/em/bb8_glass_h2_p3_final.json",
+    "hardware_contract": "configs/hardware.yaml",
+    "schedule": "reference/bb8-baseline/qualification/schedule.json",
+    "node_order": [
+      "X0",
+      "D4",
+      "X1",
+      "D5"
+    ],
+    "EJmax_over_h_GHz": [
+      24,
+      18,
+      25,
+      19
+    ],
+    "CJ_total_fF": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "idle_flux_Phi0": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "intended_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "basis": {
+      "charge_cutoffs": [
+        18,
+        22
+      ],
+      "retained_levels": [
+        3,
+        4,
+        5,
+        7,
+        9
+      ],
+      "primary_levels": 7,
+      "confirmation_levels": 9,
+      "description": "Fixed isolated idle eigenbasis projected from the charge basis. Flux changes the complete projected cosine operator, including its off-diagonals. Increase retained levels to assess large-flux basis deformation."
+    },
+    "controls": {
+      "flux_family": "A sin^2(pi*(t-start)/T) on one higher-frequency check at a time; zero outside its window",
+      "flux_range_Phi0": [
+        0,
+        0.3
+      ],
+      "CZ_duration_ns": 60,
+      "rotation_duration_ns": 20,
+      "rotation_family": "Gaussian charge drive at the isolated idle f01, sigma=T/4, zero DRAG. Full cosine carrier; no rotating-wave or ZZ-only approximation in propagation.",
+      "rotation_scale_bounds": [
+        0.5,
+        1.5
+      ],
+      "rotation_calibration": "Independent isolated-node X(pi) and Y(pi/2) average computational-overlap optimization, bounded scalar amplitude scale, maximum 18 iterations, dt=0.05 ns, levels=9. This is a numerical control hypothesis, not device calibration.",
+      "flux_selection": "Separate intended-pair-only model using EC from the full inverse C. Grid of 17 amplitudes followed by at most 12 bounded local-search iterations around the best grid point; fixed 60 ns, dt=0.1 ns, levels=7. Objective is average CZ overlap after spectator-independent local phase corrections. A failed candidate remains a failed gate, not retuned hardware.",
+      "frame_policy": "Local phase corrections derived only in the pair-only calibration context, fixed for both full and no-parasitic four-mode arms. Ideal virtual-Z on the idle-dressed computational subspace, identity outside it; this extension is explicit.",
+      "time_origin_ns": 540,
+      "time_end_ns": 990,
+      "context": "Two local layer-1 CNOT macros at slots 0 and 2; slot 1 is an unmodeled distant operation, represented as local idle. No ancilla reset/tracing between these macros. Initial preparation/reset/global H before 540 ns is outside this coherent map."
+    },
+    "numerics": {
+      "method": "Fourth-order symmetric Yoshida composition of midpoint local-H / exact commuting charge-interaction Strang steps; lab-frame propagation in GHz/ns units",
+      "primary_dt_ns": 0.1,
+      "confirmation_dt_ns": 0.05,
+      "conditional_finer_dt_ns": 0.025,
+      "sample_interval_ns": 5,
+      "computational_map_columns": 16,
+      "independent_reference": "Small synthetic two-mode time-dependent DOP853 integration and constant-H dense exponentiation; not validation of physical controls"
+    },
+    "acceptance": {
+      "unitarity_defect": 1e-09,
+      "conditional_static_phase_rad": 0.001,
+      "minimum_idle_assignment_weight": 0.5,
+      "dynamics_map_operator_norm": 0.0002,
+      "leakage_absolute_difference": 0.0002,
+      "gate_average_overlap_minimum": 0.99,
+      "gate_worst_final_leakage_maximum": 0.001,
+      "interpretation": "Implementation/numerical validation, control-functionality checks, and hardware-model adequacy are separate. Never renormalize away leakage. Physical gate validation additionally needs the declared omitted-mode check, loading and control/decoherence assumptions; no E6 or QEC success follows automatically."
+    },
+    "arms": {
+      "full": "All inverse-capacitance charge interactions retained",
+      "no_parasitic": "Set only four cross-pair interaction coefficients to zero, keeping the full inverse-C diagonal and intended pairs; same controls, initial dressed embedding, carrier/reference frame and durations. This is a Hamiltonian control, not a new EM matrix or matched-marginal E6 control."
+    },
+    "experiments": [
+      "static_spectrum_and_flux_scan",
+      "bounded_isolated_and_pair_control_selection",
+      "single_CZ_each_pair_with_dynamic_spectators",
+      "two_CNOT_scheduled_sequence_full_and_no_parasitic",
+      "time_step_and_level_checks",
+      "charge_cutoff_confirmation"
+    ],
+    "limits": {
+      "threads": 1,
+      "address_space_gib": 8,
+      "seconds_per_stage": 3600,
+      "campaign_active_seconds": 14400,
+      "disk_MiB": 500
+    },
+    "stopping_policy": "One registered candidate-selection pass, fixed geometry/EJ and gate durations. At most one extra dt refinement if the registered time-step check fails. Preserve failed control, basis or numerical checks. No duration/geometry optimization, EM run, decoherence fit, channel reduction or QEC sampling."
+  },
+  "selected_controls_and_all_search_trials": {
+    "rotations": {
+      "1": {
+        "x_pi": {
+          "scale": 0.6527833529361438,
+          "angle_rad": 3.141592653589793,
+          "phase_rad": 0.0,
+          "carrier_GHz": 2.152569492967734,
+          "duration_ns": 20,
+          "metrics": {
+            "average_target_overlap": 0.5650588842998171,
+            "entanglement_overlap": 0.47445830624736224,
+            "average_final_leakage": 0.25373995959527307,
+            "worst_final_leakage": 0.5065491824120962,
+            "max_basis_population_transfer": 0.47450032325242697,
+            "computational_trace_preservation_defect": 0.5065491824120959,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "bounded_search_success": true,
+          "trials": [
+            {
+              "scale": 0.8819660112501051,
+              "average_overlap": 0.49688768679172446
+            },
+            {
+              "scale": 1.118033988749895,
+              "average_overlap": 0.3446272604262485
+            },
+            {
+              "scale": 0.7360679774997897,
+              "average_overlap": 0.5555092756376774
+            },
+            {
+              "scale": 0.6458980337503155,
+              "average_overlap": 0.5649936270099617
+            },
+            {
+              "scale": 0.6491268437471958,
+              "average_overlap": 0.5650404883665767
+            },
+            {
+              "scale": 0.6527833529361438,
+              "average_overlap": 0.5650588842998171
+            },
+            {
+              "scale": 0.6527500099204686,
+              "average_overlap": 0.5650588830847117
+            },
+            {
+              "scale": 0.6528166959518189,
+              "average_overlap": 0.5650588824483241
+            }
+          ],
+          "scope": "Isolated fixed-EC numerical pulse selection; full carrier and retained leakage, no DRAG"
+        },
+        "y_half_pi": {
+          "scale": 0.6418119358834149,
+          "angle_rad": 1.5707963267948966,
+          "phase_rad": -1.5707963267948966,
+          "carrier_GHz": 2.152569492967734,
+          "duration_ns": 20,
+          "metrics": {
+            "average_target_overlap": 0.8620784642892829,
+            "entanglement_overlap": 0.8360606943331493,
+            "average_final_leakage": 0.08588599579844991,
+            "worst_final_leakage": 0.17175691511569158,
+            "max_basis_population_transfer": 0.21083405788340528,
+            "computational_trace_preservation_defect": 0.17175691511569108,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "bounded_search_success": true,
+          "trials": [
+            {
+              "scale": 0.8819660112501051,
+              "average_overlap": 0.8314502874116463
+            },
+            {
+              "scale": 1.118033988749895,
+              "average_overlap": 0.748733862116854
+            },
+            {
+              "scale": 0.7360679774997897,
+              "average_overlap": 0.8572714653160158
+            },
+            {
+              "scale": 0.6141027157764887,
+              "average_overlap": 0.8616611880411669
+            },
+            {
+              "scale": 0.640895458987109,
+              "average_overlap": 0.8620780078153997
+            },
+            {
+              "scale": 0.6418604081118338,
+              "average_overlap": 0.8620784630146514
+            },
+            {
+              "scale": 0.6418119358834149,
+              "average_overlap": 0.8620784642892829
+            },
+            {
+              "scale": 0.6417785930304721,
+              "average_overlap": 0.8620784636836977
+            }
+          ],
+          "scope": "Isolated fixed-EC numerical pulse selection; full carrier and retained leakage, no DRAG"
+        }
+      },
+      "3": {
+        "x_pi": {
+          "scale": 0.6517962758790454,
+          "angle_rad": 3.141592653589793,
+          "phase_rad": 0.0,
+          "carrier_GHz": 2.2124881671732624,
+          "duration_ns": 20,
+          "metrics": {
+            "average_target_overlap": 0.5640125387925462,
+            "entanglement_overlap": 0.47310322771926216,
+            "average_final_leakage": 0.25416883906088594,
+            "worst_final_leakage": 0.5073991494245009,
+            "max_basis_population_transfer": 0.4733275678582995,
+            "computational_trace_preservation_defect": 0.507399149424501,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "bounded_search_success": true,
+          "trials": [
+            {
+              "scale": 0.8819660112501051,
+              "average_overlap": 0.4952914986072751
+            },
+            {
+              "scale": 1.118033988749895,
+              "average_overlap": 0.3428576374116818
+            },
+            {
+              "scale": 0.7360679774997897,
+              "average_overlap": 0.5542395695652473
+            },
+            {
+              "scale": 0.6458980337503155,
+              "average_overlap": 0.5639646742818498
+            },
+            {
+              "scale": 0.6480017194938079,
+              "average_overlap": 0.5639927346599746
+            },
+            {
+              "scale": 0.6517962758790454,
+              "average_overlap": 0.5640125387925462
+            },
+            {
+              "scale": 0.651762932878011,
+              "average_overlap": 0.5640125375550916
+            },
+            {
+              "scale": 0.6518296188800798,
+              "average_overlap": 0.5640125369650825
+            }
+          ],
+          "scope": "Isolated fixed-EC numerical pulse selection; full carrier and retained leakage, no DRAG"
+        },
+        "y_half_pi": {
+          "scale": 0.6418538656539313,
+          "angle_rad": 1.5707963267948966,
+          "phase_rad": -1.5707963267948966,
+          "carrier_GHz": 2.2124881671732624,
+          "duration_ns": 20,
+          "metrics": {
+            "average_target_overlap": 0.86212915890698,
+            "entanglement_overlap": 0.8361436751626474,
+            "average_final_leakage": 0.08589987360435458,
+            "worst_final_leakage": 0.17178454955552613,
+            "max_basis_population_transfer": 0.21096856268699796,
+            "computational_trace_preservation_defect": 0.17178454955552613,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "bounded_search_success": true,
+          "trials": [
+            {
+              "scale": 0.8819660112501051,
+              "average_overlap": 0.8315062050732779
+            },
+            {
+              "scale": 1.118033988749895,
+              "average_overlap": 0.7487811448613009
+            },
+            {
+              "scale": 0.7360679774997897,
+              "average_overlap": 0.8573256421311828
+            },
+            {
+              "scale": 0.6141703630800748,
+              "average_overlap": 0.8617125917931924
+            },
+            {
+              "scale": 0.6409383331722361,
+              "average_overlap": 0.8621287033021726
+            },
+            {
+              "scale": 0.6419021995014415,
+              "average_overlap": 0.8621291576393796
+            },
+            {
+              "scale": 0.6418538656539313,
+              "average_overlap": 0.86212915890698
+            },
+            {
+              "scale": 0.6418205228003666,
+              "average_overlap": 0.8621291583013234
+            }
+          ],
+          "scope": "Isolated fixed-EC numerical pulse selection; full carrier and retained leakage, no DRAG"
+        }
+      }
+    },
+    "flux": {
+      "0-1": {
+        "amplitude_Phi0": 0.27822860538679756,
+        "duration_ns": 60,
+        "phase_corrections_rad": [
+          1.0340937007766062,
+          0.002021504035286892
+        ],
+        "corrected_CZ_average_overlap": 0.40332271653437035,
+        "uncorrected_metrics": {
+          "average_target_overlap": 0.39943550857199106,
+          "entanglement_overlap": 0.2532706793402659,
+          "average_final_leakage": 0.015905174501108288,
+          "worst_final_leakage": 0.06362069135093107,
+          "max_basis_population_transfer": 0.00010401787651844862,
+          "computational_trace_preservation_defect": 0.06362069135093103,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "uncorrected_phase_diagnostics": {
+          "0-1": {
+            "ground_spectator_diagonal_phase_rad": -0.006434225780079129,
+            "minimum_relevant_diagonal_magnitude": 0.9676669403399342,
+            "note": "Conditional diagonal-map diagnostic; not a complete gate metric in the presence of leakage/exchange"
+          }
+        },
+        "peak_sampled_instantaneous_leakage": 0.016701569679840267,
+        "bounded_search_success": true,
+        "trials": [
+          {
+            "amplitude": 0.0,
+            "corrected_CZ_average_overlap": 0.4000005086793653
+          },
+          {
+            "amplitude": 0.01875,
+            "corrected_CZ_average_overlap": 0.40000051362044287
+          },
+          {
+            "amplitude": 0.0375,
+            "corrected_CZ_average_overlap": 0.40000052838204636
+          },
+          {
+            "amplitude": 0.056249999999999994,
+            "corrected_CZ_average_overlap": 0.40000055626295283
+          },
+          {
+            "amplitude": 0.075,
+            "corrected_CZ_average_overlap": 0.40000059906907237
+          },
+          {
+            "amplitude": 0.09375,
+            "corrected_CZ_average_overlap": 0.4000006644828008
+          },
+          {
+            "amplitude": 0.11249999999999999,
+            "corrected_CZ_average_overlap": 0.4000007674968794
+          },
+          {
+            "amplitude": 0.13125,
+            "corrected_CZ_average_overlap": 0.40000093518770663
+          },
+          {
+            "amplitude": 0.15,
+            "corrected_CZ_average_overlap": 0.4000012358277031
+          },
+          {
+            "amplitude": 0.16874999999999998,
+            "corrected_CZ_average_overlap": 0.4000018888019454
+          },
+          {
+            "amplitude": 0.1875,
+            "corrected_CZ_average_overlap": 0.4000064947015143
+          },
+          {
+            "amplitude": 0.20625,
+            "corrected_CZ_average_overlap": 0.4002048405171207
+          },
+          {
+            "amplitude": 0.22499999999999998,
+            "corrected_CZ_average_overlap": 0.401490418435592
+          },
+          {
+            "amplitude": 0.24375,
+            "corrected_CZ_average_overlap": 0.3960517701990535
+          },
+          {
+            "amplitude": 0.2625,
+            "corrected_CZ_average_overlap": 0.40095302233336855
+          },
+          {
+            "amplitude": 0.28125,
+            "corrected_CZ_average_overlap": 0.4016991503708486
+          },
+          {
+            "amplitude": 0.3,
+            "corrected_CZ_average_overlap": 0.399135616404837
+          },
+          {
+            "amplitude": 0.27682372542187894,
+            "corrected_CZ_average_overlap": 0.4029416963200202
+          },
+          {
+            "amplitude": 0.28567627457812106,
+            "corrected_CZ_average_overlap": 0.39757767702680186
+          },
+          {
+            "amplitude": 0.27135254915624213,
+            "corrected_CZ_average_overlap": 0.3975608310698796
+          },
+          {
+            "amplitude": 0.2785197112621855,
+            "corrected_CZ_average_overlap": 0.40330610419737634
+          },
+          {
+            "amplitude": 0.278608429599659,
+            "corrected_CZ_average_overlap": 0.40329443597229675
+          },
+          {
+            "amplitude": 0.2782252506084483,
+            "corrected_CZ_average_overlap": 0.40332271376758405
+          },
+          {
+            "amplitude": 0.27822860538679756,
+            "corrected_CZ_average_overlap": 0.40332271653437035
+          },
+          {
+            "amplitude": 0.27823194284692804,
+            "corrected_CZ_average_overlap": 0.40332271489114635
+          }
+        ],
+        "selection_scope": "Fixed-duration pair-only bounded candidate; performance is measured, not assumed to be a CZ"
+      },
+      "2-3": {
+        "amplitude_Phi0": 0.21978785704380896,
+        "duration_ns": 60,
+        "phase_corrections_rad": [
+          0.1461919087343897,
+          0.01455899522593218
+        ],
+        "corrected_CZ_average_overlap": 0.40162927429937956,
+        "uncorrected_metrics": {
+          "average_target_overlap": 0.4022521092014397,
+          "entanglement_overlap": 0.2563828132616238,
+          "average_final_leakage": 0.014270707039296338,
+          "worst_final_leakage": 0.05708281536550153,
+          "max_basis_population_transfer": 0.006707577791015411,
+          "computational_trace_preservation_defect": 0.057082815365501485,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "uncorrected_phase_diagnostics": {
+          "0-1": {
+            "ground_spectator_diagonal_phase_rad": 0.008418834336992198,
+            "minimum_relevant_diagonal_magnitude": 0.9710392286683359,
+            "note": "Conditional diagonal-map diagnostic; not a complete gate metric in the presence of leakage/exchange"
+          }
+        },
+        "peak_sampled_instantaneous_leakage": 0.01678731126608335,
+        "bounded_search_success": true,
+        "trials": [
+          {
+            "amplitude": 0.0,
+            "corrected_CZ_average_overlap": 0.4000006145416778
+          },
+          {
+            "amplitude": 0.01875,
+            "corrected_CZ_average_overlap": 0.4000006211724537
+          },
+          {
+            "amplitude": 0.0375,
+            "corrected_CZ_average_overlap": 0.40000063921199336
+          },
+          {
+            "amplitude": 0.056249999999999994,
+            "corrected_CZ_average_overlap": 0.4000006747387891
+          },
+          {
+            "amplitude": 0.075,
+            "corrected_CZ_average_overlap": 0.40000072895708116
+          },
+          {
+            "amplitude": 0.09375,
+            "corrected_CZ_average_overlap": 0.4000008145105502
+          },
+          {
+            "amplitude": 0.11249999999999999,
+            "corrected_CZ_average_overlap": 0.4000009487364441
+          },
+          {
+            "amplitude": 0.13125,
+            "corrected_CZ_average_overlap": 0.4000011747319091
+          },
+          {
+            "amplitude": 0.15,
+            "corrected_CZ_average_overlap": 0.4000015936742308
+          },
+          {
+            "amplitude": 0.16874999999999998,
+            "corrected_CZ_average_overlap": 0.40000259652470016
+          },
+          {
+            "amplitude": 0.1875,
+            "corrected_CZ_average_overlap": 0.4000157767437778
+          },
+          {
+            "amplitude": 0.20625,
+            "corrected_CZ_average_overlap": 0.40048845089476687
+          },
+          {
+            "amplitude": 0.22499999999999998,
+            "corrected_CZ_average_overlap": 0.4010115009229837
+          },
+          {
+            "amplitude": 0.24375,
+            "corrected_CZ_average_overlap": 0.3981909243736682
+          },
+          {
+            "amplitude": 0.2625,
+            "corrected_CZ_average_overlap": 0.39616837769365876
+          },
+          {
+            "amplitude": 0.28125,
+            "corrected_CZ_average_overlap": 0.3971596279981518
+          },
+          {
+            "amplitude": 0.3,
+            "corrected_CZ_average_overlap": 0.399014717906529
+          },
+          {
+            "amplitude": 0.22057372542187892,
+            "corrected_CZ_average_overlap": 0.4016178449507944
+          },
+          {
+            "amplitude": 0.22942627457812104,
+            "corrected_CZ_average_overlap": 0.3993097282469262
+          },
+          {
+            "amplitude": 0.2151025491562421,
+            "corrected_CZ_average_overlap": 0.401348578656114
+          },
+          {
+            "amplitude": 0.21897535437665108,
+            "corrected_CZ_average_overlap": 0.4016182429368554
+          },
+          {
+            "amplitude": 0.21976479240584185,
+            "corrected_CZ_average_overlap": 0.4016292658036402
+          },
+          {
+            "amplitude": 0.21976812899881382,
+            "corrected_CZ_average_overlap": 0.40162926818962585
+          },
+          {
+            "amplitude": 0.21978785704380896,
+            "corrected_CZ_average_overlap": 0.40162927429937956
+          },
+          {
+            "amplitude": 0.22008803205354793,
+            "corrected_CZ_average_overlap": 0.40162764630721065
+          },
+          {
+            "amplitude": 0.21978452045049487,
+            "corrected_CZ_average_overlap": 0.4016292742284958
+          },
+          {
+            "amplitude": 0.21979119363712304,
+            "corrected_CZ_average_overlap": 0.40162927397781767
+          }
+        ],
+        "selection_scope": "Fixed-duration pair-only bounded candidate; performance is measured, not assumed to be a CZ"
+      }
+    },
+    "physics_and_durations_fixed": true,
+    "gate_validity": "Candidate control quality must be judged from the resulting maps; optimization is not proof of gate functionality"
+  },
+  "registered_summary": {
+    "status": "COMPLETED",
+    "numerical_dynamics": "FAIL",
+    "time_step_checks": [
+      {
+        "global_phase_aligned_operator_norm": 4.553620573528202e-05,
+        "max_entry_absolute_difference": 4.5419182222473405e-05,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 3.8881793551492905e-07,
+        "sampled_intermediate_leakage_difference": 1.1292494284109722e-07,
+        "status": "PASS",
+        "reference": "cz01_full_L7_dt0p05_N18",
+        "compared": "cz01_full_L7_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 4.309705709607792e-05,
+        "max_entry_absolute_difference": 4.297412773008067e-05,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 2.095916689093258e-07,
+        "sampled_intermediate_leakage_difference": 5.342056941248785e-08,
+        "status": "PASS",
+        "reference": "cz01_no_parasitic_L7_dt0p05_N18",
+        "compared": "cz01_no_parasitic_L7_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 4.498744311273116e-05,
+        "max_entry_absolute_difference": 4.48802804271558e-05,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 3.570953365228391e-07,
+        "sampled_intermediate_leakage_difference": 7.111340472043537e-08,
+        "status": "PASS",
+        "reference": "cz23_full_L7_dt0p05_N18",
+        "compared": "cz23_full_L7_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 4.254188997008138e-05,
+        "max_entry_absolute_difference": 4.242854480371704e-05,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 3.6652716683960307e-07,
+        "sampled_intermediate_leakage_difference": 1.0242537296090148e-07,
+        "status": "PASS",
+        "reference": "cz23_no_parasitic_L7_dt0p05_N18",
+        "compared": "cz23_no_parasitic_L7_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 0.001209082747785921,
+        "max_entry_absolute_difference": 0.0008799706158422382,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 0.00022571746557797923,
+        "sampled_intermediate_leakage_difference": 0.00027645310591306593,
+        "status": "FAIL",
+        "reference": "sequence_full_L7_dt0p05_N18",
+        "compared": "sequence_full_L7_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 0.0012189707579834388,
+        "max_entry_absolute_difference": 0.0008973763821836392,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 0.00023756853698264635,
+        "sampled_intermediate_leakage_difference": 0.000273868601485483,
+        "status": "FAIL",
+        "reference": "sequence_no_parasitic_L7_dt0p05_N18",
+        "compared": "sequence_no_parasitic_L7_dt0p025_N18"
+      }
+    ],
+    "high_level_time_step_checks": [
+      {
+        "global_phase_aligned_operator_norm": 4.553615114811503e-05,
+        "max_entry_absolute_difference": 4.541913674975609e-05,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 3.9054730183174513e-07,
+        "sampled_intermediate_leakage_difference": 1.1341402672560008e-07,
+        "status": "PASS",
+        "reference": "cz01_full_L9_dt0p05_N18",
+        "compared": "cz01_full_L9_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 4.3097057628012264e-05,
+        "max_entry_absolute_difference": 4.297414033663715e-05,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 2.1165392904975988e-07,
+        "sampled_intermediate_leakage_difference": 5.3964143931217734e-08,
+        "status": "PASS",
+        "reference": "cz01_no_parasitic_L9_dt0p05_N18",
+        "compared": "cz01_no_parasitic_L9_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 4.498739867194825e-05,
+        "max_entry_absolute_difference": 4.488023672394775e-05,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 3.568412529908471e-07,
+        "sampled_intermediate_leakage_difference": 7.115754840913979e-08,
+        "status": "PASS",
+        "reference": "cz23_full_L9_dt0p05_N18",
+        "compared": "cz23_full_L9_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 4.254191911170901e-05,
+        "max_entry_absolute_difference": 4.242857471795301e-05,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 3.664409307102545e-07,
+        "sampled_intermediate_leakage_difference": 1.024108158276249e-07,
+        "status": "PASS",
+        "reference": "cz23_no_parasitic_L9_dt0p05_N18",
+        "compared": "cz23_no_parasitic_L9_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 0.001209082568139407,
+        "max_entry_absolute_difference": 0.0008799739042503424,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 0.00022570440701152883,
+        "sampled_intermediate_leakage_difference": 0.00027645117161245736,
+        "status": "FAIL",
+        "reference": "sequence_full_L9_dt0p05_N18",
+        "compared": "sequence_full_L9_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 0.0012189692359634756,
+        "max_entry_absolute_difference": 0.0008973797213298249,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 0.00023755347761156287,
+        "sampled_intermediate_leakage_difference": 0.0002738659019886347,
+        "status": "FAIL",
+        "reference": "sequence_no_parasitic_L9_dt0p05_N18",
+        "compared": "sequence_no_parasitic_L9_dt0p025_N18"
+      }
+    ],
+    "basis_checks": [
+      {
+        "global_phase_aligned_operator_norm": 0.0005335708338870264,
+        "max_entry_absolute_difference": 0.0005291102297795152,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 2.136132608399066e-05,
+        "sampled_intermediate_leakage_difference": 4.239268211581049e-06,
+        "status": "FAIL",
+        "reference": "cz01_full_L7_dt0p025_N18",
+        "compared": "cz01_full_L9_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 0.000533951198798421,
+        "max_entry_absolute_difference": 0.000529482878737999,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 1.6826700882321965e-05,
+        "sampled_intermediate_leakage_difference": 3.617414723766643e-06,
+        "status": "FAIL",
+        "reference": "cz01_no_parasitic_L7_dt0p025_N18",
+        "compared": "cz01_no_parasitic_L9_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 1.609530851393708e-05,
+        "max_entry_absolute_difference": 1.607432773691057e-05,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 4.016678994189782e-06,
+        "sampled_intermediate_leakage_difference": 1.7556432114762544e-06,
+        "status": "PASS",
+        "reference": "cz23_full_L7_dt0p025_N18",
+        "compared": "cz23_full_L9_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 1.0474154312926329e-05,
+        "max_entry_absolute_difference": 1.0433455833314242e-05,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 4.941530561852758e-06,
+        "sampled_intermediate_leakage_difference": 1.138328393768262e-07,
+        "status": "PASS",
+        "reference": "cz23_no_parasitic_L7_dt0p025_N18",
+        "compared": "cz23_no_parasitic_L9_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 0.0005472777903739627,
+        "max_entry_absolute_difference": 0.00034443567677396595,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 1.6146499410840676e-06,
+        "sampled_intermediate_leakage_difference": 1.4892789728104816e-06,
+        "status": "FAIL",
+        "reference": "sequence_full_L7_dt0p025_N18",
+        "compared": "sequence_full_L9_dt0p025_N18"
+      },
+      {
+        "global_phase_aligned_operator_norm": 0.0005480837355351864,
+        "max_entry_absolute_difference": 0.0003404080976716064,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 2.191539379081675e-06,
+        "sampled_intermediate_leakage_difference": 1.23946993679791e-06,
+        "status": "FAIL",
+        "reference": "sequence_no_parasitic_L7_dt0p025_N18",
+        "compared": "sequence_no_parasitic_L9_dt0p025_N18"
+      }
+    ],
+    "charge_cutoff_checks": [
+      {
+        "global_phase_aligned_operator_norm": 7.206821808565929e-11,
+        "max_entry_absolute_difference": 7.165221569750126e-11,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 4.532685338176634e-11,
+        "sampled_intermediate_leakage_difference": 2.5630719768798826e-11,
+        "status": "PASS",
+        "reference": "cz01_full_L9_dt0p025_N18",
+        "compared": "cz01_full_L9_dt0p025_N22"
+      },
+      {
+        "global_phase_aligned_operator_norm": 7.261590975574774e-11,
+        "max_entry_absolute_difference": 7.256877663118203e-11,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 2.987121661135461e-11,
+        "sampled_intermediate_leakage_difference": 2.552413835843481e-11,
+        "status": "PASS",
+        "reference": "cz01_no_parasitic_L9_dt0p025_N18",
+        "compared": "cz01_no_parasitic_L9_dt0p025_N22"
+      },
+      {
+        "global_phase_aligned_operator_norm": 6.761115016989877e-11,
+        "max_entry_absolute_difference": 6.704079784258073e-11,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 6.298261912007774e-11,
+        "sampled_intermediate_leakage_difference": 2.3102741941727345e-11,
+        "status": "PASS",
+        "reference": "cz23_full_L9_dt0p025_N18",
+        "compared": "cz23_full_L9_dt0p025_N22"
+      },
+      {
+        "global_phase_aligned_operator_norm": 6.873554751366054e-11,
+        "max_entry_absolute_difference": 6.650233803534739e-11,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 3.0609625945032803e-11,
+        "sampled_intermediate_leakage_difference": 1.465816357182348e-11,
+        "status": "PASS",
+        "reference": "cz23_no_parasitic_L9_dt0p025_N18",
+        "compared": "cz23_no_parasitic_L9_dt0p025_N22"
+      },
+      {
+        "global_phase_aligned_operator_norm": 2.2724542038987133e-10,
+        "max_entry_absolute_difference": 1.6476067600892986e-10,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 1.7841284005726266e-12,
+        "sampled_intermediate_leakage_difference": 2.389821673887127e-11,
+        "status": "PASS",
+        "reference": "sequence_full_L9_dt0p025_N18",
+        "compared": "sequence_full_L9_dt0p025_N22"
+      },
+      {
+        "global_phase_aligned_operator_norm": 2.4003925387333536e-10,
+        "max_entry_absolute_difference": 1.6972022635856814e-10,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "worst_final_leakage_difference": 2.022382261657185e-12,
+        "sampled_intermediate_leakage_difference": 1.935296367605588e-11,
+        "status": "PASS",
+        "reference": "sequence_no_parasitic_L9_dt0p025_N18",
+        "compared": "sequence_no_parasitic_L9_dt0p025_N22"
+      }
+    ],
+    "static_checks": {
+      "phase_difference_rad": 1.8672487293548236e-07,
+      "minimum_assignment_weight": 0.9972789908876962,
+      "status": "PASS"
+    },
+    "all_propagated_isometries_pass": true,
+    "operation_metrics": [
+      {
+        "context": "cz01",
+        "arm": "full",
+        "metrics": {
+          "average_target_overlap": 0.30078800732982147,
+          "entanglement_overlap": 0.25808891155015845,
+          "average_final_leakage": 0.016026460195569303,
+          "worst_final_leakage": 0.06396638151582301,
+          "max_basis_population_transfer": 0.00010468377531927897,
+          "computational_trace_preservation_defect": 0.0639663815158228,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "gate_functionality": "FAIL",
+        "sampled_intermediate_leakage": 0.01781884930049704
+      },
+      {
+        "context": "cz01",
+        "arm": "no_parasitic",
+        "metrics": {
+          "average_target_overlap": 0.30068001513835724,
+          "entanglement_overlap": 0.25805508942412575,
+          "average_final_leakage": 0.017321173433939796,
+          "worst_final_leakage": 0.0690992678639546,
+          "max_basis_population_transfer": 0.00025106700352510686,
+          "computational_trace_preservation_defect": 0.06909926786395418,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "gate_functionality": "FAIL",
+        "sampled_intermediate_leakage": 0.019012350800834854
+      },
+      {
+        "context": "cz23",
+        "arm": "full",
+        "metrics": {
+          "average_target_overlap": 0.2981747473024562,
+          "entanglement_overlap": 0.255412496789915,
+          "average_final_leakage": 0.017629244496885743,
+          "worst_final_leakage": 0.07049287860723796,
+          "max_basis_population_transfer": 0.006707177788372639,
+          "computational_trace_preservation_defect": 0.07049287860723734,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "gate_functionality": "FAIL",
+        "sampled_intermediate_leakage": 0.019537158671100507
+      },
+      {
+        "context": "cz23",
+        "arm": "no_parasitic",
+        "metrics": {
+          "average_target_overlap": 0.2984786592626615,
+          "entanglement_overlap": 0.2555676790644791,
+          "average_final_leakage": 0.014945657566420412,
+          "worst_final_leakage": 0.059838833472695585,
+          "max_basis_population_transfer": 0.006707501995687864,
+          "computational_trace_preservation_defect": 0.05983883347269599,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "gate_functionality": "FAIL",
+        "sampled_intermediate_leakage": 0.01739185939569987
+      },
+      {
+        "context": "sequence",
+        "arm": "full",
+        "metrics": {
+          "average_target_overlap": 0.0270192363063746,
+          "entanglement_overlap": 0.006503503800045729,
+          "average_final_leakage": 0.6447290435923634,
+          "worst_final_leakage": 0.9627395340803289,
+          "max_basis_population_transfer": 0.3961602143776382,
+          "computational_trace_preservation_defect": 0.9627395340803288,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "gate_functionality": "FAIL",
+        "sampled_intermediate_leakage": 0.6671467589670721
+      },
+      {
+        "context": "sequence",
+        "arm": "no_parasitic",
+        "metrics": {
+          "average_target_overlap": 0.027303238678077386,
+          "entanglement_overlap": 0.0068610992169080495,
+          "average_final_leakage": 0.6456225299432132,
+          "worst_final_leakage": 0.9611383509293635,
+          "max_basis_population_transfer": 0.38563349319483325,
+          "computational_trace_preservation_defect": 0.9611383509293634,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "gate_functionality": "FAIL",
+        "sampled_intermediate_leakage": 0.6676409453377267
+      }
+    ],
+    "full_vs_no_parasitic": [
+      {
+        "global_phase_aligned_operator_norm": 0.03639205534759664,
+        "max_entry_absolute_difference": 0.019388873141598432,
+        "scope": "Full-versus-no-parasitic deterministic coherent-map contrast; not a matched-marginal control or a numerical error",
+        "worst_final_leakage_difference": 0.005132886348131582,
+        "sampled_intermediate_leakage_difference": 0.0011935015003378124,
+        "reference": "cz01_no_parasitic_L9_dt0p025_N22",
+        "compared": "cz01_full_L9_dt0p025_N22"
+      },
+      {
+        "global_phase_aligned_operator_norm": 0.04556729576654792,
+        "max_entry_absolute_difference": 0.027380913165808166,
+        "scope": "Full-versus-no-parasitic deterministic coherent-map contrast; not a matched-marginal control or a numerical error",
+        "worst_final_leakage_difference": 0.010654045134542378,
+        "sampled_intermediate_leakage_difference": 0.002145299275400636,
+        "reference": "cz23_no_parasitic_L9_dt0p025_N22",
+        "compared": "cz23_full_L9_dt0p025_N22"
+      },
+      {
+        "global_phase_aligned_operator_norm": 0.08362622695178822,
+        "max_entry_absolute_difference": 0.0344449675286264,
+        "scope": "Full-versus-no-parasitic deterministic coherent-map contrast; not a matched-marginal control or a numerical error",
+        "worst_final_leakage_difference": 0.0016011831509653573,
+        "sampled_intermediate_leakage_difference": 0.0004941863706545702,
+        "reference": "sequence_no_parasitic_L9_dt0p025_N22",
+        "compared": "sequence_full_L9_dt0p025_N22"
+      }
+    ],
+    "gate_functionality": "FAIL",
+    "G5": "NUMERICAL_VALIDATION_BLOCKED",
+    "physical_gate_validation": "NOT ESTABLISHED",
+    "E6": "NOT RUN",
+    "QEC": "NOT RUN",
+    "limitations": [
+      "Finite closed-system lumped model; omitted distributed/package modes not independently bounded",
+      "No measured controls, dielectric loss, T1/Tphi, loading or fabrication calibration",
+      "Single nominal local motif; not all BB8 edges or repeated rounds",
+      "Gate failure does not imply a failed Hamiltonian implementation"
+    ],
+    "commands": [
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "static"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 9.160689564072527
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "calibration"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 25.759989404003136
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz01\", \"arm\": \"full\", \"levels\": 7, \"dt\": 0.1, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 4.590424309018999
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz01\", \"arm\": \"no_parasitic\", \"levels\": 7, \"dt\": 0.1, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 5.045447636977769
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz23\", \"arm\": \"full\", \"levels\": 7, \"dt\": 0.1, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 4.794179913937114
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz23\", \"arm\": \"no_parasitic\", \"levels\": 7, \"dt\": 0.1, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 5.345833858009428
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"sequence\", \"arm\": \"full\", \"levels\": 7, \"dt\": 0.1, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 24.71650632203091
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"sequence\", \"arm\": \"no_parasitic\", \"levels\": 7, \"dt\": 0.1, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 24.967402087990195
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz01\", \"arm\": \"full\", \"levels\": 7, \"dt\": 0.05, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 8.006744710030034
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz01\", \"arm\": \"no_parasitic\", \"levels\": 7, \"dt\": 0.05, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 8.35571648098994
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz23\", \"arm\": \"full\", \"levels\": 7, \"dt\": 0.05, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 8.154047155985609
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz23\", \"arm\": \"no_parasitic\", \"levels\": 7, \"dt\": 0.05, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 8.562511321040802
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"sequence\", \"arm\": \"full\", \"levels\": 7, \"dt\": 0.05, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 46.49317068501841
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"sequence\", \"arm\": \"no_parasitic\", \"levels\": 7, \"dt\": 0.05, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 48.05359605292324
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz01\", \"arm\": \"full\", \"levels\": 7, \"dt\": 0.025, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 14.234216055949219
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz01\", \"arm\": \"no_parasitic\", \"levels\": 7, \"dt\": 0.025, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 14.632498541963287
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz23\", \"arm\": \"full\", \"levels\": 7, \"dt\": 0.025, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 14.628085821052082
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz23\", \"arm\": \"no_parasitic\", \"levels\": 7, \"dt\": 0.025, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 15.181438064901158
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"sequence\", \"arm\": \"full\", \"levels\": 7, \"dt\": 0.025, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 94.43026501499116
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"sequence\", \"arm\": \"no_parasitic\", \"levels\": 7, \"dt\": 0.025, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 94.54803633294068
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz01\", \"arm\": \"full\", \"levels\": 9, \"dt\": 0.05, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 22.606436367961578
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz01\", \"arm\": \"no_parasitic\", \"levels\": 9, \"dt\": 0.05, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 25.216709051048383
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz23\", \"arm\": \"full\", \"levels\": 9, \"dt\": 0.05, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 23.262192707974464
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz23\", \"arm\": \"no_parasitic\", \"levels\": 9, \"dt\": 0.05, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 26.92750573705416
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"sequence\", \"arm\": \"full\", \"levels\": 9, \"dt\": 0.05, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 146.95766154502053
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"sequence\", \"arm\": \"no_parasitic\", \"levels\": 9, \"dt\": 0.05, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 157.11350757291075
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz01\", \"arm\": \"full\", \"levels\": 9, \"dt\": 0.025, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 47.062333823996596
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz01\", \"arm\": \"no_parasitic\", \"levels\": 9, \"dt\": 0.025, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 53.88722063798923
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz23\", \"arm\": \"full\", \"levels\": 9, \"dt\": 0.025, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 49.36059182300232
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz23\", \"arm\": \"no_parasitic\", \"levels\": 9, \"dt\": 0.025, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 52.92057963402476
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"sequence\", \"arm\": \"full\", \"levels\": 9, \"dt\": 0.025, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 345.8071551109897
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"sequence\", \"arm\": \"no_parasitic\", \"levels\": 9, \"dt\": 0.025, \"cutoff\": 18}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 340.37253374501597
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz01\", \"arm\": \"full\", \"levels\": 9, \"dt\": 0.025, \"cutoff\": 22}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 46.78932294808328
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz01\", \"arm\": \"no_parasitic\", \"levels\": 9, \"dt\": 0.025, \"cutoff\": 22}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 49.05004957597703
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz23\", \"arm\": \"full\", \"levels\": 9, \"dt\": 0.025, \"cutoff\": 22}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 49.00292422005441
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"cz23\", \"arm\": \"no_parasitic\", \"levels\": 9, \"dt\": 0.025, \"cutoff\": 22}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 48.44082351506222
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"sequence\", \"arm\": \"full\", \"levels\": 9, \"dt\": 0.025, \"cutoff\": 22}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 287.52280401508324
+      },
+      {
+        "command": [
+          "/home/aguilw/quantum-metal/.venv/bin/python",
+          "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+          "_worker",
+          "--run-id",
+          "E5_2026-11-08_nominal-dynamics-02",
+          "--stage",
+          "case",
+          "--job",
+          "{\"context\": \"sequence\", \"arm\": \"no_parasitic\", \"levels\": 9, \"dt\": 0.025, \"cutoff\": 22}"
+        ],
+        "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+        "returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 542.2263932860224
+      }
+    ],
+    "active_seconds": 2852.2137117260136,
+    "source_hashes_preserved": true
+  },
+  "source_evidence_verification": {
+    "at": "2026-11-08T18:14:12.452109+00:00",
+    "status": "PASS",
+    "records": {
+      "E5_2026-11-08_nominal-dynamics": {
+        "compact_files": 42,
+        "raw_files": 39
+      },
+      "E5_2026-11-08_nominal-dynamics-02": {
+        "compact_files": 292,
+        "raw_files": 323
+      }
+    },
+    "case_maps_verified": 36,
+    "full_and_control_embeddings_identical": true,
+    "map_metrics_readback_max_absolute_difference": 0,
+    "maximum_propagated_isometry_defect": 4.555552751538813e-10,
+    "numerical_failures_preserved": true,
+    "accepted_EM_unchanged": true,
+    "frozen_baseline_inputs": 33,
+    "original_E4_evaluation_preserved": true,
+    "raw_run_MiB": 71.70890617370605,
+    "no_new_EM_or_QEC": true,
+    "scope": "Artifact/map/metric consistency and recorded decisions; not a numerical-convergence or physical-gate certificate"
+  },
+  "relation_to_new_review": "Original FAIL statuses retained. Exploratory pulse-development direction is a subsequent proposal, not a threshold change or new executed experiment.",
+  "new_physical_simulations": 0
+}

@@ -246,6 +246,25 @@ error relative to the intended evolution.
 indexed by physical motif and schedule location.
 **G5:** validated C → H → evolution mapping. Static capacitance is not a fault probability.
 
+**Implementation update:** Part 5 now has a full multilevel charge Hamiltonian,
+finite charge-drive/flux controls, flux-spectrum scan, coherent local schedule,
+spectator/no-parasitic arms and explicit leakage accounting. The registered
+[36-case experiment](docs/experiments/E5_2026-11-08_nominal-dynamics-02/note.md)
+completed; isometry/static/charge-cutoff checks pass, while some endpoint-map
+time-step and retained-level checks fail. The fixed 60 ns CZ / 20 ns zero-DRAG
+rotation hypothesis also fails gate-functionality checks. **G5 remains OPEN**;
+implementation completion is distinct from validated dynamics or gate performance.
+**Subsequent review direction:** the owner requested practical progress rather
+than numerical perfection of a clearly poor pulse sequence. The
+[Navnil review packet](docs/reviews/NAVNIL_E5_2026-11-08/README.md) documents the
+original criteria, their rationale/limitations, all assumptions and measured
+outcomes. Proposed next: use the current maps as exploratory evidence, review
+the control/frame model, and perform a small isolated-operation pulse study;
+confirm a promising candidate at an observable-justified numerical tolerance.
+This is a prospective workflow proposal, not a change to the registered FAILs
+or an already executed new study. Reviewer response is pending. Do not use the
+current maps as a validated E6 reduction or inject them into scientific QEC.
+
 ### Part 6 / E6 — Validate the reduced noise channel
 
 **Owners:** both. **Dependencies:** E5 and E1 circuit context.
@@ -315,8 +334,9 @@ the final nominal EM input. Mesh refinement and h12/p3 accuracy are no longer
 prerequisites. The accepted matrix, terminal order, units and source hashes are
 frozen in `data/em/bb8_glass_h2_p3_final.json`; see the run's
 [`owner_acceptance.json`](docs/experiments/GF_2026-11-07_h2-p3-rs02/owner_acceptance.json).
-Next: Part 5, specify the circuit/Hamiltonian and operation/control context using
-this full matrix, retaining relevant exchange and other couplings. Validate
+Part 5's implementation and initial experiment are now recorded above. Continue
+its numerical and control-method validation using this full matrix, retaining
+relevant exchange and other couplings. Validate
 dynamics/truncations and leakage, then Part 6's reduced channel before QEC
 injection. Do not launch additional EM campaigns by default. Preserve the
 historical convergence review rather than converting it into a certified error

@@ -36,7 +36,10 @@ All active documentation, experiment notes and plot labels are in **English**.
 - [First glass-stack EM pilot: time-limited, three terminal solves completed](docs/experiments/GEM_2026-11-06_glass-pilot/note.md).
 - [Completed glass-stack extraction under the authorized one-hour cap](docs/experiments/GEM_2026-11-06_glass-1h/note.md).
 - [Glass-stack convergence comparisons and unresolved mesh/order sensitivity](docs/experiments/GC_2026-11-06_glass-convergence/note.md).
-- Working branch: **`research/part-4-em-convergence`**.
+- [Part 5 Hamiltonian/dynamics protocol](docs/PART_5_HAMILTONIAN_DYNAMICS.md).
+- [Part 5 implementation, scheduled maps and validation findings](docs/experiments/E5_2026-11-08_nominal-dynamics-02/note.md).
+- [Review for Navnil: complete assumptions, numbers, failed checks and practical next steps](docs/reviews/NAVNIL_E5_2026-11-08/README.md).
+- Working branch: **`research/part-5-hamiltonian-dynamics`**.
 
 The local starter verifies BB8 matrices and distance, generates a two-transmon
 geometry prototype, and runs a Z-only code-capacity development experiment.
@@ -125,6 +128,20 @@ The combined mesh/order gate remains FAIL; conditional domain runs were deferred
 See the linked record for the full matrix/order differences and precision caveat.
 
 ## Environment and commands
+
+**Part 5 implementation:** the accepted h2/p3 matrix now feeds a full four-mode
+multilevel Hamiltonian, flux-spectrum scan, bounded finite-pulse selection and
+actual local schedule compilation. Thirty-six dynamics cases completed with
+explicit spectators, leakage and full/no-parasitic controls. Static/cutoff and
+isometry checks pass, but some time-step/retained-level checks remain blocked.
+The tested 60 ns CZ / 20 ns zero-DRAG rotations fail gate-functionality criteria;
+no validated physical channel or QEC injection is claimed. See the linked report.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+/home/aguilw/quantum-metal/.venv/bin/python scripts/run_e5_dynamics.py register --run-id E5_new_unique_id
+/home/aguilw/quantum-metal/.venv/bin/python scripts/run_e5_dynamics.py run --run-id E5_new_unique_id
+```
 
 **Moved project / remote reference access:** the local project is now at
 `C:\Users\aguilw\qldpc-correlated-noise`. The exact h12/p2 mesh and raw reference

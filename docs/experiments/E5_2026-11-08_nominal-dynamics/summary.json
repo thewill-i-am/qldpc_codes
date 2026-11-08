@@ -1,0 +1,58 @@
+{
+  "status": "FAILED_OR_RESOURCE_LIMIT",
+  "error": "02_case failed; preserve registered decision and logs",
+  "G5": "NOT ESTABLISHED",
+  "E6": "NOT RUN",
+  "QEC": "NOT RUN",
+  "commands": [
+    {
+      "command": [
+        "/home/aguilw/quantum-metal/.venv/bin/python",
+        "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+        "_worker",
+        "--run-id",
+        "E5_2026-11-08_nominal-dynamics",
+        "--stage",
+        "static"
+      ],
+      "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+      "returncode": 0,
+      "status": "PASS",
+      "wall_seconds": 9.060530668939464
+    },
+    {
+      "command": [
+        "/home/aguilw/quantum-metal/.venv/bin/python",
+        "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+        "_worker",
+        "--run-id",
+        "E5_2026-11-08_nominal-dynamics",
+        "--stage",
+        "calibration"
+      ],
+      "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+      "returncode": 0,
+      "status": "PASS",
+      "wall_seconds": 25.760223942925222
+    },
+    {
+      "command": [
+        "/home/aguilw/quantum-metal/.venv/bin/python",
+        "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e5_dynamics.py",
+        "_worker",
+        "--run-id",
+        "E5_2026-11-08_nominal-dynamics",
+        "--stage",
+        "case",
+        "--job",
+        "{\"context\": \"cz01\", \"arm\": \"full\", \"levels\": 7, \"dt\": 0.1, \"cutoff\": 18}"
+      ],
+      "cwd": "/mnt/c/Users/aguilw/qldpc-correlated-noise",
+      "returncode": 1,
+      "status": "FAIL",
+      "wall_seconds": 4.544302427093498
+    }
+  ],
+  "active_seconds": 40.1322464060504,
+  "source_hashes_preserved": true
+}

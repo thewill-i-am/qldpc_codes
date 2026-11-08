@@ -17,7 +17,19 @@ The historical imported record under `reference/bb8-baseline/record/` is source
 evidence, not a newly executed local run. This registry lists local executions.
 Software-baseline completion does not advance physical-model or channel-validation gates.
 
-## Saved-evidence reviews
+## Part 5 Hamiltonian and dynamics
+
+| Run | Scope | Status | Evidence |
+|---|---|---|---|
+| `E5_2026-11-08_nominal-dynamics` | First registered implementation attempt | File-handling FAIL after static/control selection; preserved source/logs | [Failure note](E5_2026-11-08_nominal-dynamics/note.md). |
+| `E5_2026-11-08_nominal-dynamics-02` | Full charge Hamiltonian, finite pulses, dynamic spectators, two-CNOT schedule, numerical comparisons | 36 cases completed; G5 numerical checks partly FAIL; tested gate functionality FAIL; no E6/QEC | [Report](E5_2026-11-08_nominal-dynamics-02/note.md), [cases](E5_2026-11-08_nominal-dynamics-02/cases.csv), [summary](E5_2026-11-08_nominal-dynamics-02/summary.json). |
+
+## Historical saved-evidence reviews
+
+Current Part 5 review: [Navnil packet](../reviews/NAVNIL_E5_2026-11-08/README.md),
+including complete assumptions, all 36 case results, 30 numerical comparisons,
+control-selection trials and the proposed practical next experiment. Prepared
+for review only; no new simulation, criterion change or reviewer endorsement.
 
 The separate [exact-h12 glass p3 admission check](GP3_2026-11-06_exact-h12-admission/note.md)
 is **BLOCKED_RESOURCE_ADMISSION**: 2,269,540 H1 DoF versus the existing 800,000

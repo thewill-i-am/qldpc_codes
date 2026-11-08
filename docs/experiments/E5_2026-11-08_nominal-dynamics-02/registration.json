@@ -1,0 +1,150 @@
+{
+  "at": "2026-11-08T17:16:01.515863+00:00",
+  "registered_before_physical_context_dynamics": true,
+  "plan": {
+    "scope": "Part 5 fixed accepted nominal EM matrix to four-mode closed-system Hamiltonian and scheduled dynamics",
+    "em_artifact": "data/em/bb8_glass_h2_p3_final.json",
+    "hardware_contract": "configs/hardware.yaml",
+    "schedule": "reference/bb8-baseline/qualification/schedule.json",
+    "node_order": [
+      "X0",
+      "D4",
+      "X1",
+      "D5"
+    ],
+    "EJmax_over_h_GHz": [
+      24,
+      18,
+      25,
+      19
+    ],
+    "CJ_total_fF": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "idle_flux_Phi0": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "intended_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "basis": {
+      "charge_cutoffs": [
+        18,
+        22
+      ],
+      "retained_levels": [
+        3,
+        4,
+        5,
+        7,
+        9
+      ],
+      "primary_levels": 7,
+      "confirmation_levels": 9,
+      "description": "Fixed isolated idle eigenbasis projected from the charge basis. Flux changes the complete projected cosine operator, including its off-diagonals. Increase retained levels to assess large-flux basis deformation."
+    },
+    "controls": {
+      "flux_family": "A sin^2(pi*(t-start)/T) on one higher-frequency check at a time; zero outside its window",
+      "flux_range_Phi0": [
+        0,
+        0.3
+      ],
+      "CZ_duration_ns": 60,
+      "rotation_duration_ns": 20,
+      "rotation_family": "Gaussian charge drive at the isolated idle f01, sigma=T/4, zero DRAG. Full cosine carrier; no rotating-wave or ZZ-only approximation in propagation.",
+      "rotation_scale_bounds": [
+        0.5,
+        1.5
+      ],
+      "rotation_calibration": "Independent isolated-node X(pi) and Y(pi/2) average computational-overlap optimization, bounded scalar amplitude scale, maximum 18 iterations, dt=0.05 ns, levels=9. This is a numerical control hypothesis, not device calibration.",
+      "flux_selection": "Separate intended-pair-only model using EC from the full inverse C. Grid of 17 amplitudes followed by at most 12 bounded local-search iterations around the best grid point; fixed 60 ns, dt=0.1 ns, levels=7. Objective is average CZ overlap after spectator-independent local phase corrections. A failed candidate remains a failed gate, not retuned hardware.",
+      "frame_policy": "Local phase corrections derived only in the pair-only calibration context, fixed for both full and no-parasitic four-mode arms. Ideal virtual-Z on the idle-dressed computational subspace, identity outside it; this extension is explicit.",
+      "time_origin_ns": 540,
+      "time_end_ns": 990,
+      "context": "Two local layer-1 CNOT macros at slots 0 and 2; slot 1 is an unmodeled distant operation, represented as local idle. No ancilla reset/tracing between these macros. Initial preparation/reset/global H before 540 ns is outside this coherent map."
+    },
+    "numerics": {
+      "method": "Fourth-order symmetric Yoshida composition of midpoint local-H / exact commuting charge-interaction Strang steps; lab-frame propagation in GHz/ns units",
+      "primary_dt_ns": 0.1,
+      "confirmation_dt_ns": 0.05,
+      "conditional_finer_dt_ns": 0.025,
+      "sample_interval_ns": 5,
+      "computational_map_columns": 16,
+      "independent_reference": "Small synthetic two-mode time-dependent DOP853 integration and constant-H dense exponentiation; not validation of physical controls"
+    },
+    "acceptance": {
+      "unitarity_defect": 1e-09,
+      "conditional_static_phase_rad": 0.001,
+      "minimum_idle_assignment_weight": 0.5,
+      "dynamics_map_operator_norm": 0.0002,
+      "leakage_absolute_difference": 0.0002,
+      "gate_average_overlap_minimum": 0.99,
+      "gate_worst_final_leakage_maximum": 0.001,
+      "interpretation": "Implementation/numerical validation, control-functionality checks, and hardware-model adequacy are separate. Never renormalize away leakage. Physical gate validation additionally needs the declared omitted-mode check, loading and control/decoherence assumptions; no E6 or QEC success follows automatically."
+    },
+    "arms": {
+      "full": "All inverse-capacitance charge interactions retained",
+      "no_parasitic": "Set only four cross-pair interaction coefficients to zero, keeping the full inverse-C diagonal and intended pairs; same controls, initial dressed embedding, carrier/reference frame and durations. This is a Hamiltonian control, not a new EM matrix or matched-marginal E6 control."
+    },
+    "experiments": [
+      "static_spectrum_and_flux_scan",
+      "bounded_isolated_and_pair_control_selection",
+      "single_CZ_each_pair_with_dynamic_spectators",
+      "two_CNOT_scheduled_sequence_full_and_no_parasitic",
+      "time_step_and_level_checks",
+      "charge_cutoff_confirmation"
+    ],
+    "limits": {
+      "threads": 1,
+      "address_space_gib": 8,
+      "seconds_per_stage": 3600,
+      "campaign_active_seconds": 14400,
+      "disk_MiB": 500
+    },
+    "stopping_policy": "One registered candidate-selection pass, fixed geometry/EJ and gate durations. At most one extra dt refinement if the registered time-step check fails. Preserve failed control, basis or numerical checks. No duration/geometry optimization, EM run, decoherence fit, channel reduction or QEC sampling."
+  },
+  "source_hashes": {
+    "configs/e5_dynamics.json": "0ab411b2ebaed0ff353de4899976e3b7f360807aaaae313593b3780c3534b08e",
+    "data/em/bb8_glass_h2_p3_final.json": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235",
+    "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "reference/bb8-baseline/qualification/schedule.json": "0a64d513b881eee5402209c8980a26a06f9e955fa906d6ea3d118cad2d042664",
+    "docs/PART_5_HAMILTONIAN_DYNAMICS.md": "901ce252a2c7f7ff1da00718682e2cb5b78cfb79fc5b5369d2ccb3eb40983cd8",
+    "scripts/run_e5_dynamics.py": "66d9d755a95f642922b6087901804cc1f86be3e827ab62f0fcee776a96f3d91b",
+    "src/qldpc_study/__init__.py": "eb1c0e2867a361d35a1af894ca336488fa96922051ea3c057cd7def46b5d9146",
+    "src/qldpc_study/__main__.py": "f445b0b9e3ee3fc1e925147c2431a100445a6d281a13abf8e4d066b254378ff5",
+    "src/qldpc_study/baseline.py": "0021bf451b6bbdf7dbf151421c2595a62b98c66919a93ad438ab2a8afeedc1b4",
+    "src/qldpc_study/codes.py": "72ad237dda9e1c81e69f1909ba0caa8f2abe261402552207e21bfa0d2e54f333",
+    "src/qldpc_study/controls.py": "c2b6ff15cb3ceec0cd8d84c25a49b45e40e5449c5a31b0aac76661067b0d25ef",
+    "src/qldpc_study/dynamics.py": "b1bbbda744f976aef83e8182db6836d34c0a29260e30b078aaf6b86400163226",
+    "src/qldpc_study/experiment.py": "a8eacb90d73720b2f40f31fe47a78f130b2cc0fc7f2b47583b36874f02691f67",
+    "src/qldpc_study/geometry.py": "b54edb2839bb5e4d51ae77f4fe93e10dda8f41fc83077abf66c125fc50dabb5f",
+    "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+    "scripts/run_e2_smoke.py": "0d9ce6a34bffa8879771ba9ecaba09e74b0935285580f2da5fdfaa358971da55",
+    "docs/experiments/GF_2026-11-07_h2-p3-rs02/raw_result.json": "f897f89a70b5c16f05754a85fdcaf1f5554cc52a7945f6a415b27df5300a7248",
+    "docs/experiments/GF_2026-11-07_h2-p3-rs02/owner_acceptance.json": "7957f647107030a028865023bd91c03cc03e20214f80ab401d177ec8a76a6333",
+    "configs/hardware_glass_top_ground_v1.yaml": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68"
+  },
+  "environment": {
+    "python": "/home/aguilw/quantum-metal/.venv/bin/python",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "PyYAML": "6.0.3"
+    }
+  },
+  "EM_scope": "Owner-accepted fixed input; old numerical G4 statuses remain historical",
+  "scope": "Four-node coherent model only; no new EM or QEC run"
+}
