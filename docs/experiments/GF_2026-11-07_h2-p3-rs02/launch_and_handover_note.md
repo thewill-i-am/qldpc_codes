@@ -1,0 +1,15 @@
+# rs02 h2/p3 extraction attempt
+
+**RUNNING: serialized mesh audit.** New owner-authorized run on rs-02.ecse.rpi.edu, using a locally regenerated 2 um near-edge mesh. Mesh generation completed successfully, producing a 552 MiB Gmsh file. The detached workflow proceeds through the independent serialized geometry/material audit, Palace dry run, one four-terminal p3 extraction and algebraic output checks. No automatic coarsening, tuning or retry.
+
+Physical stack, vertical layers, fine-band width, terminal order, p3 order, six MPI ranks, one thread per rank, Tol=1e-10, MaxIts=200, Jacobi estimator and disabled AMR remain fixed. The server Palace build and dependency identity are registered separately; previous workstation failures remain unchanged. Geometry audit and extraction completion are not yet claimed.
+
+The mesh/audit processes have 64 GiB address-space ceilings; each solver rank has a 48 GiB address-space ceiling, with a sampled 64 GiB host available-memory reserve and 12-hour stage limit. These are per-process virtual-address limits, not a solver aggregate cgroup. Sampled summed process-tree RSS and stage times are recorded. The detached ntfy watcher is outside the solver process group; the test notification was acknowledged. The server notifier uses curl --fail for compatibility with RHEL8 curl 7.61.1; the local notifier is unchanged. It retries completion or failure notifications.
+
+Remote run: `/home/rhome/fiumad/williamcalvo/qldpc_codes/results/glass_convergence/GF_2026-11-07_h2-p3-rs02`. Controller PID 1817775; watcher PID 1817783. Follow `status.json`, `campaign.log`, `audit.stderr.log` and subsequently `solve.stdout.log`. Large meshes and fields stay in the remote ignored results directory. Compact source, configuration and provenance are retained here. No G4, hardware calibration, channel or QEC conclusion follows from launching this attempt.
+
+## Owner-requested removal of the time cutoff
+
+At 2026-11-08 00:16 UTC (November 7, 19:16 EST), the owner explicitly removed the 12-hour wall-time limit. The original registration and source snapshot remain unchanged as historical evidence. The updated settings have no stage or mesh wall-time cutoff. `monitor_handover.json` records the amendment, updated source hashes and unchanged identities of all six Palace ranks and the MPI launcher. The solver was not restarted.
+
+New controller PID: 2176337; replacement ntfy watcher PID: 2176338. The original controller is stopped and retained as the launcher's parent so its eventual kernel exit status can be recovered, after which it is retired. The 48 GiB per-rank address-space ceilings, 64 GiB analysis address-space ceiling and 64 GiB host available-memory reserve remain active. Post-handover monitor output is in `monitor_handover.log`; the solver still writes its original logs. RSS peak after handover is explicitly reported separately: the original monitor's in-memory peak was not recovered. Local subprocess checks verified successful and failed exit-status recovery from the stopped-parent handover.

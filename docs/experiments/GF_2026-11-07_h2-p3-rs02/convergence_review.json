@@ -1,0 +1,496 @@
+{
+  "at": "2026-11-08T15:41:53.447917+00:00",
+  "kind": "Post-completion analysis of new server extraction; no new PDE solve or sampling",
+  "source_result_sha256": "f897f89a70b5c16f05754a85fdcaf1f5554cc52a7945f6a415b27df5300a7248",
+  "table_readback_matches_server": true,
+  "fixed_physics_and_normalized_solver_config_match_reference": true,
+  "cross_build_caveat": "Same Palace changeset 869ee5c and six MPI ranks; binaries/dependency builds differ. No same-mesh rs02/workstation solver-build bridge was run, so this h-step comparison includes that implementation change.",
+  "algebraic_status": "PASS",
+  "solver_iterations": [
+    151,
+    151,
+    150,
+    150
+  ],
+  "static_basis": {
+    "status": "PASS",
+    "basis_phase_rad": 1.0492248825764205e-08,
+    "charge_cutoff_phase_rad": 5.5726645809908055e-12,
+    "combined_phase_rad": 1.0497821490345196e-08,
+    "allowance_rad": 0.001,
+    "minimum_assignment_weight": 0.9972789912369844,
+    "assignment_weight_minimum": 0.5
+  },
+  "absolute_h12_to_h2_phase_diagnostic": {
+    "status": "WITHIN ALLOWANCE",
+    "max_conditional_change_Hz": 81.95917797088623,
+    "max_phase_rad": 3.089788216891135e-05,
+    "allowance_rad": 0.005
+  },
+  "comparisons": {
+    "h20_p3__h2_p3": {
+      "delta_C_fF": [
+        [
+          -12.945440274800035,
+          0.07979456211899993,
+          0.011187627192500021,
+          0.002945457724079991
+        ],
+        [
+          0.07979456211899993,
+          -12.98715027479996,
+          0.0029492995266000043,
+          0.011272891457299981
+        ],
+        [
+          0.011187627192500021,
+          0.0029492995266000043,
+          -12.947206638799994,
+          0.07979980921599993
+        ],
+        [
+          0.002945457724079991,
+          0.011272891457299981,
+          0.07979980921599993,
+          -12.954723549599947
+        ]
+      ],
+      "relative_C_change": [
+        [
+          -0.02170211193128266,
+          -0.07185094139588935,
+          -0.044283280732530496,
+          -0.0413487553244559
+        ],
+        [
+          -0.07185094139588935,
+          -0.021770614549757372,
+          -0.04140018424229198,
+          -0.0446054489251472
+        ],
+        [
+          -0.044283280732530496,
+          -0.04140018424229198,
+          -0.021705052441327786,
+          -0.07185593693968671
+        ],
+        [
+          -0.0413487553244559,
+          -0.0446054489251472,
+          -0.07185593693968671,
+          -0.02171733378882423
+        ]
+      ],
+      "max_abs_C_change_fF": 12.98715027479996,
+      "max_self_relative_change": 0.021770614549757372,
+      "max_mutual_relative_change": 0.07185593693968671,
+      "max_mutual_abs_change_fF": 0.07979980921599993,
+      "conditional": {
+        "delta_lambda_over_2pi_Hz": {
+          "0-2": 103.98107194900513,
+          "1-3": 64.67624044418335,
+          "0-3": 0.3241257667541504,
+          "1-2": 0.2655057907104492
+        },
+        "max_Hz": 103.98107194900513,
+        "max_phase_rad": 3.919994060968634e-05
+      },
+      "interpretation": "Observed finite-configuration difference; neither member is a certified truth reference",
+      "delta_inverse_per_F": [
+        [
+          37188661362.0,
+          -94091624.53600025,
+          -1037202.6496999264,
+          194967.21160000563
+        ],
+        [
+          -94091624.53600025,
+          37306225942.0,
+          195812.53279998899,
+          -1217957.7602000237
+        ],
+        [
+          -1037202.6496999264,
+          195812.53279998899,
+          37193776307.0,
+          -94267904.1420002
+        ],
+        [
+          194967.21160000563,
+          -1217957.7602000237,
+          -94267904.1420002,
+          37214740278.0
+        ]
+      ],
+      "relative_inverse_change": [
+        [
+          0.02218317894569644,
+          -0.030146908218897865,
+          -0.0014592683166963554,
+          0.0009611795705635548
+        ],
+        [
+          -0.030146908218897865,
+          0.02225475941330779,
+          0.0009653378353239431,
+          -0.0017131265381291393
+        ],
+        [
+          -0.0014592683166963554,
+          0.0009653378353239431,
+          0.022186251158963853,
+          -0.030202033180187115
+        ],
+        [
+          0.0009611795705635548,
+          -0.0017131265381291393,
+          -0.030202033180187115,
+          0.02219908356374852
+        ]
+      ],
+      "isolated_f01_change_Hz": [
+        26808159.53302765,
+        23189064.177049637,
+        27380194.36272049,
+        23786513.65758133
+      ],
+      "isolated_alpha_change_Hz": [
+        -754895.061920166,
+        -763194.1337566376,
+        -754240.9639434814,
+        -760135.5513877869
+      ],
+      "all_conditional_signed_changes_Hz": {
+        "0-1": 215.89036560058594,
+        "0-2": 103.98107194900513,
+        "0-3": 0.3241257667541504,
+        "1-2": 0.2655057907104492,
+        "1-3": 64.67624044418335,
+        "2-3": 239.16373443603516
+      }
+    },
+    "h16_p3__h2_p3": {
+      "delta_C_fF": [
+        [
+          -11.80345989539999,
+          0.07134563050899995,
+          0.010403775018500013,
+          0.0026544107928999946
+        ],
+        [
+          0.07134563050899995,
+          -11.81610456310006,
+          0.0026554268012200094,
+          0.010408256084299988
+        ],
+        [
+          0.010403775018500013,
+          0.0026554268012200094,
+          -11.805801542099958,
+          0.07140411209599987
+        ],
+        [
+          0.0026544107928999946,
+          0.010408256084299988,
+          0.07140411209599987,
+          -11.8132601999
+        ]
+      ],
+      "relative_C_change": [
+        [
+          -0.0198256180031188,
+          -0.0647356062289187,
+          -0.04130877560808062,
+          -0.037415869222081566
+        ],
+        [
+          -0.0647356062289187,
+          -0.019846527334639128,
+          -0.03742940939735111,
+          -0.04132557818555193
+        ],
+        [
+          -0.04130877560808062,
+          -0.03742940939735111,
+          -0.019829513053101117,
+          -0.06478578633474905
+        ],
+        [
+          -0.037415869222081566,
+          -0.04132557818555193,
+          -0.06478578633474905,
+          -0.019841749750335393
+        ]
+      ],
+      "max_abs_C_change_fF": 11.81610456310006,
+      "max_self_relative_change": 0.019846527334639128,
+      "max_mutual_relative_change": 0.06478578633474905,
+      "max_mutual_abs_change_fF": 0.07140411209599987,
+      "conditional": {
+        "delta_lambda_over_2pi_Hz": {
+          "0-2": 115.91164207458496,
+          "1-3": 79.22790622711182,
+          "0-3": 0.28246116638183594,
+          "1-2": 0.23607969284057617
+        },
+        "max_Hz": 115.91164207458496,
+        "max_phase_rad": 4.369765958484548e-05
+      },
+      "interpretation": "Observed finite-configuration difference; neither member is a certified truth reference",
+      "delta_inverse_per_F": [
+        [
+          33973122284.0,
+          -82392044.9840002,
+          -1547008.9782999754,
+          261000.3410000205
+        ],
+        [
+          -82392044.9840002,
+          34009114379.0,
+          259972.41350001097,
+          -1535435.3507000208
+        ],
+        [
+          -1547008.9782999754,
+          259972.41350001097,
+          33979866091.0,
+          -82560686.99499989
+        ],
+        [
+          261000.3410000205,
+          -1535435.3507000208,
+          -82560686.99499989,
+          34000760763.0
+        ]
+      ],
+      "relative_inverse_change": [
+        [
+          0.020226301876286733,
+          -0.02649769659062115,
+          -0.002174968539706616,
+          0.0012871389395979894
+        ],
+        [
+          -0.02649769659062115,
+          0.020248066069336535,
+          0.0012820456792662107,
+          -0.0021587127679010207
+        ],
+        [
+          -0.002174968539706616,
+          0.0012820456792662107,
+          0.0202303557299334,
+          -0.026550802314036514
+        ],
+        [
+          0.0012871389395979894,
+          -0.0021587127679010207,
+          -0.026550802314036514,
+          0.02024309270338749
+        ]
+      ],
+      "isolated_f01_change_Hz": [
+        24478181.851467133,
+        21128957.52926445,
+        25002036.737514496,
+        21721559.423454285
+      ],
+      "isolated_alpha_change_Hz": [
+        -689638.9250602722,
+        -695763.1617794037,
+        -689082.9922714233,
+        -694506.6443748474
+      ],
+      "all_conditional_signed_changes_Hz": {
+        "0-1": 191.18541526794434,
+        "0-2": 115.91164207458496,
+        "0-3": 0.28246116638183594,
+        "1-2": 0.23607969284057617,
+        "1-3": 79.22790622711182,
+        "2-3": 211.03843688964844
+      }
+    },
+    "h12_p3__h2_p3": {
+      "delta_C_fF": [
+        [
+          -7.923287971800022,
+          0.04800242072800004,
+          0.006919829156000038,
+          0.0018111247023299992
+        ],
+        [
+          0.04800242072800004,
+          -7.93185868640002,
+          0.0018157057674000007,
+          0.006923617454000003
+        ],
+        [
+          0.006919829156000038,
+          0.0018157057674000007,
+          -7.930003746199967,
+          0.048006374910999954
+        ],
+        [
+          0.0018111247023299992,
+          0.006923617454000003,
+          0.048006374910999954,
+          -7.923179259799962
+        ]
+      ],
+      "relative_C_change": [
+        [
+          -0.013395611427917353,
+          -0.0444975776706528,
+          -0.027860978614077138,
+          -0.02583624115740638
+        ],
+        [
+          -0.0444975776706528,
+          -0.013409970077834751,
+          -0.025899727193438686,
+          -0.027875632024331184
+        ],
+        [
+          -0.027860978614077138,
+          -0.025899727193438686,
+          -0.01340684047669891,
+          -0.04450146913214898
+        ],
+        [
+          -0.02583624115740638,
+          -0.027875632024331184,
+          -0.04450146913214898,
+          -0.013395428282915574
+        ]
+      ],
+      "max_abs_C_change_fF": 7.93185868640002,
+      "max_self_relative_change": 0.013409970077834751,
+      "max_mutual_relative_change": 0.04450146913214898,
+      "max_mutual_abs_change_fF": 0.048006374910999954,
+      "conditional": {
+        "delta_lambda_over_2pi_Hz": {
+          "0-2": 81.95917797088623,
+          "1-3": 47.9467887878418,
+          "0-3": 0.20708608627319336,
+          "1-2": 0.1688404083251953
+        },
+        "max_Hz": 81.95917797088623,
+        "max_phase_rad": 3.089788216891135e-05
+      },
+      "interpretation": "Observed finite-configuration difference; neither member is a certified truth reference",
+      "delta_inverse_per_F": [
+        [
+          22954680752.0,
+          -56616880.77600002,
+          -925947.3566999435,
+          74634.27400001884
+        ],
+        [
+          -56616880.77600002,
+          22979395096.0,
+          66845.06760001183,
+          -934535.3410999775
+        ],
+        [
+          -925947.3566999435,
+          66845.06760001183,
+          22973970231.0,
+          -56639114.29500008
+        ],
+        [
+          74634.27400001884,
+          -934535.3410999775,
+          -56639114.29500008,
+          22954363696.0
+        ]
+      ],
+      "relative_inverse_change": [
+        [
+          0.01357727545141471,
+          -0.018360471687583903,
+          -0.0013029441986750425,
+          0.00036772546082684246
+        ],
+        [
+          -0.018360471687583903,
+          0.013592026861910076,
+          0.00032933066744835604,
+          -0.0013150010859220098
+        ],
+        [
+          -0.0013029441986750425,
+          0.00032933066744835604,
+          0.013588811587405714,
+          -0.01836776541431355
+        ],
+        [
+          0.00036772546082684246,
+          -0.0013150010859220098,
+          -0.01836776541431355,
+          0.013577087259696623
+        ]
+      ],
+      "isolated_f01_change_Hz": [
+        16511563.145061493,
+        14252481.992687225,
+        16875796.157714844,
+        14639840.732089996
+      ],
+      "isolated_alpha_change_Hz": [
+        -466007.2719192505,
+        -470160.49444770813,
+        -465929.5088272095,
+        -468914.06158828735
+      ],
+      "all_conditional_signed_changes_Hz": {
+        "0-1": 129.5487174987793,
+        "0-2": 81.95917797088623,
+        "0-3": 0.20708608627319336,
+        "1-2": 0.1688404083251953,
+        "1-3": 47.9467887878418,
+        "2-3": 143.2342929840088
+      }
+    }
+  },
+  "original_registered_p3_mesh_order": {
+    "status": "FAIL",
+    "nonincreasing_h_changes": false,
+    "historical_status_preserved": true,
+    "phase_envelope_rad": 3.6821513524739705e-05
+  },
+  "mesh_convergence_status": "NOT ESTABLISHED",
+  "mesh_interpretation": "One additional h=2 result does not establish asymptotic convergence. Raw maximum conditional changes are 14.5517, 33.9525 and 81.9592 Hz for 20->16,16->12,12->2 um. The last step has a different size and a different binary build; this is not a new prospectively registered equal-step gate or evidence of mathematical divergence. No universal percentage capacitance tolerance is introduced.",
+  "domain_status": "NOT RUN",
+  "G4": "NOT ESTABLISHED",
+  "direct_flux_self_deficit_fraction": [
+    0.0510562366965972,
+    0.05103958420904686,
+    0.05104723854238524,
+    0.05105973779410755
+  ],
+  "direct_flux_interpretation": "Direct normal-field estimates remain separate from energy-derived C. A deficit is estimator disagreement, not a certified true error and is not corrected by rescaling.",
+  "resources": {
+    "launcher_seconds": 62372.928176375106,
+    "H1_p3": 44450560,
+    "peak_summed_RSS_GiB_after_monitor_handover": 255.75,
+    "solver_reported_peak_per_node": "Min. 255.7G, Max. 255.7G, Avg. 255.7G, Total 255.7G",
+    "note": "Post-handover sampled summed RSS is not the full-run monitor peak or unique physical memory; solver-reported memory is a separate estimate."
+  },
+  "uncertainty": "Deterministic finite differences; no sampling confidence interval or certified continuum error bound.",
+  "input_sha256": {
+    "results/glass_convergence/GF_2026-11-07_h2-p3-rs02/result.json": "f897f89a70b5c16f05754a85fdcaf1f5554cc52a7945f6a415b27df5300a7248",
+    "results/glass_convergence/GF_2026-11-07_h2-p3-rs02/closure.json": "4f33d929edb4c22eab7b2bfe19bd29581b1447fa4cfedd1be2b07c08eda83457",
+    "results/glass_convergence/GF_2026-11-07_h2-p3-rs02/config.json": "46ed06300c851bafb40e975625296e1c95b08bbf3c729cb74f8de0d757524c78",
+    "results/glass_convergence/GF_2026-11-07_h2-p3-rs02/registration.json": "ade4a40469451fb69f538bf213842ea8d0929bf0a324804353de0f6ad28a41e3",
+    "results/glass_convergence/GF_2026-11-07_h2-p3-rs02/geometry_plan.json": "1ee3523628ad223dce3ccad0774ab4ac36c8358b02bbf878f2f3dd19cb2f1bb6",
+    "results/glass_convergence/GF_2026-11-07_h2-p3-rs02/solve.stdout.log": "ee68f9bd1270c5bfebe28f3f94af76464e436da407855a708215918447a8250e",
+    "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "configs/e4_convergence.json": "244107786eb9f17d719474fb6959c1a224eadfc60ea9f4b4f660ae2766cfead7",
+    "scripts/analyze_glass_h2_results.py": "f599ebd67cca1d9da9c9644bef77ffa90721ab1347f63e3eeec5acb2356eedff",
+    "scripts/analyze_glass_convergence.py": "6b471c4b1144c586af0c369cf3ece0f02b21c1a8d5d246374ff707729a0b612d",
+    "scripts/e4_diagnostics.py": "da7d2b7bb03fab4849ffcfc5294da6d1a5aa55f6515528d59065f04ec09c61d5",
+    "docs/experiments/GC_2026-11-07_workstation-02/cases/h20_p3/result.json": "e74f75ccaf565cf6c389c7de5deb801e6780b5b0c48eebed18968f35f2895cfa",
+    "docs/experiments/GC_2026-11-07_workstation-02/cases/h16_p3/result.json": "4fad9d69c9e5333829daed56b8dcaf52c8b30b07b6bc930f695b07b1031aee3c",
+    "docs/experiments/GC_2026-11-07_workstation-02/cases/h12_p3/result.json": "9c08a573445f2355bbf7d79bcb682a2694f4db8595b7b83b5d16863972e30792"
+  }
+}

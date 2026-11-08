@@ -1,0 +1,390 @@
+{
+  "case": "h16_p2",
+  "status": "PASS",
+  "Palace_executions": 1,
+  "execution": {
+    "command": [
+      "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+      "--serial",
+      "-nt",
+      "1",
+      "/home/aguilw/qldpc-correlated-noise/results/glass_convergence/GC_2026-11-06_glass-convergence/cases/h16_p2/config.json"
+    ],
+    "returncode": 0,
+    "status": "PASS",
+    "stop_reason": null,
+    "wall_seconds": 1263.9996344929095,
+    "peak_process_group_RSS_bytes": 3630006272,
+    "peak_group_plus_driver_RSS_bytes": 3712172032,
+    "sampling_interval_seconds": 0.2,
+    "note": "DoF/mesh guard stops after reported counts; AS limit is enforced by OS; MaxSize is not a pre-allocation guarantee"
+  },
+  "matrix": {
+    "C_F": [
+      [
+        6.154486374015e-13,
+        -1.236942194052e-15,
+        -2.695070685795e-16,
+        -7.540447342252e-17
+      ],
+      [
+        -1.236942194052e-15,
+        6.154746869443e-13,
+        -7.540941236959e-17,
+        -2.695060721008e-16
+      ],
+      [
+        -2.695070685795e-16,
+        -7.540941236959e-17,
+        6.154496330238e-13,
+        -1.237042714237e-15
+      ],
+      [
+        -7.540447342252e-17,
+        -2.695060721008e-16,
+        -1.237042714237e-15,
+        6.154760345415e-13
+      ]
+    ],
+    "C_inverse_per_F": [
+      [
+        1624837859538.0,
+        3265672311.71,
+        712326923.1068,
+        201927180.8624
+      ],
+      [
+        3265672311.71,
+        1624769089368.0,
+        201940334.1788,
+        712263623.3806
+      ],
+      [
+        712326923.1068,
+        201940334.1788,
+        1624835232058.0,
+        3265925250.742
+      ],
+      [
+        201927180.8624,
+        712263623.3806,
+        3265925250.742,
+        1624765532942.0
+      ]
+    ],
+    "C_charge_F": [
+      [
+        5.049614053686097e-13,
+        -9.046294844076264e-16,
+        -2.1824532429723693e-16,
+        -6.188840136537444e-17
+      ],
+      [
+        -9.092601054363646e-16,
+        5.049471725634433e-13,
+        -6.188608627996791e-17,
+        -2.1823736707153405e-16
+      ],
+      [
+        -2.1824601888823397e-16,
+        -6.189419910496463e-17,
+        5.0496090174075e-13,
+        -9.047689437831232e-16
+      ],
+      [
+        -6.18796064769304e-17,
+        -2.1823690239781395e-16,
+        -9.09048341350974e-16,
+        5.049477313303686e-13
+      ]
+    ],
+    "voltage_V": [
+      19.40954181355,
+      19.40954181355,
+      19.40954181355,
+      19.40954181355
+    ],
+    "energies_J": [
+      1.159290790286e-10,
+      1.159339858549e-10,
+      1.159292665692e-10,
+      1.159342396952e-10
+    ],
+    "energy_closure_relative": 6.668927778980354e-13,
+    "symmetry_relative": 0.0,
+    "inverse_consistency_relative": 2.282379175239343e-13,
+    "minimum_eigenvalue_F": 6.138802760822928e-13,
+    "max_positive_offdiagonal_F": 0.0,
+    "row_sums_F": [
+      6.138667836654459e-13,
+      6.138928292657776e-13,
+      6.13867673828614e-13,
+      6.138940812817397e-13
+    ],
+    "charge_energy_absolute_difference_F": [
+      [
+        -1.1048723203289028e-13,
+        3.323127096443736e-16,
+        5.1261744282263065e-17,
+        1.3516072057145555e-17
+      ],
+      [
+        3.2768208861563534e-16,
+        -1.1052751438085666e-13,
+        1.3523326089622089e-17,
+        5.126870502926593e-17
+      ],
+      [
+        5.1261049691266024e-17,
+        1.3515213264625368e-17,
+        -1.1048873128305001e-13,
+        3.3227377045387673e-16
+      ],
+      [
+        1.3524866945589598e-17,
+        5.1269169702986024e-17,
+        3.2799437288602596e-16,
+        -1.1052830321113146e-13
+      ]
+    ],
+    "charge_energy_relative_difference": [
+      [
+        -0.17952307523074712,
+        -0.2686566205295148,
+        -0.19020556511727157,
+        -0.17924761547514367
+      ],
+      [
+        -0.2649130171089142,
+        -0.17958092627594824,
+        -0.17933207095346068,
+        -0.19023209618108544
+      ],
+      [
+        -0.19020298785278386,
+        -0.1792244872349063,
+        -0.17952522083765268,
+        -0.2686033122621971
+      ],
+      [
+        -0.17936425163802439,
+        -0.19023382034899183,
+        -0.26514393489502974,
+        -0.17958181473868387
+      ]
+    ],
+    "flux_reciprocity_relative": 7.523641488637062e-06,
+    "solver_iterations": [
+      51,
+      51,
+      50,
+      51
+    ],
+    "all_terminal_solves_converged": true,
+    "H1_unknowns": [
+      434327
+    ]
+  },
+  "algebraic_checks": {
+    "finite": true,
+    "four_terminal_solves": true,
+    "H1_dimension": true,
+    "positive_energy": true,
+    "signs": true,
+    "energy": true,
+    "inverse": true,
+    "symmetry": true
+  },
+  "static_models": {
+    "3": {
+      "retained_levels": 3,
+      "minimum_assignment_weight": 0.9971306574955013,
+      "isolated": [
+        {
+          "id": "X0",
+          "f01_Hz": 2426342152.943886,
+          "alpha_Hz": -32436492.374931335
+        },
+        {
+          "id": "D4",
+          "f01_Hz": 2096890494.2865887,
+          "alpha_Hz": -32595067.043167114
+        },
+        {
+          "id": "X1",
+          "f01_Hz": 2477039445.365597,
+          "alpha_Hz": -32415780.348911285
+        },
+        {
+          "id": "D5",
+          "f01_Hz": 2155236989.506357,
+          "alpha_Hz": -32562891.517787933
+        }
+      ],
+      "lambda_over_2pi_Hz": {
+        "0-1": -3075.048978805542,
+        "0-2": -12221.07663822174,
+        "0-3": -17.433233737945557,
+        "1-2": -10.118515968322754,
+        "1-3": -5883.447096824646,
+        "2-3": -3388.2312622070312
+      },
+      "interpretation": "Conditional static model; not scheduled dynamics, a gate fidelity or a Pauli fault probability"
+    },
+    "4": {
+      "retained_levels": 4,
+      "minimum_assignment_weight": 0.9971192760030082,
+      "isolated": [
+        {
+          "id": "X0",
+          "f01_Hz": 2426342152.943886,
+          "alpha_Hz": -32436492.374931335
+        },
+        {
+          "id": "D4",
+          "f01_Hz": 2096890494.2865887,
+          "alpha_Hz": -32595067.043167114
+        },
+        {
+          "id": "X1",
+          "f01_Hz": 2477039445.365597,
+          "alpha_Hz": -32415780.348911285
+        },
+        {
+          "id": "D5",
+          "f01_Hz": 2155236989.506357,
+          "alpha_Hz": -32562891.517787933
+        }
+      ],
+      "lambda_over_2pi_Hz": {
+        "0-1": -3075.253255844116,
+        "0-2": -12224.349165916443,
+        "0-3": -17.436359405517578,
+        "1-2": -10.117462158203125,
+        "1-3": -5884.690420150757,
+        "2-3": -3388.483129501343
+      },
+      "interpretation": "Conditional static model; not scheduled dynamics, a gate fidelity or a Pauli fault probability"
+    },
+    "5": {
+      "retained_levels": 5,
+      "minimum_assignment_weight": 0.9971192752303709,
+      "isolated": [
+        {
+          "id": "X0",
+          "f01_Hz": 2426342152.943886,
+          "alpha_Hz": -32436492.374931335
+        },
+        {
+          "id": "D4",
+          "f01_Hz": 2096890494.2865887,
+          "alpha_Hz": -32595067.043167114
+        },
+        {
+          "id": "X1",
+          "f01_Hz": 2477039445.365597,
+          "alpha_Hz": -32415780.348911285
+        },
+        {
+          "id": "D5",
+          "f01_Hz": 2155236989.506357,
+          "alpha_Hz": -32562891.517787933
+        }
+      ],
+      "lambda_over_2pi_Hz": {
+        "0-1": -3075.842737197876,
+        "0-2": -12224.373954296112,
+        "0-3": -17.438403129577637,
+        "1-2": -10.120076179504395,
+        "1-3": -5884.71911907196,
+        "2-3": -3389.0558910369873
+      },
+      "interpretation": "Conditional static model; not scheduled dynamics, a gate fidelity or a Pauli fault probability"
+    }
+  },
+  "charge_cutoff_22": {
+    "retained_levels": 5,
+    "minimum_assignment_weight": 0.99711927522549,
+    "isolated": [
+      {
+        "id": "X0",
+        "f01_Hz": 2426342152.943283,
+        "alpha_Hz": -32436492.38858795
+      },
+      {
+        "id": "D4",
+        "f01_Hz": 2096890494.286583,
+        "alpha_Hz": -32595067.043296814
+      },
+      {
+        "id": "X1",
+        "f01_Hz": 2477039445.3644676,
+        "alpha_Hz": -32415780.3743515
+      },
+      {
+        "id": "D5",
+        "f01_Hz": 2155236989.50634,
+        "alpha_Hz": -32562891.518104553
+      }
+    ],
+    "lambda_over_2pi_Hz": {
+      "0-1": -3075.842727661133,
+      "0-2": -12224.373980045319,
+      "0-3": -17.438384532928467,
+      "1-2": -10.120090961456299,
+      "1-3": -5884.719111204147,
+      "2-3": -3389.055896759033
+    },
+    "interpretation": "Conditional static model; not scheduled dynamics, a gate fidelity or a Pauli fault probability"
+  },
+  "basis_phase_rad": 1.0819238402306859e-08,
+  "charge_phase_rad": 9.707222173338822e-12,
+  "minimum_assignment_weight": 0.99711927522549,
+  "whole_case_wall_seconds": 1264.2413791499566,
+  "files": {
+    "analysis_source.py": "6b471c4b1144c586af0c369cf3ece0f02b21c1a8d5d246374ff707729a0b612d",
+    "audit.execution.json": "9da3e8369ddf1b1f8f6ddb23d601980564f6f1360a228d98c5e1d4ec56c3e093",
+    "audit.json": "2ea406f806ae21dc1f479a8a99fefc591f28ddc006354bde1a0e5698ce47689d",
+    "audit.resources.txt": "d5d3dc416343fff0162bc5892a7bd0a94be7943fc5f4f926d33f42abdfd58f63",
+    "audit.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audit.stdout.log": "f952ccd67191b87c084e4b5297fe5092d59031d8951d263e048b6c6451f9d30d",
+    "build.execution.json": "958ce94cea5d825b7987ce4cb536cf3eda165291e0ade7d1c6e7afc8c93cf39a",
+    "build.resources.txt": "a467f55baeec08084694166659316c8d88e6181ebe85ae6841fcec37e07b7cc8",
+    "build.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build.stdout.log": "ae412644323aab2c8d7c9ffede1afd97ca9d88e83a95d6767ac607dd2cef43f9",
+    "config.json": "1f641f19ac92e3043939fe24f792c5b595f6acca96e49c53b7ed4f5c421318ea",
+    "decision.json": "e52e817098938ea6feab27b28b9830975c7984c441f593e8af288ba77b7bdd9f",
+    "dryrun.execution.json": "1552d5bd0aa4d61d1a5cc901cabd7717e2e5d6be8e056761cabcce1390dc6a14",
+    "dryrun.resources.txt": "708e8bfcf53215914818ed9f31f9b7b517caaf29454bf142599ec7ec6fb71b69",
+    "dryrun.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dryrun.stdout.log": "cab1ae4466bfe8544824a6ca78af848eff5998fd1711b907596b919822541703",
+    "execution_started.json": "a828002312e98c1e87f4e0a4e95c98507f5275df33a35779bacef9f7e5040e4b",
+    "export/geometry.json": "800b5032ab837fe635ea1190c5972d907f2183db68dcb0d18477a5534fa958b1",
+    "export/inventory.json": "3fe5e72e38ef41b34e05c9039cb481e83df7c4b37c682875fc3f2be943fb1535",
+    "export/layered.msh": "7b3a77018ca563337d6a0ef37904475413fc9b4a765fe0b64b2db6032c223b6f",
+    "export/palace.json": "5e71755fd5c31fbb49af2cb3868a176b446b9cc708b587924c470d8aed570f8f",
+    "export/planar.msh": "1707d0b2dc9c4fe4bfc45f3dcb04725650a0f72ee1b2a97716391f95fce9a183",
+    "geometry_plan.json": "7bf76e2d06f3bacbcabaafe1832fbe3397ab24a339888c087f89273161a4501a",
+    "postpro/domain-E.csv": "eee400c18161c40f2132df4f2c68e2ab14b2fdc14cb5f6d9c6313caf93091795",
+    "postpro/error-indicators.csv": "7dc04a7a20b69f34679f2e4728ccdd35fe9d46a5e4ea49006a2cf6c48825b0cd",
+    "postpro/gridfunction/electrostatic/E_000001.gf.000000": "ca99ef823e07bec654053800f34bc9e5240f72cc8cfcb49efc68c77a94b2c150",
+    "postpro/gridfunction/electrostatic/U_e_000001.gf.000000": "c2310a3241e05bbc8fe9503e76985f9fcef4a09e639394a4e67a4e783f376a43",
+    "postpro/gridfunction/electrostatic/V_000001.gf.000000": "304eada47dfaca969b2cc7b00c5aa58965ba8232103fb6c8a8ea745565ff6429",
+    "postpro/gridfunction/electrostatic/indicator.gf.000000": "32f27471363662aaa340f28177c814ba80af0788b7c26a44ee4d1c6d3f104341",
+    "postpro/gridfunction/electrostatic/mesh.000000": "00f1aaba88156676b12a5db32b4ef4a88acb673bb42916769e46cf1ed8baad07",
+    "postpro/gridfunction/electrostatic/rank.gf.000000": "368d9fc692a4a5072cf521cab14f4aa9ff0baf38490ba7615be2334634eb9853",
+    "postpro/palace.json": "30ff984d6d1b4fa4783db83f94f0cef406b77f71a57bd7af87a4b61b0d69118d",
+    "postpro/surface-F.csv": "8be97b09d6cac5994ae7664f36ae2e8cb6f5c5a3d3622531c23dabf8c806fbcf",
+    "postpro/terminal-C.csv": "3494bcc9ad71a4ffeca1c6b10ab90d78fa3597208ec0e74b6d56bda766c5dceb",
+    "postpro/terminal-Cinv.csv": "7ae0f544546d7494abcdef563aff1cd0f6ba5c7d8abd6d8df6cc200db4123e0e",
+    "postpro/terminal-Cm.csv": "81e1520cd7b483a4a801212d8eaf567eba99c5d9fdcd79746a91585fd66808d0",
+    "postpro/terminal-V.csv": "409af5326dc65f0276df7f739c07e3bf3d368164d08bb5f353ee4c8799374241",
+    "preparation.json": "07c1e3113969a09f6a504bbaff48fd298a623b1ddffc21ec90c2e76481e13d3b",
+    "registration.json": "6c2a6caeaee21b5479e93e20d392756f75cca29d153781c2c03451ea9bbd2437",
+    "solve.execution.json": "fc7e7ec84f2176ad958f6bc4e176369f0bd678594438baeb4a55b4e33b63a816",
+    "solve.resources.txt": "0b5278f3e238db88f6f919b15b9d923c2a05c5f799643cdb41ebcff387a9a10c",
+    "solve.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "solve.stdout.log": "0b3902919c347d7bccdb764213637cd1a794947593523e93133eeca83678dae0",
+    "workflow.py": "939392fa52c88cd033874575021e377091a29393092cf12a34a0d61717c3e476"
+  }
+}

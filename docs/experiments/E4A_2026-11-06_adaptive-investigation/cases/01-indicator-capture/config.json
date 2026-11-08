@@ -1,0 +1,125 @@
+{
+  "Problem": {
+    "Type": "Electrostatic",
+    "Verbose": 2,
+    "Output": "/home/aguilw/qldpc-correlated-noise/results/e4/E4A_2026-11-06_adaptive-investigation/cases/01-indicator-capture/postpro",
+    "OutputFormats": {
+      "GridFunction": true,
+      "Paraview": false
+    }
+  },
+  "Model": {
+    "Mesh": "/home/aguilw/qldpc-correlated-noise/results/e3/E3_2026-11-06_deterministic-motif/s100/repeat-1/export/motif/motif.msh",
+    "L0": 0.001,
+    "Refinement": {
+      "UniformLevels": 0
+    }
+  },
+  "Domains": {
+    "Materials": [
+      {
+        "Attributes": [
+          6
+        ],
+        "Permeability": 1.0,
+        "Permittivity": 1.0,
+        "LossTan": 0.0
+      },
+      {
+        "Attributes": [
+          7
+        ],
+        "Permeability": 1,
+        "Permittivity": 11.45,
+        "LossTan": 0
+      }
+    ]
+  },
+  "Boundaries": {
+    "Ground": {
+      "Attributes": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        1
+      ]
+    },
+    "Terminal": [
+      {
+        "Index": 1,
+        "Attributes": [
+          5
+        ]
+      },
+      {
+        "Index": 2,
+        "Attributes": [
+          3
+        ]
+      },
+      {
+        "Index": 3,
+        "Attributes": [
+          4
+        ]
+      },
+      {
+        "Index": 4,
+        "Attributes": [
+          2
+        ]
+      }
+    ],
+    "Postprocessing": {
+      "SurfaceFlux": [
+        {
+          "Index": 1,
+          "Attributes": [
+            5
+          ],
+          "Type": "Electric",
+          "TwoSided": true
+        },
+        {
+          "Index": 2,
+          "Attributes": [
+            3
+          ],
+          "Type": "Electric",
+          "TwoSided": true
+        },
+        {
+          "Index": 3,
+          "Attributes": [
+            4
+          ],
+          "Type": "Electric",
+          "TwoSided": true
+        },
+        {
+          "Index": 4,
+          "Attributes": [
+            2
+          ],
+          "Type": "Electric",
+          "TwoSided": true
+        }
+      ]
+    }
+  },
+  "Solver": {
+    "Order": 3,
+    "Electrostatic": {
+      "Save": 1
+    },
+    "Linear": {
+      "Type": "BoomerAMG",
+      "KSPType": "CG",
+      "Tol": 1e-08,
+      "MaxIts": 200
+    }
+  }
+}

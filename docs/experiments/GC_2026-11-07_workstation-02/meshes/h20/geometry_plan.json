@@ -1,0 +1,86 @@
+{
+  "scope": "Layered geometry implementation and bounded mesh/configuration checks only",
+  "variant": "BB8-glass-top-ground-v1",
+  "stack_specification": "configs/hardware_glass_top_ground_v1.yaml",
+  "stack_specification_sha256": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68",
+  "owner_boundary_decision": "Bare silicon underside exposed to vacuum; no backside metal",
+  "exterior": {
+    "material": "vacuum",
+    "relative_permittivity": 1.0,
+    "lateral_padding_um": 1000,
+    "below_substrate_um": 1000,
+    "above_top_ground_um": 1000,
+    "outer_boundary": "V=0 on the six distant computational faces, approximating potential decay in the exterior; not physical package metal or an exact open boundary",
+    "interface_policy": "Substrate sides/underside and glass sides are dielectric-vacuum interfaces, not grounded surfaces",
+    "convergence_status": "NOT EVALUATED"
+  },
+  "mesh": {
+    "method": "Conforming 2D partition extruded in graded layers; every triangular prism split consistently into three tetrahedra",
+    "in_plane_near_um": 20,
+    "in_plane_far_um": 250,
+    "distance_min_um": 20,
+    "distance_max_um": 250,
+    "lower_vacuum_z_um": [
+      -1280,
+      -1030,
+      -780,
+      -530,
+      -380,
+      -280
+    ],
+    "silicon_z_um": [
+      -280,
+      -160,
+      -80,
+      -40,
+      -20,
+      -10,
+      -5,
+      -2.2,
+      0
+    ],
+    "glass_z_um": [
+      0,
+      1.1,
+      2.2
+    ],
+    "upper_vacuum_offsets_um": [
+      0,
+      5,
+      15,
+      35,
+      75,
+      155,
+      315,
+      565,
+      1000
+    ],
+    "geometry_order": 1,
+    "anisotropy_policy": "Thin aligned cells are intentional; report shape metrics and reject degenerate or excessive-aspect cells. These are implementation guards, not accuracy criteria."
+  },
+  "solver": {
+    "field_order": 2,
+    "linear_tolerance": 1e-08,
+    "linear_max_iterations": 200,
+    "mesh_preprocessing": "No cracking or added interfaces: the builder explicitly supplies conforming internal Dirichlet sheets and material interfaces for continuous electrostatic H1 potential"
+  },
+  "limits": {
+    "threads": 1,
+    "address_space_gib": 8,
+    "seconds_per_command": 600,
+    "maximum_geometry_active_seconds": 240,
+    "disk_mib_per_attempt": 500,
+    "mesh_max_nodes": 150000,
+    "mesh_max_tetrahedra": 500000,
+    "prospective_H1_dof_ceiling": 800000,
+    "minimum_mean_ratio": 0.0001,
+    "maximum_edge_over_min_altitude": 2000
+  },
+  "tolerances": {
+    "coordinate_abs_mm": 1e-09,
+    "area_abs_mm2": 1e-09,
+    "volume_abs_mm3": 1e-08
+  },
+  "execution_policy": "One fixed mesh policy; immutable attempt directories for implementation failures; no EM solve or automatic mesh sweep in the geometry runner",
+  "budget_policy": "Record new geometry command costs separately and preserve the prior campaign ledger; no implicit reset or authorization of a new EM campaign"
+}

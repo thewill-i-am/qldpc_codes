@@ -1,0 +1,400 @@
+{
+  "case": "h20_p3",
+  "status": "PASS",
+  "execution": {
+    "command": [
+      "/home/dan/spack/opt/spack/linux-zen5/palace-0.16.0-cx4gvwbwvyjiuhmbee6me7vi4zineuw2/bin/palace",
+      "--launcher",
+      "/home/dan/spack/opt/spack/linux-zen5/openmpi-5.0.10-v2wb5e2vz6dt2d3lh2fkw5kdew5nc2ci/bin/mpirun",
+      "-np",
+      "6",
+      "-nt",
+      "1",
+      "/home/dan/Documents/Research/qldpc_codes/results/glass_convergence/GC_2026-11-07_workstation-02/cases/h20_p3/config.json"
+    ],
+    "returncode": 0,
+    "status": "PASS",
+    "stop_reason": null,
+    "wall_seconds": 565.7943717419985,
+    "peak_process_group_RSS_bytes": 8037322752,
+    "sampling_interval_seconds": 0.5,
+    "note": "Sampled summed RSS, including shared pages per process; not unique physical memory"
+  },
+  "matrix": {
+    "C_F": [
+      [
+        5.965060135986e-13,
+        -1.110556947046e-15,
+        -2.526377225769e-16,
+        -7.123449547556e-17
+      ],
+      [
+        -1.110556947046e-15,
+        5.965449549032e-13,
+        -7.123880196618e-17,
+        -2.527245376729e-16
+      ],
+      [
+        -2.526377225769e-16,
+        -7.123880196618e-17,
+        5.965065817647e-13,
+        -1.110552761743e-15
+      ],
+      [
+        -7.123449547556e-17,
+        -2.527245376729e-16,
+        -1.110552761743e-15,
+        5.965153768676e-13
+      ]
+    ],
+    "C_inverse_per_F": [
+      [
+        1676435169776.0,
+        3121103625.38,
+        710768977.7354,
+        202841610.0081
+      ],
+      [
+        3121103625.38,
+        1676325735505.0,
+        202843528.5915,
+        710956098.7422
+      ],
+      [
+        710768977.7354,
+        202843528.5915,
+        1676433573230.0,
+        3121243645.406
+      ],
+      [
+        202841610.0081,
+        710956098.7422,
+        3121243645.406,
+        1676408855849.0
+      ]
+    ],
+    "C_charge_F": [
+      [
+        5.253813741291452e-13,
+        -9.160240287634135e-16,
+        -2.2094645226638867e-16,
+        -6.271779996476649e-17
+      ],
+      [
+        -9.191156870728387e-16,
+        5.253401289262605e-13,
+        -6.270680303098772e-17,
+        -2.20857638121853e-16
+      ],
+      [
+        -2.2079953212389416e-16,
+        -6.271221523520197e-17,
+        5.253777111632348e-13,
+        -9.162971918870425e-16
+      ],
+      [
+        -6.270226011004467e-17,
+        -2.208683627139119e-16,
+        -9.1884429595446e-16,
+        5.25379582114149e-13
+      ]
+    ],
+    "voltage_V": [
+      19.40954181355,
+      19.40954181355,
+      19.40954181355,
+      19.40954181355
+    ],
+    "energies_J": [
+      1.123609487276e-10,
+      1.123682839125e-10,
+      1.123610557503e-10,
+      1.123627124412e-10
+    ],
+    "energy_closure_relative": 4.2756005354909675e-13,
+    "symmetry_relative": 0.0,
+    "inverse_consistency_relative": 2.0868896210984785e-13,
+    "minimum_eigenvalue_F": 5.950835991594801e-13,
+    "max_positive_offdiagonal_F": 0.0,
+    "row_sums_F": [
+      5.950715844335015e-13,
+      5.95110434616515e-13,
+      5.950721524784139e-13,
+      5.950808650727085e-13
+    ],
+    "charge_energy_absolute_difference_F": [
+      [
+        -7.112463946945479e-14,
+        1.945329182825864e-16,
+        3.169127031051133e-17,
+        8.516695510793505e-18
+      ],
+      [
+        1.9144125997316116e-16,
+        -7.120482597693948e-14,
+        8.531998935192281e-18,
+        3.1866899551046986e-17
+      ],
+      [
+        3.1838190453005836e-17,
+        8.526586730978033e-18,
+        -7.112887060146525e-14,
+        1.9425556985595748e-16
+      ],
+      [
+        8.532235365515328e-18,
+        3.1856174958988095e-17,
+        1.9170846578854003e-16,
+        -7.1135794753451e-14
+      ]
+    ],
+    "charge_energy_relative_difference": [
+      [
+        -0.11923541062121779,
+        -0.17516699058074392,
+        -0.12544156109096047,
+        -0.11955858540074193
+      ],
+      [
+        -0.17238310964816428,
+        -0.11936204537760903,
+        -0.11976617657386733,
+        -0.126093413186068
+      ],
+      [
+        -0.12602310584601895,
+        -0.11969020387268661,
+        -0.11924239023656404,
+        -0.17491791164525633
+      ],
+      [
+        -0.1197767360961049,
+        -0.12605097729061582,
+        -0.1726243654445159,
+        -0.11925223977795295
+      ]
+    ],
+    "flux_reciprocity_relative": 5.182607419631799e-06,
+    "solver_iterations": [
+      48,
+      49,
+      48,
+      49
+    ],
+    "all_terminal_solves_converged": true,
+    "H1_unknowns": [
+      1236340
+    ]
+  },
+  "algebraic_checks": {
+    "finite": true,
+    "four_terminal_solves": true,
+    "H1_dimension": true,
+    "positive_energy": true,
+    "signs": true,
+    "energy": true,
+    "inverse": true,
+    "symmetry": true
+  },
+  "static_models": {
+    "3": {
+      "retained_levels": 3,
+      "minimum_assignment_weight": 0.9972311365806905,
+      "isolated": [
+        {
+          "id": "X0",
+          "f01_Hz": 2464048423.0785217,
+          "alpha_Hz": -33483182.88412857
+        },
+        {
+          "id": "D4",
+          "f01_Hz": 2129380428.7906837,
+          "alpha_Hz": -33648974.711336136
+        },
+        {
+          "id": "X1",
+          "f01_Hz": 2515545497.517109,
+          "alpha_Hz": -33461456.53836441
+        },
+        {
+          "id": "D5",
+          "f01_Hz": 2188701653.515682,
+          "alpha_Hz": -33616950.01465607
+        }
+      ],
+      "lambda_over_2pi_Hz": {
+        "0-1": -2722.4764614105225,
+        "0-2": -12059.064016342163,
+        "0-3": -17.063398361206055,
+        "1-2": -9.764674186706543,
+        "1-3": -5754.582756996155,
+        "2-3": -3000.7141399383545
+      },
+      "interpretation": "Conditional static model; not scheduled dynamics, a gate fidelity or a Pauli fault probability"
+    },
+    "4": {
+      "retained_levels": 4,
+      "minimum_assignment_weight": 0.9972210885082865,
+      "isolated": [
+        {
+          "id": "X0",
+          "f01_Hz": 2464048423.0785217,
+          "alpha_Hz": -33483182.88412857
+        },
+        {
+          "id": "D4",
+          "f01_Hz": 2129380428.7906837,
+          "alpha_Hz": -33648974.711336136
+        },
+        {
+          "id": "X1",
+          "f01_Hz": 2515545497.517109,
+          "alpha_Hz": -33461456.53836441
+        },
+        {
+          "id": "D5",
+          "f01_Hz": 2188701653.515682,
+          "alpha_Hz": -33616950.01465607
+        }
+      ],
+      "lambda_over_2pi_Hz": {
+        "0-1": -2722.6091899871826,
+        "0-2": -12061.890830993652,
+        "0-3": -17.065892696380615,
+        "1-2": -9.763701438903809,
+        "1-3": -5755.634565353394,
+        "2-3": -3000.8831825256348
+      },
+      "interpretation": "Conditional static model; not scheduled dynamics, a gate fidelity or a Pauli fault probability"
+    },
+    "5": {
+      "retained_levels": 5,
+      "minimum_assignment_weight": 0.9972210879230107,
+      "isolated": [
+        {
+          "id": "X0",
+          "f01_Hz": 2464048423.0785217,
+          "alpha_Hz": -33483182.88412857
+        },
+        {
+          "id": "D4",
+          "f01_Hz": 2129380428.7906837,
+          "alpha_Hz": -33648974.711336136
+        },
+        {
+          "id": "X1",
+          "f01_Hz": 2515545497.517109,
+          "alpha_Hz": -33461456.53836441
+        },
+        {
+          "id": "D5",
+          "f01_Hz": 2188701653.515682,
+          "alpha_Hz": -33616950.01465607
+        }
+      ],
+      "lambda_over_2pi_Hz": {
+        "0-1": -2723.140615463257,
+        "0-2": -12061.915145397186,
+        "0-3": -17.067925453186035,
+        "1-2": -9.766287803649902,
+        "1-3": -5755.662793159485,
+        "2-3": -3001.3994522094727
+      },
+      "interpretation": "Conditional static model; not scheduled dynamics, a gate fidelity or a Pauli fault probability"
+    }
+  },
+  "charge_cutoff_22": {
+    "retained_levels": 5,
+    "minimum_assignment_weight": 0.9972210879198706,
+    "isolated": [
+      {
+        "id": "X0",
+        "f01_Hz": 2464048423.078148,
+        "alpha_Hz": -33483182.892829895
+      },
+      {
+        "id": "D4",
+        "f01_Hz": 2129380428.790678,
+        "alpha_Hz": -33648974.71141052
+      },
+      {
+        "id": "X1",
+        "f01_Hz": 2515545497.516384,
+        "alpha_Hz": -33461456.55467224
+      },
+      {
+        "id": "D5",
+        "f01_Hz": 2188701653.5156765,
+        "alpha_Hz": -33616950.014858246
+      }
+    ],
+    "lambda_over_2pi_Hz": {
+      "0-1": -2723.140604019165,
+      "0-2": -12061.915157794952,
+      "0-3": -17.067936420440674,
+      "1-2": -9.766279220581055,
+      "1-3": -5755.662793159485,
+      "2-3": -3001.3994636535645
+    },
+    "interpretation": "Conditional static model; not scheduled dynamics, a gate fidelity or a Pauli fault probability"
+  },
+  "basis_phase_rad": 1.0641632189209474e-08,
+  "charge_phase_rad": 4.673847713089063e-12,
+  "minimum_assignment_weight": 0.9972210879198706,
+  "files": {
+    "config.json": "2b6050f276d6379a34bf7b09ac8da8b9787f248571b17bb669153a68574adfe5",
+    "dryrun.execution.json": "34bd06ee232fcd98ee1aa765a6431abe9fe8539597cab257a8d65590b4578dcf",
+    "dryrun.started.json": "cfb7f96424ebcfac9a0d255d22dac7d9e5338c29998057d959304384842f5e6f",
+    "dryrun.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dryrun.stdout.log": "47e18789ce9d5ed32d78438bab9c8a00aa509e013945c99797e476e03c1cfd8c",
+    "postpro/domain-E.csv": "41a44918c8054c49d8d002814690daa034dea551a2bd89b1c0481c85b7e023fe",
+    "postpro/error-indicators.csv": "2efd1deb5d8c27b6d6ac49235b18906fd485b2d77afbfd1498ccbfa04d49f991",
+    "postpro/gridfunction/electrostatic/E_000001.gf.000000": "bb97dd1f41e8bee436d5f039541722e1cecc1f40df3a04b334342cbcc1bb778b",
+    "postpro/gridfunction/electrostatic/E_000001.gf.000001": "9fa5ec874a8963396addd58a274c4bf63792db672bc2fa29b1d1cd20da5d589f",
+    "postpro/gridfunction/electrostatic/E_000001.gf.000002": "64efa3cbeea08e8ebd638345c50c73a6ed37898214d30869ebf62646d4ee9675",
+    "postpro/gridfunction/electrostatic/E_000001.gf.000003": "0c9e683fd9561e58a55417a495a6ef1892ba1fb687145f237f2ce7bef3ae21ba",
+    "postpro/gridfunction/electrostatic/E_000001.gf.000004": "746a53723397bb2c8022ae98f3f24341643a04c65de86bfa75b80ba01587708e",
+    "postpro/gridfunction/electrostatic/E_000001.gf.000005": "f6447e49072c37214fd4989440b91976c0b69c1acff332808d7f123bf55ba571",
+    "postpro/gridfunction/electrostatic/U_e_000001.gf.000000": "2236028350f1f32975c5106f928b225a90a7e724a5c7a7075cc7544b45954b2d",
+    "postpro/gridfunction/electrostatic/U_e_000001.gf.000001": "d391b27c5385cf6276b3fea5859b6c9d65ea0b74438bd470ec2af7ef24fd1e30",
+    "postpro/gridfunction/electrostatic/U_e_000001.gf.000002": "c05591a4571b9b5f1da26675d172a207361615553f3c21ecf88925a2b614adc0",
+    "postpro/gridfunction/electrostatic/U_e_000001.gf.000003": "a10dce9bd207722f929e6039941e3edc03d9f64a23dbc12080a662975a6d924e",
+    "postpro/gridfunction/electrostatic/U_e_000001.gf.000004": "da1886c62b6e2cddcf8263e31a1c3b3ba0b4dc77c68aa3871cf85b299fabcefe",
+    "postpro/gridfunction/electrostatic/U_e_000001.gf.000005": "14052cb17b90deaf0ed5d93e4d1d8c3c6feb7cd474ad1bf9ecf07a688cf883c1",
+    "postpro/gridfunction/electrostatic/V_000001.gf.000000": "efdcbf3f5c90fc120c2fc710703acc86d8484384a1601e03c5b98e18ad9be021",
+    "postpro/gridfunction/electrostatic/V_000001.gf.000001": "7da843e4b398166a582beb60471f2c5affa8e4702c6b1fe4471765bd78ad82c8",
+    "postpro/gridfunction/electrostatic/V_000001.gf.000002": "687bf3f66d1c882af27b849842e0ad4d07ac52511a8ca7505073b4a0af140e2c",
+    "postpro/gridfunction/electrostatic/V_000001.gf.000003": "ab821d6718f8c2c1491c5bac82321c37aff87e1842d9a1256811e4aa847c9a16",
+    "postpro/gridfunction/electrostatic/V_000001.gf.000004": "c6541df5dee412864f4af26053acfa8855433f804627119b3aaf1c103091465b",
+    "postpro/gridfunction/electrostatic/V_000001.gf.000005": "6d9f855562769fec82cb46c9b055c5d092599c69ad968301474d47ca13af1234",
+    "postpro/gridfunction/electrostatic/indicator.gf.000000": "5f319d30db235ff618ce93c276264a4c7e1ba72c7ee76d08d976154dbb5958f3",
+    "postpro/gridfunction/electrostatic/indicator.gf.000001": "1818411b58b5b770be04819b21cfe8754a5eb9627b789eea988a537770d9fe7c",
+    "postpro/gridfunction/electrostatic/indicator.gf.000002": "137972df2ac755fe2d8eb200fedd12ad3d3896f4e239c568f0ddf2301412a2c5",
+    "postpro/gridfunction/electrostatic/indicator.gf.000003": "26dd2e7251f26106e36bfded1c1eaaf941b2c973034668ee13d4cc365bcd8f6c",
+    "postpro/gridfunction/electrostatic/indicator.gf.000004": "b6050c48ef3869f56e407683139539853a05f3b009a6d7fdd6e3d428dd51f95e",
+    "postpro/gridfunction/electrostatic/indicator.gf.000005": "c3dc1686123d87250077048b09e11307d34089efda85311c1084e3b01b9af0a3",
+    "postpro/gridfunction/electrostatic/mesh.000000": "27d750c82e72e8e07166b841ca84a0458ffb6f78f423033c6c48d7bb143c6381",
+    "postpro/gridfunction/electrostatic/mesh.000001": "53979c406ef9b5763b00a2e00e00b11bef4aecc4c67adcb0a1f6c3fa434a8fb8",
+    "postpro/gridfunction/electrostatic/mesh.000002": "ae906f9c737fb38641b504e47d43fba7456d27a4f9018b3bf6143135f801f725",
+    "postpro/gridfunction/electrostatic/mesh.000003": "169455d51e515e36ed10a71a7cb19dbe6f3b8a614e4501ea58ca5cddf5229175",
+    "postpro/gridfunction/electrostatic/mesh.000004": "632e8cb96e38cc362825daa720e37d4d5acf1199945ca07c018d7aeeb9532e17",
+    "postpro/gridfunction/electrostatic/mesh.000005": "812c6a7909f5ce93bbd43f8693265145b588c7a3d0e8bc5e5de414bd258c22b7",
+    "postpro/gridfunction/electrostatic/rank.gf.000000": "4a14235c523787e410e2f75bcd045e900369990c5cc7e78aff10c58f9183d2c9",
+    "postpro/gridfunction/electrostatic/rank.gf.000001": "104c73c6d384360e0190240d0387d8b905074ad538bfcf14a2c5c45e1d365b63",
+    "postpro/gridfunction/electrostatic/rank.gf.000002": "2e894eb3f73ebf2e506ef746a31cee2f482455b2cc7bbbdf828ae79e1a9c6d82",
+    "postpro/gridfunction/electrostatic/rank.gf.000003": "5fbc9772d1a4794cd1810535f54ed7cdea4e4123591c9d6c2e10edf5a5037dfe",
+    "postpro/gridfunction/electrostatic/rank.gf.000004": "029a13cb18066ee7612941f06709c2a8f10843cc33034530a82c2bb7a9d072c4",
+    "postpro/gridfunction/electrostatic/rank.gf.000005": "f021a24777816e0343328fdf7c397421f519ded99e9d282d7edf08f558243e1d",
+    "postpro/palace.json": "d25e4ab77b16508c064394442d62fa1e5a21218714b6df3089e589abdd7cf064",
+    "postpro/surface-F.csv": "de8138f8782367ea53f96c8b2a3f6f7bc74ba5eeffc710b55f20ef35b52191e0",
+    "postpro/terminal-C.csv": "31b1eb21b50fe3554ba75d9dcc80c98b3352eef360808e220f5135e77273bebf",
+    "postpro/terminal-Cinv.csv": "b450f9450fefe33c7380a8435693e1e7925dec6e9db8732c1f144da33b703bb6",
+    "postpro/terminal-Cm.csv": "56db249404424da00252bf4a5756b506c48ac543805df37d9987d3a4e1280892",
+    "postpro/terminal-V.csv": "409af5326dc65f0276df7f739c07e3bf3d368164d08bb5f353ee4c8799374241",
+    "registration.json": "68f465b6803740d423174ce4e830b2064f0b4d4bdf0ea380b5b52434e86d7a48",
+    "solve.execution.json": "3a2a1f3ecb318d7a2fcf07094b00bebbda37f4b8c2f72b05ecde7ddb2f4382a9",
+    "solve.started.json": "8c8ed2df1167105074eaf96c7b130307bbd7cb885a083bc9f010eb4dbbfd0e38",
+    "solve.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "solve.stdout.log": "36e7afbf38ed2d8ba88be58a2cf3ff8e2ee9754ee5773417434af95d02f5d6a7"
+  }
+}

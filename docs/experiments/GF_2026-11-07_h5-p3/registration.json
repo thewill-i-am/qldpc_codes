@@ -1,0 +1,75 @@
+{
+  "at": "2026-11-07T14:29:44.384961+00:00",
+  "plan": {
+    "run_id": "GF_2026-11-07_h5-p3",
+    "authorization": "Owner explicitly requested one micron coarser than the failed h4 attempt: 5 um, and instructed launch again",
+    "forecast": "results/glass_convergence/GF_2026-11-07_h5-preflight",
+    "reference_run": "results/glass_convergence/GC_2026-11-07_workstation-02",
+    "field_order": 3,
+    "mpi_ranks": 6,
+    "limits": {
+      "seconds_per_solve": 43200,
+      "minimum_host_available_gib": 3,
+      "prospective_H1_dof_ceiling": 20000000
+    },
+    "systemd": {
+      "worker_unit": "qldpc-palace-h5-p3.service",
+      "memory_max_gib": 42,
+      "memory_swap_max_bytes": 0,
+      "controller_unit": "qldpc-controller-h5-p3.service",
+      "notification_unit": "qldpc-notify-h5-p3.service"
+    },
+    "comparison_policy": "Change near-edge in-plane length to 5 um only. Preserve the physical stack, fine-band width, vertical layers, geometry, terminal order, material parameters, EJ, Tol=1e-10, MaxIts=200, Jacobi estimator, disabled AMR and six MPI ranks. No retrospective convergence-threshold change.",
+    "admission": "Exact forecast: 1878180 tetrahedra and 8582770 global H1 p3 DoF, 32.76 percent fewer H1 DoF than h4. Illustrative H1-scaled RSS is 50.99 GiB, so completion remains uncertain. Attempt under a hard 42 GiB solver cgroup with no swap, outside controller and notification services.",
+    "stopping": "One p3 attempt. Retain all failures and prior OOM evidence. No automatic fallback, parameter tuning or domain study. Notify via the existing private ntfy topic with generic status only.",
+    "palace": "/home/dan/spack/opt/spack/linux-zen5/palace-0.16.0-cx4gvwbwvyjiuhmbee6me7vi4zineuw2/bin/palace",
+    "launcher": "/home/dan/spack/opt/spack/linux-zen5/openmpi-5.0.10-v2wb5e2vz6dt2d3lh2fkw5kdew5nc2ci/bin/mpirun"
+  },
+  "forecast": {
+    "planar_vertices": 13651,
+    "planar_triangles": 27220,
+    "planar_edges": 40870,
+    "column_topology": {
+      "vertices": 327624,
+      "edges": 2234863,
+      "faces": 3785420,
+      "tetrahedra": 1878180
+    },
+    "H1_p3": 8582770,
+    "ND_p3": 35051649,
+    "RT_p3": 45250680,
+    "illustrative_H1_scaled_RSS_GiB": 50.99463753044021,
+    "illustrative_H1_scaled_seconds": 4051.430863145016,
+    "caveat": "Topology forecast is exact for this builder; RSS/time scaling is illustrative, not a certified requirement or bound.",
+    "elapsed_seconds": 0.30496989196399227,
+    "planar_mesh_sha256": "2f1400f296aa85af6bb05e2eb681073efeda7394277fae12853346f8ffa3f5d6"
+  },
+  "source_commit": "4b36752be18e20d5ab606ebb7b0263b99255a6d5",
+  "source_modifications": " M PROJECT_PLAN.md\n?? configs/glass_h4_workstation.json\n?? configs/glass_h5_workstation.json\n?? configs/glass_workstation_convergence.json\n?? docs/experiments/GC_2026-11-07_workstation-02/\n?? docs/experiments/GC_2026-11-07_workstation/\n?? docs/experiments/GF_2026-11-07_h0p5-preflight/\n?? docs/experiments/GF_2026-11-07_h4-p3/\n?? docs/experiments/GF_2026-11-07_h5-p3/\n?? scripts/export_glass_workstation.py\n?? scripts/forecast_glass_fine_mesh.py\n?? scripts/notify_simulation_completion.py\n?? scripts/palace_systemd_guard.py\n?? scripts/recover_glass_workstation.py\n?? scripts/run_glass_fine_workstation.py\n?? scripts/run_glass_workstation.py\n?? tests/test_fine_mesh_forecast.py\n?? tests/test_glass_workstation.py\n?? tests/test_simulation_notification.py\n?? uv.lock\n",
+  "source_hashes": {
+    "configs/glass_h5_workstation.json": "b3bb831086f64c424b3887b5339bada714040646951378bbabc76a9e72bead0f",
+    "scripts/run_glass_fine_workstation.py": "eace474ca940fe5329139ea6ec3f9a4efec07e9b9bcb96562099b8493aee5df4",
+    "scripts/run_glass_workstation.py": "fa166842e95480043aa46e877119ed334f7d9536930df2ab0e3e32737859413f",
+    "scripts/glass_geometry.py": "ffb2c60fbed29d56e0c093a69fc014463f55e9c286a8865168512f93e392e4b0",
+    "scripts/validate_glass_geometry.py": "95cf92e54f96f717760177bd6526dc4e93583684325c60aec4277da82e9d1b89",
+    "scripts/validate_e3_geometry.py": "fbb0f05c548eeba66f8a4e24bc00759199ae60f51b9ea19a9f37b884c441d1e2",
+    "scripts/e4_diagnostics.py": "da7d2b7bb03fab4849ffcfc5294da6d1a5aa55f6515528d59065f04ec09c61d5",
+    "scripts/analyze_glass_convergence.py": "6b471c4b1144c586af0c369cf3ece0f02b21c1a8d5d246374ff707729a0b612d",
+    "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "configs/e4_convergence.json": "244107786eb9f17d719474fb6959c1a224eadfc60ea9f4b4f660ae2766cfead7",
+    "configs/hardware_glass_top_ground_v1.yaml": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68",
+    "results/glass_convergence/GF_2026-11-07_h5-preflight/forecast.json": "1506735610e48943af6cd0baa813b38b4d009b561691ffb74ed2863ea665b93e",
+    "results/glass_convergence/GF_2026-11-07_h5-preflight/geometry_plan.json": "df44a222819211905b7beb062cc770fa9db2e7416ce1a9263d634d0cd8d8651d",
+    "scripts/palace_systemd_guard.py": "e875ad636cbd50dd2d0bef6cd0bb4a53be977999892264c5b09ddca0cd97d5db"
+  },
+  "binary_sha256": "44a20a8dc04438fd1ff66c4a3f3b24305e8fcf08bc00659f513f06ad7accd264",
+  "environment": {
+    "python": "3.13.12 (main, Feb  3 2026, 22:52:12) [Clang 21.1.4 ]",
+    "executable": "/home/dan/Documents/Research/qldpc_codes/.venv/bin/python",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "gmsh": "4.15.2",
+    "yaml": "6.0.3",
+    "shapely": "2.2.0"
+  }
+}

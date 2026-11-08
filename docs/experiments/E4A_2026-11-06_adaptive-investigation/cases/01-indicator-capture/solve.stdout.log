@@ -1,0 +1,150 @@
+>> /home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace-x86_64.bin /home/aguilw/qldpc-correlated-noise/results/e4/E4A_2026-11-06_adaptive-investigation/cases/01-indicator-capture/config.json
+
+_____________     _______
+_____   __   \____ __   /____ ____________
+____   /_/  /  __ ` /  /  __ ` /  ___/  _ \
+___   _____/  /_/  /  /  /_/  /  /__/  ___/
+  /__/     \___,__/__/\___,__/\_____\_____/
+
+Git changeset ID: 869ee5c
+Running with 1 MPI process
+Device configuration: cpu
+Memory configuration: host-std
+libCEED backend: /cpu/self/xsmm/blocked
+
+Added 2201 duplicate vertices for interior boundaries in the mesh
+Added 5108 duplicate boundary elements for interior boundaries in the mesh
+Added 1588 boundary elements for material interfaces to the mesh
+Finished partitioning mesh into 1 subdomain
+
+Characteristic length and time scales:
+ Lc = 2.800e-03 m, tc = 9.340e-03 ns
+
+Mesh curvature order: 1
+Mesh bounding box:
+ (Xmin, Ymin, Zmin) = (-1.400e-03, -1.400e-03, -5.600e-04) m
+ (Xmax, Ymax, Zmax) = (+1.400e-03, +1.400e-03, +5.600e-04) m
+
+Parallel Mesh Stats:
+
+                minimum     average     maximum       total
+ vertices         19814       19814       19814       19814
+ edges           123307      123307      123307      123307
+ faces           198559      198559      198559      198559
+ elements         95066       95066       95066       95066
+ neighbors            0           0           0
+
+            minimum     maximum
+ h       0.00341485   0.0654572
+ kappa      1.01261     6.98508
+
+Estimated current per-rank memory usage is: Min. 114.9M, Max. 114.9M, Avg. 114.9M, Total 114.9M
+Estimated current per-node memory usage is: Min. 114.9M, Max. 114.9M, Avg. 114.9M, Total 114.9M
+
+Configuring Dirichlet BC at attributes:
+ 1, 8-13, 5, 3-4, 2
+
+Assembling system matrices, number of global unknowns:
+ H1 (p = 3): 464987, ND (p = 3): 1846473, RT (p = 3): 2332146
+ Operator assembly level: Partial
+ Mesh geometries:
+  Tetrahedron: P = 45, Q = 24 (quadrature order = 6)
+
+Assembling multigrid hierarchy:
+ Level 0 (p = 1): 19814 unknowns
+ Level 1 (p = 2): 143121 unknowns
+ Level 2 (p = 3): 464987 unknowns
+
+Computing electrostatic fields for 4 terminal boundaries
+
+It 1/4: Index = 1 (elapsed time = 1.10e-07 s)
+
+  Residual norms for PCG solve
+  0 KSP residual norm ||r||_B = 5.717341e+00
+  1 KSP residual norm ||r||_B = 4.252573e-01
+  2 KSP residual norm ||r||_B = 3.142083e-02
+  3 KSP residual norm ||r||_B = 2.455733e-03
+  4 KSP residual norm ||r||_B = 1.698446e-04
+  5 KSP residual norm ||r||_B = 1.187346e-05
+  6 KSP residual norm ||r||_B = 8.953530e-07
+  7 KSP residual norm ||r||_B = 6.303953e-08
+PCG solver converged in 7 iterations (avg. reduction factor: 5.402e-02)
+ Sol. ||V|| = 1.070838e+02 (||RHS|| = 4.704898e+01)
+ Field energy E = 2.145e-11 J
+
+ Wrote fields to disk (grid function) for source 1
+ Updating solution error estimates
+
+It 2/4: Index = 2 (elapsed time = 3.06e+01 s)
+
+  Residual norms for PCG solve
+  0 KSP residual norm ||r||_B = 5.841825e+00
+  1 KSP residual norm ||r||_B = 4.264574e-01
+  2 KSP residual norm ||r||_B = 3.060985e-02
+  3 KSP residual norm ||r||_B = 2.226923e-03
+  4 KSP residual norm ||r||_B = 1.537680e-04
+  5 KSP residual norm ||r||_B = 1.142767e-05
+  6 KSP residual norm ||r||_B = 8.428193e-07
+  7 KSP residual norm ||r||_B = 6.097245e-08
+PCG solver converged in 7 iterations (avg. reduction factor: 5.375e-02)
+ Sol. ||V|| = 1.081446e+02 (||RHS|| = 4.714597e+01)
+ Field energy E = 2.145e-11 J
+ Updating solution error estimates
+
+It 3/4: Index = 3 (elapsed time = 5.35e+01 s)
+
+  Residual norms for PCG solve
+  0 KSP residual norm ||r||_B = 5.806158e+00
+  1 KSP residual norm ||r||_B = 4.174315e-01
+  2 KSP residual norm ||r||_B = 2.942761e-02
+  3 KSP residual norm ||r||_B = 2.292323e-03
+  4 KSP residual norm ||r||_B = 1.628356e-04
+  5 KSP residual norm ||r||_B = 1.266627e-05
+  6 KSP residual norm ||r||_B = 1.009217e-06
+  7 KSP residual norm ||r||_B = 7.714168e-08
+PCG solver converged in 7 iterations (avg. reduction factor: 5.560e-02)
+ Sol. ||V|| = 1.080810e+02 (||RHS|| = 4.704966e+01)
+ Field energy E = 2.143e-11 J
+ Updating solution error estimates
+
+It 4/4: Index = 4 (elapsed time = 7.61e+01 s)
+
+  Residual norms for PCG solve
+  0 KSP residual norm ||r||_B = 5.749881e+00
+  1 KSP residual norm ||r||_B = 4.238628e-01
+  2 KSP residual norm ||r||_B = 3.173424e-02
+  3 KSP residual norm ||r||_B = 2.589408e-03
+  4 KSP residual norm ||r||_B = 1.623659e-04
+  5 KSP residual norm ||r||_B = 1.263592e-05
+  6 KSP residual norm ||r||_B = 1.020225e-06
+  7 KSP residual norm ||r||_B = 7.339677e-08
+PCG solver converged in 7 iterations (avg. reduction factor: 5.521e-02)
+ Sol. ||V|| = 1.078359e+02 (||RHS|| = 4.704953e+01)
+ Field energy E = 2.145e-11 J
+ Updating solution error estimates
+
+Completed 0 iterations of adaptive mesh refinement (AMR):
+ Indicator norm = 3.487e-01, global unknowns = 464987
+ Max. iterations = 0, tol. = 1.000e-02
+
+Estimated peak per-rank memory usage is: Min. 2.6G, Max. 2.6G, Avg. 2.6G, Total 2.6G
+Estimated peak per-node memory usage is: Min. 2.6G, Max. 2.6G, Avg. 2.6G, Total 2.6G
+
+Elapsed Time Report (s)           Min.        Max.        Avg.
+==============================================================
+Initialization                   0.206       0.206       0.206
+  Mesh Preprocessing             1.019       1.019       1.019
+Operator Construction            2.507       2.507       2.507
+Linear Solve                     1.991       1.991       1.991
+  Setup                         18.149      18.149      18.149
+  Preconditioner                47.181      47.181      47.181
+  Coarse Solve                   0.070       0.070       0.070
+Estimation                       0.722       0.722       0.722
+  Construction                  14.966      14.966      14.966
+  Solve                         39.985      39.985      39.985
+Postprocessing                   1.726       1.726       1.726
+  Grid function                  6.978       6.978       6.978
+Disk IO                          0.301       0.301       0.301
+--------------------------------------------------------------
+Total                          135.818     135.818     135.818
+

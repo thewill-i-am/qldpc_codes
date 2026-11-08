@@ -1,0 +1,46 @@
+{
+  "topology": {
+    "vertices": 87120,
+    "edges": 591419,
+    "faces": 999582,
+    "tetrahedra": 495282,
+    "exterior_faces": 18036
+  },
+  "exact_H1_geometric_dof": {
+    "p2": 678539,
+    "p3": 2269540
+  },
+  "formula": "H1(p3)=V+2E+F; before essential-BC elimination; same global count convention as the existing prospective guard",
+  "independent_count_matches_reference_log": true,
+  "p3_to_p2_H1_ratio": 3.344745106766155,
+  "auxiliary_space_forecasts": {
+    "ND_p3": 9257595,
+    "RT_p3": 11940876
+  },
+  "empirical_planning_scenario": {
+    "p2_peak_group_RSS_GiB": 5.269294738769531,
+    "p2_runtime_seconds": 1998.2099238039227,
+    "linear_H1_scaled_p3_RSS_GiB": 17.624447793608034,
+    "linear_H1_scaled_p3_runtime_seconds": 6683.502864934742,
+    "caveat": "Illustrative linear scaling, NOT a measured prediction, bound, or justification to raise limits; auxiliary spaces and conditioning may scale differently"
+  },
+  "host": {
+    "available_RAM_GiB": 25.127464294433594,
+    "free_disk_GiB": 927.4384574890137
+  },
+  "violations": [
+    {
+      "limit": "prospective_H1_dof_ceiling",
+      "allowed": 800000,
+      "required": 2269540,
+      "excess": 1469540
+    }
+  ],
+  "admission": "BLOCKED_RESOURCE_ADMISSION",
+  "p3_solver_executions": 0,
+  "matrix_comparison": "NOT RUN",
+  "phase_comparison": "NOT RUN",
+  "isolated_frequency_comparison": "NOT RUN",
+  "G4": "NOT ESTABLISHED; original GC FAIL preserved",
+  "elapsed_seconds": 6.127164926030673
+}

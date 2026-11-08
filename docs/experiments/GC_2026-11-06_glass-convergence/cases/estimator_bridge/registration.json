@@ -1,0 +1,692 @@
+{
+  "case": "estimator_bridge",
+  "mesh_sha256": "f6aa91ebfc0e7072c4f2734e5fcf05b2bb82c7f630e653f8d5440233bac83d85",
+  "config_sha256": "eb7cb1a7a6de574fe995bce74a3735eede94a80e03cec203b30d0dd78acd0ccb",
+  "expected_H1_dof": 370219,
+  "field_order": 2,
+  "audit": {
+    "nodes": 47760,
+    "tetrahedra": 268962,
+    "material_metrics": {
+      "2": {
+        "name": "silicon",
+        "volume_mm3": 2.4528,
+        "tetrahedra": 77616
+      },
+      "3": {
+        "name": "glass",
+        "volume_mm3": 0.019272000000000004,
+        "tetrahedra": 19404
+      },
+      "1": {
+        "name": "vacuum",
+        "volume_mm3": 53.670048,
+        "tetrahedra": 171942
+      }
+    },
+    "glass_planes_um": [
+      0.0,
+      1.1,
+      2.2
+    ],
+    "geometric_H1_p2_dof": 370219,
+    "shape_metrics": {
+      "minimum_mean_ratio": 0.0125776143114869,
+      "maximum_edge_over_min_altitude": 303.02766320321666,
+      "mean_ratio_percentiles": [
+        0.030761258689421596,
+        0.2964697861932371,
+        0.8580051097072604
+      ]
+    },
+    "boundary_roles": {
+      "physical_ground": [
+        101,
+        102
+      ],
+      "numerical_far_potential": [
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ],
+      "bare_interfaces": [
+        201,
+        202,
+        203,
+        204
+      ]
+    },
+    "mesh_sha256": "f6aa91ebfc0e7072c4f2734e5fcf05b2bb82c7f630e653f8d5440233bac83d85",
+    "status": "PASS",
+    "checks": [
+      {
+        "check_id": "unique-resolved-nodes",
+        "status": "PASS",
+        "observed": 47760
+      },
+      {
+        "check_id": "mesh-admission",
+        "status": "PASS",
+        "observed": {
+          "nodes": 47760,
+          "tetrahedra": 268962
+        }
+      },
+      {
+        "check_id": "positive-volume",
+        "status": "PASS",
+        "observed": 1.1314285714287983e-07
+      },
+      {
+        "check_id": "shape-guard",
+        "status": "PASS",
+        "observed": {
+          "minimum_mean_ratio": 0.0125776143114869,
+          "maximum_edge_over_min_altitude": 303.02766320321666
+        }
+      },
+      {
+        "check_id": "outer-domain-bounds",
+        "status": "PASS",
+        "observed": {
+          "min_mm": [
+            -2.46,
+            -2.5,
+            -1.28
+          ],
+          "max_mm": [
+            2.46,
+            2.5,
+            1.0022
+          ]
+        }
+      },
+      {
+        "check_id": "three-explicit-materials",
+        "status": "PASS",
+        "observed": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "check_id": "complete-material-assignment",
+        "status": "PASS",
+        "observed": 268962
+      },
+      {
+        "check_id": "material-spatial-ownership",
+        "status": "PASS",
+        "observed": "Silicon below z=0, glass above z=0, vacuum outside finite chip/stack"
+      },
+      {
+        "check_id": "material-volume-2",
+        "status": "PASS",
+        "observed": {
+          "observed_mm3": 2.4528,
+          "expected_mm3": 2.4528000000000003
+        }
+      },
+      {
+        "check_id": "material-volume-3",
+        "status": "PASS",
+        "observed": {
+          "observed_mm3": 0.019272000000000004,
+          "expected_mm3": 0.019272
+        }
+      },
+      {
+        "check_id": "material-volume-1",
+        "status": "PASS",
+        "observed": {
+          "observed_mm3": 53.670048,
+          "expected_mm3": 53.67004800000001
+        }
+      },
+      {
+        "check_id": "configuration-permittivities",
+        "status": "PASS",
+        "observed": {
+          "1": 1.0,
+          "2": 11.45,
+          "3": 4.0
+        }
+      },
+      {
+        "check_id": "manifold-tetrahedral-faces",
+        "status": "PASS",
+        "observed": {
+          "max_incidence": 2
+        }
+      },
+      {
+        "check_id": "conforming-surface-1",
+        "status": "PASS",
+        "observed": {
+          "triangles": 170
+        }
+      },
+      {
+        "check_id": "surface-adjacency-1",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            2,
+            3
+          ],
+          "face_incidence": 2
+        }
+      },
+      {
+        "check_id": "conforming-surface-2",
+        "status": "PASS",
+        "observed": {
+          "triangles": 170
+        }
+      },
+      {
+        "check_id": "surface-adjacency-2",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            2,
+            3
+          ],
+          "face_incidence": 2
+        }
+      },
+      {
+        "check_id": "conforming-surface-3",
+        "status": "PASS",
+        "observed": {
+          "triangles": 170
+        }
+      },
+      {
+        "check_id": "surface-adjacency-3",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            2,
+            3
+          ],
+          "face_incidence": 2
+        }
+      },
+      {
+        "check_id": "conforming-surface-4",
+        "status": "PASS",
+        "observed": {
+          "triangles": 170
+        }
+      },
+      {
+        "check_id": "surface-adjacency-4",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            2,
+            3
+          ],
+          "face_incidence": 2
+        }
+      },
+      {
+        "check_id": "conforming-surface-101",
+        "status": "PASS",
+        "observed": {
+          "triangles": 1218
+        }
+      },
+      {
+        "check_id": "surface-adjacency-101",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            2,
+            3
+          ],
+          "face_incidence": 2
+        }
+      },
+      {
+        "check_id": "conforming-surface-102",
+        "status": "PASS",
+        "observed": {
+          "triangles": 3234
+        }
+      },
+      {
+        "check_id": "surface-adjacency-102",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            1,
+            3
+          ],
+          "face_incidence": 2
+        }
+      },
+      {
+        "check_id": "conforming-surface-111",
+        "status": "PASS",
+        "observed": {
+          "triangles": 920
+        }
+      },
+      {
+        "check_id": "surface-adjacency-111",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            1,
+            1
+          ],
+          "face_incidence": 1
+        }
+      },
+      {
+        "check_id": "conforming-surface-112",
+        "status": "PASS",
+        "observed": {
+          "triangles": 920
+        }
+      },
+      {
+        "check_id": "surface-adjacency-112",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            1,
+            1
+          ],
+          "face_incidence": 1
+        }
+      },
+      {
+        "check_id": "conforming-surface-113",
+        "status": "PASS",
+        "observed": {
+          "triangles": 920
+        }
+      },
+      {
+        "check_id": "surface-adjacency-113",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            1,
+            1
+          ],
+          "face_incidence": 1
+        }
+      },
+      {
+        "check_id": "conforming-surface-114",
+        "status": "PASS",
+        "observed": {
+          "triangles": 920
+        }
+      },
+      {
+        "check_id": "surface-adjacency-114",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            1,
+            1
+          ],
+          "face_incidence": 1
+        }
+      },
+      {
+        "check_id": "conforming-surface-115",
+        "status": "PASS",
+        "observed": {
+          "triangles": 3898
+        }
+      },
+      {
+        "check_id": "surface-adjacency-115",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            1,
+            1
+          ],
+          "face_incidence": 1
+        }
+      },
+      {
+        "check_id": "conforming-surface-116",
+        "status": "PASS",
+        "observed": {
+          "triangles": 3898
+        }
+      },
+      {
+        "check_id": "surface-adjacency-116",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            1,
+            1
+          ],
+          "face_incidence": 1
+        }
+      },
+      {
+        "check_id": "conforming-surface-201",
+        "status": "PASS",
+        "observed": {
+          "triangles": 1336
+        }
+      },
+      {
+        "check_id": "surface-adjacency-201",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            2,
+            3
+          ],
+          "face_incidence": 2
+        }
+      },
+      {
+        "check_id": "conforming-surface-202",
+        "status": "PASS",
+        "observed": {
+          "triangles": 3234
+        }
+      },
+      {
+        "check_id": "surface-adjacency-202",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            1,
+            2
+          ],
+          "face_incidence": 2
+        }
+      },
+      {
+        "check_id": "conforming-surface-203",
+        "status": "PASS",
+        "observed": {
+          "triangles": 768
+        }
+      },
+      {
+        "check_id": "surface-adjacency-203",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            1,
+            2
+          ],
+          "face_incidence": 2
+        }
+      },
+      {
+        "check_id": "conforming-surface-204",
+        "status": "PASS",
+        "observed": {
+          "triangles": 192
+        }
+      },
+      {
+        "check_id": "surface-adjacency-204",
+        "status": "PASS",
+        "observed": {
+          "material_pair": [
+            1,
+            3
+          ],
+          "face_incidence": 2
+        }
+      },
+      {
+        "check_id": "exclusive-boundary-tags",
+        "status": "PASS",
+        "observed": 22138
+      },
+      {
+        "check_id": "complete-outer-boundary",
+        "status": "PASS",
+        "observed": 11476
+      },
+      {
+        "check_id": "complete-material-interfaces",
+        "status": "PASS",
+        "observed": 10662
+      },
+      {
+        "check_id": "explicit-surface-map",
+        "status": "PASS",
+        "observed": [
+          1,
+          2,
+          3,
+          4,
+          101,
+          102,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          201,
+          202,
+          203,
+          204
+        ]
+      },
+      {
+        "check_id": "physical-versus-truncation-ground",
+        "status": "PASS",
+        "observed": [
+          101,
+          102,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116
+        ]
+      },
+      {
+        "check_id": "bare-substrate-not-grounded",
+        "status": "PASS",
+        "observed": "Material interfaces omitted from voltage BCs"
+      },
+      {
+        "check_id": "ordered-four-terminals",
+        "status": "PASS",
+        "observed": [
+          {
+            "Index": 1,
+            "Attributes": [
+              1
+            ]
+          },
+          {
+            "Index": 2,
+            "Attributes": [
+              2
+            ]
+          },
+          {
+            "Index": 3,
+            "Attributes": [
+              3
+            ]
+          },
+          {
+            "Index": 4,
+            "Attributes": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "check_id": "two-sided-flux",
+        "status": "PASS",
+        "observed": "Actual-voltage normalized flux expected in later solve"
+      },
+      {
+        "check_id": "signal-shape-X0",
+        "status": "PASS",
+        "observed": {
+          "area_mm2": 0.024300000000000013
+        }
+      },
+      {
+        "check_id": "signal-isolated-X0",
+        "status": "PASS",
+        "observed": 130
+      },
+      {
+        "check_id": "signal-shape-D4",
+        "status": "PASS",
+        "observed": {
+          "area_mm2": 0.024300000000000016
+        }
+      },
+      {
+        "check_id": "signal-isolated-D4",
+        "status": "PASS",
+        "observed": 130
+      },
+      {
+        "check_id": "signal-shape-X1",
+        "status": "PASS",
+        "observed": {
+          "area_mm2": 0.0243
+        }
+      },
+      {
+        "check_id": "signal-isolated-X1",
+        "status": "PASS",
+        "observed": 130
+      },
+      {
+        "check_id": "signal-shape-D5",
+        "status": "PASS",
+        "observed": {
+          "area_mm2": 0.024300000000000002
+        }
+      },
+      {
+        "check_id": "signal-isolated-D5",
+        "status": "PASS",
+        "observed": 130
+      },
+      {
+        "check_id": "plane-coverage-101",
+        "status": "PASS",
+        "observed": {
+          "area_mm2": 8.453999999999999,
+          "z_mm": 0
+        }
+      },
+      {
+        "check_id": "plane-coverage-102",
+        "status": "PASS",
+        "observed": {
+          "area_mm2": 8.76,
+          "z_mm": 0.0022
+        }
+      },
+      {
+        "check_id": "plane-coverage-202",
+        "status": "PASS",
+        "observed": {
+          "area_mm2": 8.76,
+          "z_mm": -0.28
+        }
+      },
+      {
+        "check_id": "resolved-glass-layers",
+        "status": "PASS",
+        "observed": [
+          0.0,
+          0.0011,
+          0.0022
+        ]
+      },
+      {
+        "check_id": "outer-face-geometry-111",
+        "status": "PASS",
+        "observed": 11.411000000000001
+      },
+      {
+        "check_id": "outer-face-geometry-112",
+        "status": "PASS",
+        "observed": 11.411000000000001
+      },
+      {
+        "check_id": "outer-face-geometry-113",
+        "status": "PASS",
+        "observed": 11.228424
+      },
+      {
+        "check_id": "outer-face-geometry-114",
+        "status": "PASS",
+        "observed": 11.228424
+      },
+      {
+        "check_id": "outer-face-geometry-115",
+        "status": "PASS",
+        "observed": 24.599999999999998
+      },
+      {
+        "check_id": "outer-face-geometry-116",
+        "status": "PASS",
+        "observed": 24.599999999999998
+      },
+      {
+        "check_id": "prospective-p2-size",
+        "status": "PASS",
+        "observed": 370219
+      },
+      {
+        "check_id": "mesh-units-and-order",
+        "status": "PASS",
+        "observed": "mm geometry, H1 p2"
+      },
+      {
+        "check_id": "no-hidden-mesh-rewrite",
+        "status": "PASS",
+        "observed": "Explicit internal boundaries, conforming H1 potential"
+      }
+    ],
+    "scope": "Serialized mesh/material/boundary implementation only; not EM convergence or hardware validation"
+  },
+  "fixed_input_hashes": {
+    "configs/glass_convergence.json": "3da20a9711e4ae49610da6c4bd05ba1e92895c56b3af0028e31bec1fd2be9490",
+    "configs/glass_top_ground_geometry.json": "664a18504ca6fe8b6e63fa50aae731016b41e389fd0b8cee10ed36cbb5b7c191",
+    "configs/hardware_glass_top_ground_v1.yaml": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68",
+    "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "configs/e4_convergence.json": "244107786eb9f17d719474fb6959c1a224eadfc60ea9f4b4f660ae2766cfead7",
+    "scripts/glass_geometry.py": "ffb2c60fbed29d56e0c093a69fc014463f55e9c286a8865168512f93e392e4b0",
+    "scripts/validate_glass_geometry.py": "95cf92e54f96f717760177bd6526dc4e93583684325c60aec4277da82e9d1b89",
+    "scripts/validate_e3_geometry.py": "fbb0f05c548eeba66f8a4e24bc00759199ae60f51b9ea19a9f37b884c441d1e2",
+    "scripts/e4_diagnostics.py": "da7d2b7bb03fab4849ffcfc5294da6d1a5aa55f6515528d59065f04ec09c61d5",
+    "scripts/run_e2_smoke.py": "0d9ce6a34bffa8879771ba9ecaba09e74b0935285580f2da5fdfaa358971da55",
+    "scripts/run_e4_adaptive.py": "a31045c282c98ba0fde7d124301d3a45c71c8ca234654ebd7315324001613de5",
+    "scripts/run_e4_convergence.py": "00f9ee1fb673abdb5e018e22dba6ab98aadb51cac90ba855d02b1475909f6544",
+    "results/glass_em/GEM_2026-11-06_glass-1h/result.json": "1ee8c7727872cff9e0673b4abf67ec1dfbf3aadc39dbb27c352eb3551b86521b",
+    "results/glass_em/GEM_2026-11-06_glass-1h/config.json": "7e88051dbf3b95e82376b652d6c74a029fcaa41b91255a23283cef5e64a47275",
+    "results/glass_geometry/GG_2026-11-06_layered-02/export/layered.msh": "f6aa91ebfc0e7072c4f2734e5fcf05b2bb82c7f630e653f8d5440233bac83d85"
+  },
+  "workflow_source_sha256": "939392fa52c88cd033874575021e377091a29393092cf12a34a0d61717c3e476"
+}

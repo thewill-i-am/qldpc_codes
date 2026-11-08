@@ -1,0 +1,18 @@
+{
+  "run_id": "GF_2026-11-07_h2-p3-rs02",
+  "authorization": "Owner requested launch of p3 simulations at h=2 um on rs02 and ntfy alerts for failures and successes.",
+  "near_um": 2,
+  "mpi_ranks": 6,
+  "threads_per_rank": 1,
+  "rank_address_space_gib": 48,
+  "preparation_address_space_gib": 64,
+  "host_reserve_gib": 64,
+  "seconds_per_stage": null,
+  "max_H1_p3_dof": 100000000,
+  "max_nodes": 5000000,
+  "max_tetrahedra": 20000000,
+  "palace": "/home/rhome/fiumad/williamcalvo/spack/opt/spack/linux-skylake_avx512/palace-0.16.0-chre3if6nqdoikwqwnuxcxq6dwmgen6h/bin/palace-x86_64.bin",
+  "mpirun": "/home/rhome/fiumad/williamcalvo/spack/opt/spack/linux-skylake_avx512/openmpi-5.0.10-ebamp4hart65j263xemmcwipyoo4dsjy/bin/mpirun",
+  "comparison_policy": "Change only near-edge in-plane mesh length to 2 um. Retain p3, six ranks, one thread, Tol=1e-10, MaxIts=200, Jacobi estimator, AMR off, physical stack, geometry, boundaries, terminal order and static model. New server build is recorded separately.",
+  "stopping_rule": "One four-terminal extraction after exact topology forecast, serialized geometry audit and dry run. Preserve all failures. No automatic coarsening, solver tuning or retry. Kernel-enforced RLIMIT_AS per rank and preparation process, plus sampled host-memory reserve. This is not an aggregate cgroup limit."
+}

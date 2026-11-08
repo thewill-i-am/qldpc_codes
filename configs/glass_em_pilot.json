@@ -1,0 +1,37 @@
+{
+  "scope": "One electrostatic pilot on the audited glass/top-ground geometry; full four-terminal Maxwell extraction",
+  "accepted_geometry_run": "results/glass_geometry/GG_2026-11-06_layered-02",
+  "variant": "BB8-glass-top-ground-v1",
+  "maximum_Palace_executions": 1,
+  "fixed": "Accepted mesh bytes, material permittivities, terminals, physical and numerical boundaries, p2, CG/BoomerAMG, tolerance 1e-8 and 200 iterations",
+  "allowed_configuration_changes": ["Problem.Output", "Problem.OutputFormats", "Solver.Electrostatic.Save"],
+  "output": {
+    "GridFunction": true,
+    "Paraview": false,
+    "Save": 1,
+    "meaning": "Save one terminal field and the aggregate indicator to support later saved-data review without replaying the solve"
+  },
+  "limits": {
+    "threads": 1,
+    "address_space_gib": 8,
+    "seconds_per_configuration": 600,
+    "disk_mib_per_case": 500,
+    "mesh_max_nodes": 150000,
+    "mesh_max_tetrahedra": 500000,
+    "prospective_H1_dof_ceiling": 800000
+  },
+  "budget": {
+    "prior_E4_closure": "docs/experiments/E4A_2026-11-06_adaptive-investigation/closure.json",
+    "earlier_finalization_and_light_review_reservation_seconds": 180,
+    "pilot_finalization_reserve_seconds": 30,
+    "policy": "Do not reset the previous allowance. Deduct measured layered-geometry work and reserve the full prior 180 seconds for earlier finalization/light reviews; that reservation is conservative accounting, not a measured runtime. Cap this one new solve at 600 seconds."
+  },
+  "algebraic_checks": {
+    "energy_voltage_closure_relative_tolerance": 1e-10,
+    "matrix_inverse_relative_tolerance": 1e-9,
+    "symmetry_relative_tolerance": 1e-10,
+    "positive_offdiagonal_absolute_tolerance_F": 1e-22
+  },
+  "interpretation": "An execution/matrix-consistency PASS is not mesh/order/domain convergence. Retain direct-flux discrepancies without correcting the energy matrix. No old-versus-new stack difference is a numerical error estimate.",
+  "stopping_rule": "Stop after this one execution or its resource/solver failure. No automatic parameter changes, mesh scans, spectrum/dynamics evaluation or QEC sampling."
+}

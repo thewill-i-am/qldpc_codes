@@ -1,0 +1,53 @@
+>> /home/dan/spack/opt/spack/linux-zen5/openmpi-5.0.10-v2wb5e2vz6dt2d3lh2fkw5kdew5nc2ci/bin/mpirun -n 6 /home/dan/spack/opt/spack/linux-zen5/palace-0.16.0-cx4gvwbwvyjiuhmbee6me7vi4zineuw2/bin/palace-x86_64.bin /home/dan/Documents/Research/qldpc_codes/results/glass_convergence/GF_2026-11-07_h5-p3-02/config.json
+
+_____________     _______
+_____   __   \____ __   /____ ____________
+____   /_/  /  __ ` /  /  __ ` /  ___/  _ \
+___   _____/  /_/  /  /  /_/  /  /__/  ___/
+  /__/     \___,__/__/\___,__/\_____\_____/
+
+Git changeset ID: 869ee5c
+Running with 6 MPI processes
+Device configuration: cpu
+Memory configuration: host-std
+libCEED backend: /cpu/self/xsmm/blocked
+
+Finished partitioning mesh into 6 subdomains
+
+Characteristic length and time scales:
+ Lc = 5.000e-03 m, tc = 1.668e-02 ns
+
+Mesh curvature order: 1
+Mesh bounding box:
+ (Xmin, Ymin, Zmin) = (-2.460e-03, -2.500e-03, -1.280e-03) m
+ (Xmax, Ymax, Zmax) = (+2.460e-03, +2.500e-03, +1.002e-03) m
+
+Parallel Mesh Stats:
+
+                minimum     average     maximum       total
+ vertices         53434       54604       55306      327624
+ edges           369074      372477      374433     2234863
+ faces           628734      630903      632090     3785420
+ elements        312948      313030      313121     1878180
+ neighbors            4           4           5
+
+            minimum     maximum
+ h       0.00050081    0.070903
+ kappa      1.93185     372.704
+
+Estimated current per-rank memory usage is: Min. 153.2M, Max. 823.8M, Avg. 265.3M, Total 1.6G
+Estimated current per-node memory usage is: Min. 1.6G, Max. 1.6G, Avg. 1.6G, Total 1.6G
+
+Configuring Dirichlet BC at attributes:
+ 101-102, 111-116, 1-4
+
+Assembling system matrices, number of global unknowns:
+ H1 (p = 3): 8582770, ND (p = 3): 35051649, RT (p = 3): 45250680
+ Operator assembly level: Partial
+ Mesh geometries:
+  Tetrahedron: P = 45, Q = 24 (quadrature order = 6)
+
+Assembling multigrid hierarchy:
+ Level 0 (p = 1): 327624 unknowns
+ Level 1 (p = 2): 2562487 unknowns
+ Level 2 (p = 3): 8582770 unknowns

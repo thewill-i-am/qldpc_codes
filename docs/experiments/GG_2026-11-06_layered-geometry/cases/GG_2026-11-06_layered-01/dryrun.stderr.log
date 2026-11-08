@@ -1,0 +1,31 @@
+
+
+MFEM abort: Configuration file validation failed!
+ ... in function: palace::IoData::IoData(nlohmann::json_abi_v3_12_0::json&&, bool)
+ ... in file: /tmp/aguilw/spack-stage/spack-stage-palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/spack-src/palace/utils/iodata.cpp:169
+
+terminate called after throwing an instance of 'mfem::ErrorException'
+  what():  MFEM abort: Configuration file validation failed!
+ ... in function: palace::IoData::IoData(nlohmann::json_abi_v3_12_0::json&&, bool)
+ ... in file: /tmp/aguilw/spack-stage/spack-stage-palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/spack-src/palace/utils/iodata.cpp:169
+
+[BASUK-LAB02:370738] *** Process received signal ***
+[BASUK-LAB02:370738] Signal: Aborted (6)
+[BASUK-LAB02:370738] Signal code:  (-6)
+[BASUK-LAB02:370738] [ 0] /usr/lib/x86_64-linux-gnu/libc.so.6(+0x45cb0) [0x7321aa045cb0]
+[BASUK-LAB02:370738] [ 1] /usr/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x7321aa0a61ac]
+[BASUK-LAB02:370738] [ 2] /usr/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x7321aa045b7e]
+[BASUK-LAB02:370738] [ 3] /usr/lib/x86_64-linux-gnu/libc.so.6(abort+0x27) [0x7321aa0288ec]
+[BASUK-LAB02:370738] [ 4] /home/aguilw/spack/opt/spack/linux-zen2/gcc-runtime-15.2.0-pcviaxdlad7ywzlbbounwxxqnibyhxsd/lib/libstdc++.so.6(+0xac275) [0x7321aa4ac275]
+[BASUK-LAB02:370738] [ 5] /home/aguilw/spack/opt/spack/linux-zen2/gcc-runtime-15.2.0-pcviaxdlad7ywzlbbounwxxqnibyhxsd/lib/libstdc++.so.6(+0xc364a) [0x7321aa4c364a]
+[BASUK-LAB02:370738] [ 6] /home/aguilw/spack/opt/spack/linux-zen2/gcc-runtime-15.2.0-pcviaxdlad7ywzlbbounwxxqnibyhxsd/lib/libstdc++.so.6(_ZSt10unexpectedv+0x0) [0x7321aa4abc6c]
+[BASUK-LAB02:370738] [ 7] /home/aguilw/spack/opt/spack/linux-zen2/gcc-runtime-15.2.0-pcviaxdlad7ywzlbbounwxxqnibyhxsd/lib/libstdc++.so.6(+0xc3901) [0x7321aa4c3901]
+[BASUK-LAB02:370738] [ 8] /home/aguilw/spack/opt/spack/linux-zen2/mfem-4.9.0-7jhd3nohllkghryu4peo5tokk52qavq7/lib/libmfem.so.4.9(+0x26ccbc) [0x7321aae6ccbc]
+[BASUK-LAB02:370738] [ 9] /home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/lib/libpalace.so(_ZN6palace6IoDataC1EON8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS2_14adl_serializerES5_IhSaIhEEvEEb+0x29fc) [0x7321aec1a36c]
+[BASUK-LAB02:370738] [10] /home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/lib/libpalace.so(_ZN6palace6IoDataC1EPKcb+0x44) [0x7321aec1e614]
+[BASUK-LAB02:370738] [11] /home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace-x86_64.bin(+0x7cbe) [0x5dd7fba66cbe]
+[BASUK-LAB02:370738] [12] /usr/lib/x86_64-linux-gnu/libc.so.6(+0x2a601) [0x7321aa02a601]
+[BASUK-LAB02:370738] [13] /usr/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x88) [0x7321aa02a718]
+[BASUK-LAB02:370738] [14] /home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace-x86_64.bin(+0x8c25) [0x5dd7fba67c25]
+[BASUK-LAB02:370738] *** End of error message ***
+/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace: line 179: 370738 Aborted                    $PALACE $CONFIG

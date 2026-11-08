@@ -66,6 +66,26 @@ four spacings × two independent builds, 552 passing registered checks, identica
 geometry/maps/configuration and raw meshes for every repeat pair. This closes
 deterministic local geometry, not EM accuracy or electrical functionality.
 
+**E4 update:** the bounded investigation executed 13 solver cases successfully,
+but **G4 has not passed**. Independent P1, linear-solver and static-basis checks
+pass; mesh/order and domain numerical gates fail. See the
+[E4 record](docs/experiments/E4_2026-11-06_bounded-convergence/note.md).
+Spacing contrast and E5 onward remain blocked by numerical admission.
+
+**Single-pilot update:** the authorized fixed-mesh p=3 experiment completed
+successfully and improved cross-method agreement/cost against the finest saved
+p=2 comparator. Its 0.0352 rad interaction disagreement still exceeds the
+0.005 rad allocation; it does not close G4. See
+[the pilot report](docs/experiments/E4P3_2026-11-06_fixed-mesh-pilot/note.md).
+The numerical loop stopped after the one authorized solve.
+
+**Later authorized adaptive study:** three evidence-driven cycles/configurations
+produced spatial localization, one native AMR refinement and the reserved
+cross-order confirmation. G4 remains NOT PASSED. Exit is
+**METHOD_OR_MODEL_REVIEW**, with a proposed (not applied) clarification of physical
+enclosure versus numerical truncation; see
+[the integrated record](docs/experiments/E4A_2026-11-06_adaptive-investigation/note.md).
+
 ## 3. Dependency hierarchy
 
 ```text
@@ -197,6 +217,19 @@ as unintended coupling information.
 **Deliverables:** meshes, configurations, logs, matrices and convergence tables.
 **G4:** geometry-dependent effects are resolved against numerical uncertainty.
 Solver convergence alone is not mesh/domain convergence.
+**Current disposition (owner decision, November 8): the nominal h=2 um, p3
+glass-stack solution is accepted as final for downstream modeling.** Use
+[`data/em/bb8_glass_h2_p3_final.json`](data/em/bb8_glass_h2_p3_final.json).
+Do not require further mesh/domain studies or h12/p3 accuracy to accept this
+solution. Preserve all original failed/not-run criteria as historical numerical
+evidence; this decision is not a retrospective convergence proof. Parts 5 and 6
+still require Hamiltonian/dynamics and channel validation before scientific QEC.
+
+**Historical status: numerical gates blocked.** The registered 12/8/5 µm and p=1/2
+campaign completed within budget; no resource/runtime failure explains the gate
+miss. The independent implementation localizes the charge/energy discrepancy to
+the direct normal-field versus variational-charge estimates. Further fixed-geometry
+order/edge-resolution work is required; do not optimize geometry to hide the error.
 
 ### Part 5 / E5 — Construct the Hamiltonian and scheduled dynamics
 
@@ -277,10 +310,123 @@ safe spacing or generalization beyond BB8 is claimed.
 
 ## 5. Immediate work order
 
+**Current owner directive (November 8):** treat the completed h2/p3 solution as
+the final nominal EM input. Mesh refinement and h12/p3 accuracy are no longer
+prerequisites. The accepted matrix, terminal order, units and source hashes are
+frozen in `data/em/bb8_glass_h2_p3_final.json`; see the run's
+[`owner_acceptance.json`](docs/experiments/GF_2026-11-07_h2-p3-rs02/owner_acceptance.json).
+Next: Part 5, specify the circuit/Hamiltonian and operation/control context using
+this full matrix, retaining relevant exchange and other couplings. Validate
+dynamics/truncations and leakage, then Part 6's reduced channel before QEC
+injection. Do not launch additional EM campaigns by default. Preserve the
+historical convergence review rather than converting it into a certified error
+claim. Keep compact evidence/configuration/source in Git and bulk mesh/fields
+under ignored `results/`, with a separate backed-up archive.
+
+The following paragraphs retain the **historical work order**, superseded where
+it conflicts with the owner's final h2 acceptance above.
+
 Parts 1, local E2 readiness and local E3 deterministic geometry are complete.
-The next milestone is Part 4: investigate the fixed-geometry capacitance/charge
-calculation, then mesh/order and separate domain sensitivity using the E3 handoff.
-The E2 numerical discrepancy and exchange-target miss remain unresolved. Do not
+Part 4's first bounded campaign is finished with failed numerical gates. Remain
+in E4. The one authorized fixed-mesh higher-order pilot is now complete and
+retained as a provisional method candidate. Do not automatically extend mesh/order
+studies. The later authorized adaptive investigation also remains numerically
+blocked and identifies a boundary-target interpretation requiring review.
+The next prioritized action is a focused review of the
+[compact saved-evidence packet](docs/reviews/E4R_2026-11-06_precision-and-sensitivity/README.md):
+justify G4's precision against the downstream scientific observable, use the signed
+capacitance-entry attribution to select a cost-justified method, and resolve the
+physical-versus-artificial boundary target. The existing 13.263 kHz allowance has
+a documented pilot-budget origin but no demonstrated downstream necessity yet.
+Any methodological revision and confirmation must be prospective, preserving all
+current G4 failures. Expert response is pending; no automatic new solve follows.
+The owner subsequently selected a [glass-covered top-ground variant](docs/models/GLASS_TOP_GROUND_V1.md):
+2.2 um glass, an explicit epsilon_r=4.0 generic-glass assumption, and a 1 mm buffer
+from the nominal clearance openings (2.92 x 3.00 mm footprint). This specifies the
+new upper stack, and the owner confirmed bare silicon exposed to vacuum below it.
+The [layered geometry implementation](docs/experiments/GG_2026-11-06_layered-geometry/note.md)
+now passes 74 serialized-mesh checks and Palace configuration validation. Its
+explicit vacuum exterior ends at numerical V=0 faces 1 mm beyond the stack; this
+is a finite-domain approximation whose influence remains untested. The next
+implementation check, one bounded EM pilot, has now been attempted. Three primary
+terminal solves converged, but the 600 s cap stopped the auxiliary error-estimation
+sequence before the fourth terminal and full matrix export. See the
+[RESOURCE_LIMIT record](docs/experiments/GEM_2026-11-06_glass-pilot/note.md).
+The owner explicitly raised the solver cap to one hour. An otherwise identical
+[restart](docs/experiments/GEM_2026-11-06_glass-1h/note.md) completed in 17 min 46 s,
+producing the full capacitance matrix and passing all ten algebraic checks. The
+original timeout remains preserved; the authorized time amendment supersedes the
+old cumulative-time restriction for this retry, with historical costs retained.
+No mesh scan or preconditioner change was needed for completion. Numerical-accuracy
+and scientific-precision review remain open; direct-flux self estimates differ from
+energy estimates by about 18.7%. The frozen vacuum-box
+contract and old E4 records remain the provenance of the completed experiments.
+
+The requested [glass-stack convergence study](docs/experiments/GC_2026-11-06_glass-convergence/note.md)
+has now completed six new configurations. Linear and static-basis checks pass.
+The absolute conditional-phase allocation is satisfied on the tested differences,
+but non-increasing h changes are not: 38.7 then 88.2 Hz. Self/mutual C still move
+by up to 1.61%/5.93% on the last h step, with larger p1/p2 matrix differences.
+The mesh/order gate is FAIL and conditional domain comparisons remain NOT RUN.
+The next methodological decision is an observable-justified precision target and
+a bounded nested/local in-plane test; no automatic mesh extension follows.
+The subsequently requested [controlled h12 glass p2/p3 diagnostic](docs/experiments/GP3_2026-11-06_exact-h12-admission/note.md)
+was checked against the same per-case limits. Exact-mesh H1 p3 dimension is
+2,269,540, above the 800,000 guard, so admission is blocked and no p3 solve was
+launched. This separate diagnostic changes none of the registered GC gate results;
+the requested p2/p3 observable comparisons remain unresolved.
+
+**November 7 workstation update:** the later owner-authorized
+[workstation campaign](docs/experiments/GC_2026-11-07_workstation-02/note.md)
+completed eight p2/p3 extractions, resolving the previously blocked exact h12
+comparison. All solver/algebraic cases passed; the registered p3 non-increasing
+h-change screen failed (14.55 then 33.95 Hz), so domain tests remained unrun.
+The absolute conditional-phase envelope was 3.68e-5 rad. This preserves the
+historical failure without interpreting it as proof of mathematical divergence;
+observable-specific precision and domain dependence remain open.
+
+The owner subsequently requested 0.5 um refinement. A
+[new planar preflight](docs/experiments/GF_2026-11-07_h0p5-preflight/note.md)
+forecast 685,234,900 p3 H1 DoF with the unchanged fine-band width and vertical
+layers; no full 0.5 um extraction was attempted. The owner then selected 4 um.
+The [new h4/p3 attempt](docs/experiments/GF_2026-11-07_h4-p3/note.md) passed its
+geometry audit and started with 12,764,710 H1 DoF, six MPI ranks, fixed physical
+and solver settings, and explicit host-memory monitoring. This is a separate
+resource-feasibility and finite-difference diagnostic, not a retrospective
+threshold change or automatic G4 admission. Its record retains completion or
+failure and sends the requested generic ntfy status without personal details.
+The h4/p3 attempt subsequently **failed with a kernel-confirmed global OOM kill**
+at 08:04:20 local time on November 7, during matrix/multigrid assembly and before
+any terminal solve. The software memory guard did not prevent the OOM; the
+controller and notification watcher also exited. Failure evidence was recovered
+and a generic ntfy failure notification was acknowledged after recovery. No h4
+capacitance or convergence result exists, and no automatic retry was launched.
+The owner then explicitly requested one micron coarser: **5 um**. After preserving
+a setup-only failed launch, the
+[new h5/p3 attempt](docs/experiments/GF_2026-11-07_h5-p3-02/note.md)
+passed its geometry and configuration checks and started with 1,878,180 tetrahedra
+and 8,582,770 H1 DoF. The worker now has its own kernel-enforced 42 GiB memory
+cgroup with no swap; controller and notification watcher use separate services.
+An isolated cgroup OOM integration check verified that the controller survives a
+worker memory-limit kill. Physics and primary solver settings remain fixed;
+completion is still uncertain and all outcomes are retained and notified.
+
+**November 8 rs02 update:** the owner-requested
+[h2/p3 extraction](docs/experiments/GF_2026-11-07_h2-p3-rs02/note.md)
+completed all four terminal solves (151/151/150/150 iterations), with exit code 0
+and passing geometry/algebraic checks. It used 44,450,560 H1 DoF and about
+17 h 20 min; the owner removed the initial time cutoff without restarting the
+solver. Fresh static-basis/cutoff checks pass. Compared with saved h12/p3,
+maximum self/mutual C changes are 1.341%/4.450%, maximum unintended conditional
+movement is 81.959 Hz (3.090e-5 rad over 60 ns), and maximum isolated f01 movement
+is 16.876 MHz. The phase difference is within the existing 0.005 rad allocation,
+but the historical mesh/order FAIL is preserved and G4 remains NOT ESTABLISHED.
+The new h step is unequal and uses a different binary/dependency build without
+a same-mesh bridge. Domain comparisons remain NOT RUN. Direct-flux self deficits
+improved to about 5.1% but remain estimator disagreements. No successor PDE run
+or downstream physical-QEC work was launched.
+
+The capacitance accuracy and exchange-target miss remain unresolved. Do not
 optimize geometry or claim gate quality before the relevant numerical gates pass.
 Do not import further studies or artifacts from the earlier project; preserve
 the software baseline and physical contract.

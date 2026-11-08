@@ -1,0 +1,82 @@
+{
+  "status": "RESOURCE_LIMIT",
+  "Palace_executions": 1,
+  "primary_terminal_solves_converged": 3,
+  "required_terminal_solves": 4,
+  "terminal_progress": [
+    {
+      "terminal": 1,
+      "node": "X0",
+      "started": true,
+      "primary_converged": true,
+      "PCG_iterations": 31,
+      "loop_elapsed_at_start_seconds": 3e-08,
+      "error_estimation_reached": true,
+      "error_estimation_returned": true,
+      "saved_energy_J": 1.164820104791e-10
+    },
+    {
+      "terminal": 2,
+      "node": "D4",
+      "started": true,
+      "primary_converged": true,
+      "PCG_iterations": 31,
+      "loop_elapsed_at_start_seconds": 249.0,
+      "error_estimation_reached": true,
+      "error_estimation_returned": true,
+      "saved_energy_J": 1.165008830933e-10
+    },
+    {
+      "terminal": 3,
+      "node": "X1",
+      "started": true,
+      "primary_converged": true,
+      "PCG_iterations": 31,
+      "loop_elapsed_at_start_seconds": 487.0,
+      "error_estimation_reached": true,
+      "error_estimation_returned": false,
+      "saved_energy_J": 1.16482029014e-10
+    },
+    {
+      "terminal": 4,
+      "node": "D5",
+      "started": false,
+      "primary_converged": false,
+      "PCG_iterations": null,
+      "loop_elapsed_at_start_seconds": null,
+      "error_estimation_reached": false,
+      "error_estimation_returned": false,
+      "saved_energy_J": null
+    }
+  ],
+  "matrix_files_present": {
+    "terminal-C.csv": false,
+    "terminal-Cinv.csv": false,
+    "terminal-Cm.csv": false,
+    "terminal-V.csv": false
+  },
+  "full_matrix_status": "NOT PRODUCED",
+  "matrix_checks_status": "NOT RUN OR FAILED; see result",
+  "wall_seconds": 600.0663605119335,
+  "sampled_peak_process_group_RSS_GiB": 2.8789329528808594,
+  "final_log_stage": "Updating error estimate after terminal 3",
+  "estimator_defaults": {
+    "EstimatorTol": 1e-06,
+    "EstimatorMaxIts": 10000,
+    "EstimatorMG": false,
+    "scope": "Defaults used by this registered configuration; independent of primary MaxIts=200"
+  },
+  "runtime_interpretation": "Termination occurred in the error-estimation path; no per-stage timings or estimator iterations were printed, so runtime fractions and the precise cause are not established",
+  "cpu_accounting": "solve.resources.txt is empty after process-group termination; RUSAGE_CHILDREN is incomplete for terminated grandchildren and must not be quoted as total solver CPU time",
+  "next_method_candidate": "Review EstimatorMG=true at unchanged physical mesh, primary tolerance and estimator tolerance; an unexecuted candidate, with additional memory/runtime requiring admission",
+  "consulted_source_sha256": {
+    "external/palace/palace/drivers/electrostaticsolver.cpp": "ce364fa29e1374da852538239243ab3040aa74a9359eb9ed0f426d55e80935e1",
+    "external/palace/palace/linalg/errorestimator.cpp": "bb56cbd15040a9ea303c2575101559f0f1e6c0b2820b46dd198348a26754d3bb",
+    "external/palace/palace/utils/configfile.hpp": "969b3c2517190e7561a28da7274de7d235b3ed58757fc58dd888f1e73de00319",
+    "external/palace/palace/utils/configfile.cpp": "94464740df5e4421065544c171b294df38a90a8dae3066ce587cf8792a5ed248",
+    "external/palace/docs/src/config/solver.md": "f1502ecaab96adf5e7a1f443eefc21180404c872c141ce66d5ca1eeaa85a7021"
+  },
+  "G4": "NOT ESTABLISHED FOR NEW STACK",
+  "previous_G4": "NOT PASSED",
+  "remaining_conservative_allowance_seconds": 202.21724185947096
+}

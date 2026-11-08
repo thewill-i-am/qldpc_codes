@@ -1,0 +1,23 @@
+{
+  "run_id": "GF_2026-11-07_h5-p3",
+  "authorization": "Owner explicitly requested one micron coarser than the failed h4 attempt: 5 um, and instructed launch again",
+  "forecast": "results/glass_convergence/GF_2026-11-07_h5-preflight",
+  "reference_run": "results/glass_convergence/GC_2026-11-07_workstation-02",
+  "field_order": 3,
+  "mpi_ranks": 6,
+  "limits": {
+    "seconds_per_solve": 43200,
+    "minimum_host_available_gib": 3,
+    "prospective_H1_dof_ceiling": 20000000
+  },
+  "systemd": {
+    "worker_unit": "qldpc-palace-h5-p3.service",
+    "memory_max_gib": 42,
+    "memory_swap_max_bytes": 0,
+    "controller_unit": "qldpc-controller-h5-p3.service",
+    "notification_unit": "qldpc-notify-h5-p3.service"
+  },
+  "comparison_policy": "Change near-edge in-plane length to 5 um only. Preserve the physical stack, fine-band width, vertical layers, geometry, terminal order, material parameters, EJ, Tol=1e-10, MaxIts=200, Jacobi estimator, disabled AMR and six MPI ranks. No retrospective convergence-threshold change.",
+  "admission": "Exact forecast: 1878180 tetrahedra and 8582770 global H1 p3 DoF, 32.76 percent fewer H1 DoF than h4. Illustrative H1-scaled RSS is 50.99 GiB, so completion remains uncertain. Attempt under a hard 42 GiB solver cgroup with no swap, outside controller and notification services.",
+  "stopping": "One p3 attempt. Retain all failures and prior OOM evidence. No automatic fallback, parameter tuning or domain study. Notify via the existing private ntfy topic with generic status only."
+}

@@ -1,0 +1,223 @@
+{
+  "case": "01-indicator-capture",
+  "cycle": 1,
+  "kind": "capture",
+  "status": "PASS",
+  "Palace_configurations": 1,
+  "execution": {
+    "command": [
+      "/home/aguilw/spack/opt/spack/linux-zen2/palace-0.16.0-7o7hmnepcg22atxfvttz4lv22n6xt2j2/bin/palace",
+      "--serial",
+      "-nt",
+      "1",
+      "/home/aguilw/qldpc-correlated-noise/results/e4/E4A_2026-11-06_adaptive-investigation/cases/01-indicator-capture/config.json"
+    ],
+    "returncode": 0,
+    "status": "PASS",
+    "stop_reason": null,
+    "wall_seconds": 135.98748689505737,
+    "peak_process_group_RSS_bytes": 2756009984,
+    "peak_group_plus_driver_RSS_bytes": 2837827584,
+    "sampling_interval_seconds": 0.2,
+    "note": "DoF/mesh guard stops after reported counts; AS limit is enforced by OS; MaxSize is not a pre-allocation guarantee"
+  },
+  "matrix": {
+    "C_F": [
+      [
+        1.138779252555e-13,
+        -2.620278283393e-15,
+        -5.453099194585e-16,
+        -1.395510215003e-16
+      ],
+      [
+        -2.620278283393e-15,
+        1.138733292716e-13,
+        -1.395148915538e-16,
+        -5.45686627642e-16
+      ],
+      [
+        -5.453099194585e-16,
+        -1.395148915538e-16,
+        1.137468962464e-13,
+        -2.611606484647e-15
+      ],
+      [
+        -1.395510215003e-16,
+        -5.45686627642e-16,
+        -2.611606484647e-15,
+        1.138504988095e-13
+      ]
+    ],
+    "C_inverse_per_F": [
+      [
+        8786207573584.0,
+        202287936246.3,
+        42661754516.45,
+        12717781596.32
+      ],
+      [
+        202287936246.3,
+        8786562299279.0,
+        12726160572.53,
+        42653961221.56
+      ],
+      [
+        42661754516.45,
+        12726160572.53,
+        8796304180996.0,
+        201890929485.9
+      ],
+      [
+        12717781596.32,
+        42653961221.56,
+        201890929485.9,
+        8788299749222.0
+      ]
+    ],
+    "C_charge_F": [
+      [
+        8.990065441116422e-14,
+        -1.847943182652069e-15,
+        -4.400245558418936e-16,
+        -1.1448635468956356e-16
+      ],
+      [
+        -1.9703476035792763e-15,
+        8.938384453474574e-14,
+        -1.133865684741003e-16,
+        -4.3687405114207056e-16
+      ],
+      [
+        -4.381104266853741e-16,
+        -1.1412842311483933e-16,
+        8.993212540552708e-14,
+        -1.9343148275231325e-15
+      ],
+      [
+        -1.132135553334884e-16,
+        -4.3240591547127093e-16,
+        -1.9093832737827873e-15,
+        8.927902840912346e-14
+      ]
+    ],
+    "voltage_V": [
+      19.40954181355,
+      19.40954181355,
+      19.40954181355,
+      19.40954181355
+    ],
+    "energies_J": [
+      2.14506332361e-11,
+      2.144976751289e-11,
+      2.142595193627e-11,
+      2.144546704931e-11
+    ],
+    "energy_closure_relative": 6.625108836811321e-13,
+    "symmetry_relative": 0.0,
+    "inverse_consistency_relative": 2.8032458425292844e-13,
+    "minimum_eigenvalue_F": 1.1053510105747558e-13,
+    "max_positive_offdiagonal_F": 0.0,
+    "row_sums_F": [
+      1.1057278603114822e-13,
+      1.1056784946901122e-13,
+      1.1045046495074071e-13,
+      1.1055365467571069e-13
+    ],
+    "charge_energy_absolute_difference_F": [
+      [
+        -2.397727084433579e-14,
+        7.723351007409308e-16,
+        1.0528536361660646e-16,
+        2.5064666810736437e-17
+      ],
+      [
+        6.499306798137237e-16,
+        -2.448948473685427e-14,
+        2.612832307969971e-17,
+        1.0881257649992944e-16
+      ],
+      [
+        1.0719949277312592e-16,
+        2.5386468438960674e-17,
+        -2.381477084087293e-14,
+        6.772916571238673e-16
+      ],
+      [
+        2.6337466166811598e-17,
+        1.1328071217072907e-16,
+        7.022232108642125e-16,
+        -2.4571470400376536e-14
+      ]
+    ],
+    "charge_energy_relative_difference": [
+      [
+        -0.21055240329097713,
+        -0.2947530823866668,
+        -0.19307435984505145,
+        -0.17960933958969663
+      ],
+      [
+        -0.24803879951717497,
+        -0.21505900366225564,
+        -0.18727981499827248,
+        -0.19940487999518358
+      ],
+      [
+        -0.1965845273447005,
+        -0.18196242821269795,
+        -0.20936633549354228,
+        -0.25933909304694275
+      ],
+      [
+        -0.18873001346503923,
+        -0.20759297815347486,
+        -0.26888553654327796,
+        -0.21582224634334432
+      ]
+    ],
+    "flux_reciprocity_relative": 0.0010748739990878553,
+    "solver_iterations": [
+      7,
+      7,
+      7,
+      7
+    ],
+    "all_terminal_solves_converged": true,
+    "H1_unknowns": [
+      464987
+    ]
+  },
+  "C_replay_max_absolute_difference_F": 0.0,
+  "whole_case_wall_seconds": 136.07185508008115,
+  "driver_CPU_seconds": 1.324134,
+  "children_CPU_seconds": 135.92998,
+  "driver_max_RSS_KiB": 1733580,
+  "children_max_RSS_KiB": 2685676,
+  "files": {
+    "config.json": "efd68efda191b5f9e98c91cae0ca49ce3c0f8205c1ca8b47daf8d3a3b6d62e6e",
+    "dryrun.execution.json": "2fcdbeac955047a42fa6620b338d902d35b536ae824fa360e94638a4a4756bb2",
+    "dryrun.resources.txt": "e0ff11c3bb140db52d232dca2eb0f7a9f12ebfbc53b8b88dba1cac8697e60ba7",
+    "dryrun.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dryrun.stdout.log": "f119a89fb264f2e79ca390bbb3f5689c899977b9f7ca9a2eb446128eee29014f",
+    "postpro/domain-E.csv": "6550e61fce61f367e65b1514f1ea2bfbbd4cbe300e39719b2b572ce7e1471fb8",
+    "postpro/error-indicators.csv": "a54a2426f6d6adc58196e132f25eee5b10302033794782dce8e2869365dd0384",
+    "postpro/gridfunction/electrostatic/E_000001.gf.000000": "7494c8abe866257e9e5c163827d97af4f8fcb7e40ae8fa5bc341d23d0da1d0fb",
+    "postpro/gridfunction/electrostatic/U_e_000001.gf.000000": "366a94851e9c77b7da43e37ca4dba528ee203055f3fde2efe8f0d79a9275217d",
+    "postpro/gridfunction/electrostatic/V_000001.gf.000000": "c3761bba78edb6a6cd0fdffe615690b5a9ca9be04050a75a41823ad2848c18a2",
+    "postpro/gridfunction/electrostatic/indicator.gf.000000": "bdee315a3042bb848462433c3cf45e002c460aa3cc0b5e5dadb32dc03b7d1e03",
+    "postpro/gridfunction/electrostatic/mesh.000000": "c781388ae9fe06ce46bec06f8e0443b16a543c55778371ca6d0fabe1b0b54610",
+    "postpro/gridfunction/electrostatic/rank.gf.000000": "bb0883a5d6eb4d2c404422ee3367c11f3b83efc951be4f5a3ed0b49f76ebe3fa",
+    "postpro/palace.json": "a3c616091395d126fa27784bede942a7ef1b0125fe3976e8db21fa5a0a6fd1b1",
+    "postpro/surface-F.csv": "3d6a3a3afdf4d3e08f68572fead197f82917c2843729ee46de0825744d8aa7b1",
+    "postpro/terminal-C.csv": "4dd08d62760af8509fe36d1529b3f36dd8ca3320fabb9508b4a1c009d8bc5e62",
+    "postpro/terminal-Cinv.csv": "089e3eb6c5747ab1af27ae267d215093646c8fadf0beb6c9f912f0b6c1a387ca",
+    "postpro/terminal-Cm.csv": "357d280a84d36f43ddcdec8ab50f511d6770e33ab8b39769502d9f4c4c3e6624",
+    "postpro/terminal-V.csv": "409af5326dc65f0276df7f739c07e3bf3d368164d08bb5f353ee4c8799374241",
+    "registration.json": "74d8179b03b4ee16d920060f9ed7c777c8da912d2a0244d30043abca94d0cba6",
+    "runner.py": "1078633f9a5c81be69060de0b8dd7bd1c6ca5966ac7cd1d106a8b95d125d2b80",
+    "solve.execution.json": "c20af270da99211c86aef2176ea0ec227bba1250143cf8e1eef138672b1a7c62",
+    "solve.resources.txt": "997867f962a5ca1df8ccc10b12d0a0c7b8b1ff3352d54032bccc8e26bb08cef0",
+    "solve.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "solve.stdout.log": "9e5889fa729e8c45dec75b2dcd209c81ba84ab0cb2bbea328bb6ea5458b6f0aa"
+  }
+}

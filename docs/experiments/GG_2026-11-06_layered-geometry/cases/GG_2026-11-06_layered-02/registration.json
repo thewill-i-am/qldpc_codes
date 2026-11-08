@@ -1,0 +1,118 @@
+{
+  "registered_at": "2026-11-06T17:36:38.958872+00:00",
+  "plan": {
+    "scope": "Layered geometry implementation and bounded mesh/configuration checks only",
+    "variant": "BB8-glass-top-ground-v1",
+    "stack_specification": "configs/hardware_glass_top_ground_v1.yaml",
+    "stack_specification_sha256": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68",
+    "owner_boundary_decision": "Bare silicon underside exposed to vacuum; no backside metal",
+    "exterior": {
+      "material": "vacuum",
+      "relative_permittivity": 1.0,
+      "lateral_padding_um": 1000,
+      "below_substrate_um": 1000,
+      "above_top_ground_um": 1000,
+      "outer_boundary": "V=0 on the six distant computational faces, approximating potential decay in the exterior; not physical package metal or an exact open boundary",
+      "interface_policy": "Substrate sides/underside and glass sides are dielectric-vacuum interfaces, not grounded surfaces",
+      "convergence_status": "NOT EVALUATED"
+    },
+    "mesh": {
+      "method": "Conforming 2D partition extruded in graded layers; every triangular prism split consistently into three tetrahedra",
+      "in_plane_near_um": 20,
+      "in_plane_far_um": 250,
+      "distance_min_um": 20,
+      "distance_max_um": 250,
+      "lower_vacuum_z_um": [
+        -1280,
+        -1030,
+        -780,
+        -530,
+        -380,
+        -280
+      ],
+      "silicon_z_um": [
+        -280,
+        -160,
+        -80,
+        -40,
+        -20,
+        -10,
+        -5,
+        -2.2,
+        0
+      ],
+      "glass_z_um": [
+        0,
+        1.1,
+        2.2
+      ],
+      "upper_vacuum_offsets_um": [
+        0,
+        5,
+        15,
+        35,
+        75,
+        155,
+        315,
+        565,
+        1000
+      ],
+      "geometry_order": 1,
+      "anisotropy_policy": "Thin aligned cells are intentional; report shape metrics and reject degenerate or excessive-aspect cells. These are implementation guards, not accuracy criteria."
+    },
+    "solver": {
+      "field_order": 2,
+      "linear_tolerance": 1e-08,
+      "linear_max_iterations": 200,
+      "mesh_preprocessing": "No cracking or added interfaces: the builder explicitly supplies conforming internal Dirichlet sheets and material interfaces for continuous electrostatic H1 potential"
+    },
+    "limits": {
+      "threads": 1,
+      "address_space_gib": 8,
+      "seconds_per_command": 600,
+      "maximum_geometry_active_seconds": 240,
+      "disk_mib_per_attempt": 500,
+      "mesh_max_nodes": 150000,
+      "mesh_max_tetrahedra": 500000,
+      "prospective_H1_dof_ceiling": 800000,
+      "minimum_mean_ratio": 0.0001,
+      "maximum_edge_over_min_altitude": 2000
+    },
+    "tolerances": {
+      "coordinate_abs_mm": 1e-09,
+      "area_abs_mm2": 1e-09,
+      "volume_abs_mm3": 1e-08
+    },
+    "execution_policy": "One fixed mesh policy; immutable attempt directories for implementation failures; no EM solve or automatic mesh sweep in the geometry runner",
+    "budget_policy": "Record new geometry command costs separately and preserve the prior campaign ledger; no implicit reset or authorization of a new EM campaign"
+  },
+  "input_source_hashes": {
+    "configs/glass_top_ground_geometry.json": "664a18504ca6fe8b6e63fa50aae731016b41e389fd0b8cee10ed36cbb5b7c191",
+    "configs/hardware_glass_top_ground_v1.yaml": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68",
+    "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "scripts/glass_geometry.py": "ffb2c60fbed29d56e0c093a69fc014463f55e9c286a8865168512f93e392e4b0",
+    "scripts/validate_glass_geometry.py": "95cf92e54f96f717760177bd6526dc4e93583684325c60aec4277da82e9d1b89",
+    "scripts/run_glass_geometry.py": "82ccdc5698e3f47f074227af0c7312e5e0d32aeb16a23db505bfca7c2aaa1ae6",
+    "scripts/run_e2_smoke.py": "0d9ce6a34bffa8879771ba9ecaba09e74b0935285580f2da5fdfaa358971da55",
+    "scripts/validate_e3_geometry.py": "fbb0f05c548eeba66f8a4e24bc00759199ae60f51b9ea19a9f37b884c441d1e2",
+    "docs/experiments/E3_2026-11-06_deterministic-motif/s100/geometry.json": "1c9cde6b124eeffc9107a044f046225bce029655e043ae86e01b92ea76e82a71",
+    "external/palace/docs/src/config/boundaries.md": "44e23b8c4582d04ea95463d8459f37837d29b7d4dd387f2fb821ecfbaf37c9fa",
+    "external/palace/docs/src/config/model.md": "0f369f205f634df9f7b094846dcda10b9a70f8ab984443bbeac09976dfdc8fea",
+    "external/palace/palace/main.cpp": "2d53f394b44a658daf328b81c0827b9a7ddbe0ed12d65679fba221f9d559e7d1",
+    "external/palace/palace/models/laplaceoperator.cpp": "f8c03f86b6f317c258f676b74ea180e805a4a875a0a2cbb005f8745e5d503837",
+    "external/palace/palace/utils/configfile.cpp": "94464740df5e4421065544c171b294df38a90a8dae3066ce587cf8792a5ed248",
+    "external/palace/scripts/schema/config-schema.json": "e7cd5dff02cbafd73ac1e5bba5850a35cb1b0a3248447f32d4fb62ee956bf3aa"
+  },
+  "palace_binary_sha256": "6e064f45414a336b19e46acbe3613be7cb446d1764a4e15fd58731c101a12816",
+  "environment": {
+    "gmsh": "4.15.2",
+    "numpy": "1.26.4",
+    "shapely": "2.2.0",
+    "PyYAML": "6.0.3"
+  },
+  "prior_geometry_seconds": 4.790346493013203,
+  "prior_E4_closure_sha256": "3ee487ea54c909a8e841b5df264faa0c285bfb35c1f7fd2ad92ebd8c7d4c93be",
+  "prior_E4_remaining_before_finalization_seconds": 992.4843148885411,
+  "scope": "Geometry implementation; no EM solves; earlier E4 ledger preserved",
+  "cache": false
+}

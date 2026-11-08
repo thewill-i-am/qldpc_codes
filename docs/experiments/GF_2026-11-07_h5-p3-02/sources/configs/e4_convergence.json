@@ -1,0 +1,58 @@
+{
+  "phase": "E4",
+  "scope": "Fixed-geometry electrostatic diagnostics and bounded numerical convergence; no gate dynamics or QEC sampling",
+  "hardware_contract": "configs/hardware.yaml",
+  "e3_handoff": "docs/experiments/E3_2026-11-06_deterministic-motif/e4_handoff.json",
+  "nominal_spacing_um": 100,
+  "mesh_lengths_um": [12, 8, 5],
+  "fem_orders": [1, 2],
+  "linear_tolerance": 1e-8,
+  "tight_linear_tolerance": 1e-10,
+  "domain_axes": ["xy", "top", "bottom"],
+  "domain_factors": [1.5, 2.0],
+  "domain_mesh_length_um": 8,
+  "domain_fem_order": 2,
+  "spacing_contrast_um": [80, 160],
+  "contrast_policy": "Run at the two finest admitted p=2 meshes only if nominal mesh/order and domain numerical gates pass; no noise injection",
+  "resource_limits": {
+    "threads": 1,
+    "address_space_gib_per_subprocess": 8,
+    "wall_seconds_per_subprocess": 600,
+    "disk_mib_per_case": 500,
+    "disk_mib_campaign": 2048,
+    "mesh_max_nodes": 150000,
+    "mesh_max_tetrahedra": 500000,
+    "minimum_available_ram_gib": 10,
+    "minimum_free_disk_gib": 3,
+    "maximum_campaign_wall_seconds": 2700
+  },
+  "diagnostic_checks": {
+    "independent_P1_matrix_relative_tolerance": 1e-5,
+    "independent_P1_direct_flux_relative_tolerance": 1e-4,
+    "energy_and_reaction_identity_relative_tolerance": 1e-10,
+    "energy_voltage_closure_relative_tolerance": 1e-10,
+    "matrix_inverse_relative_tolerance": 1e-9,
+    "symmetry_relative_tolerance": 1e-10,
+    "positive_offdiagonal_absolute_tolerance_F": 1e-22
+  },
+  "conditional_static_model": {
+    "meaning": "Numerical sensitivity diagnostic under the already declared four-node capacitance/EJ Hamiltonian, not validated scheduled hardware",
+    "charge_cutoff": 18,
+    "retained_levels": [3, 4, 5],
+    "spectator_state": "Other two nodes in dressed computational ground labels",
+    "lambda_over_2pi_Hz": "(E11-E10-E01+E00)/(2h), so H_ZZ/h=lambda_over_2pi*ZZ/2",
+    "minimum_assignment_weight": 0.5,
+    "unintended_pairs": [[0, 2], [1, 3], [0, 3], [1, 2]]
+  },
+  "numerical_acceptance": {
+    "declared_window_ns": 60,
+    "phase_error_budget_rad": {"mesh_and_order": 0.005, "domain": 0.003, "linear_solver": 0.001, "static_basis": 0.001},
+    "mesh_requirement": "Three admitted resolutions at p=2; successive parameter changes must not increase. Use the maximum of the last p=2 mesh step and finest p=1 versus p=2 change as the mesh/order envelope.",
+    "domain_requirement": "All six independent padding-group/factor variations pass; sum the maximum per-group lambda movement as a conservative empirical domain envelope. The xy group is the single symmetric outer_xy_padding parameter in the hardware contract. Fixed local mesh policy, not identical remeshed tessellation.",
+    "contrast_requirement": "For a claimed nonzero geometry-induced lambda contrast, combined per-arm empirical numerical envelopes must be <=20% of the contrast. Otherwise report unresolved; never divide by a near-zero signal.",
+    "matrix_policy": "Report every C and inverse-C entry with absolute/relative changes. No universal percent or inherited 1 MHz gate. Propagate whole-matrix changes into declared static observables; these empirical envelopes are not rigorous error bounds or statistical confidence intervals.",
+    "charge_policy": "Compare pointwise flux with discrete variational reaction charge. A reproduced point-flux deficit is not corrected by multiplying C; preserve both outputs and examine h/p trends. Energy/reaction consistency does not itself establish mesh convergence."
+  },
+  "failure_policy": "Retain every attempt. A numerical-admission miss blocks G4 and downstream contrast claims. Independent predeclared diagnostics may continue if safe; no silent resource escalation, geometry fitting or threshold relaxation.",
+  "no_automatic_successor": true
+}

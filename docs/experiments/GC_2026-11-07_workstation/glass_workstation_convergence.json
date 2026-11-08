@@ -1,0 +1,23 @@
+{
+  "run_id": "GC_2026-11-07_workstation",
+  "scope": "Owner-authorized new local rebuild and p2/p3 glass-stack convergence study; historical GC and GP3 records remain unchanged",
+  "authorization": "2026-11-07: run p3 versus p2 and convergence on the dedicated workstation; obsolete resource ceilings superseded",
+  "palace": "/home/dan/spack/opt/spack/linux-zen5/palace-0.16.0-cx4gvwbwvyjiuhmbee6me7vi4zineuw2/bin/palace",
+  "launcher": "/home/dan/spack/opt/spack/linux-zen5/openmpi-5.0.10-v2wb5e2vz6dt2d3lh2fkw5kdew5nc2ci/bin/mpirun",
+  "mpi_ranks": 6,
+  "threads_per_rank": 1,
+  "limits": {
+    "seconds_per_solve": 43200,
+    "peak_group_rss_gib": 50,
+    "minimum_host_available_gib": 2,
+    "disk_gib_campaign": 100,
+    "prospective_H1_dof_ceiling": 5000000
+  },
+  "case_order": ["h12_p2", "h12_p3", "h20_p2", "h20_p3", "h16_p2", "h16_p3", "vertical_h16_p2", "vertical_h16_p3"],
+  "domain_cases": ["domain_xy_1p5", "domain_xy_2p0", "domain_top_1p5", "domain_top_2p0", "domain_bottom_1p5", "domain_bottom_2p0"],
+  "domain_policy": "At h16/p3, only after new p3 mesh/order and static-basis criteria pass; verify unchanged near-device core. Preserve historical failed GC criteria separately.",
+  "fixed": "Exact physical stack, signal polygons, terminal order, material properties, EJ, static Hamiltonian, primary Tol=1e-10, MaxIts=200, Jacobi estimator, AMR off. Same six MPI ranks for every new extraction. Only field order, registered mesh resolution, vertical layers or numerical exterior vary in their designated comparisons.",
+  "mesh_policy": "Rebuild h20/h16/h12/vertical from saved geometry plans with Gmsh 4.15.2; require historical mesh SHA256 equality before same-mesh claims. p2 and p3 share each exact rebuilt mesh.",
+  "acceptance": "New p3 sequence: non-increasing maximum conditional-frequency h-step changes; max(last p3 h step, exact h12 p2/p3 difference)+h16 p3 vertical difference <=0.005 rad over 60 ns. Static basis+cutoff <=0.001 rad with assignment weights >=0.5. Domain envelope <=0.003 rad. These finite differences are diagnostics, not certified errors, hardware calibration, resolved spacing contrast or overall G4 closure.",
+  "stopping": "Finite registered cases only, one extraction at a time; retain failed attempts. Stop on a failed solve or algebraic/geometry check. No adaptive search for favorable results. Obsolete 8 GiB/800k DoF/one-hour/three-hour ceilings do not apply to this owner-authorized campaign."
+}

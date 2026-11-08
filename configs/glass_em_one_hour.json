@@ -1,0 +1,14 @@
+{
+  "scope": "Owner-authorized one-hour retry of the interrupted glass-stack EM extraction",
+  "parent_run": "results/glass_em/GEM_2026-11-06_glass-pilot",
+  "parent_record": "docs/experiments/GEM_2026-11-06_glass-pilot",
+  "authorization": "Owner: Why is there a 10minute limit? It may take a long time. Bump to 1hr.",
+  "seconds_per_configuration": 3600,
+  "preflight_allowance_seconds": 60,
+  "finalization_reserve_seconds": 30,
+  "maximum_Palace_executions": 1,
+  "budget_policy": "The explicit one-hour authorization supersedes the old 600-second and cumulative-time restrictions for this retry. Keep all prior expenditures and the timed-out result recorded. Allow a full 3600 seconds for the solver, with preflight/finalization accounted separately.",
+  "configuration_policy": "Reuse the interrupted run's exact Palace configuration, changing only Problem.Output to a new immutable run directory. Retain mesh, materials, boundaries, field order, estimator defaults, tolerances, iteration limits and field output settings.",
+  "unchanged_limits": "One thread, 8 GiB address space, 500 MiB output, 500k tetrahedra and 800k prospective H1 DoF",
+  "stopping_rule": "Stop on completion, solver failure or the one-hour wall cap. This is a restart, not a continuation checkpoint; retain the original 600-second attempt unchanged."
+}

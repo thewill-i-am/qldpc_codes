@@ -1,0 +1,78 @@
+{
+  "registered_at": "2026-11-06T13:24:46.200859+00:00",
+  "registered_before_PDE": true,
+  "plan": {
+    "scope": "Exactly one fixed-mesh p=3 electrostatic solve; method-selection diagnostic only",
+    "parent_run": "E4_2026-11-06_bounded-convergence",
+    "source_case": "h12_p2",
+    "comparison_cases": [
+      "h12_p2",
+      "h5_p2"
+    ],
+    "mesh_sha256": "2468429e0e363c254d8782ffe77b52453c219f95041e470b5957a63097924e80",
+    "expected_tetrahedra": 95066,
+    "new_fem_order": 3,
+    "allowed_configuration_changes": [
+      "Solver.Order",
+      "Problem.Output"
+    ],
+    "fixed": "Mesh bytes, signal geometry, materials, terminal order, boundaries, solver type/tolerance, EJ and static model",
+    "limits": {
+      "threads": 1,
+      "address_space_gib": 8,
+      "wall_seconds": 600,
+      "disk_mib": 500
+    },
+    "stopping_rule": "One new PDE solve; stop on completion or the existing resource limits. No retries, remeshing or automatic successor.",
+    "assessment": {
+      "comparison_reference": "The finest existing p=2 case is a comparator, not ground truth",
+      "material_agreement_improvement": "Both max absolute C disagreement and max unintended-lambda disagreement with h5_p2 reduced by at least 50% compared with h12_p2 versus h5_p2",
+      "efficiency": "New solver wall time and peak RSS no larger than the existing h5_p2 solve",
+      "phase_consistency": "Also report disagreement against the unchanged E4 0.005 rad mesh/order allocation over 60 ns; this is a diagnostic comparison, not a replacement G4 gate",
+      "gate_status": "A single p=3 result cannot establish mesh/domain convergence; original G4 failures remain unchanged"
+    }
+  },
+  "source_commit": "57395b5c32667c6c27485455bb1a067692c0a675",
+  "source_worktree": " M PROJECT_PLAN.md\n M README.md\n M docs/experiments/INDEX.md\n?? configs/e4_convergence.json\n?? configs/e4_p3_pilot.json\n?? docs/PART_4_EM_CONVERGENCE.md\n?? docs/experiments/E4_2026-11-06_bounded-convergence/\n?? scripts/e4_diagnostics.py\n?? scripts/e4_mesh.py\n?? scripts/export_e4_record.py\n?? scripts/run_e4_convergence.py\n?? scripts/run_e4_p3_pilot.py\n?? tests/test_e4_diagnostics.py\n",
+  "input_hashes": {
+    "configs/e4_p3_pilot.json": "27cc959e4976e91f7e14f26986813df9e2cab8efb5b487c9be64ba4d66b337c5",
+    "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "configs/e4_convergence.json": "244107786eb9f17d719474fb6959c1a224eadfc60ea9f4b4f660ae2766cfead7",
+    "scripts/run_e4_p3_pilot.py": "6641544cd37b4e8199f25db3655bb7565f4c0730f0f352175588051fdd2bb0b7",
+    "scripts/e4_diagnostics.py": "da7d2b7bb03fab4849ffcfc5294da6d1a5aa55f6515528d59065f04ec09c61d5",
+    "scripts/run_e2_smoke.py": "0d9ce6a34bffa8879771ba9ecaba09e74b0935285580f2da5fdfaa358971da55",
+    "scripts/run_e4_convergence.py": "00f9ee1fb673abdb5e018e22dba6ab98aadb51cac90ba855d02b1475909f6544",
+    "results/e4/E4_2026-11-06_bounded-convergence/cases/h12_p2/config.json": "638c2e11ff698c0b2309ad78f3440006a098b4336e25b7256e16b72d45fdd0dc"
+  },
+  "mesh_sha256": "2468429e0e363c254d8782ffe77b52453c219f95041e470b5957a63097924e80",
+  "config_sha256": "2a80057b2ba75e5d8ab0d4107b0ff465593ec09c3c5c34709535bdd60af5f553",
+  "Palace_binary_sha256": "6e064f45414a336b19e46acbe3613be7cb446d1764a4e15fd58731c101a12816",
+  "parent_result_hashes": {
+    "h12_p2": "1fd2baebf842a00c2c74f793a386cddd193ad4f68de4ae1d0942d921b2e86525",
+    "h5_p2": "29d51cf00a136501767b4574675690f33b2237b649d4835f76bfd7c81110ec27"
+  },
+  "actual_changes": {
+    "Solver.Order": [
+      2,
+      3
+    ],
+    "Problem.Output": [
+      "/home/aguilw/qldpc-correlated-noise/results/e4/E4_2026-11-06_bounded-convergence/cases/h12_p2/postpro",
+      "/home/aguilw/qldpc-correlated-noise/results/e4/E4P3_2026-11-06_fixed-mesh-pilot/postpro"
+    ]
+  },
+  "environment": {
+    "python": "3.11.16 (main, Sep  1 2026, 14:18:37) [Clang 22.1.3 ]",
+    "executable": "/home/aguilw/qldpc-correlated-noise/.venv-physics/bin/python",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "gmsh": "4.15.2",
+      "PyYAML": "6.0.3"
+    }
+  },
+  "host": {
+    "available_ram_bytes": 27088355328,
+    "free_disk_bytes": 996436934656
+  }
+}

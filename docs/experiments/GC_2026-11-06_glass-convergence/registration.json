@@ -1,0 +1,150 @@
+{
+  "registered_at": "2026-11-06T19:28:44.542354+00:00",
+  "plan": {
+    "scope": "Registered numerical convergence investigation for the fixed glass/top-ground stack",
+    "reference_run": "results/glass_em/GEM_2026-11-06_glass-1h",
+    "geometry_plan": "configs/glass_top_ground_geometry.json",
+    "stack_specification": "configs/hardware_glass_top_ground_v1.yaml",
+    "static_model_plan": "configs/e4_convergence.json",
+    "fixed": "Signal polygons, 2.92x3.00 mm chip, 2.2 um glass, permittivities, physical top/coplanar ground, bare silicon, terminal order, EJ and flux hypotheses",
+    "limits": {
+      "maximum_new_configurations": 12,
+      "maximum_campaign_active_seconds": 10800,
+      "seconds_per_configuration": 3600,
+      "address_space_gib": 8,
+      "threads": 1,
+      "disk_mib_per_case": 500,
+      "disk_mib_campaign": 2048,
+      "mesh_max_nodes": 150000,
+      "mesh_max_tetrahedra": 500000,
+      "prospective_H1_dof_ceiling": 800000,
+      "finalization_reserve_seconds": 60
+    },
+    "budget_policy": "Owner requested convergence after authorizing one-hour runs. Retain prior experiment costs as history. This new investigation has a prospective three-hour active-work ceiling, one heavy case at a time, and no automatic extension.",
+    "estimator_control": {
+      "case": "estimator_bridge",
+      "change": "Solver.Linear.EstimatorMG=true only, apart from output directory",
+      "matrix_relative_tolerance": 1e-10,
+      "adopt_only_if": "Completed algebraically valid matrix agrees with the existing energy C within the registered tolerance and measured runtime is lower. Otherwise retain the proven Jacobi estimator; no further estimator search.",
+      "accuracy_note": "AMR remains off; estimator preconditioning is an auxiliary numerical method, not physical refinement. Report indicator differences separately."
+    },
+    "primary_linear_tolerance": 1e-10,
+    "primary_linear_max_iterations": 200,
+    "mesh_lengths_um": [
+      20,
+      16,
+      12
+    ],
+    "vertical_test": {
+      "in_plane_um": 16,
+      "glass_z_um": [
+        0,
+        0.55,
+        1.1,
+        1.65,
+        2.2
+      ],
+      "silicon_z_um": [
+        -280,
+        -160,
+        -80,
+        -40,
+        -20,
+        -10,
+        -5,
+        -2.2,
+        -1.1,
+        0
+      ],
+      "upper_vacuum_offsets_um": [
+        0,
+        2.5,
+        5,
+        15,
+        35,
+        75,
+        155,
+        315,
+        565,
+        1000
+      ],
+      "reason": "Separate vertical-layer sensitivity at the middle in-plane resolution; combined h12 plus vertical refinement forecasts 581418 tets and is not admitted under the existing 500k guard"
+    },
+    "order_test": "p1 versus p2 on the exact finest h12 mesh; no mesh regeneration",
+    "domain_tests": {
+      "conditional_on": "Linear, mesh/order plus vertical, and static-basis checks pass before further domain solves",
+      "in_plane_um": 16,
+      "axes": [
+        "xy",
+        "top",
+        "bottom"
+      ],
+      "factors": [
+        1.5,
+        2.0
+      ],
+      "policy": "Move only numerical vacuum truncation faces, never the physical top ground or chip. Extend existing z layers without moving common layers; verify matching near-device core tetrahedra before solving.",
+      "core": "Columns inside the physical chip footprint over the original z extent; require identical coordinate/material tetrahedra, independent of node numbering",
+      "limitation": "Exterior annulus tessellation may change; its numerical effect remains included in the observed envelope"
+    },
+    "phase_allocations_rad": {
+      "mesh_and_order": 0.005,
+      "domain": 0.003,
+      "linear_solver": 0.001,
+      "static_basis": 0.001
+    },
+    "window_ns": 60,
+    "acceptance": {
+      "mesh_and_order": "Three h levels at p2, non-increasing successive maximum conditional-frequency changes; envelope=max(last h step, finest p1/p2 difference)+middle-resolution vertical difference, within 0.005 rad",
+      "domain": "All six admitted padding tests; sum the maximum phase movement in each independent padding group, within 0.003 rad",
+      "linear_solver": "Selected estimator control versus same-mesh tighter primary tolerance, within 0.001 rad",
+      "static_basis": "At each completed case, 4-to-5 retained levels plus charge-cutoff 18-to-22 differences within 0.001 rad; minimum computational-label assignment weight 0.5",
+      "matrix_reporting": "Report every signed C entry, absolute and relative step changes, inverse, self and mutual changes, and flux/energy differences. No newly invented universal percentage gate or certified-error interpretation.",
+      "scientific_scope": "The largest baseline conditional interaction is about 12.2 kHz, below the historical 13.263 kHz mesh allocation. Passing that absolute allocation alone cannot establish meaningful relative precision or a resolved spacing contrast. G4 overall is not promoted without the outstanding precision/contrast requirements."
+    },
+    "case_order": [
+      "estimator_bridge",
+      "linear_tight",
+      "h16_p2",
+      "h12_p2",
+      "vertical_h16",
+      "h12_p1",
+      "domain_xy_1p5",
+      "domain_xy_2p0",
+      "domain_top_1p5",
+      "domain_top_2p0",
+      "domain_bottom_1p5",
+      "domain_bottom_2p0"
+    ],
+    "stopping_policy": "Preserve all attempts. No mesh or threshold fitting after outcomes. Resource/setup failure blocks dependent comparisons. After the registered discretization set, skip domain solves if prerequisites fail. Stop at case/time/memory/disk limits; do not run until a favorable result appears.",
+    "prior_evidence": "Existing successful extraction and its timing are reused by hash; baseline static review and two planar mesh-cost forecasts were performed before this registration and are labeled accordingly."
+  },
+  "frozen_input_hashes": {
+    "configs/glass_convergence.json": "3da20a9711e4ae49610da6c4bd05ba1e92895c56b3af0028e31bec1fd2be9490",
+    "configs/glass_top_ground_geometry.json": "664a18504ca6fe8b6e63fa50aae731016b41e389fd0b8cee10ed36cbb5b7c191",
+    "configs/hardware_glass_top_ground_v1.yaml": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68",
+    "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "configs/e4_convergence.json": "244107786eb9f17d719474fb6959c1a224eadfc60ea9f4b4f660ae2766cfead7",
+    "scripts/glass_geometry.py": "ffb2c60fbed29d56e0c093a69fc014463f55e9c286a8865168512f93e392e4b0",
+    "scripts/validate_glass_geometry.py": "95cf92e54f96f717760177bd6526dc4e93583684325c60aec4277da82e9d1b89",
+    "scripts/validate_e3_geometry.py": "fbb0f05c548eeba66f8a4e24bc00759199ae60f51b9ea19a9f37b884c441d1e2",
+    "scripts/e4_diagnostics.py": "da7d2b7bb03fab4849ffcfc5294da6d1a5aa55f6515528d59065f04ec09c61d5",
+    "scripts/run_e2_smoke.py": "0d9ce6a34bffa8879771ba9ecaba09e74b0935285580f2da5fdfaa358971da55",
+    "scripts/run_e4_adaptive.py": "a31045c282c98ba0fde7d124301d3a45c71c8ca234654ebd7315324001613de5",
+    "scripts/run_e4_convergence.py": "00f9ee1fb673abdb5e018e22dba6ab98aadb51cac90ba855d02b1475909f6544",
+    "results/glass_em/GEM_2026-11-06_glass-1h/result.json": "1ee8c7727872cff9e0673b4abf67ec1dfbf3aadc39dbb27c352eb3551b86521b",
+    "results/glass_em/GEM_2026-11-06_glass-1h/config.json": "7e88051dbf3b95e82376b652d6c74a029fcaa41b91255a23283cef5e64a47275",
+    "results/glass_geometry/GG_2026-11-06_layered-02/export/layered.msh": "f6aa91ebfc0e7072c4f2734e5fcf05b2bb82c7f630e653f8d5440233bac83d85"
+  },
+  "initial_workflow_source_sha256": "939392fa52c88cd033874575021e377091a29393092cf12a34a0d61717c3e476",
+  "workflow_policy": "Each case records its workflow snapshot; implementation fixes retain failed attempts and do not change the registered physical/numerical plan",
+  "Palace_binary_sha256": "6e064f45414a336b19e46acbe3613be7cb446d1764a4e15fd58731c101a12816",
+  "host": {
+    "available_ram_bytes": 27138506752,
+    "free_disk_bytes": 996183887872
+  },
+  "prior_glass_EM_wall_seconds": 1666.8588324760785,
+  "prior_geometry_seconds": 9.927472498035058,
+  "preparation_review_seconds": 1.0407282161759213,
+  "baseline_scope": "Existing extraction reused; saved-matrix static diagnostics newly evaluated without an EM solve"
+}

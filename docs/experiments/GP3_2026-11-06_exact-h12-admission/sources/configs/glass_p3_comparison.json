@@ -1,0 +1,22 @@
+{
+  "scope": "Separate controlled p2-versus-p3 diagnostic for the current glass/top-ground stack; not an extension or reinterpretation of GC gates",
+  "reference_case": "results/glass_convergence/GC_2026-11-06_glass-convergence/cases/h12_p2",
+  "reference_record": "docs/experiments/GC_2026-11-06_glass-convergence",
+  "limits_source": "configs/glass_convergence.json",
+  "requested_field_order": 3,
+  "allowed_changes": ["Solver.Order", "Problem.Output"],
+  "mesh_policy": "Use the exact Model.Mesh path and bytes from h12_p2/config.json; no remeshing or replacement by the old-stack pilot mesh",
+  "admission": "Count global geometric H1 degrees of freedom on the unchanged conforming tetrahedral mesh before assembly. If the forecast exceeds any established limit, record BLOCKED_RESOURCE_ADMISSION and do not solve, increase limits, or substitute a mesh.",
+  "acceptance": {
+    "algebraic": "Require four complete terminal solves, finite signed C, positive energy and row sums, nonpositive off-diagonals within 1e-22 F, symmetry/energy closure <=1e-10 relative, inverse consistency <=1e-9 relative; preserve direct-flux discrepancies without correcting C",
+    "matrix_and_inverse": "Report every signed C and inverse-C entry, p3 minus p2 absolute differences and relative changes with p2 denominator; undefined relative changes at zero stay undefined. Separate self and mutual entries. No universal percentage success threshold is added.",
+    "static": "Reuse configs/hardware.yaml and configs/e4_convergence.json: fixed EJ/idle flux/CJ assumptions, charge cutoff 18, retained levels 3/4/5, charge-cutoff 22 confirmation, computational label weight >=0.5",
+    "phase": "Report all conditional-interaction differences and 60 ns phase differences. Compare the existing unintended pairs to 0.005 rad mesh/order allocation (13262.911924 Hz), without calling a single order comparison G4 or certified error",
+    "basis": "Retain the GC static-basis policy: 4-to-5-level plus charge-cutoff 18-to-22 phase differences <=0.001 rad with stable label assignments",
+    "transition_frequencies": "Report isolated f01 and anharmonicity changes separately from conditional interactions; no new acceptance band or retuning",
+    "resources": "Record full four-excitation runtime, peak memory, solver/estimator timings and DoF counts; p3 remains another approximation, not ground truth"
+  },
+  "forecast_policy": "Topology-based H1 counts are exact for the fixed conforming mesh before essential-BC elimination. Memory/runtime scalings from p2 are illustrative planning scenarios, not certified bounds or measured p3 requirements. Resource admission can fail on the exact H1 count independently of those estimates.",
+  "stopping_rule": "At most one p3 extraction if admitted. If blocked, preserve reference tables, planned config, provenance, forecast and report; all p2-to-p3 comparison outcomes remain NOT RUN. No downstream dynamics/QEC or further refinement.",
+  "earlier_p3_context": "The older E4P3 pilot is a different physical stack and is not the reference or a validated runtime/memory transfer model."
+}
