@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "job": {
+    "kind": "single_evaluate",
+    "parameters": {
+      "node": 1,
+      "gate": "y_half_pi",
+      "duration_ns": 160,
+      "scale": 1.001340373240285,
+      "envelope": "hard_gaussian",
+      "drag_ns": 2.3124805618630324,
+      "detuning_MHz": 0.04569887010029126,
+      "phase_offset": -0.00015429696535545166
+    },
+    "numerics": {
+      "levels": 9,
+      "cutoff": 22,
+      "dt": 0.025
+    }
+  },
+  "best": {
+    "parameters": {
+      "node": 1,
+      "gate": "y_half_pi",
+      "duration_ns": 160,
+      "scale": 1.001340373240285,
+      "envelope": "hard_gaussian",
+      "drag_ns": 2.3124805618630324,
+      "detuning_MHz": 0.04569887010029126,
+      "phase_offset": -0.00015429696535545166
+    },
+    "metrics": {
+      "average_target_overlap": 0.9999130481032227,
+      "entanglement_overlap": 0.9999130182955407,
+      "average_final_leakage": 8.689228141323113e-05,
+      "worst_final_leakage": 0.00017378454179062253,
+      "max_basis_population_transfer": 0.5002357743604477,
+      "computational_trace_preservation_defect": 0.00017378454179054883,
+      "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+    },
+    "coherent": {
+      "polar_coherent_error_angle_rad": 0.0005917530753544008,
+      "computational_basis_output_populations": [
+        [
+          0.49973882823122323,
+          0.5002355565654621
+        ],
+        [
+          0.5002357743604477,
+          0.49961605628004035
+        ]
+      ],
+      "computational_survival_average": 0.9999131077185869,
+      "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+    },
+    "map": {
+      "real": [
+        [
+          0.7067588352433594,
+          -0.7071074666253387
+        ],
+        [
+          0.707111764401062,
+          0.7066712014644069
+        ]
+      ],
+      "imag": [
+        [
+          -0.015191347427837615,
+          0.015316240013711508
+        ],
+        [
+          -0.01512372328709509,
+          -0.015227255198885518
+        ]
+      ]
+    },
+    "isometry_defect": 2.3350617496875004e-12,
+    "score": 8.695189677732085e-05,
+    "evaluation_seconds": 2.1285185649758205
+  },
+  "history": [
+    {
+      "parameters": {
+        "node": 1,
+        "gate": "y_half_pi",
+        "duration_ns": 160,
+        "scale": 1.001340373240285,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.3124805618630324,
+        "detuning_MHz": 0.04569887010029126,
+        "phase_offset": -0.00015429696535545166
+      },
+      "metrics": {
+        "average_target_overlap": 0.9999130481032227,
+        "entanglement_overlap": 0.9999130182955407,
+        "average_final_leakage": 8.689228141323113e-05,
+        "worst_final_leakage": 0.00017378454179062253,
+        "max_basis_population_transfer": 0.5002357743604477,
+        "computational_trace_preservation_defect": 0.00017378454179054883,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 8.695189677732085e-05,
+      "cache_hits_so_far": 0,
+      "coherent": {
+        "polar_coherent_error_angle_rad": 0.0005917530753544008,
+        "computational_basis_output_populations": [
+          [
+            0.49973882823122323,
+            0.5002355565654621
+          ],
+          [
+            0.5002357743604477,
+            0.49961605628004035
+          ]
+        ],
+        "computational_survival_average": 0.9999131077185869,
+        "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+      },
+      "conditional_phase_error_rad": null
+    }
+  ],
+  "cache_hits": 0,
+  "pid": 463560,
+  "worker_wall_seconds": 2.157910929992795,
+  "worker_peak_RSS_KiB": 79556,
+  "source_signature": "30652f4e9da2d25828bf4c32330493d319739bf962660b29225c083c9229aac0",
+  "physical_interpretation": "Numerical candidate evaluation; PASS is execution, not gate or hardware validation"
+}

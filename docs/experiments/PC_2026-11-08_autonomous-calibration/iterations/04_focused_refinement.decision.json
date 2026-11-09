@@ -1,0 +1,163 @@
+{
+  "name": "04_focused_refinement",
+  "reason": "Refine the best neighborhood only; use leakage-versus-coherent diagnosis to select DRAG or phase as the extra coordinate",
+  "jobs": [
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "x_pi",
+        "duration_ns": 80,
+        "scale": 1.008854175889777,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.3124805618630324,
+        "detuning_MHz": 0.15116200924301573,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "focused_residual_refinement",
+      "variables": [
+        "scale",
+        "drag_ns",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -9.24992224745213,
+          9.24992224745213
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 1.0047263042211245,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.3124805618630324,
+        "detuning_MHz": 0.22249938492667012,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "focused_residual_refinement",
+      "variables": [
+        "scale",
+        "detuning_MHz",
+        "phase_offset"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -5,
+          5
+        ],
+        [
+          -0.2,
+          0.2
+        ]
+      ],
+      "max_evaluations": 80
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "x_pi",
+        "duration_ns": 80,
+        "scale": 1.0089359229864752,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.314840546699444,
+        "detuning_MHz": 0.14931700747560958,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "focused_residual_refinement",
+      "variables": [
+        "scale",
+        "drag_ns",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -9.259362186797777,
+          9.259362186797777
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 1.004831192263306,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.314840546699444,
+        "detuning_MHz": 0.22597841026004561,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "focused_residual_refinement",
+      "variables": [
+        "scale",
+        "detuning_MHz",
+        "phase_offset"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -5,
+          5
+        ],
+        [
+          -0.2,
+          0.2
+        ]
+      ],
+      "max_evaluations": 80
+    }
+  ],
+  "controller_sha256": "2c550f7ff0fa47bb88f609d711d97a8ddfd265aab10ce4728b9e47d16c0d5989"
+}

@@ -1,0 +1,175 @@
+{
+  "name": "CZ_00_sin2_durations",
+  "reason": "First change the old 60 ns timing hypothesis: bounded amplitude searches at 60, 150 and 300 ns; inspect phase and return, not survival alone",
+  "jobs": [
+    {
+      "kind": "CZ_calibrate",
+      "parameters": {
+        "pair": [
+          0,
+          1
+        ],
+        "shape": "sin2",
+        "amplitude": 0.21836399079617155,
+        "duration_ns": 60
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "variables": [
+        "amplitude"
+      ],
+      "bounds": [
+        [
+          0.21036399079617155,
+          0.22636399079617156
+        ]
+      ],
+      "max_evaluations": 18,
+      "family": "sin2_duration_amplitude"
+    },
+    {
+      "kind": "CZ_calibrate",
+      "parameters": {
+        "pair": [
+          0,
+          1
+        ],
+        "shape": "sin2",
+        "amplitude": 0.21836399079617155,
+        "duration_ns": 150
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "variables": [
+        "amplitude"
+      ],
+      "bounds": [
+        [
+          0.21036399079617155,
+          0.22636399079617156
+        ]
+      ],
+      "max_evaluations": 18,
+      "family": "sin2_duration_amplitude"
+    },
+    {
+      "kind": "CZ_calibrate",
+      "parameters": {
+        "pair": [
+          0,
+          1
+        ],
+        "shape": "sin2",
+        "amplitude": 0.21836399079617155,
+        "duration_ns": 300
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "variables": [
+        "amplitude"
+      ],
+      "bounds": [
+        [
+          0.21036399079617155,
+          0.22636399079617156
+        ]
+      ],
+      "max_evaluations": 18,
+      "family": "sin2_duration_amplitude"
+    },
+    {
+      "kind": "CZ_calibrate",
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.21347303816666413,
+        "duration_ns": 60
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "variables": [
+        "amplitude"
+      ],
+      "bounds": [
+        [
+          0.20547303816666412,
+          0.22147303816666414
+        ]
+      ],
+      "max_evaluations": 18,
+      "family": "sin2_duration_amplitude"
+    },
+    {
+      "kind": "CZ_calibrate",
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.21347303816666413,
+        "duration_ns": 150
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "variables": [
+        "amplitude"
+      ],
+      "bounds": [
+        [
+          0.20547303816666412,
+          0.22147303816666414
+        ]
+      ],
+      "max_evaluations": 18,
+      "family": "sin2_duration_amplitude"
+    },
+    {
+      "kind": "CZ_calibrate",
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.21347303816666413,
+        "duration_ns": 300
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "variables": [
+        "amplitude"
+      ],
+      "bounds": [
+        [
+          0.20547303816666412,
+          0.22147303816666414
+        ]
+      ],
+      "max_evaluations": 18,
+      "family": "sin2_duration_amplitude"
+    }
+  ],
+  "controller_sha256": "02fe622697ca9b379e9e463e0a6b9a4d9c5124bdca77a57af8e0efff4f4cf783"
+}

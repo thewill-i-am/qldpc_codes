@@ -1,0 +1,355 @@
+{
+  "name": "01_smooth_envelope",
+  "reason": "Change envelope only to zero-ended sin2; recalibrate amplitude at each original duration",
+  "jobs": [
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "x_pi",
+        "duration_ns": 20,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "x_pi",
+        "duration_ns": 40,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "x_pi",
+        "duration_ns": 80,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "y_half_pi",
+        "duration_ns": 20,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "y_half_pi",
+        "duration_ns": 40,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "x_pi",
+        "duration_ns": 20,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "x_pi",
+        "duration_ns": 40,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "x_pi",
+        "duration_ns": 80,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 20,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 40,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    }
+  ],
+  "controller_sha256": "3dde41091068f9b8924edff6aae2535aa88401e709c55350ba00e183d4360503"
+}

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_pulse_calibration.py", line 404, in run_phase
+    getattr(campaign,phase)()
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_pulse_calibration.py", line 261, in singles
+    local=model(self.plan,9,22,[p['node']])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/pulse_calibration_worker.py", line 45, in model
+    from qldpc_study.hamiltonian import TransmonSystem
+ModuleNotFoundError: No module named 'qldpc_study'

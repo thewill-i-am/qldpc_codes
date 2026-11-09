@@ -1,0 +1,43 @@
+{
+  "name": "CZ_validation_2-3",
+  "reason": "Confirm the selected pair pulse at finer dt and larger retained basis without changing its controls",
+  "jobs": [
+    {
+      "kind": "CZ_evaluate",
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "plateau",
+        "amplitude": 0.21106675804137393,
+        "ramp_ns": 20,
+        "hold_ns": 568.6049150900221
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.025
+      }
+    },
+    {
+      "kind": "CZ_evaluate",
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "plateau",
+        "amplitude": 0.21106675804137393,
+        "ramp_ns": 20,
+        "hold_ns": 568.6049150900221
+      },
+      "numerics": {
+        "levels": 11,
+        "cutoff": 22,
+        "dt": 0.025
+      }
+    }
+  ],
+  "controller_sha256": "02fe622697ca9b379e9e463e0a6b9a4d9c5124bdca77a57af8e0efff4f4cf783"
+}

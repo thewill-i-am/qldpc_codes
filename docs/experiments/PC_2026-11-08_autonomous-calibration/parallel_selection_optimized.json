@@ -1,0 +1,604 @@
+{
+  "isolated_benchmarks": [
+    {
+      "label": "same_isolated_candidates_optimized_disk_monitor",
+      "workers": 1,
+      "BLAS_threads_per_worker": 1,
+      "jobs": 12,
+      "jobs_reused": 0,
+      "wall_seconds": 26.19642571301665,
+      "jobs_per_minute": 27.484665575664458,
+      "scalar_evaluations": 116,
+      "newly_simulated_scalar_evaluations": 104,
+      "estimated_startup_scheduling_IO_seconds": 1.3476990771014243,
+      "overhead_note": "Wall minus max accumulated worker job time; startup/dispatch/I/O/imbalance estimate, not isolated scheduler cost",
+      "sampled_peak_worker_sum_RSS_bytes": 81956864,
+      "sampled_peak_parent_plus_workers_RSS_bytes": 106930176,
+      "memory_note": "Sampled summed RSS, conservative for shared pages, not a certified exact physical peak",
+      "scheduler_variant": "Incremental active-job disk monitor with full reconciliation once per batch",
+      "measured_campaign_output_bytes": 3846171,
+      "deterministic_job_ids": [
+        "8b55f49f679b5342716ef27fcba3de6d93e6cc36efca5246ca7398ea76e9787e",
+        "398fda2d2eefe489e6dfaf38d52ed67c63f108739cc2b0a4d04337da45116253",
+        "0772fbbe9b065bb5c26022a8b5a6434f2e3df4f9fd2f128ee11d34b5a2882104",
+        "af02b4fe687d19d537a2db19a08f8d3d92acff8d17207e2f882dd56de8746d89",
+        "e1ea61b9ec24bb909d268d2bd73caad9c0c43488ae483b43d1f6e104582b156a",
+        "0a9ce9191b377ec1f3dd9e4ef2e7d8200f07bd5f04fb9f25a958fbef1c701e90",
+        "90498d4825e9c515d8010a6da845bc31f72309890c35537694e936d4fb446a2b",
+        "8d96ff368fc472ffbf7ec75e28bae358efe690ada91afb2a2213d50b0cc3939f",
+        "b9e1a019500363f69f4f9c46cce25af1c86658fb8ce59095f3c4afcb54d6b319",
+        "42c55e4543e576a199ec594cfa1a4d3aedaac61c7bf25d5960124cb749f4aca7",
+        "4d7e92ccc3de1c34fe7ab7551bbd66f5cffc0c269da5ab13f46a55f08019c38c",
+        "f1d5c7cbca63033930137ca5abf33837b0beba5d35ec9c630d0af50e99150d01"
+      ],
+      "end_to_end_wall_seconds": 33.037309174076654,
+      "root": "benchmark_optimized/w1_t1",
+      "maximum_metric_difference_from_serial": 0.0,
+      "numerically_equivalent": true,
+      "candidate_evaluations_per_minute": 188.87736792124502,
+      "speedup_vs_serial": 1.0
+    },
+    {
+      "label": "same_isolated_candidates_optimized_disk_monitor",
+      "workers": 2,
+      "BLAS_threads_per_worker": 1,
+      "jobs": 12,
+      "jobs_reused": 0,
+      "wall_seconds": 17.3028674259549,
+      "jobs_per_minute": 41.611600105077095,
+      "scalar_evaluations": 116,
+      "newly_simulated_scalar_evaluations": 104,
+      "estimated_startup_scheduling_IO_seconds": 0.8276401290204376,
+      "overhead_note": "Wall minus max accumulated worker job time; startup/dispatch/I/O/imbalance estimate, not isolated scheduler cost",
+      "sampled_peak_worker_sum_RSS_bytes": 163192832,
+      "sampled_peak_parent_plus_workers_RSS_bytes": 188686336,
+      "memory_note": "Sampled summed RSS, conservative for shared pages, not a certified exact physical peak",
+      "scheduler_variant": "Incremental active-job disk monitor with full reconciliation once per batch",
+      "measured_campaign_output_bytes": 4424014,
+      "deterministic_job_ids": [
+        "8b55f49f679b5342716ef27fcba3de6d93e6cc36efca5246ca7398ea76e9787e",
+        "398fda2d2eefe489e6dfaf38d52ed67c63f108739cc2b0a4d04337da45116253",
+        "0772fbbe9b065bb5c26022a8b5a6434f2e3df4f9fd2f128ee11d34b5a2882104",
+        "af02b4fe687d19d537a2db19a08f8d3d92acff8d17207e2f882dd56de8746d89",
+        "e1ea61b9ec24bb909d268d2bd73caad9c0c43488ae483b43d1f6e104582b156a",
+        "0a9ce9191b377ec1f3dd9e4ef2e7d8200f07bd5f04fb9f25a958fbef1c701e90",
+        "90498d4825e9c515d8010a6da845bc31f72309890c35537694e936d4fb446a2b",
+        "8d96ff368fc472ffbf7ec75e28bae358efe690ada91afb2a2213d50b0cc3939f",
+        "b9e1a019500363f69f4f9c46cce25af1c86658fb8ce59095f3c4afcb54d6b319",
+        "42c55e4543e576a199ec594cfa1a4d3aedaac61c7bf25d5960124cb749f4aca7",
+        "4d7e92ccc3de1c34fe7ab7551bbd66f5cffc0c269da5ab13f46a55f08019c38c",
+        "f1d5c7cbca63033930137ca5abf33837b0beba5d35ec9c630d0af50e99150d01"
+      ],
+      "end_to_end_wall_seconds": 24.837946597021073,
+      "root": "benchmark_optimized/w2_t1",
+      "maximum_metric_difference_from_serial": 0.0,
+      "numerically_equivalent": true,
+      "candidate_evaluations_per_minute": 251.2284973166176,
+      "speedup_vs_serial": 1.3301143492288114
+    },
+    {
+      "label": "same_isolated_candidates_optimized_disk_monitor",
+      "workers": 4,
+      "BLAS_threads_per_worker": 1,
+      "jobs": 12,
+      "jobs_reused": 0,
+      "wall_seconds": 13.117830250994302,
+      "jobs_per_minute": 54.88712586027141,
+      "scalar_evaluations": 116,
+      "newly_simulated_scalar_evaluations": 104,
+      "estimated_startup_scheduling_IO_seconds": 0.9229294621618465,
+      "overhead_note": "Wall minus max accumulated worker job time; startup/dispatch/I/O/imbalance estimate, not isolated scheduler cost",
+      "sampled_peak_worker_sum_RSS_bytes": 326828032,
+      "sampled_peak_parent_plus_workers_RSS_bytes": 352673792,
+      "memory_note": "Sampled summed RSS, conservative for shared pages, not a certified exact physical peak",
+      "scheduler_variant": "Incremental active-job disk monitor with full reconciliation once per batch",
+      "measured_campaign_output_bytes": 5001801,
+      "deterministic_job_ids": [
+        "8b55f49f679b5342716ef27fcba3de6d93e6cc36efca5246ca7398ea76e9787e",
+        "398fda2d2eefe489e6dfaf38d52ed67c63f108739cc2b0a4d04337da45116253",
+        "0772fbbe9b065bb5c26022a8b5a6434f2e3df4f9fd2f128ee11d34b5a2882104",
+        "af02b4fe687d19d537a2db19a08f8d3d92acff8d17207e2f882dd56de8746d89",
+        "e1ea61b9ec24bb909d268d2bd73caad9c0c43488ae483b43d1f6e104582b156a",
+        "0a9ce9191b377ec1f3dd9e4ef2e7d8200f07bd5f04fb9f25a958fbef1c701e90",
+        "90498d4825e9c515d8010a6da845bc31f72309890c35537694e936d4fb446a2b",
+        "8d96ff368fc472ffbf7ec75e28bae358efe690ada91afb2a2213d50b0cc3939f",
+        "b9e1a019500363f69f4f9c46cce25af1c86658fb8ce59095f3c4afcb54d6b319",
+        "42c55e4543e576a199ec594cfa1a4d3aedaac61c7bf25d5960124cb749f4aca7",
+        "4d7e92ccc3de1c34fe7ab7551bbd66f5cffc0c269da5ab13f46a55f08019c38c",
+        "f1d5c7cbca63033930137ca5abf33837b0beba5d35ec9c630d0af50e99150d01"
+      ],
+      "end_to_end_wall_seconds": 21.760043770074844,
+      "root": "benchmark_optimized/w4_t1",
+      "maximum_metric_difference_from_serial": 0.0,
+      "numerically_equivalent": true,
+      "candidate_evaluations_per_minute": 286.76412905848383,
+      "speedup_vs_serial": 1.5182556397019151
+    },
+    {
+      "label": "same_isolated_candidates_optimized_disk_monitor",
+      "workers": 6,
+      "BLAS_threads_per_worker": 1,
+      "jobs": 12,
+      "jobs_reused": 0,
+      "wall_seconds": 11.419224997982383,
+      "jobs_per_minute": 63.051564368616425,
+      "scalar_evaluations": 116,
+      "newly_simulated_scalar_evaluations": 104,
+      "estimated_startup_scheduling_IO_seconds": 0.7430422089528292,
+      "overhead_note": "Wall minus max accumulated worker job time; startup/dispatch/I/O/imbalance estimate, not isolated scheduler cost",
+      "sampled_peak_worker_sum_RSS_bytes": 490905600,
+      "sampled_peak_parent_plus_workers_RSS_bytes": 516796416,
+      "memory_note": "Sampled summed RSS, conservative for shared pages, not a certified exact physical peak",
+      "scheduler_variant": "Incremental active-job disk monitor with full reconciliation once per batch",
+      "measured_campaign_output_bytes": 5579608,
+      "deterministic_job_ids": [
+        "8b55f49f679b5342716ef27fcba3de6d93e6cc36efca5246ca7398ea76e9787e",
+        "398fda2d2eefe489e6dfaf38d52ed67c63f108739cc2b0a4d04337da45116253",
+        "0772fbbe9b065bb5c26022a8b5a6434f2e3df4f9fd2f128ee11d34b5a2882104",
+        "af02b4fe687d19d537a2db19a08f8d3d92acff8d17207e2f882dd56de8746d89",
+        "e1ea61b9ec24bb909d268d2bd73caad9c0c43488ae483b43d1f6e104582b156a",
+        "0a9ce9191b377ec1f3dd9e4ef2e7d8200f07bd5f04fb9f25a958fbef1c701e90",
+        "90498d4825e9c515d8010a6da845bc31f72309890c35537694e936d4fb446a2b",
+        "8d96ff368fc472ffbf7ec75e28bae358efe690ada91afb2a2213d50b0cc3939f",
+        "b9e1a019500363f69f4f9c46cce25af1c86658fb8ce59095f3c4afcb54d6b319",
+        "42c55e4543e576a199ec594cfa1a4d3aedaac61c7bf25d5960124cb749f4aca7",
+        "4d7e92ccc3de1c34fe7ab7551bbd66f5cffc0c269da5ab13f46a55f08019c38c",
+        "f1d5c7cbca63033930137ca5abf33837b0beba5d35ec9c630d0af50e99150d01"
+      ],
+      "end_to_end_wall_seconds": 21.359865363920107,
+      "root": "benchmark_optimized/w6_t1",
+      "maximum_metric_difference_from_serial": 0.0,
+      "numerically_equivalent": true,
+      "candidate_evaluations_per_minute": 292.1366728528289,
+      "speedup_vs_serial": 1.5467002535456722
+    },
+    {
+      "label": "same_isolated_candidates_optimized_disk_monitor",
+      "workers": 2,
+      "BLAS_threads_per_worker": 2,
+      "jobs": 12,
+      "jobs_reused": 0,
+      "wall_seconds": 16.941828145994805,
+      "jobs_per_minute": 42.498365217464105,
+      "scalar_evaluations": 116,
+      "newly_simulated_scalar_evaluations": 104,
+      "estimated_startup_scheduling_IO_seconds": 1.0980289799626917,
+      "overhead_note": "Wall minus max accumulated worker job time; startup/dispatch/I/O/imbalance estimate, not isolated scheduler cost",
+      "sampled_peak_worker_sum_RSS_bytes": 163483648,
+      "sampled_peak_parent_plus_workers_RSS_bytes": 189407232,
+      "memory_note": "Sampled summed RSS, conservative for shared pages, not a certified exact physical peak",
+      "scheduler_variant": "Incremental active-job disk monitor with full reconciliation once per batch",
+      "measured_campaign_output_bytes": 6157465,
+      "deterministic_job_ids": [
+        "8b55f49f679b5342716ef27fcba3de6d93e6cc36efca5246ca7398ea76e9787e",
+        "398fda2d2eefe489e6dfaf38d52ed67c63f108739cc2b0a4d04337da45116253",
+        "0772fbbe9b065bb5c26022a8b5a6434f2e3df4f9fd2f128ee11d34b5a2882104",
+        "af02b4fe687d19d537a2db19a08f8d3d92acff8d17207e2f882dd56de8746d89",
+        "e1ea61b9ec24bb909d268d2bd73caad9c0c43488ae483b43d1f6e104582b156a",
+        "0a9ce9191b377ec1f3dd9e4ef2e7d8200f07bd5f04fb9f25a958fbef1c701e90",
+        "90498d4825e9c515d8010a6da845bc31f72309890c35537694e936d4fb446a2b",
+        "8d96ff368fc472ffbf7ec75e28bae358efe690ada91afb2a2213d50b0cc3939f",
+        "b9e1a019500363f69f4f9c46cce25af1c86658fb8ce59095f3c4afcb54d6b319",
+        "42c55e4543e576a199ec594cfa1a4d3aedaac61c7bf25d5960124cb749f4aca7",
+        "4d7e92ccc3de1c34fe7ab7551bbd66f5cffc0c269da5ab13f46a55f08019c38c",
+        "f1d5c7cbca63033930137ca5abf33837b0beba5d35ec9c630d0af50e99150d01"
+      ],
+      "end_to_end_wall_seconds": 28.414489777991548,
+      "root": "benchmark_optimized/w2_t2",
+      "maximum_metric_difference_from_serial": 0.0,
+      "numerically_equivalent": true,
+      "candidate_evaluations_per_minute": 219.6062659845187,
+      "speedup_vs_serial": 1.1626923246626695
+    }
+  ],
+  "selected_isolated_layout": [
+    6,
+    1
+  ],
+  "selected_full_layout": [
+    2,
+    1
+  ],
+  "full_profiles": [
+    {
+      "label": "40ns_full_idle_profile",
+      "workers": 1,
+      "BLAS_threads_per_worker": 1,
+      "jobs": 2,
+      "jobs_reused": 0,
+      "wall_seconds": 56.357355393934995,
+      "jobs_per_minute": 2.129269536535315,
+      "scalar_evaluations": 0,
+      "newly_simulated_scalar_evaluations": 0,
+      "estimated_startup_scheduling_IO_seconds": 26.068780884845182,
+      "overhead_note": "Wall minus maximum accumulated per-worker job time; includes startup/dispatch/I/O and imbalance, not an isolated scheduling microbenchmark",
+      "sampled_peak_worker_sum_RSS_bytes": 204972032,
+      "sampled_peak_parent_plus_workers_RSS_bytes": 231133184,
+      "memory_note": "Sampled summed RSS may double-count shared pages; not unique physical memory or an exact peak",
+      "deterministic_job_ids": [
+        "974c01896cda1212b0c0b00482efe6a7b9c0320aa06676af6fa59dbb546fce3a",
+        "40a92e06bd0b4d591ab20a081b2ccf77dad56d1fc753fdb046a544a720de568a"
+      ],
+      "end_to_end_wall_seconds": 56.42293594696093,
+      "observed_peak_process_RSS_KiB": 204760,
+      "speedup_vs_serial": 1.0
+    },
+    {
+      "label": "40ns_full_idle_profile",
+      "workers": 2,
+      "BLAS_threads_per_worker": 1,
+      "jobs": 2,
+      "jobs_reused": 0,
+      "wall_seconds": 34.36764836299699,
+      "jobs_per_minute": 3.4916558366909323,
+      "scalar_evaluations": 0,
+      "newly_simulated_scalar_evaluations": 0,
+      "estimated_startup_scheduling_IO_seconds": 10.50157638010569,
+      "overhead_note": "Wall minus maximum accumulated per-worker job time; includes startup/dispatch/I/O and imbalance, not an isolated scheduling microbenchmark",
+      "sampled_peak_worker_sum_RSS_bytes": 367779840,
+      "sampled_peak_parent_plus_workers_RSS_bytes": 393957376,
+      "memory_note": "Sampled summed RSS may double-count shared pages; not unique physical memory or an exact peak",
+      "deterministic_job_ids": [
+        "974c01896cda1212b0c0b00482efe6a7b9c0320aa06676af6fa59dbb546fce3a",
+        "40a92e06bd0b4d591ab20a081b2ccf77dad56d1fc753fdb046a544a720de568a"
+      ],
+      "end_to_end_wall_seconds": 34.4454773850739,
+      "observed_peak_process_RSS_KiB": 204788,
+      "speedup_vs_serial": 1.638036114761772
+    }
+  ],
+  "baseline_duration_jobs": [
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "x_pi",
+        "duration_ns": 20,
+        "scale": 1.0,
+        "envelope": "hard_gaussian",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "x_pi",
+        "duration_ns": 40,
+        "scale": 1.0,
+        "envelope": "hard_gaussian",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "x_pi",
+        "duration_ns": 80,
+        "scale": 1.0,
+        "envelope": "hard_gaussian",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "y_half_pi",
+        "duration_ns": 20,
+        "scale": 1.0,
+        "envelope": "hard_gaussian",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "y_half_pi",
+        "duration_ns": 40,
+        "scale": 1.0,
+        "envelope": "hard_gaussian",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 1.0,
+        "envelope": "hard_gaussian",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "x_pi",
+        "duration_ns": 20,
+        "scale": 1.0,
+        "envelope": "hard_gaussian",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "x_pi",
+        "duration_ns": 40,
+        "scale": 1.0,
+        "envelope": "hard_gaussian",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "x_pi",
+        "duration_ns": 80,
+        "scale": 1.0,
+        "envelope": "hard_gaussian",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 20,
+        "scale": 1.0,
+        "envelope": "hard_gaussian",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 40,
+        "scale": 1.0,
+        "envelope": "hard_gaussian",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 1.0,
+        "envelope": "hard_gaussian",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "amplitude",
+      "variables": [
+        "scale"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "max_evaluations": 18
+    }
+  ],
+  "baseline_results_root": "benchmark_optimized/w6_t1",
+  "scheduler_source_sha256": "bce95554374d9443044d8209bde8bc5cc2102e7bcb40e0a2e4973dbc937bfef4",
+  "policy": "Retain initial benchmark; same candidate definitions and numerical kernel. Optimize parent-only file monitoring, not simulated physics. Full concurrency retains separately measured 40 ns profile.",
+  "baseline_scheduler_end_to_end_seconds": 45.595979415928014
+}

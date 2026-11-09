@@ -1,0 +1,43 @@
+{
+  "name": "07_finer_validation_3_y_half_pi",
+  "reason": "Finer candidate time comparison required by observed endpoint-map difference",
+  "jobs": [
+    {
+      "kind": "single_evaluate",
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 160,
+        "scale": 1.0014590051920553,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.314840546699444,
+        "detuning_MHz": 0.04591018590901256,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.0125
+      }
+    },
+    {
+      "kind": "single_evaluate",
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 160,
+        "scale": 1.0014590051920553,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.314840546699444,
+        "detuning_MHz": 0.04591018590901256,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 11,
+        "cutoff": 22,
+        "dt": 0.0125
+      }
+    }
+  ],
+  "controller_sha256": "2c550f7ff0fa47bb88f609d711d97a8ddfd265aab10ce4728b9e47d16c0d5989"
+}

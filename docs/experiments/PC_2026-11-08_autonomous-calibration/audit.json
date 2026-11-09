@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "historical_fixed_pulse_checks": [
+    {
+      "node": 1,
+      "gate": "x_pi",
+      "max_metric_difference": 9.114931032172535e-14,
+      "status": "PASS"
+    },
+    {
+      "node": 1,
+      "gate": "y_half_pi",
+      "max_metric_difference": 4.929390229335695e-14,
+      "status": "PASS"
+    },
+    {
+      "node": 3,
+      "gate": "x_pi",
+      "max_metric_difference": 1.3800072196090696e-13,
+      "status": "PASS"
+    },
+    {
+      "node": 3,
+      "gate": "y_half_pi",
+      "max_metric_difference": 2.532418719169982e-13,
+      "status": "PASS"
+    }
+  ],
+  "two_level_long_rotation_metrics": {
+    "average_target_overlap": 0.9999998413263499,
+    "entanglement_overlap": 0.9999997619893226,
+    "average_final_leakage": 0.0,
+    "worst_final_leakage": 0.0,
+    "max_basis_population_transfer": 0.4995474451397949,
+    "computational_trace_preservation_defect": 4.138093368684866e-13,
+    "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+  },
+  "amplitude_normalization": "a=scale*theta/(2*pi*area), multiply real carrier by n/n01; verified full-carrier long-pulse two-level limit",
+  "quadrature": "X phase 0, positive Y phase -pi/2 in the existing real-n01 gauge",
+  "envelope_diagnosis": "Historical Gaussian is hard truncated at exp(-2)=0.1353 of peak; new sin2 envelope and its DRAG derivative both vanish at endpoints",
+  "virtual_Z_diagnosis": "Earlier computational-subspace ideal unitary is an explicit idealization, not a literal software phase update. New variant tracks carrier and reported frame without a physical-state jump; synthetic no-drive test preserves the complete physical state.",
+  "leakage": "Idle-dressed endpoint loss, not renormalized. Polar unitary used only to diagnose coherent error. Isolated targets checked independently.",
+  "new_kernel_smoke_tests": "See tests/test_pulse_calibration.py; seven targeted tests including actual spawn pool and exact resume"
+}

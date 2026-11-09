@@ -1,0 +1,43 @@
+{
+  "job": {
+    "kind": "single_calibrate",
+    "parameters": {
+      "node": 3,
+      "gate": "x_pi",
+      "duration_ns": 80,
+      "scale": 1.0089359229864752,
+      "envelope": "hard_gaussian",
+      "drag_ns": 2.314840546699444,
+      "detuning_MHz": 0.14931700747560958,
+      "phase_offset": 0.0
+    },
+    "numerics": {
+      "levels": 9,
+      "cutoff": 22,
+      "dt": 0.05
+    },
+    "family": "focused_residual_refinement",
+    "variables": [
+      "scale",
+      "drag_ns",
+      "detuning_MHz"
+    ],
+    "bounds": [
+      [
+        0.5,
+        1.5
+      ],
+      [
+        -9.259362186797777,
+        9.259362186797777
+      ],
+      [
+        -5,
+        5
+      ]
+    ],
+    "max_evaluations": 80
+  },
+  "source_signature": "30652f4e9da2d25828bf4c32330493d319739bf962660b29225c083c9229aac0",
+  "job_id": "59885ec12c909d62e5c0fe03f8f198aae01bbaf56e7c8ca3ec05db113aafa101"
+}

@@ -1,0 +1,143 @@
+{
+  "name": "03_detuning",
+  "reason": "Target residual coherent/Stark error after envelope/DRAG; pulse-centered detuning preserves schedule transfer",
+  "jobs": [
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "x_pi",
+        "duration_ns": 80,
+        "scale": 1.0069398646665924,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.3124805618630324,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "carrier_detuning_and_amplitude",
+      "variables": [
+        "scale",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 1.0017850098046943,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.3124805618630324,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "carrier_detuning_and_amplitude",
+      "variables": [
+        "scale",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "x_pi",
+        "duration_ns": 80,
+        "scale": 1.0070547646234822,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.314840546699444,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "carrier_detuning_and_amplitude",
+      "variables": [
+        "scale",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 1.0018223225137262,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.314840546699444,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "carrier_detuning_and_amplitude",
+      "variables": [
+        "scale",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    }
+  ],
+  "controller_sha256": "2c550f7ff0fa47bb88f609d711d97a8ddfd265aab10ce4728b9e47d16c0d5989"
+}

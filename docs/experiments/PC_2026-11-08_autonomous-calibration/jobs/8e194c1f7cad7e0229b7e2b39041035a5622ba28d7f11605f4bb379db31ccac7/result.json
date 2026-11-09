@@ -1,0 +1,455 @@
+{
+  "status": "PASS",
+  "job": {
+    "kind": "single_calibrate",
+    "parameters": {
+      "node": 3,
+      "gate": "y_half_pi",
+      "duration_ns": 80,
+      "scale": 1.0,
+      "envelope": "sin2",
+      "drag_ns": 0.0,
+      "detuning_MHz": 0.0,
+      "phase_offset": 0.0
+    },
+    "numerics": {
+      "levels": 9,
+      "cutoff": 22,
+      "dt": 0.05
+    },
+    "family": "amplitude",
+    "variables": [
+      "scale"
+    ],
+    "bounds": [
+      [
+        0.5,
+        1.5
+      ]
+    ],
+    "max_evaluations": 18
+  },
+  "best": {
+    "parameters": {
+      "node": 3,
+      "gate": "y_half_pi",
+      "duration_ns": 80,
+      "scale": 0.9978423955983705,
+      "envelope": "sin2",
+      "drag_ns": 0.0,
+      "detuning_MHz": 0.0,
+      "phase_offset": 0.0
+    },
+    "metrics": {
+      "average_target_overlap": 0.9982099934412446,
+      "entanglement_overlap": 0.9973429865563319,
+      "average_final_leakage": 5.599278893020365e-05,
+      "worst_final_leakage": 0.0001119855729794228,
+      "max_basis_population_transfer": 0.492568731451229,
+      "computational_trace_preservation_defect": 0.00011198557297989163,
+      "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+    },
+    "coherent": {
+      "polar_coherent_error_angle_rad": 0.10204751851930945,
+      "computational_basis_output_populations": [
+        [
+          0.5074047798771634,
+          0.492568731451178
+        ],
+        [
+          0.492568731451229,
+          0.5073457716425693
+        ]
+      ],
+      "computational_survival_average": 0.9999440072110699,
+      "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+    },
+    "map": {
+      "real": [
+        [
+          0.7122277248341793,
+          -0.7007825831998479
+        ],
+        [
+          0.7007825831997011,
+          0.706646142112701
+        ]
+      ],
+      "imag": [
+        [
+          0.011681089619206107,
+          0.03837320073861675
+        ],
+        [
+          -0.03837320074196251,
+          -0.08942595529154668
+        ]
+      ]
+    },
+    "isometry_defect": 9.989524341537013e-13,
+    "score": 0.001790006558755386,
+    "evaluation_seconds": 0.4033562330296263,
+    "optimizer_success": true,
+    "optimizer_message": "Solution found.",
+    "optimization_family": "amplitude"
+  },
+  "history": [
+    {
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 0.8819660112501051,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "metrics": {
+        "average_target_overlap": 0.9927588423746089,
+        "entanglement_overlap": 0.9891627241123491,
+        "average_final_leakage": 4.892110087173496e-05,
+        "worst_final_leakage": 9.784219953179463e-05,
+        "max_basis_population_transfer": 0.40395408219468526,
+        "computational_trace_preservation_defect": 9.784219953138876e-05,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.007241157625391126,
+      "cache_hits_so_far": 0,
+      "coherent": {
+        "polar_coherent_error_angle_rad": 0.20811445709672105,
+        "computational_basis_output_populations": [
+          [
+            0.5960281578193517,
+            0.40395408219468526
+          ],
+          [
+            0.4039540821946838,
+            0.5959658355895356
+          ]
+        ],
+        "computational_survival_average": 0.9999510788991284,
+        "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+      },
+      "conditional_phase_error_rad": null
+    },
+    {
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 1.118033988749895,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "metrics": {
+        "average_target_overlap": 0.9923699479141912,
+        "entanglement_overlap": 0.9885858777359858,
+        "average_final_leakage": 6.191172939795653e-05,
+        "worst_final_leakage": 0.0001238234488026846,
+        "max_basis_population_transfer": 0.5840580464177981,
+        "computational_trace_preservation_defect": 0.00012382344880264558,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.007630052085808803,
+      "cache_hits_so_far": 0,
+      "coherent": {
+        "polar_coherent_error_angle_rad": 0.21350538531173371,
+        "computational_basis_output_populations": [
+          [
+            0.41590451240457144,
+            0.5840580464177959
+          ],
+          [
+            0.5840580464177981,
+            0.41585557130103845
+          ]
+        ],
+        "computational_survival_average": 0.999938088270602,
+        "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+      },
+      "conditional_phase_error_rad": null
+    },
+    {
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 0.7360679774997897,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "metrics": {
+        "average_target_overlap": 0.9706444693147356,
+        "entanglement_overlap": 0.955985967015341,
+        "average_final_leakage": 3.852608647525457e-05,
+        "worst_final_leakage": 7.705217239895035e-05,
+        "max_basis_population_transfer": 0.2964558301494576,
+        "computational_trace_preservation_defect": 7.705217239942378e-05,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.02935553068526442,
+      "cache_hits_so_far": 0,
+      "coherent": {
+        "polar_coherent_error_angle_rad": 0.4225514271088003,
+        "computational_basis_output_populations": [
+          [
+            0.7035346252165332,
+            0.2964558301494455
+          ],
+          [
+            0.2964558301494576,
+            0.7034766623116135
+          ]
+        ],
+        "computational_survival_average": 0.9999614739135249,
+        "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+      },
+      "conditional_phase_error_rad": null
+    },
+    {
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 0.9979466189648588,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "metrics": {
+        "average_target_overlap": 0.9982099890358865,
+        "entanglement_overlap": 0.9973429828360696,
+        "average_final_leakage": 5.5998564479242674e-05,
+        "worst_final_leakage": 0.00011199712408827,
+        "max_basis_population_transfer": 0.492648715995776,
+        "computational_trace_preservation_defect": 0.00011199712408834896,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.0017900109641134643,
+      "cache_hits_so_far": 0,
+      "coherent": {
+        "polar_coherent_error_angle_rad": 0.102047478457804,
+        "computational_basis_output_populations": [
+          [
+            0.5073247866351689,
+            0.4926487159956901
+          ],
+          [
+            0.492648715995776,
+            0.5072657842444064
+          ]
+        ],
+        "computational_survival_average": 0.9999440014355205,
+        "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+      },
+      "conditional_phase_error_rad": null
+    },
+    {
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 0.9979667159342486,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "metrics": {
+        "average_target_overlap": 0.9982099871712329,
+        "entanglement_overlap": 0.9973429805958645,
+        "average_final_leakage": 5.599967803004979e-05,
+        "worst_final_leakage": 0.00011199935120831395,
+        "max_basis_population_transfer": 0.49266413905675965,
+        "computational_trace_preservation_defect": 0.00011199935120865543,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.001790012828767118,
+      "cache_hits_so_far": 0,
+      "coherent": {
+        "polar_coherent_error_angle_rad": 0.10204750063462376,
+        "computational_basis_output_populations": [
+          [
+            0.5073093618969183,
+            0.49266413905670886
+          ],
+          [
+            0.49266413905675965,
+            0.5072503606335536
+          ]
+        ],
+        "computational_survival_average": 0.99994400032197,
+        "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+      },
+      "conditional_phase_error_rad": null
+    },
+    {
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 0.9978423955983705,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "metrics": {
+        "average_target_overlap": 0.9982099934412446,
+        "entanglement_overlap": 0.9973429865563319,
+        "average_final_leakage": 5.599278893020365e-05,
+        "worst_final_leakage": 0.0001119855729794228,
+        "max_basis_population_transfer": 0.492568731451229,
+        "computational_trace_preservation_defect": 0.00011198557297989163,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.001790006558755386,
+      "cache_hits_so_far": 0,
+      "coherent": {
+        "polar_coherent_error_angle_rad": 0.10204751851930945,
+        "computational_basis_output_populations": [
+          [
+            0.5074047798771634,
+            0.492568731451178
+          ],
+          [
+            0.492568731451229,
+            0.5073457716425693
+          ]
+        ],
+        "computational_survival_average": 0.9999440072110699,
+        "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+      },
+      "conditional_phase_error_rad": null
+    },
+    {
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 0.9978457437320983,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "metrics": {
+        "average_target_overlap": 0.9982099934370309,
+        "entanglement_overlap": 0.997342986642749,
+        "average_final_leakage": 5.599297440572748e-05,
+        "worst_final_leakage": 0.00011198594394368211,
+        "max_basis_population_transfer": 0.49257130092724793,
+        "computational_trace_preservation_defect": 0.00011198594394375882,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.0017900065629691264,
+      "cache_hits_so_far": 0,
+      "coherent": {
+        "polar_coherent_error_angle_rad": 0.10204751319037787,
+        "computational_basis_output_populations": [
+          [
+            0.5074022101217807,
+            0.4925713009271925
+          ],
+          [
+            0.49257130092724793,
+            0.5073432020749673
+          ]
+        ],
+        "computational_survival_average": 0.9999440070255944,
+        "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+      },
+      "conditional_phase_error_rad": null
+    },
+    {
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 0.9978390474646427,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "metrics": {
+        "average_target_overlap": 0.9982099934364728,
+        "entanglement_overlap": 0.9973429864563752,
+        "average_final_leakage": 5.599260333188916e-05,
+        "worst_final_leakage": 0.0001119852017862355,
+        "max_basis_population_transfer": 0.4925661619749465,
+        "computational_trace_preservation_defect": 0.00011198520178632703,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.0017900065635272355,
+      "cache_hits_so_far": 0,
+      "coherent": {
+        "polar_coherent_error_angle_rad": 0.10204752411647079,
+        "computational_basis_output_populations": [
+          [
+            0.5074073496328084,
+            0.4925661619749253
+          ],
+          [
+            0.4925661619749465,
+            0.5073483412106559
+          ]
+        ],
+        "computational_survival_average": 0.9999440073966681,
+        "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+      },
+      "conditional_phase_error_rad": null
+    },
+    {
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 0.9978423955983705,
+        "envelope": "sin2",
+        "drag_ns": 0.0,
+        "detuning_MHz": 0.0,
+        "phase_offset": 0.0
+      },
+      "metrics": {
+        "average_target_overlap": 0.9982099934412446,
+        "entanglement_overlap": 0.9973429865563319,
+        "average_final_leakage": 5.599278893020365e-05,
+        "worst_final_leakage": 0.0001119855729794228,
+        "max_basis_population_transfer": 0.492568731451229,
+        "computational_trace_preservation_defect": 0.00011198557297989163,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.001790006558755386,
+      "cache_hits_so_far": 1,
+      "coherent": {
+        "polar_coherent_error_angle_rad": 0.10204751851930945,
+        "computational_basis_output_populations": [
+          [
+            0.5074047798771634,
+            0.492568731451178
+          ],
+          [
+            0.492568731451229,
+            0.5073457716425693
+          ]
+        ],
+        "computational_survival_average": 0.9999440072110699,
+        "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+      },
+      "conditional_phase_error_rad": null
+    }
+  ],
+  "cache_hits": 1,
+  "pid": 463521,
+  "worker_wall_seconds": 3.982533253962174,
+  "worker_peak_RSS_KiB": 79484,
+  "source_signature": "30652f4e9da2d25828bf4c32330493d319739bf962660b29225c083c9229aac0",
+  "physical_interpretation": "Numerical candidate evaluation; PASS is execution, not gate or hardware validation"
+}

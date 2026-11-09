@@ -1,0 +1,106 @@
+{
+  "closure": {
+    "status": "SUBSTANTIAL_IMPROVEMENT_WITH_REMAINING_FAILURES",
+    "termination_reason": "REGISTERED_WORKER_JOB_CEILING",
+    "defined_worker_jobs": 240,
+    "worker_job_ceiling": 240,
+    "active_phase_seconds": 6379.848275488941,
+    "wall_ceiling_seconds": 14400,
+    "saved_map_analysis_seconds": 17.910570746986195,
+    "raw_output_MiB": 30.8692684173584,
+    "output_ceiling_MiB": 500,
+    "single_qubit_aspirations": true,
+    "single_qubit_numerical_checks": true,
+    "CZ_aspirations": true,
+    "CZ_numerical_checks": true,
+    "full_sequence_aspirations_after_common_phase_fit": false,
+    "full_time_step_status": {
+      "full": "FAIL",
+      "no_parasitic": "FAIL"
+    },
+    "full_isometry_guard": {
+      "full": "FAIL",
+      "no_parasitic": "FAIL"
+    },
+    "full_retained_level_confirmation": "NOT RUN; isolated rotation and pair CZ level checks recorded separately; do not transfer them into a full-map basis PASS",
+    "no_new_EM": true,
+    "accepted_physics_unchanged": true,
+    "old_G5_and_old_results": "UNCHANGED",
+    "hardware_validation": "NOT ESTABLISHED",
+    "matched_marginal_channel": "NOT IMPLEMENTED",
+    "QEC": "NOT RUN",
+    "stopping_note": "No additional jobs or implicit resource extension. Wall-time/memory budget was not exhausted and the data do NOT prove that further control improvement is impossible."
+  },
+  "phase_results": [
+    {
+      "status": "PASS",
+      "phase": "audit",
+      "wall_seconds": 2.2851888560689986,
+      "remaining_campaign_seconds": 14397.652425476932
+    },
+    {
+      "status": "PASS",
+      "phase": "benchmark",
+      "wall_seconds": 350.8395388450008,
+      "remaining_campaign_seconds": 14046.803881724016
+    },
+    {
+      "status": "PASS",
+      "phase": "benchmark_optimized",
+      "wall_seconds": 129.42937008093577,
+      "remaining_campaign_seconds": 13917.364924307913
+    },
+    {
+      "status": "FAIL",
+      "phase": "singles",
+      "error": "ModuleNotFoundError: No module named 'qldpc_study'",
+      "wall_seconds": 24.846567274071276,
+      "remaining_campaign_seconds": 13892.496491440921
+    },
+    {
+      "status": "PASS",
+      "phase": "singles",
+      "wall_seconds": 363.79301082203165,
+      "remaining_campaign_seconds": 13528.683229599963
+    },
+    {
+      "status": "PASS",
+      "phase": "cz",
+      "wall_seconds": 546.0052397239488,
+      "remaining_campaign_seconds": 12982.64922243997
+    },
+    {
+      "status": "PASS",
+      "phase": "compositions",
+      "wall_seconds": 88.23845646798145,
+      "remaining_campaign_seconds": 12894.375582500943
+    },
+    {
+      "status": "PASS",
+      "phase": "single_refinement",
+      "wall_seconds": 267.6347253290005,
+      "remaining_campaign_seconds": 12626.722598698922
+    },
+    {
+      "status": "PASS",
+      "phase": "compositions_refined",
+      "wall_seconds": 66.31777829991188,
+      "remaining_campaign_seconds": 12560.38196246489
+    },
+    {
+      "status": "PASS",
+      "phase": "full",
+      "wall_seconds": 4540.45839978999,
+      "remaining_campaign_seconds": 8019.860515061067
+    }
+  ],
+  "total_worker_job_wall_seconds": 10525.167764092912,
+  "maximum_worker_process_highwater_RSS_MiB": 365.66015625,
+  "maximum_sampled_parent_plus_workers_RSS_MiB": 746.14453125,
+  "worker_definitions": 240,
+  "unique_deterministic_job_ids": 130,
+  "benchmark_worker_definitions": 124,
+  "nonbenchmark_worker_definitions": 116,
+  "actual_cached_scalar_evaluation_files": 2826,
+  "note": "Worker highwater is process lifetime, not per-job incremental peak; sampled RSS may count shared pages more than once. Wall totals across workers are not elapsed campaign wall time."
+}

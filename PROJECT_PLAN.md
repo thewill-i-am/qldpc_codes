@@ -38,6 +38,21 @@ notes, plot labels and user-facing project text are written in English.
 
 ## 2. Current state: distinguish this project from prior work
 
+**Latest Part 5 update (November 8):** the owner-directed autonomous pulse
+calibration reached its registered 240-job ceiling. Full-arm two-CNOT overlap
+improved from 0.027019 to 0.985702 after one common output-frame fit; average
+leakage fell from 0.644729 to 0.00347956. Isolated rotations/CZs pass their
+working aspirations and selected numerical comparisons. Full sequence
+aspirations, time-step and isometry checks still fail; whole-map retained-level
+confirmation is not run. Accepted physics and historical G4/G5 records remain
+unchanged. See the [complete campaign report, selected controls and resource
+benchmarks](docs/experiments/PC_2026-11-08_autonomous-calibration/note.md).
+The [Navnil calibration follow-up](docs/reviews/NAVNIL_PC_2026-11-08/README.md)
+summarizes the new experiments and requests advice on composition, frame/basis
+interpretation and the next bounded study; reviewer response is pending.
+The next bounded experiment should diagnose frozen-control full-map numerical
+and composition/spectator/embedding effects; channel/QEC validation remains open.
+
 | Component | This repository | Earlier repository |
 |---|---|---|
 | BB8 matrices and exact distance | Verified | Corrected baseline available; exact matrix identity checked here. |

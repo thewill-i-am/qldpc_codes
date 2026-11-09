@@ -1,0 +1,2415 @@
+{
+  "status": "PASS",
+  "job": {
+    "kind": "pair_CNOT",
+    "parameters": {
+      "kind": "pair_CNOT",
+      "pair": [
+        2,
+        3
+      ],
+      "singles": {
+        "1:x_pi": {
+          "parameters": {
+            "node": 1,
+            "gate": "x_pi",
+            "duration_ns": 160,
+            "scale": 1.0036931113625651,
+            "envelope": "hard_gaussian",
+            "drag_ns": 1.2201004085280593,
+            "detuning_MHz": 0.1467258317676356,
+            "phase_offset": 0.0
+          },
+          "metrics": {
+            "average_target_overlap": 0.9998023739704204,
+            "entanglement_overlap": 0.9998021311950274,
+            "average_final_leakage": 0.0001971404787934894,
+            "worst_final_leakage": 0.0003942800553488057,
+            "max_basis_population_transfer": 0.9998030053140555,
+            "computational_trace_preservation_defect": 0.00039428005534838473,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "coherent": {
+            "polar_coherent_error_angle_rad": 0.0016955826541601153,
+            "computational_basis_output_populations": [
+              [
+                5.612027715255842e-07,
+                0.9998030053140555
+              ],
+              [
+                0.9998012570774368,
+                8.954481493092856e-07
+              ]
+            ],
+            "computational_survival_average": 0.9998028595212065,
+            "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+          },
+          "map": {
+            "real": [
+              [
+                -0.0007475607416358106,
+                -0.08629841498944776
+              ],
+              [
+                -0.08629689191629386,
+                -0.0009410127223285894
+              ]
+            ],
+            "imag": [
+              [
+                4.8535647626264725e-05,
+                -0.9961704617606189
+              ],
+              [
+                -0.996169716224612,
+                9.971562427735517e-05
+              ]
+            ]
+          },
+          "isometry_defect": 2.1270849896682845e-11,
+          "score": 0.00019762602957962283,
+          "evaluation_seconds": 4.623299714061432
+        },
+        "1:y_half_pi": {
+          "parameters": {
+            "node": 1,
+            "gate": "y_half_pi",
+            "duration_ns": 160,
+            "scale": 1.001340373240285,
+            "envelope": "hard_gaussian",
+            "drag_ns": 2.3124805618630324,
+            "detuning_MHz": 0.04569887010029126,
+            "phase_offset": -0.00015429696535545166
+          },
+          "metrics": {
+            "average_target_overlap": 0.9999130333363331,
+            "entanglement_overlap": 0.9999129983811105,
+            "average_final_leakage": 8.689675322148815e-05,
+            "worst_final_leakage": 0.00017379348299184638,
+            "max_basis_population_transfer": 0.5002621896449431,
+            "computational_trace_preservation_defect": 0.00017379348299242215,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "coherent": {
+            "polar_coherent_error_angle_rad": 0.0006418308065392034,
+            "computational_basis_output_populations": [
+              [
+                0.49971241001303135,
+                0.5002619718400746
+              ],
+              [
+                0.5002621896449431,
+                0.49958963499550807
+              ]
+            ],
+            "computational_survival_average": 0.9999131032467785,
+            "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+          },
+          "map": {
+            "real": [
+              [
+                0.7067401240393352,
+                -0.7071261082624063
+              ],
+              [
+                0.7071304065502793,
+                0.7066524905344218
+              ]
+            ],
+            "imag": [
+              [
+                -0.015192336419932803,
+                0.01531792589544185
+              ],
+              [
+                -0.015125401713009351,
+                -0.015228020784298997
+              ]
+            ]
+          },
+          "isometry_defect": 2.7223738981116084e-11,
+          "score": 8.696666366692085e-05,
+          "evaluation_seconds": 4.446714682970196
+        },
+        "3:x_pi": {
+          "parameters": {
+            "node": 3,
+            "gate": "x_pi",
+            "duration_ns": 160,
+            "scale": 1.003695717059346,
+            "envelope": "hard_gaussian",
+            "drag_ns": 1.254595585986944,
+            "detuning_MHz": 0.1435428935000871,
+            "phase_offset": 0.0
+          },
+          "metrics": {
+            "average_target_overlap": 0.9998026324474535,
+            "entanglement_overlap": 0.9998023284212828,
+            "average_final_leakage": 0.00019675950020514588,
+            "worst_final_leakage": 0.00039351829475375855,
+            "max_basis_population_transfer": 0.9998023293271312,
+            "computational_trace_preservation_defect": 0.0003935182947535498,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "coherent": {
+            "polar_coherent_error_angle_rad": 0.0019000799685075277,
+            "computational_basis_output_populations": [
+              [
+                7.251863415635571e-07,
+                0.9998023275154352
+              ],
+              [
+                0.9998023293271312,
+                1.0989706818504234e-06
+              ]
+            ],
+            "computational_survival_average": 0.999803240499795,
+            "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+          },
+          "map": {
+            "real": [
+              [
+                -0.0008494669225786521,
+                -0.08644829870459579
+              ],
+              [
+                -0.08644826050787151,
+                -0.0010423418082928246
+              ]
+            ],
+            "imag": [
+              [
+                5.99357072896553e-05,
+                -0.9961571257419766
+              ],
+              [
+                -0.9961571299660984,
+                0.000111777620905386
+              ]
+            ]
+          },
+          "isometry_defect": 6.607433621557349e-12,
+          "score": 0.0001973675525465124,
+          "evaluation_seconds": 4.642720341915265
+        },
+        "3:y_half_pi": {
+          "parameters": {
+            "node": 3,
+            "gate": "y_half_pi",
+            "duration_ns": 160,
+            "scale": 1.0014590051920553,
+            "envelope": "hard_gaussian",
+            "drag_ns": 2.314840546699444,
+            "detuning_MHz": 0.04591018590901256,
+            "phase_offset": 0.0
+          },
+          "metrics": {
+            "average_target_overlap": 0.9999126687603882,
+            "entanglement_overlap": 0.9999126256069215,
+            "average_final_leakage": 8.724493267797673e-05,
+            "worst_final_leakage": 0.00017448984728407613,
+            "max_basis_population_transfer": 0.5003125770731117,
+            "computational_trace_preservation_defect": 0.00017448984728409586,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "coherent": {
+            "polar_coherent_error_angle_rad": 0.0007143345218314081,
+            "computational_basis_output_populations": [
+              [
+                0.4996617598252779,
+                0.5003125770731117
+              ],
+              [
+                0.5003125767770392,
+                0.49953859645921517
+              ]
+            ],
+            "computational_survival_average": 0.9999127550673218,
+            "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+          },
+          "map": {
+            "real": [
+              [
+                0.7067038480872921,
+                -0.7071633151792288
+              ],
+              [
+                0.7071633184530333,
+                0.7066156300636746
+              ]
+            ],
+            "imag": [
+              [
+                -0.015212853903568167,
+                0.015251974883086897
+              ],
+              [
+                -0.01525181338507497,
+                -0.015262627851436814
+              ]
+            ]
+          },
+          "isometry_defect": 7.953256376518107e-12,
+          "score": 8.733123961179867e-05,
+          "evaluation_seconds": 4.5949421629775316
+        }
+      },
+      "czs": {
+        "0-1": {
+          "parameters": {
+            "pair": [
+              0,
+              1
+            ],
+            "shape": "plateau",
+            "amplitude": 0.21595771067088135,
+            "ramp_ns": 20,
+            "hold_ns": 572.1307469348549
+          },
+          "duration_ns": 612.1307469348549,
+          "metrics": {
+            "average_target_overlap": 0.9994754347800157,
+            "entanglement_overlap": 0.9993635931102158,
+            "average_final_leakage": 7.719854078502841e-05,
+            "worst_final_leakage": 0.0003087944267020637,
+            "max_basis_population_transfer": 9.092014228714651e-06,
+            "computational_trace_preservation_defect": 0.00030879442670158643,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "phase_corrections_rad": [
+            2.1093204674817683,
+            0.3311386424510109
+          ],
+          "conditional_phase_rad": 3.0871925453125546,
+          "conditional_phase_error_rad": -0.05440010827723851,
+          "minimum_relevant_diagonal_magnitude": 0.9998455908655018,
+          "map": {
+            "real": [
+              [
+                0.2819044660947146,
+                -1.3447281790662966e-14,
+                1.4353225368849132e-14,
+                9.213854533745924e-08
+              ],
+              [
+                -9.087208129568764e-15,
+                0.281903184510861,
+                -0.0017873059248086777,
+                -1.0605847817565856e-14
+              ],
+              [
+                -1.8630822111025144e-14,
+                -0.0028169025546976186,
+                0.2819031845301411,
+                1.327462606181879e-14
+              ],
+              [
+                8.275225623268691e-08,
+                -8.300688428062913e-15,
+                4.566685410453588e-15,
+                -0.2292839947189104
+              ]
+            ],
+            "imag": [
+              [
+                -0.9594424798981398,
+                4.81337255041098e-15,
+                9.328703175807007e-15,
+                -3.2783965215472445e-07
+              ],
+              [
+                -1.2924246458994629e-14,
+                -0.9594381181155548,
+                -0.002428487545727903,
+                -8.333391632889849e-15
+              ],
+              [
+                -6.184786997792396e-15,
+                0.001075673847433636,
+                -0.9594381181811732,
+                -6.23657399496687e-15
+              ],
+              [
+                -3.3033378732331644e-07,
+                6.394346542167253e-15,
+                2.161371750076638e-15,
+                0.9732009326644334
+              ]
+            ]
+          },
+          "uncorrected_map": {
+            "real": [
+              [
+                0.2819044660947146,
+                -1.3447281790662966e-14,
+                1.4353225368849132e-14,
+                9.213854533745924e-08
+              ],
+              [
+                -4.391593909327574e-15,
+                0.578520705022594,
+                -0.0009006566045252082,
+                -7.32030891871783e-15
+              ],
+              [
+                1.486461450556501e-14,
+                0.0005212736102777117,
+                0.6790659546573947,
+                -1.4542617294174544e-15
+              ],
+              [
+                1.4986117888751994e-07,
+                2.2177587709128562e-15,
+                -4.883723483388809e-15,
+                -0.45259807376452715
+              ]
+            ],
+            "imag": [
+              [
+                -0.9594424798981398,
+                4.81337255041098e-15,
+                9.328703175807007e-15,
+                -3.2783965215472445e-07
+              ],
+              [
+                -1.5176541142779958e-14,
+                -0.8156621247738812,
+                -0.002877643464596832,
+                -1.132883495206039e-14
+              ],
+              [
+                -1.2821948305217563e-14,
+                -0.002969896976654694,
+                0.7340710710091406,
+                1.4594371349878946e-14
+              ],
+              [
+                3.057940058624581e-07,
+                -1.0240636802227826e-14,
+                1.294367960773011e-15,
+                -0.8915414680191965
+              ]
+            ]
+          },
+          "isometry_defect": 2.3928393681874143e-10,
+          "score": 0.0005245652199843409,
+          "evaluation_seconds": 13.302386177936569
+        },
+        "2-3": {
+          "parameters": {
+            "pair": [
+              2,
+              3
+            ],
+            "shape": "plateau",
+            "amplitude": 0.21106675804137393,
+            "ramp_ns": 20,
+            "hold_ns": 568.6049150900221
+          },
+          "duration_ns": 608.6049150900221,
+          "metrics": {
+            "average_target_overlap": 0.9984285098655246,
+            "entanglement_overlap": 0.9980456602853259,
+            "average_final_leakage": 4.0091813680920296e-05,
+            "worst_final_leakage": 0.0001603681168890203,
+            "max_basis_population_transfer": 0.0008025776631250459,
+            "computational_trace_preservation_defect": 0.00016036811688895298,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "phase_corrections_rad": [
+            -1.595133745125811,
+            0.34852702360331234
+          ],
+          "conditional_phase_rad": -3.0517195268759303,
+          "conditional_phase_error_rad": 0.08987312671386352,
+          "minimum_relevant_diagonal_magnitude": 0.999598630509576,
+          "map": {
+            "real": [
+              [
+                0.7692082408541367,
+                1.0860072589334913e-14,
+                7.183464541640233e-15,
+                -4.719421635890929e-08
+              ],
+              [
+                -8.877387358641934e-15,
+                0.7688995040312401,
+                0.025786964641218334,
+                1.4750749830625995e-14
+              ],
+              [
+                -2.5644950809628105e-15,
+                -0.016260209085723405,
+                0.7688995044288298,
+                -5.581415861255901e-15
+              ],
+              [
+                1.6370236790469646e-07,
+                -2.5616444449340257e-14,
+                1.719129132944545e-14,
+                -0.8233892700565257
+              ]
+            ],
+            "imag": [
+              [
+                -0.6389981865941492,
+                -2.0837822544800248e-15,
+                2.1270010552155558e-16,
+                -1.7777866383121197e-07
+              ],
+              [
+                1.4095265267487454e-14,
+                -0.6387417121318544,
+                -0.011730733895082161,
+                -2.8338664237449717e-14
+              ],
+              [
+                1.941763431794462e-14,
+                0.023198777200826855,
+                -0.638741712462141,
+                1.8965952672200794e-14
+              ],
+              [
+                8.386944877501362e-08,
+                -1.6515324436639948e-15,
+                -1.3426044387635263e-14,
+                0.5673356518319872
+              ]
+            ]
+          },
+          "uncorrected_map": {
+            "real": [
+              [
+                0.7692082408541367,
+                1.0860072589334913e-14,
+                7.183464541640233e-15,
+                -4.719421635890929e-08
+              ],
+              [
+                -1.3157377261842287e-14,
+                0.9408098705091003,
+                0.028242776202915376,
+                2.3541931002281303e-14
+              ],
+              [
+                1.9474291001413666e-14,
+                0.023587599552750953,
+                -0.6572637368988525,
+                1.9096159931845112e-14
+              ],
+              [
+                1.316464890204991e-07,
+                -9.725383167633231e-15,
+                -7.250544599606422e-15,
+                0.2754996706475436
+              ]
+            ],
+            "imag": [
+              [
+                -0.6389981865941492,
+                -2.0837822544800248e-15,
+                2.1270010552155558e-16,
+                -1.7777866383121197e-07
+              ],
+              [
+                1.0216062493239232e-14,
+                -0.3377487374799048,
+                -0.0022188410210538054,
+                -2.1597268253472492e-14
+              ],
+              [
+                2.0912071915431453e-15,
+                0.015690851170797236,
+                -0.7531280125634183,
+                5.118226219876641e-15
+              ],
+              [
+                -1.2845914379289954e-07,
+                2.3755982570319552e-14,
+                -2.0572524601558673e-14,
+                0.9612177502298525
+              ]
+            ]
+          },
+          "isometry_defect": 8.404958217862468e-10,
+          "score": 0.0015714901344754395,
+          "evaluation_seconds": 13.123751420993358
+        }
+      }
+    },
+    "numerics": {
+      "levels": 11,
+      "cutoff": 22,
+      "dt": 0.025
+    }
+  },
+  "best": {
+    "parameters": {
+      "kind": "pair_CNOT",
+      "pair": [
+        2,
+        3
+      ],
+      "singles": {
+        "1:x_pi": {
+          "parameters": {
+            "node": 1,
+            "gate": "x_pi",
+            "duration_ns": 160,
+            "scale": 1.0036931113625651,
+            "envelope": "hard_gaussian",
+            "drag_ns": 1.2201004085280593,
+            "detuning_MHz": 0.1467258317676356,
+            "phase_offset": 0.0
+          },
+          "metrics": {
+            "average_target_overlap": 0.9998023739704204,
+            "entanglement_overlap": 0.9998021311950274,
+            "average_final_leakage": 0.0001971404787934894,
+            "worst_final_leakage": 0.0003942800553488057,
+            "max_basis_population_transfer": 0.9998030053140555,
+            "computational_trace_preservation_defect": 0.00039428005534838473,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "coherent": {
+            "polar_coherent_error_angle_rad": 0.0016955826541601153,
+            "computational_basis_output_populations": [
+              [
+                5.612027715255842e-07,
+                0.9998030053140555
+              ],
+              [
+                0.9998012570774368,
+                8.954481493092856e-07
+              ]
+            ],
+            "computational_survival_average": 0.9998028595212065,
+            "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+          },
+          "map": {
+            "real": [
+              [
+                -0.0007475607416358106,
+                -0.08629841498944776
+              ],
+              [
+                -0.08629689191629386,
+                -0.0009410127223285894
+              ]
+            ],
+            "imag": [
+              [
+                4.8535647626264725e-05,
+                -0.9961704617606189
+              ],
+              [
+                -0.996169716224612,
+                9.971562427735517e-05
+              ]
+            ]
+          },
+          "isometry_defect": 2.1270849896682845e-11,
+          "score": 0.00019762602957962283,
+          "evaluation_seconds": 4.623299714061432
+        },
+        "1:y_half_pi": {
+          "parameters": {
+            "node": 1,
+            "gate": "y_half_pi",
+            "duration_ns": 160,
+            "scale": 1.001340373240285,
+            "envelope": "hard_gaussian",
+            "drag_ns": 2.3124805618630324,
+            "detuning_MHz": 0.04569887010029126,
+            "phase_offset": -0.00015429696535545166
+          },
+          "metrics": {
+            "average_target_overlap": 0.9999130333363331,
+            "entanglement_overlap": 0.9999129983811105,
+            "average_final_leakage": 8.689675322148815e-05,
+            "worst_final_leakage": 0.00017379348299184638,
+            "max_basis_population_transfer": 0.5002621896449431,
+            "computational_trace_preservation_defect": 0.00017379348299242215,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "coherent": {
+            "polar_coherent_error_angle_rad": 0.0006418308065392034,
+            "computational_basis_output_populations": [
+              [
+                0.49971241001303135,
+                0.5002619718400746
+              ],
+              [
+                0.5002621896449431,
+                0.49958963499550807
+              ]
+            ],
+            "computational_survival_average": 0.9999131032467785,
+            "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+          },
+          "map": {
+            "real": [
+              [
+                0.7067401240393352,
+                -0.7071261082624063
+              ],
+              [
+                0.7071304065502793,
+                0.7066524905344218
+              ]
+            ],
+            "imag": [
+              [
+                -0.015192336419932803,
+                0.01531792589544185
+              ],
+              [
+                -0.015125401713009351,
+                -0.015228020784298997
+              ]
+            ]
+          },
+          "isometry_defect": 2.7223738981116084e-11,
+          "score": 8.696666366692085e-05,
+          "evaluation_seconds": 4.446714682970196
+        },
+        "3:x_pi": {
+          "parameters": {
+            "node": 3,
+            "gate": "x_pi",
+            "duration_ns": 160,
+            "scale": 1.003695717059346,
+            "envelope": "hard_gaussian",
+            "drag_ns": 1.254595585986944,
+            "detuning_MHz": 0.1435428935000871,
+            "phase_offset": 0.0
+          },
+          "metrics": {
+            "average_target_overlap": 0.9998026324474535,
+            "entanglement_overlap": 0.9998023284212828,
+            "average_final_leakage": 0.00019675950020514588,
+            "worst_final_leakage": 0.00039351829475375855,
+            "max_basis_population_transfer": 0.9998023293271312,
+            "computational_trace_preservation_defect": 0.0003935182947535498,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "coherent": {
+            "polar_coherent_error_angle_rad": 0.0019000799685075277,
+            "computational_basis_output_populations": [
+              [
+                7.251863415635571e-07,
+                0.9998023275154352
+              ],
+              [
+                0.9998023293271312,
+                1.0989706818504234e-06
+              ]
+            ],
+            "computational_survival_average": 0.999803240499795,
+            "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+          },
+          "map": {
+            "real": [
+              [
+                -0.0008494669225786521,
+                -0.08644829870459579
+              ],
+              [
+                -0.08644826050787151,
+                -0.0010423418082928246
+              ]
+            ],
+            "imag": [
+              [
+                5.99357072896553e-05,
+                -0.9961571257419766
+              ],
+              [
+                -0.9961571299660984,
+                0.000111777620905386
+              ]
+            ]
+          },
+          "isometry_defect": 6.607433621557349e-12,
+          "score": 0.0001973675525465124,
+          "evaluation_seconds": 4.642720341915265
+        },
+        "3:y_half_pi": {
+          "parameters": {
+            "node": 3,
+            "gate": "y_half_pi",
+            "duration_ns": 160,
+            "scale": 1.0014590051920553,
+            "envelope": "hard_gaussian",
+            "drag_ns": 2.314840546699444,
+            "detuning_MHz": 0.04591018590901256,
+            "phase_offset": 0.0
+          },
+          "metrics": {
+            "average_target_overlap": 0.9999126687603882,
+            "entanglement_overlap": 0.9999126256069215,
+            "average_final_leakage": 8.724493267797673e-05,
+            "worst_final_leakage": 0.00017448984728407613,
+            "max_basis_population_transfer": 0.5003125770731117,
+            "computational_trace_preservation_defect": 0.00017448984728409586,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "coherent": {
+            "polar_coherent_error_angle_rad": 0.0007143345218314081,
+            "computational_basis_output_populations": [
+              [
+                0.4996617598252779,
+                0.5003125770731117
+              ],
+              [
+                0.5003125767770392,
+                0.49953859645921517
+              ]
+            ],
+            "computational_survival_average": 0.9999127550673218,
+            "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+          },
+          "map": {
+            "real": [
+              [
+                0.7067038480872921,
+                -0.7071633151792288
+              ],
+              [
+                0.7071633184530333,
+                0.7066156300636746
+              ]
+            ],
+            "imag": [
+              [
+                -0.015212853903568167,
+                0.015251974883086897
+              ],
+              [
+                -0.01525181338507497,
+                -0.015262627851436814
+              ]
+            ]
+          },
+          "isometry_defect": 7.953256376518107e-12,
+          "score": 8.733123961179867e-05,
+          "evaluation_seconds": 4.5949421629775316
+        }
+      },
+      "czs": {
+        "0-1": {
+          "parameters": {
+            "pair": [
+              0,
+              1
+            ],
+            "shape": "plateau",
+            "amplitude": 0.21595771067088135,
+            "ramp_ns": 20,
+            "hold_ns": 572.1307469348549
+          },
+          "duration_ns": 612.1307469348549,
+          "metrics": {
+            "average_target_overlap": 0.9994754347800157,
+            "entanglement_overlap": 0.9993635931102158,
+            "average_final_leakage": 7.719854078502841e-05,
+            "worst_final_leakage": 0.0003087944267020637,
+            "max_basis_population_transfer": 9.092014228714651e-06,
+            "computational_trace_preservation_defect": 0.00030879442670158643,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "phase_corrections_rad": [
+            2.1093204674817683,
+            0.3311386424510109
+          ],
+          "conditional_phase_rad": 3.0871925453125546,
+          "conditional_phase_error_rad": -0.05440010827723851,
+          "minimum_relevant_diagonal_magnitude": 0.9998455908655018,
+          "map": {
+            "real": [
+              [
+                0.2819044660947146,
+                -1.3447281790662966e-14,
+                1.4353225368849132e-14,
+                9.213854533745924e-08
+              ],
+              [
+                -9.087208129568764e-15,
+                0.281903184510861,
+                -0.0017873059248086777,
+                -1.0605847817565856e-14
+              ],
+              [
+                -1.8630822111025144e-14,
+                -0.0028169025546976186,
+                0.2819031845301411,
+                1.327462606181879e-14
+              ],
+              [
+                8.275225623268691e-08,
+                -8.300688428062913e-15,
+                4.566685410453588e-15,
+                -0.2292839947189104
+              ]
+            ],
+            "imag": [
+              [
+                -0.9594424798981398,
+                4.81337255041098e-15,
+                9.328703175807007e-15,
+                -3.2783965215472445e-07
+              ],
+              [
+                -1.2924246458994629e-14,
+                -0.9594381181155548,
+                -0.002428487545727903,
+                -8.333391632889849e-15
+              ],
+              [
+                -6.184786997792396e-15,
+                0.001075673847433636,
+                -0.9594381181811732,
+                -6.23657399496687e-15
+              ],
+              [
+                -3.3033378732331644e-07,
+                6.394346542167253e-15,
+                2.161371750076638e-15,
+                0.9732009326644334
+              ]
+            ]
+          },
+          "uncorrected_map": {
+            "real": [
+              [
+                0.2819044660947146,
+                -1.3447281790662966e-14,
+                1.4353225368849132e-14,
+                9.213854533745924e-08
+              ],
+              [
+                -4.391593909327574e-15,
+                0.578520705022594,
+                -0.0009006566045252082,
+                -7.32030891871783e-15
+              ],
+              [
+                1.486461450556501e-14,
+                0.0005212736102777117,
+                0.6790659546573947,
+                -1.4542617294174544e-15
+              ],
+              [
+                1.4986117888751994e-07,
+                2.2177587709128562e-15,
+                -4.883723483388809e-15,
+                -0.45259807376452715
+              ]
+            ],
+            "imag": [
+              [
+                -0.9594424798981398,
+                4.81337255041098e-15,
+                9.328703175807007e-15,
+                -3.2783965215472445e-07
+              ],
+              [
+                -1.5176541142779958e-14,
+                -0.8156621247738812,
+                -0.002877643464596832,
+                -1.132883495206039e-14
+              ],
+              [
+                -1.2821948305217563e-14,
+                -0.002969896976654694,
+                0.7340710710091406,
+                1.4594371349878946e-14
+              ],
+              [
+                3.057940058624581e-07,
+                -1.0240636802227826e-14,
+                1.294367960773011e-15,
+                -0.8915414680191965
+              ]
+            ]
+          },
+          "isometry_defect": 2.3928393681874143e-10,
+          "score": 0.0005245652199843409,
+          "evaluation_seconds": 13.302386177936569
+        },
+        "2-3": {
+          "parameters": {
+            "pair": [
+              2,
+              3
+            ],
+            "shape": "plateau",
+            "amplitude": 0.21106675804137393,
+            "ramp_ns": 20,
+            "hold_ns": 568.6049150900221
+          },
+          "duration_ns": 608.6049150900221,
+          "metrics": {
+            "average_target_overlap": 0.9984285098655246,
+            "entanglement_overlap": 0.9980456602853259,
+            "average_final_leakage": 4.0091813680920296e-05,
+            "worst_final_leakage": 0.0001603681168890203,
+            "max_basis_population_transfer": 0.0008025776631250459,
+            "computational_trace_preservation_defect": 0.00016036811688895298,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "phase_corrections_rad": [
+            -1.595133745125811,
+            0.34852702360331234
+          ],
+          "conditional_phase_rad": -3.0517195268759303,
+          "conditional_phase_error_rad": 0.08987312671386352,
+          "minimum_relevant_diagonal_magnitude": 0.999598630509576,
+          "map": {
+            "real": [
+              [
+                0.7692082408541367,
+                1.0860072589334913e-14,
+                7.183464541640233e-15,
+                -4.719421635890929e-08
+              ],
+              [
+                -8.877387358641934e-15,
+                0.7688995040312401,
+                0.025786964641218334,
+                1.4750749830625995e-14
+              ],
+              [
+                -2.5644950809628105e-15,
+                -0.016260209085723405,
+                0.7688995044288298,
+                -5.581415861255901e-15
+              ],
+              [
+                1.6370236790469646e-07,
+                -2.5616444449340257e-14,
+                1.719129132944545e-14,
+                -0.8233892700565257
+              ]
+            ],
+            "imag": [
+              [
+                -0.6389981865941492,
+                -2.0837822544800248e-15,
+                2.1270010552155558e-16,
+                -1.7777866383121197e-07
+              ],
+              [
+                1.4095265267487454e-14,
+                -0.6387417121318544,
+                -0.011730733895082161,
+                -2.8338664237449717e-14
+              ],
+              [
+                1.941763431794462e-14,
+                0.023198777200826855,
+                -0.638741712462141,
+                1.8965952672200794e-14
+              ],
+              [
+                8.386944877501362e-08,
+                -1.6515324436639948e-15,
+                -1.3426044387635263e-14,
+                0.5673356518319872
+              ]
+            ]
+          },
+          "uncorrected_map": {
+            "real": [
+              [
+                0.7692082408541367,
+                1.0860072589334913e-14,
+                7.183464541640233e-15,
+                -4.719421635890929e-08
+              ],
+              [
+                -1.3157377261842287e-14,
+                0.9408098705091003,
+                0.028242776202915376,
+                2.3541931002281303e-14
+              ],
+              [
+                1.9474291001413666e-14,
+                0.023587599552750953,
+                -0.6572637368988525,
+                1.9096159931845112e-14
+              ],
+              [
+                1.316464890204991e-07,
+                -9.725383167633231e-15,
+                -7.250544599606422e-15,
+                0.2754996706475436
+              ]
+            ],
+            "imag": [
+              [
+                -0.6389981865941492,
+                -2.0837822544800248e-15,
+                2.1270010552155558e-16,
+                -1.7777866383121197e-07
+              ],
+              [
+                1.0216062493239232e-14,
+                -0.3377487374799048,
+                -0.0022188410210538054,
+                -2.1597268253472492e-14
+              ],
+              [
+                2.0912071915431453e-15,
+                0.015690851170797236,
+                -0.7531280125634183,
+                5.118226219876641e-15
+              ],
+              [
+                -1.2845914379289954e-07,
+                2.3755982570319552e-14,
+                -2.0572524601558673e-14,
+                0.9612177502298525
+              ]
+            ]
+          },
+          "isometry_defect": 8.404958217862468e-10,
+          "score": 0.0015714901344754395,
+          "evaluation_seconds": 13.123751420993358
+        }
+      }
+    },
+    "metrics": {
+      "average_target_overlap": 0.9982928740824665,
+      "entanglement_overlap": 0.9979797078714908,
+      "average_final_leakage": 0.0004544610736304522,
+      "worst_final_leakage": 0.0013418044543543894,
+      "max_basis_population_transfer": 0.9972183764336926,
+      "computational_trace_preservation_defect": 0.0013418044543544306,
+      "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+    },
+    "map": {
+      "real": [
+        [
+          -0.638421401313354,
+          0.0005798984703326255,
+          -0.007520033450636992,
+          -0.0072805858724664585
+        ],
+        [
+          0.000509622450748445,
+          -0.6404912673252208,
+          0.00765201360821463,
+          0.007432813098836298
+        ],
+        [
+          -0.013386929673971601,
+          0.013441145486265271,
+          0.02880851361325393,
+          -0.6523705434374997
+        ],
+        [
+          -0.013321150760962871,
+          0.013354622194619055,
+          -0.6341827605412367,
+          0.04117698546439518
+        ]
+      ],
+      "imag": [
+        [
+          0.7685971710238851,
+          0.0005322614655335141,
+          -0.012027403348200029,
+          -0.012007304316373127
+        ],
+        [
+          0.0005330381646085424,
+          0.7676604796800405,
+          0.012048641505160126,
+          0.012034789227932984
+        ],
+        [
+          -0.004673637343665705,
+          0.004830499727282833,
+          0.0365790656907601,
+          0.756027764342252
+        ],
+        [
+          -0.004464594085079221,
+          0.0046358357068364995,
+          0.7713822675340606,
+          0.021775289840295888
+        ]
+      ]
+    },
+    "isometry_defect": 9.453522482964541e-10,
+    "score": 0.0017925770311221225,
+    "phases": {
+      "0-1": {
+        "ground_spectator_diagonal_phase_rad": -0.4194346703295179,
+        "minimum_relevant_diagonal_magnitude": 0.04656134129741089,
+        "note": "Conditional diagonal-map diagnostic; not a complete gate metric in the presence of leakage/exchange"
+      }
+    },
+    "ideal_relative_phases": {
+      "0-1": {
+        "ground_spectator_diagonal_phase_rad": 0.021645232847828932,
+        "minimum_relevant_diagonal_magnitude": 0.998581647338505,
+        "note": "Conditional diagonal-map diagnostic; not a complete gate metric in the presence of leakage/exchange"
+      }
+    },
+    "trace": [
+      {
+        "time_ns": 0.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 4.1280260422049686e-05,
+        "idle_dressed_departure_average": 8.881784197001252e-16
+      },
+      {
+        "time_ns": 10.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.00017647031169643057,
+        "idle_dressed_departure_average": 0.00013520546046674742
+      },
+      {
+        "time_ns": 20.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.00026188339763622004,
+        "idle_dressed_departure_average": 0.00022062788195920113
+      },
+      {
+        "time_ns": 30.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.00019201495469789442,
+        "idle_dressed_departure_average": 0.0001507527696553712
+      },
+      {
+        "time_ns": 40.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0007565442883630258,
+        "idle_dressed_departure_average": 0.0007153499684182663
+      },
+      {
+        "time_ns": 50.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0009539332411745427,
+        "idle_dressed_departure_average": 0.000912758123447599
+      },
+      {
+        "time_ns": 60.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0008581864752517099,
+        "idle_dressed_departure_average": 0.0008169935691462182
+      },
+      {
+        "time_ns": 70.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0016989656617033555,
+        "idle_dressed_departure_average": 0.0016578704057960136
+      },
+      {
+        "time_ns": 80.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0015557616164320054,
+        "idle_dressed_departure_average": 0.0015146511888902703
+      },
+      {
+        "time_ns": 90.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0011266304778762004,
+        "idle_dressed_departure_average": 0.0010854653808202164
+      },
+      {
+        "time_ns": 100.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0014191601256720032,
+        "idle_dressed_departure_average": 0.0013780259289567498
+      },
+      {
+        "time_ns": 110.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0008584215672596818,
+        "idle_dressed_departure_average": 0.000817232299226256
+      },
+      {
+        "time_ns": 120.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0004567380470480442,
+        "idle_dressed_departure_average": 0.00041551366366421316
+      },
+      {
+        "time_ns": 130.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.00048781446339729584,
+        "idle_dressed_departure_average": 0.00044659409375014114
+      },
+      {
+        "time_ns": 140.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.00018954679612537273,
+        "idle_dressed_departure_average": 0.00014829202362487415
+      },
+      {
+        "time_ns": 150.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 9.364021522650923e-05,
+        "idle_dressed_departure_average": 5.2374430177359876e-05
+      },
+      {
+        "time_ns": 160.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.00012851759347909386,
+        "idle_dressed_departure_average": 8.724832820306005e-05
+      },
+      {
+        "time_ns": 170.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0004751543199514874,
+        "idle_dressed_departure_average": 0.0004339215996708168
+      },
+      {
+        "time_ns": 180.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0014493016358422262,
+        "idle_dressed_departure_average": 0.0014081790132730587
+      },
+      {
+        "time_ns": 190.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0006280903665686344,
+        "idle_dressed_departure_average": 0.0005868631973995342
+      },
+      {
+        "time_ns": 200.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0023678917409469813,
+        "idle_dressed_departure_average": 0.002326850500453781
+      },
+      {
+        "time_ns": 210.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.004676791314881856,
+        "idle_dressed_departure_average": 0.004636015584454256
+      },
+      {
+        "time_ns": 220.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.003388419954324484,
+        "idle_dressed_departure_average": 0.0033475237672794256
+      },
+      {
+        "time_ns": 230.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.005822640988617289,
+        "idle_dressed_departure_average": 0.005782023177294038
+      },
+      {
+        "time_ns": 240.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.006946273465629926,
+        "idle_dressed_departure_average": 0.006905754467524283
+      },
+      {
+        "time_ns": 250.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.004808161602500083,
+        "idle_dressed_departure_average": 0.004767443972439223
+      },
+      {
+        "time_ns": 260.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.004739746837897463,
+        "idle_dressed_departure_average": 0.004699042785426544
+      },
+      {
+        "time_ns": 270.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.003906498249923507,
+        "idle_dressed_departure_average": 0.0038656452052870938
+      },
+      {
+        "time_ns": 280.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.002244763729694399,
+        "idle_dressed_departure_average": 0.0022036961471997296
+      },
+      {
+        "time_ns": 290.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.001255235917593689,
+        "idle_dressed_departure_average": 0.0012140425858697679
+      },
+      {
+        "time_ns": 300.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.000956452666124874,
+        "idle_dressed_departure_average": 0.0009152179308992148
+      },
+      {
+        "time_ns": 310.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0005563856915327126,
+        "idle_dressed_departure_average": 0.0005151080872972669
+      },
+      {
+        "time_ns": 320.0,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.00027417822944209025,
+        "idle_dressed_departure_average": 0.00023287923411974276
+      },
+      {
+        "time_ns": 330.0,
+        "flux_Phi0": [
+          0.10553337902068693,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.00029745576558160014,
+        "idle_dressed_departure_average": 0.00043768866634408266
+      },
+      {
+        "time_ns": 340.0,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.002011210414947784,
+        "idle_dressed_departure_average": 0.005318620251216988
+      },
+      {
+        "time_ns": 350.0246458980479,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.013256184170138519,
+        "idle_dressed_departure_average": 0.016266885953004406
+      },
+      {
+        "time_ns": 360.04929179609576,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.03449737446946444,
+        "idle_dressed_departure_average": 0.0368313236825113
+      },
+      {
+        "time_ns": 370.07393769414364,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.059231306290474905,
+        "idle_dressed_departure_average": 0.06075496190955698
+      },
+      {
+        "time_ns": 380.0985835921915,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0799443265110591,
+        "idle_dressed_departure_average": 0.08085171318381945
+      },
+      {
+        "time_ns": 390.1232294902394,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.09087869312820807,
+        "idle_dressed_departure_average": 0.09144760461810797
+      },
+      {
+        "time_ns": 400.1478753882872,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.08911665177727723,
+        "idle_dressed_departure_average": 0.08971050157401739
+      },
+      {
+        "time_ns": 410.1725212863351,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.07487311092328508,
+        "idle_dressed_departure_average": 0.07588380058629807
+      },
+      {
+        "time_ns": 420.197167184383,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.05204620509932889,
+        "idle_dressed_departure_average": 0.05381888012574909
+      },
+      {
+        "time_ns": 430.22181308243086,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.027616273658273238,
+        "idle_dressed_departure_average": 0.03018591363036105
+      },
+      {
+        "time_ns": 440.24645898047874,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.008982847248998338,
+        "idle_dressed_departure_average": 0.01208121174570076
+      },
+      {
+        "time_ns": 450.2711048785266,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0012629427570949314,
+        "idle_dressed_departure_average": 0.004564492328085201
+      },
+      {
+        "time_ns": 460.2957507765745,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.006436520456068573,
+        "idle_dressed_departure_average": 0.009587860848167318
+      },
+      {
+        "time_ns": 470.3203966746223,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.023316443489354022,
+        "idle_dressed_departure_average": 0.025978201199854056
+      },
+      {
+        "time_ns": 480.3450425726702,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.04725052347244141,
+        "idle_dressed_departure_average": 0.04913337092161718
+      },
+      {
+        "time_ns": 490.3696884707181,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0709375934155011,
+        "idle_dressed_departure_average": 0.07207591062071306
+      },
+      {
+        "time_ns": 500.39433436876595,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0871878215224382,
+        "idle_dressed_departure_average": 0.08787215549911243
+      },
+      {
+        "time_ns": 510.41898026681383,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.09156350539265923,
+        "idle_dressed_departure_average": 0.09213739093012097
+      },
+      {
+        "time_ns": 520.4436261648617,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.08304063345008494,
+        "idle_dressed_departure_average": 0.08383882826392397
+      },
+      {
+        "time_ns": 530.4682720629096,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.06379191837906595,
+        "idle_dressed_departure_average": 0.06513253350373094
+      },
+      {
+        "time_ns": 540.4929179609575,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.03919556981055061,
+        "idle_dressed_departure_average": 0.041334167152073165
+      },
+      {
+        "time_ns": 550.5175638590053,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.016765580594634732,
+        "idle_dressed_departure_average": 0.01961765020835493
+      },
+      {
+        "time_ns": 560.5422097570532,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.003303080660337465,
+        "idle_dressed_departure_average": 0.006548037654942607
+      },
+      {
+        "time_ns": 570.5668556551011,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.002398013698509005,
+        "idle_dressed_departure_average": 0.005655079312804068
+      },
+      {
+        "time_ns": 580.591501553149,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.014057690162991743,
+        "idle_dressed_departure_average": 0.01699805658890763
+      },
+      {
+        "time_ns": 590.6161474511969,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.03521101686275563,
+        "idle_dressed_departure_average": 0.03752810011671748
+      },
+      {
+        "time_ns": 600.6407933492446,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.05994060167006887,
+        "idle_dressed_departure_average": 0.06143071764833785
+      },
+      {
+        "time_ns": 610.6654392472926,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.08070032787993242,
+        "idle_dressed_departure_average": 0.08151274298366429
+      },
+      {
+        "time_ns": 620.6900851453404,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.09117607169054809,
+        "idle_dressed_departure_average": 0.09168826121810392
+      },
+      {
+        "time_ns": 630.7147310433884,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.08863231271237926,
+        "idle_dressed_departure_average": 0.08926600214016422
+      },
+      {
+        "time_ns": 640.7393769414361,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.07404312334270047,
+        "idle_dressed_departure_average": 0.07510484593443711
+      },
+      {
+        "time_ns": 650.7640228394841,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.051338363612892346,
+        "idle_dressed_departure_average": 0.053087843640523324
+      },
+      {
+        "time_ns": 660.7886687375319,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.026921857354930467,
+        "idle_dressed_departure_average": 0.02946943941556579
+      },
+      {
+        "time_ns": 670.8133146355798,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.008273143760449742,
+        "idle_dressed_departure_average": 0.011402575655865443
+      },
+      {
+        "time_ns": 680.8379605336277,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0010716543637360187,
+        "idle_dressed_departure_average": 0.004373352355483862
+      },
+      {
+        "time_ns": 690.8626064316755,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.007065589250475068,
+        "idle_dressed_departure_average": 0.010137130008233797
+      },
+      {
+        "time_ns": 700.8872523297234,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.024265012043857892,
+        "idle_dressed_departure_average": 0.02685890131839752
+      },
+      {
+        "time_ns": 710.9118982277713,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.04799004692436004,
+        "idle_dressed_departure_average": 0.04989416212483444
+      },
+      {
+        "time_ns": 720.9365441258192,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.07155463981442389,
+        "idle_dressed_departure_average": 0.07270876016889338
+      },
+      {
+        "time_ns": 730.9611900238671,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.08773906189974301,
+        "idle_dressed_departure_average": 0.08836854876839484
+      },
+      {
+        "time_ns": 740.9858359219149,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.09158981261365318,
+        "idle_dressed_departure_average": 0.0921180113847413
+      },
+      {
+        "time_ns": 751.0104818199628,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.08231875987134596,
+        "idle_dressed_departure_average": 0.08314764435791111
+      },
+      {
+        "time_ns": 761.0351277180107,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.06284405323773934,
+        "idle_dressed_departure_average": 0.06422068874682407
+      },
+      {
+        "time_ns": 771.0597736160585,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.03850694535799559,
+        "idle_dressed_departure_average": 0.040625785238787016
+      },
+      {
+        "time_ns": 781.0844195141065,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.01620507684728756,
+        "idle_dressed_departure_average": 0.019066778371359505
+      },
+      {
+        "time_ns": 791.1090654121542,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0028173573838505828,
+        "idle_dressed_departure_average": 0.006137352472482149
+      },
+      {
+        "time_ns": 801.1337113102022,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0024672087636501416,
+        "idle_dressed_departure_average": 0.005761907733045968
+      },
+      {
+        "time_ns": 811.15835720825,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.014892840606238078,
+        "idle_dressed_departure_average": 0.01776296013014511
+      },
+      {
+        "time_ns": 821.183003106298,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.03624191892597994,
+        "idle_dressed_departure_average": 0.038479575184637294
+      },
+      {
+        "time_ns": 831.2076490043457,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.060633358419245,
+        "idle_dressed_departure_average": 0.062126427640635806
+      },
+      {
+        "time_ns": 841.2322949023937,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0811652780221973,
+        "idle_dressed_departure_average": 0.08199633720892285
+      },
+      {
+        "time_ns": 851.2569408004415,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.09149170420062047,
+        "idle_dressed_departure_average": 0.09198760110594484
+      },
+      {
+        "time_ns": 861.2815866984894,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.08839509877627039,
+        "idle_dressed_departure_average": 0.0890435217902551
+      },
+      {
+        "time_ns": 871.3062325965373,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.07312724049611852,
+        "idle_dressed_departure_average": 0.07427563850659813
+      },
+      {
+        "time_ns": 881.3308784945851,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.050339013663289744,
+        "idle_dressed_departure_average": 0.05214791322928025
+      },
+      {
+        "time_ns": 891.355524392633,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.02632218780433726,
+        "idle_dressed_departure_average": 0.028843531653123256
+      },
+      {
+        "time_ns": 901.3801702906809,
+        "flux_Phi0": [
+          0.21106675804137393,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.00790107216354008,
+        "idle_dressed_departure_average": 0.0110157590310479
+      },
+      {
+        "time_ns": 911.4049150900221,
+        "flux_Phi0": [
+          0.2010228352967547,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0007685033183058021,
+        "idle_dressed_departure_average": 0.003470297406952816
+      },
+      {
+        "time_ns": 921.4049150900221,
+        "flux_Phi0": [
+          0.060599451664791255,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0002649453367211674,
+        "idle_dressed_departure_average": 0.000292485189130276
+      },
+      {
+        "time_ns": 931.4049150900221,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.00029624665812544304,
+        "idle_dressed_departure_average": 0.000281245169561406
+      },
+      {
+        "time_ns": 941.4049150900221,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0005542005534123762,
+        "idle_dressed_departure_average": 0.0005265033097812122
+      },
+      {
+        "time_ns": 951.4049150900221,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0005159772717040489,
+        "idle_dressed_departure_average": 0.0004770889963375824
+      },
+      {
+        "time_ns": 961.4049150900221,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.000553007023512464,
+        "idle_dressed_departure_average": 0.0004942825680146479
+      },
+      {
+        "time_ns": 971.4049150900221,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0012989461036828631,
+        "idle_dressed_departure_average": 0.0012284849670466391
+      },
+      {
+        "time_ns": 981.4049150900221,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0011186705286678755,
+        "idle_dressed_departure_average": 0.0010390329498043416
+      },
+      {
+        "time_ns": 991.4049150900221,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0014957623333037295,
+        "idle_dressed_departure_average": 0.0014044212105848164
+      },
+      {
+        "time_ns": 1001.4049150900221,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.002156905112454477,
+        "idle_dressed_departure_average": 0.0020647498138917086
+      },
+      {
+        "time_ns": 1011.4049150900221,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0015194025451167326,
+        "idle_dressed_departure_average": 0.0014257630019243184
+      },
+      {
+        "time_ns": 1021.4049150900221,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0018483010102886555,
+        "idle_dressed_departure_average": 0.0017545337240633119
+      },
+      {
+        "time_ns": 1031.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.001523621579568979,
+        "idle_dressed_departure_average": 0.0014413043728397357
+      },
+      {
+        "time_ns": 1041.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0009057618600381012,
+        "idle_dressed_departure_average": 0.000830823863498753
+      },
+      {
+        "time_ns": 1051.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.001045335630307842,
+        "idle_dressed_departure_average": 0.0009759757547820325
+      },
+      {
+        "time_ns": 1061.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.000577513553407405,
+        "idle_dressed_departure_average": 0.0005176994223227149
+      },
+      {
+        "time_ns": 1071.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0004236353069494436,
+        "idle_dressed_departure_average": 0.00037003870201890443
+      },
+      {
+        "time_ns": 1081.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0005015328318914714,
+        "idle_dressed_departure_average": 0.0004588916417977984
+      },
+      {
+        "time_ns": 1091.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0003792994738660571,
+        "idle_dressed_departure_average": 0.00034787276533176925
+      },
+      {
+        "time_ns": 1101.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0014482500392100084,
+        "idle_dressed_departure_average": 0.001417396017287742
+      },
+      {
+        "time_ns": 1111.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.00138184354818216,
+        "idle_dressed_departure_average": 0.0013550822745925784
+      },
+      {
+        "time_ns": 1121.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.001034798613641641,
+        "idle_dressed_departure_average": 0.0010146030271994677
+      },
+      {
+        "time_ns": 1131.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.004240887074374755,
+        "idle_dressed_departure_average": 0.0042208661843723405
+      },
+      {
+        "time_ns": 1141.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.004021615817543123,
+        "idle_dressed_departure_average": 0.004002381992699644
+      },
+      {
+        "time_ns": 1151.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.004511897678155963,
+        "idle_dressed_departure_average": 0.0044876897378537395
+      },
+      {
+        "time_ns": 1161.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.006952410678136012,
+        "idle_dressed_departure_average": 0.006922197248049211
+      },
+      {
+        "time_ns": 1171.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.006090306174639126,
+        "idle_dressed_departure_average": 0.006061360985568753
+      },
+      {
+        "time_ns": 1181.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.00620270548758417,
+        "idle_dressed_departure_average": 0.006165813587139746
+      },
+      {
+        "time_ns": 1191.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0041704341547189605,
+        "idle_dressed_departure_average": 0.004128124623561713
+      },
+      {
+        "time_ns": 1201.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0037146761834460085,
+        "idle_dressed_departure_average": 0.0036786183021984
+      },
+      {
+        "time_ns": 1211.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.00295937717573036,
+        "idle_dressed_departure_average": 0.0029229951063913795
+      },
+      {
+        "time_ns": 1221.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.000920423338903742,
+        "idle_dressed_departure_average": 0.0008860668616986755
+      },
+      {
+        "time_ns": 1231.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0013438853231293457,
+        "idle_dressed_departure_average": 0.0013160447239919382
+      },
+      {
+        "time_ns": 1241.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0009709427637550894,
+        "idle_dressed_departure_average": 0.0009467896543625676
+      },
+      {
+        "time_ns": 1251.404915090022,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0004683651898460539,
+        "idle_dressed_departure_average": 0.0004544610595530463
+      },
+      {
+        "time_ns": 1258.6049150900221,
+        "flux_Phi0": [
+          0.0,
+          0.0
+        ],
+        "instantaneous_isolated_departure_average": 0.0004948879941042428,
+        "idle_dressed_departure_average": 0.0004544610736304522
+      }
+    ],
+    "physical_duration_ns": 1258.6049150900221,
+    "absolute_end_ns": 1258.6049150900221,
+    "events": [
+      {
+        "physical_pair": [
+          2,
+          3
+        ],
+        "local_pair": [
+          0,
+          1
+        ],
+        "start_ns": 0,
+        "cz_start_ns": 320,
+        "cz_end_ns": 928.6049150900221,
+        "end_ns": 1258.6049150900221
+      }
+    ],
+    "microwave": [
+      {
+        "node": 1,
+        "start_ns": 0,
+        "duration_ns": 160,
+        "angle": 1.5707963267948966,
+        "phase": -1.5707963267948966,
+        "carrier_GHz": 2.212488167173259,
+        "scale": 1.0014590051920553,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.314840546699444,
+        "detuning_MHz": 0.04591018590901256,
+        "phase_offset": 0.0,
+        "origin_ns": 0
+      },
+      {
+        "node": 1,
+        "start_ns": 160,
+        "duration_ns": 160,
+        "angle": 3.141592653589793,
+        "phase": 0,
+        "carrier_GHz": 2.212488167173259,
+        "scale": 1.003695717059346,
+        "envelope": "hard_gaussian",
+        "drag_ns": 1.254595585986944,
+        "detuning_MHz": 0.1435428935000871,
+        "phase_offset": 0.0,
+        "origin_ns": 0
+      },
+      {
+        "node": 1,
+        "start_ns": 928.6049150900221,
+        "duration_ns": 160,
+        "angle": 1.5707963267948966,
+        "phase": -1.5707963267948966,
+        "carrier_GHz": 2.212488167173259,
+        "scale": 1.0014590051920553,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.314840546699444,
+        "detuning_MHz": 0.04591018590901256,
+        "phase_offset": 0.0,
+        "origin_ns": 0
+      },
+      {
+        "node": 1,
+        "start_ns": 1088.6049150900221,
+        "duration_ns": 160,
+        "angle": 3.141592653589793,
+        "phase": 0,
+        "carrier_GHz": 2.212488167173259,
+        "scale": 1.003695717059346,
+        "envelope": "hard_gaussian",
+        "drag_ns": 1.254595585986944,
+        "detuning_MHz": 0.1435428935000871,
+        "phase_offset": 0.0,
+        "origin_ns": 0
+      }
+    ],
+    "flux": [
+      {
+        "node": 0,
+        "start_ns": 320,
+        "amplitude": 0.21106675804137393,
+        "ramp_ns": 20,
+        "hold_ns": 568.6049150900221
+      }
+    ],
+    "frames": [
+      {
+        "time_ns": 928.6049150900221,
+        "angles_rad": [
+          -1.595133745125811,
+          0.34852702360331234
+        ]
+      }
+    ],
+    "frame_policy": "Carrier-phase tracking and reported logical reference shift; physical state unchanged at virtual-Z events",
+    "frame_offsets_rad": [
+      -1.595133745125811,
+      0.34852702360331234
+    ],
+    "evolution_file": "attempts/0001/evolution.npz",
+    "evolution_sha256": "f1be0a254b1bf88558055335f6e6fe20edbc2358ad3a635df1e5909139a7c73c"
+  },
+  "history": [],
+  "cache_hits": 0,
+  "pid": 464407,
+  "worker_wall_seconds": 60.638684236910194,
+  "worker_peak_RSS_KiB": 79708,
+  "source_signature": "30652f4e9da2d25828bf4c32330493d319739bf962660b29225c083c9229aac0",
+  "physical_interpretation": "Numerical candidate evaluation; PASS is execution, not gate or hardware validation"
+}

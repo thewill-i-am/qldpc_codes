@@ -38,7 +38,9 @@ All active documentation, experiment notes and plot labels are in **English**.
 - [Glass-stack convergence comparisons and unresolved mesh/order sensitivity](docs/experiments/GC_2026-11-06_glass-convergence/note.md).
 - [Part 5 Hamiltonian/dynamics protocol](docs/PART_5_HAMILTONIAN_DYNAMICS.md).
 - [Part 5 implementation, scheduled maps and validation findings](docs/experiments/E5_2026-11-08_nominal-dynamics-02/note.md).
+- [Autonomous pulse calibration: substantial improvement, remaining full-map failures, selected controls and benchmarks](docs/experiments/PC_2026-11-08_autonomous-calibration/note.md).
 - [Review for Navnil: complete assumptions, numbers, failed checks and practical next steps](docs/reviews/NAVNIL_E5_2026-11-08/README.md).
+- [New review for Navnil: autonomous calibration experiments, composition errors and numerical questions](docs/reviews/NAVNIL_PC_2026-11-08/README.md).
 - Working branch: **`research/part-5-hamiltonian-dynamics`**.
 
 The local starter verifies BB8 matrices and distance, generates a two-transmon

@@ -1,0 +1,43 @@
+{
+  "name": "06_validation_1_y_half_pi",
+  "reason": "Targeted finer-step and larger-basis confirmation of selected pulse",
+  "jobs": [
+    {
+      "kind": "single_evaluate",
+      "parameters": {
+        "node": 1,
+        "gate": "y_half_pi",
+        "duration_ns": 160,
+        "scale": 1.001340373240285,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.3124805618630324,
+        "detuning_MHz": 0.04569887010029126,
+        "phase_offset": -0.00015429696535545166
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.025
+      }
+    },
+    {
+      "kind": "single_evaluate",
+      "parameters": {
+        "node": 1,
+        "gate": "y_half_pi",
+        "duration_ns": 160,
+        "scale": 1.001340373240285,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.3124805618630324,
+        "detuning_MHz": 0.04569887010029126,
+        "phase_offset": -0.00015429696535545166
+      },
+      "numerics": {
+        "levels": 11,
+        "cutoff": 22,
+        "dt": 0.025
+      }
+    }
+  ],
+  "controller_sha256": "2c550f7ff0fa47bb88f609d711d97a8ddfd265aab10ce4728b9e47d16c0d5989"
+}

@@ -1,0 +1,75 @@
+{
+  "name": "CZ_02_ramp_20",
+  "reason": "Refine resonance amplitude and return time; increase only the ramp-time family when residual nonadiabatic leakage/coherent phase prevents the aspiration",
+  "jobs": [
+    {
+      "kind": "CZ_calibrate",
+      "parameters": {
+        "pair": [
+          0,
+          1
+        ],
+        "shape": "plateau",
+        "amplitude": 0.21736399079617155,
+        "ramp_ns": 20,
+        "hold_ns": 320
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "variables": [
+        "amplitude",
+        "hold_ns"
+      ],
+      "bounds": [
+        [
+          0.21036399079617155,
+          0.22636399079617156
+        ],
+        [
+          0,
+          800
+        ]
+      ],
+      "max_evaluations": 100,
+      "family": "plateau_return_phase_and_leakage"
+    },
+    {
+      "kind": "CZ_calibrate",
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "plateau",
+        "amplitude": 0.21247303816666413,
+        "ramp_ns": 20,
+        "hold_ns": 320
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "variables": [
+        "amplitude",
+        "hold_ns"
+      ],
+      "bounds": [
+        [
+          0.20547303816666412,
+          0.22147303816666414
+        ],
+        [
+          0,
+          800
+        ]
+      ],
+      "max_evaluations": 100,
+      "family": "plateau_return_phase_and_leakage"
+    }
+  ],
+  "controller_sha256": "02fe622697ca9b379e9e463e0a6b9a4d9c5124bdca77a57af8e0efff4f4cf783"
+}

@@ -1,0 +1,194 @@
+{
+  "name": "06_validation_3_x_pi",
+  "reason": "Targeted finer-step and larger-basis confirmation of selected pulse",
+  "results": [
+    {
+      "best": {
+        "parameters": {
+          "node": 3,
+          "gate": "x_pi",
+          "duration_ns": 160,
+          "scale": 1.003695717059346,
+          "envelope": "hard_gaussian",
+          "drag_ns": 1.254595585986944,
+          "detuning_MHz": 0.1435428935000871,
+          "phase_offset": 0.0
+        },
+        "metrics": {
+          "average_target_overlap": 0.9998027070871643,
+          "entanglement_overlap": 0.9998024391527435,
+          "average_final_leakage": 0.00019675704399413352,
+          "worst_final_leakage": 0.00039351337926973873,
+          "max_basis_population_transfer": 0.9998024400586135,
+          "computational_trace_preservation_defect": 0.00039351337926995817,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "coherent": {
+          "polar_coherent_error_angle_rad": 0.0017824472981973743,
+          "computational_basis_output_populations": [
+            [
+              6.284814504356534e-07,
+              0.9998024382468745
+            ],
+            [
+              0.9998024400586135,
+              9.791250736246047e-07
+            ]
+          ],
+          "computational_survival_average": 0.999803242956006,
+          "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+        },
+        "map": {
+          "real": [
+            [
+              -0.0007908340090370178,
+              -0.08644025640240316
+            ],
+            [
+              -0.08644021823378593,
+              -0.0009837934092611828
+            ]
+          ],
+          "imag": [
+            [
+              5.53445623895554e-05,
+              -0.9961578792139131
+            ],
+            [
+              -0.9961578834353061,
+              0.00010618663531190308
+            ]
+          ]
+        },
+        "isometry_defect": 2.588883444464933e-12,
+        "score": 0.00019729291283565598,
+        "evaluation_seconds": 2.2359018210554495
+      },
+      "job_id": "7c64b3ffd35e716998814ffbda1599a9c8a3ff1b3ba16f4abd12802ef974e1a0",
+      "result_path": "jobs/7c64b3ffd35e716998814ffbda1599a9c8a3ff1b3ba16f4abd12802ef974e1a0/result.json",
+      "job": {
+        "kind": "single_evaluate",
+        "parameters": {
+          "node": 3,
+          "gate": "x_pi",
+          "duration_ns": 160,
+          "scale": 1.003695717059346,
+          "envelope": "hard_gaussian",
+          "drag_ns": 1.254595585986944,
+          "detuning_MHz": 0.1435428935000871,
+          "phase_offset": 0.0
+        },
+        "numerics": {
+          "levels": 9,
+          "cutoff": 22,
+          "dt": 0.025
+        }
+      }
+    },
+    {
+      "best": {
+        "parameters": {
+          "node": 3,
+          "gate": "x_pi",
+          "duration_ns": 160,
+          "scale": 1.003695717059346,
+          "envelope": "hard_gaussian",
+          "drag_ns": 1.254595585986944,
+          "detuning_MHz": 0.1435428935000871,
+          "phase_offset": 0.0
+        },
+        "metrics": {
+          "average_target_overlap": 0.9998027070913742,
+          "entanglement_overlap": 0.9998024391569534,
+          "average_final_leakage": 0.0001967570397841678,
+          "worst_final_leakage": 0.0003935133729648932,
+          "max_basis_population_transfer": 0.9998024400628166,
+          "computational_trace_preservation_defect": 0.00039351337296494377,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "coherent": {
+          "polar_coherent_error_angle_rad": 0.0017824472979482285,
+          "computational_basis_output_populations": [
+            [
+              6.284814522958524e-07,
+              0.9998024382510912
+            ],
+            [
+              0.9998024400628166,
+              9.791250717895604e-07
+            ]
+          ],
+          "computational_survival_average": 0.9998032429602156,
+          "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+        },
+        "map": {
+          "real": [
+            [
+              -0.0007908340100932892,
+              -0.08644025640611852
+            ],
+            [
+              -0.08644021823736801,
+              -0.0009837934085300199
+            ]
+          ],
+          "imag": [
+            [
+              5.534456410181222e-05,
+              -0.9961578792157072
+            ],
+            [
+              -0.9961578834371049,
+              0.00010618663344529833
+            ]
+          ]
+        },
+        "isometry_defect": 3.7205844951455775e-12,
+        "score": 0.0001972929086258013,
+        "evaluation_seconds": 2.393986754002981
+      },
+      "job_id": "a3e6d1460295760010a4fefe75b5026b89fee1fa40c879eff80a1a6b3067bcef",
+      "result_path": "jobs/a3e6d1460295760010a4fefe75b5026b89fee1fa40c879eff80a1a6b3067bcef/result.json",
+      "job": {
+        "kind": "single_evaluate",
+        "parameters": {
+          "node": 3,
+          "gate": "x_pi",
+          "duration_ns": 160,
+          "scale": 1.003695717059346,
+          "envelope": "hard_gaussian",
+          "drag_ns": 1.254595585986944,
+          "detuning_MHz": 0.1435428935000871,
+          "phase_offset": 0.0
+        },
+        "numerics": {
+          "levels": 11,
+          "cutoff": 22,
+          "dt": 0.025
+        }
+      }
+    }
+  ],
+  "performance": {
+    "label": "06_validation_3_x_pi",
+    "workers": 6,
+    "BLAS_threads_per_worker": 1,
+    "jobs": 2,
+    "jobs_reused": 0,
+    "wall_seconds": 2.562179454951547,
+    "jobs_per_minute": 46.83512693386627,
+    "scalar_evaluations": 2,
+    "newly_simulated_scalar_evaluations": 2,
+    "estimated_startup_scheduling_IO_seconds": 0.13244658894836903,
+    "overhead_note": "Wall minus max accumulated worker job time; startup/dispatch/I/O/imbalance estimate, not isolated scheduler cost",
+    "sampled_peak_worker_sum_RSS_bytes": 493244416,
+    "sampled_peak_parent_plus_workers_RSS_bytes": 576622592,
+    "memory_note": "Sampled summed RSS, conservative for shared pages, not a certified exact physical peak",
+    "scheduler_variant": "Incremental active-job disk monitor with full reconciliation once per batch",
+    "measured_campaign_output_bytes": 12485282,
+    "deterministic_job_ids": [
+      "7c64b3ffd35e716998814ffbda1599a9c8a3ff1b3ba16f4abd12802ef974e1a0",
+      "a3e6d1460295760010a4fefe75b5026b89fee1fa40c879eff80a1a6b3067bcef"
+    ]
+  }
+}

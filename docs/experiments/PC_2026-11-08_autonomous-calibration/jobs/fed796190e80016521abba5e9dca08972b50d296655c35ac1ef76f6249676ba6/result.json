@@ -1,0 +1,613 @@
+{
+  "status": "PASS",
+  "job": {
+    "kind": "CZ_calibrate",
+    "parameters": {
+      "pair": [
+        2,
+        3
+      ],
+      "shape": "sin2",
+      "amplitude": 0.21347303816666413,
+      "duration_ns": 300
+    },
+    "numerics": {
+      "levels": 9,
+      "cutoff": 22,
+      "dt": 0.05
+    },
+    "variables": [
+      "amplitude"
+    ],
+    "bounds": [
+      [
+        0.20547303816666412,
+        0.22147303816666414
+      ]
+    ],
+    "max_evaluations": 18,
+    "family": "sin2_duration_amplitude"
+  },
+  "best": {
+    "parameters": {
+      "pair": [
+        2,
+        3
+      ],
+      "shape": "sin2",
+      "amplitude": 0.2054779219857745,
+      "duration_ns": 300
+    },
+    "duration_ns": 300,
+    "metrics": {
+      "average_target_overlap": 0.4010384864901314,
+      "entanglement_overlap": 0.25148484060216897,
+      "average_final_leakage": 0.0007469299580187272,
+      "worst_final_leakage": 0.0029877197168226566,
+      "max_basis_population_transfer": 2.629164868484126e-08,
+      "computational_trace_preservation_defect": 0.0029877197168224966,
+      "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+    },
+    "phase_corrections_rad": [
+      -2.362366340314523,
+      0.04914772175106228
+    ],
+    "conditional_phase_rad": 0.07705157292288697,
+    "conditional_phase_error_rad": -3.0645410806669062,
+    "minimum_relevant_diagonal_magnitude": 0.9985050226629646,
+    "map": {
+      "real": [
+        [
+          0.997720538123745,
+          -5.724193998694093e-15,
+          -3.627392311564571e-15,
+          1.302945383674715e-09
+        ],
+        [
+          -3.836581143983141e-15,
+          0.9977205249249955,
+          -0.00016107875806513754,
+          -1.2727764695485978e-14
+        ],
+        [
+          -1.527847468592549e-14,
+          0.00016211386917251337,
+          0.9977205250507835,
+          -5.937030637868925e-15
+        ],
+        [
+          -4.6071690163289444e-09,
+          -9.053627491368716e-15,
+          6.6353073247266035e-15,
+          0.9984597856440863
+        ]
+      ],
+      "imag": [
+        [
+          -0.0674813144089789,
+          -2.4188568992890125e-15,
+          3.195212071117769e-15,
+          -1.224595327311429e-07
+        ],
+        [
+          1.6557886113960173e-16,
+          -0.06748131351627507,
+          1.85817756157519e-05,
+          5.916241813469753e-15
+        ],
+        [
+          -3.774566127296258e-15,
+          -3.2775150657673228e-06,
+          -0.06748131352478287,
+          4.102232651610756e-15
+        ],
+        [
+          -1.2237977639824387e-07,
+          4.3380334508564077e-16,
+          -1.1227927149372506e-14,
+          0.009504563889659649
+        ]
+      ]
+    },
+    "uncorrected_map": {
+      "real": [
+        [
+          0.997720538123745,
+          -5.724193998694093e-15,
+          -3.627392311564571e-15,
+          1.302945383674715e-09
+        ],
+        [
+          -3.840082996557251e-15,
+          0.9998309890119885,
+          -0.00016179713879047402,
+          -1.3003048602465264e-14
+        ],
+        [
+          8.217486758954412e-15,
+          -0.00011764032434724654,
+          -0.7572567821315964,
+          7.106703242919039e-15
+        ],
+        [
+          -8.705867607484577e-08,
+          6.440569304413081e-15,
+          -1.27590715796982e-14,
+          -0.668030141006532
+        ]
+      ],
+      "imag": [
+        [
+          -0.0674813144089789,
+          -2.4188568992890125e-15,
+          3.195212071117769e-15,
+          -1.224595327311429e-07
+        ],
+        [
+          -2.310439731214793e-17,
+          -0.018383877224328084,
+          1.0645870751486295e-05,
+          5.283809078783344e-15
+        ],
+        [
+          1.3422073220788478e-14,
+          -0.00011159033457501481,
+          -0.6531172480484196,
+          1.2535607444474793e-15
+        ],
+        [
+          8.61325873158601e-08,
+          6.377728681100105e-15,
+          2.7018038028925068e-15,
+          -0.7421239862650718
+        ]
+      ]
+    },
+    "isometry_defect": 1.723808955830786e-10,
+    "score": 0.5994584434390743,
+    "evaluation_seconds": 3.035191842005588,
+    "optimizer_success": true,
+    "optimizer_message": "Solution found.",
+    "optimization_family": "sin2_duration_amplitude"
+  },
+  "history": [
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.21158449434666582,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.40947164623124266,
+        "entanglement_overlap": 0.26852128709923084,
+        "average_final_leakage": 0.0267269172407103,
+        "worst_final_leakage": 0.10690766885257508,
+        "max_basis_population_transfer": 1.2313982092457248e-05,
+        "computational_trace_preservation_defect": 0.10690766885257535,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.6170052709819012,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -2.980391758960252
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.21536158198666244,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.4288435507843154,
+        "entanglement_overlap": 0.30988900531853797,
+        "average_final_leakage": 0.09533826735257478,
+        "worst_final_leakage": 0.3813530692919974,
+        "max_basis_population_transfer": 0.000317379229708799,
+        "computational_trace_preservation_defect": 0.3813530692919976,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.666244716538684,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -2.981648978584491
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.20925012580666077,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.4038173176761254,
+        "entanglement_overlap": 0.25682880800726526,
+        "average_final_leakage": 0.008228643648434009,
+        "worst_final_leakage": 0.03291457447313284,
+        "max_basis_population_transfer": 1.3273171424781286e-06,
+        "computational_trace_preservation_defect": 0.032914574473132924,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.6041613259421579,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.0213397457716282
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.2081857738055846,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.4025288859831019,
+        "entanglement_overlap": 0.2542687290449157,
+        "average_final_leakage": 0.004430486264153655,
+        "worst_final_leakage": 0.017721944947364787,
+        "max_basis_population_transfer": 4.5645974015290004e-07,
+        "computational_trace_preservation_defect": 0.017721944947365075,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.6016516002537393,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.0368023368758963
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.20744348741216892,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.4019271466537999,
+        "entanglement_overlap": 0.2531084001842069,
+        "average_final_leakage": 0.0027978674678281745,
+        "worst_final_leakage": 0.011191469762241057,
+        "max_basis_population_transfer": 2.1284985478369842e-07,
+        "computational_trace_preservation_defect": 0.011191469762241247,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.6006207207867603,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.045967393702038
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.20669084277349267,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.40149180255290134,
+        "entanglement_overlap": 0.25229395687030215,
+        "average_final_leakage": 0.001716814716701709,
+        "worst_final_leakage": 0.006867258749393423,
+        "max_basis_population_transfer": 9.672194256162557e-08,
+        "computational_trace_preservation_defect": 0.006867258749393538,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.599975012134447,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.0539806886944025
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.20585921260003492,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.4011555196084407,
+        "entanglement_overlap": 0.2516883982317695,
+        "average_final_leakage": 0.0009759948848746536,
+        "worst_final_leakage": 0.003903979420447068,
+        "max_basis_population_transfer": 3.9760166873509047e-08,
+        "computational_trace_preservation_defect": 0.0039039794204464465,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.5995704752466712,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.0615031581513494
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.2061768670602258,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.40126935952072407,
+        "entanglement_overlap": 0.2518903676360123,
+        "average_final_leakage": 0.0012146729404285406,
+        "worst_final_leakage": 0.00485869164222219,
+        "max_basis_population_transfer": 5.595595506714956e-08,
+        "computational_trace_preservation_defect": 0.004858691642221954,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.5996953133898315,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.058782147447199
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.2057117070920735,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.4011078949221826,
+        "entanglement_overlap": 0.2516050191862495,
+        "average_final_leakage": 0.0008806021340849179,
+        "worst_final_leakage": 0.0035224084186519233,
+        "max_basis_population_transfer": 3.389615993239401e-08,
+        "computational_trace_preservation_defect": 0.0035224084186521497,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.5995227071824805,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.062706923391408
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.20562054367462554,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.40107997782324045,
+        "entanglement_overlap": 0.2515564822995336,
+        "average_final_leakage": 0.0008260400819323221,
+        "worst_final_leakage": 0.003304160211206164,
+        "max_basis_population_transfer": 3.070433746774821e-08,
+        "computational_trace_preservation_defect": 0.0033041602112062088,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.5994960622295611,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.063432703825862
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.2055642015841121,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.401063276093515,
+        "entanglement_overlap": 0.25152757086579247,
+        "average_final_leakage": 0.0007939029955947863,
+        "worst_final_leakage": 0.003175611865922523,
+        "max_basis_population_transfer": 2.8880721352532346e-08,
+        "computational_trace_preservation_defect": 0.003175611865922164,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.5994806268729657,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.0638744668957725
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.20552938025717757,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.4010531584909273,
+        "entanglement_overlap": 0.25151010434586535,
+        "average_final_leakage": 0.0007746249288246299,
+        "worst_final_leakage": 0.003098499599487159,
+        "max_basis_population_transfer": 2.7807098080761184e-08,
+        "computational_trace_preservation_defect": 0.0030984995994866637,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.5994714664089444,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.064144932342629
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.20550785949359865,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.401046982200537,
+        "entanglement_overlap": 0.2514994598736318,
+        "average_final_leakage": 0.0007629284918422297,
+        "worst_final_leakage": 0.0030517138515541165,
+        "max_basis_population_transfer": 2.7163188938946355e-08,
+        "computational_trace_preservation_defect": 0.0030517138515543363,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.5994659462623515,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.064311120110257
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.20549455893024304,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.4010431940191251,
+        "entanglement_overlap": 0.25149293798614963,
+        "average_final_leakage": 0.0007557818489734025,
+        "worst_final_leakage": 0.003023127280154858,
+        "max_basis_population_transfer": 2.6772548799122903e-08,
+        "computational_trace_preservation_defect": 0.0030231272801543303,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.5994625878009137,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.0644134616321423
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.20548633873001976,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.4010408637841965,
+        "entanglement_overlap": 0.2514889287538212,
+        "average_final_leakage": 0.0007513960943023035,
+        "worst_final_leakage": 0.0030055842612093375,
+        "max_basis_population_transfer": 2.6533873539539328e-08,
+        "computational_trace_preservation_defect": 0.003005584261209159,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.5994605322811059,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.064476572011597
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.20548125836688744,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.40103942779930196,
+        "entanglement_overlap": 0.2514864590916612,
+        "average_final_leakage": 0.0007486973701349431,
+        "worst_final_leakage": 0.002994789364784922,
+        "max_basis_population_transfer": 2.6387406240704963e-08,
+        "computational_trace_preservation_defect": 0.002994789364784976,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.5994592695418943,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.064515522945334
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.2054779219857745,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.4010384864901314,
+        "entanglement_overlap": 0.25148484060216897,
+        "average_final_leakage": 0.0007469299580187272,
+        "worst_final_leakage": 0.0029877197168226566,
+        "max_basis_population_transfer": 2.629164868484126e-08,
+        "computational_trace_preservation_defect": 0.0029877197168224966,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.5994584434390743,
+      "cache_hits_so_far": 0,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.0645410806669062
+    },
+    {
+      "parameters": {
+        "pair": [
+          2,
+          3
+        ],
+        "shape": "sin2",
+        "amplitude": 0.2054779219857745,
+        "duration_ns": 300
+      },
+      "metrics": {
+        "average_target_overlap": 0.4010384864901314,
+        "entanglement_overlap": 0.25148484060216897,
+        "average_final_leakage": 0.0007469299580187272,
+        "worst_final_leakage": 0.0029877197168226566,
+        "max_basis_population_transfer": 2.629164868484126e-08,
+        "computational_trace_preservation_defect": 0.0029877197168224966,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "score": 0.5994584434390743,
+      "cache_hits_so_far": 1,
+      "coherent": null,
+      "conditional_phase_error_rad": -3.0645410806669062
+    }
+  ],
+  "cache_hits": 1,
+  "pid": 463813,
+  "worker_wall_seconds": 53.91347212297842,
+  "worker_peak_RSS_KiB": 79708,
+  "source_signature": "30652f4e9da2d25828bf4c32330493d319739bf962660b29225c083c9229aac0",
+  "physical_interpretation": "Numerical candidate evaluation; PASS is execution, not gate or hardware validation"
+}

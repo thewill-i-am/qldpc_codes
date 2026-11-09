@@ -23,10 +23,16 @@ Software-baseline completion does not advance physical-model or channel-validati
 |---|---|---|---|
 | `E5_2026-11-08_nominal-dynamics` | First registered implementation attempt | File-handling FAIL after static/control selection; preserved source/logs | [Failure note](E5_2026-11-08_nominal-dynamics/note.md). |
 | `E5_2026-11-08_nominal-dynamics-02` | Full charge Hamiltonian, finite pulses, dynamic spectators, two-CNOT schedule, numerical comparisons | 36 cases completed; G5 numerical checks partly FAIL; tested gate functionality FAIL; no E6/QEC | [Report](E5_2026-11-08_nominal-dynamics-02/note.md), [cases](E5_2026-11-08_nominal-dynamics-02/cases.csv), [summary](E5_2026-11-08_nominal-dynamics-02/summary.json). |
+| `PC_2026-11-08_autonomous-calibration` | Autonomous microwave/CZ/CNOT calibration, composition feedback, two shared-control four-mode arms and measured process parallelism | Substantial improvement; stopped at 240 jobs; isolated aspirations/selected numerics PASS; full aspirations/time/isometry FAIL; full basis NOT RUN | [Report](PC_2026-11-08_autonomous-calibration/note.md), [trial history](PC_2026-11-08_autonomous-calibration/calibration_history.csv), [selected controls](PC_2026-11-08_autonomous-calibration/selected_controls.json), [benchmarks](PC_2026-11-08_autonomous-calibration/parallel_benchmarks.csv). |
 
 ## Historical saved-evidence reviews
 
-Current Part 5 review: [Navnil packet](../reviews/NAVNIL_E5_2026-11-08/README.md),
+Latest Part 5 review: [Navnil calibration follow-up](../reviews/NAVNIL_PC_2026-11-08/README.md),
+covering the autonomous 240-job campaign, selected controls, full-map improvements,
+composition regressions, numerical failures and questions for the next experiment.
+Prepared for review; reviewer response pending.
+
+Initial Part 5 review: [Navnil packet](../reviews/NAVNIL_E5_2026-11-08/README.md),
 including complete assumptions, all 36 case results, 30 numerical comparisons,
 control-selection trials and the proposed practical next experiment. Prepared
 for review only; no new simulation, criterion change or reviewer endorsement.

@@ -1,0 +1,163 @@
+{
+  "name": "SQ_08_composition_feedback",
+  "reason": "CNOT leakage narrowly misses 0.1%; test the smooth-envelope plus DRAG neighborhood jointly at an existing 80 ns duration, rather than treating the earlier amplitude-only envelope ranking as universal. Potentially reduces both endpoint discontinuity and schedule duration.",
+  "jobs": [
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "x_pi",
+        "duration_ns": 80,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 1.2201004085280593,
+        "detuning_MHz": 0.5869033270705424,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 11,
+        "cutoff": 22,
+        "dt": 0.025
+      },
+      "family": "composition_leakage_diagnosis_smooth_DRAG_neighborhood",
+      "variables": [
+        "scale",
+        "drag_ns",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -9.24992224745213,
+          9.24992224745213
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 2.3124805618630324,
+        "detuning_MHz": 0.18279548040116503,
+        "phase_offset": -0.00015429696535545166
+      },
+      "numerics": {
+        "levels": 11,
+        "cutoff": 22,
+        "dt": 0.025
+      },
+      "family": "composition_leakage_diagnosis_smooth_DRAG_neighborhood",
+      "variables": [
+        "scale",
+        "drag_ns",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -9.24992224745213,
+          9.24992224745213
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "x_pi",
+        "duration_ns": 80,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 1.254595585986944,
+        "detuning_MHz": 0.5741715740003484,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 11,
+        "cutoff": 22,
+        "dt": 0.025
+      },
+      "family": "composition_leakage_diagnosis_smooth_DRAG_neighborhood",
+      "variables": [
+        "scale",
+        "drag_ns",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -9.259362186797777,
+          9.259362186797777
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 80,
+        "scale": 1.0,
+        "envelope": "sin2",
+        "drag_ns": 2.314840546699444,
+        "detuning_MHz": 0.18364074363605024,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 11,
+        "cutoff": 22,
+        "dt": 0.025
+      },
+      "family": "composition_leakage_diagnosis_smooth_DRAG_neighborhood",
+      "variables": [
+        "scale",
+        "drag_ns",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -9.259362186797777,
+          9.259362186797777
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    }
+  ],
+  "controller_sha256": "85b6fc37084b1defcb1e410470fda76c30ef7522277bf4cb52a4fe85ea0e2c15"
+}

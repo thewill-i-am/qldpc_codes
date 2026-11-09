@@ -1,0 +1,43 @@
+{
+  "job": {
+    "kind": "single_calibrate",
+    "parameters": {
+      "node": 1,
+      "gate": "x_pi",
+      "duration_ns": 80,
+      "scale": 1.0,
+      "envelope": "sin2",
+      "drag_ns": 1.2201004085280593,
+      "detuning_MHz": 0.5869033270705424,
+      "phase_offset": 0.0
+    },
+    "numerics": {
+      "levels": 11,
+      "cutoff": 22,
+      "dt": 0.025
+    },
+    "family": "composition_leakage_diagnosis_smooth_DRAG_neighborhood",
+    "variables": [
+      "scale",
+      "drag_ns",
+      "detuning_MHz"
+    ],
+    "bounds": [
+      [
+        0.5,
+        1.5
+      ],
+      [
+        -9.24992224745213,
+        9.24992224745213
+      ],
+      [
+        -5,
+        5
+      ]
+    ],
+    "max_evaluations": 80
+  },
+  "source_signature": "30652f4e9da2d25828bf4c32330493d319739bf962660b29225c083c9229aac0",
+  "job_id": "fa85e40fc90b39f6209f2f6f845540917a08bc50a583ee4e8b27880bf52ef908"
+}

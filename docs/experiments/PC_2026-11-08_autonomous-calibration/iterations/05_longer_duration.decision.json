@@ -1,0 +1,143 @@
+{
+  "name": "05_longer_duration",
+  "reason": "Residual after several targeted families justifies one longer duration; physical model and envelope family remain fixed",
+  "jobs": [
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "x_pi",
+        "duration_ns": 160,
+        "scale": 1.0105387706858546,
+        "envelope": "hard_gaussian",
+        "drag_ns": 1.2201004085280593,
+        "detuning_MHz": 0.14503370389331777,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "longer_duration_for_residual_error",
+      "variables": [
+        "scale",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 1,
+        "gate": "y_half_pi",
+        "duration_ns": 160,
+        "scale": 1.004725636324445,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.3124805618630324,
+        "detuning_MHz": 0.055623905719662754,
+        "phase_offset": -0.00015429696535545166
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "longer_duration_for_residual_error",
+      "variables": [
+        "scale",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "x_pi",
+        "duration_ns": 160,
+        "scale": 1.0105772961274484,
+        "envelope": "hard_gaussian",
+        "drag_ns": 1.254595585986944,
+        "detuning_MHz": 0.1414441210024206,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "longer_duration_for_residual_error",
+      "variables": [
+        "scale",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    },
+    {
+      "kind": "single_calibrate",
+      "parameters": {
+        "node": 3,
+        "gate": "y_half_pi",
+        "duration_ns": 160,
+        "scale": 1.004831192263306,
+        "envelope": "hard_gaussian",
+        "drag_ns": 2.314840546699444,
+        "detuning_MHz": 0.056494602565011404,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.05
+      },
+      "family": "longer_duration_for_residual_error",
+      "variables": [
+        "scale",
+        "detuning_MHz"
+      ],
+      "bounds": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "max_evaluations": 80
+    }
+  ],
+  "controller_sha256": "2c550f7ff0fa47bb88f609d711d97a8ddfd265aab10ce4728b9e47d16c0d5989"
+}

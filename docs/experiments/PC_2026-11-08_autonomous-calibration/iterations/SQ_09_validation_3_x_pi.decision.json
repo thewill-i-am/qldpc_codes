@@ -1,0 +1,43 @@
+{
+  "name": "SQ_09_validation_3_x_pi",
+  "reason": "Finer time and independent retained-level confirmation of a composition-motivated candidate",
+  "jobs": [
+    {
+      "kind": "single_evaluate",
+      "parameters": {
+        "node": 3,
+        "gate": "x_pi",
+        "duration_ns": 80,
+        "scale": 1.0177128281189598,
+        "envelope": "sin2",
+        "drag_ns": 1.4933763844768382,
+        "detuning_MHz": 0.534013428534341,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 9,
+        "cutoff": 22,
+        "dt": 0.0125
+      }
+    },
+    {
+      "kind": "single_evaluate",
+      "parameters": {
+        "node": 3,
+        "gate": "x_pi",
+        "duration_ns": 80,
+        "scale": 1.0177128281189598,
+        "envelope": "sin2",
+        "drag_ns": 1.4933763844768382,
+        "detuning_MHz": 0.534013428534341,
+        "phase_offset": 0.0
+      },
+      "numerics": {
+        "levels": 11,
+        "cutoff": 22,
+        "dt": 0.0125
+      }
+    }
+  ],
+  "controller_sha256": "85b6fc37084b1defcb1e410470fda76c30ef7522277bf4cb52a4fe85ea0e2c15"
+}
