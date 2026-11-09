@@ -1,0 +1,110 @@
+{
+  "status": "SPECTRAL_REDUCTION_NOT_VALIDATED",
+  "trials": [
+    {
+      "arm": "full",
+      "rank": 511,
+      "validation": "FAIL",
+      "comparisons": [
+        {
+          "global_phase_aligned_operator_norm": 1.3297669786191013e-05,
+          "max_entry_absolute_difference": 8.090828142883898e-06,
+          "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+          "cycle": 1,
+          "state_operator_error": 0.00010212549525384975,
+          "isometry_defect": 5.258523536739158e-11,
+          "average_leakage_difference": 4.637202044577293e-08,
+          "worst_leakage_difference": 9.47331979528343e-08,
+          "status": "PASS"
+        },
+        {
+          "global_phase_aligned_operator_norm": 2.165873058222953e-05,
+          "max_entry_absolute_difference": 1.5505110713968258e-05,
+          "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+          "cycle": 2,
+          "state_operator_error": 0.0012875606514596996,
+          "isometry_defect": 9.77318090088387e-11,
+          "average_leakage_difference": 1.4452096108730217e-07,
+          "worst_leakage_difference": 1.7251751571745189e-07,
+          "status": "FAIL"
+        },
+        {
+          "global_phase_aligned_operator_norm": 3.192440597394301e-05,
+          "max_entry_absolute_difference": 2.3128485144917603e-05,
+          "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+          "cycle": 3,
+          "state_operator_error": 0.002314843927382551,
+          "isometry_defect": 1.5129717603661097e-10,
+          "average_leakage_difference": 1.0776438175152947e-07,
+          "worst_leakage_difference": 4.1668289618712606e-07,
+          "status": "FAIL"
+        }
+      ],
+      "result_path": "jobs/a8bcea1f98bb9dc992ef688c881dc2137ba4e759ba668fbcb558e878f865c1b4/result.json"
+    },
+    {
+      "arm": "no_parasitic",
+      "rank": 517,
+      "validation": "FAIL",
+      "comparisons": [
+        {
+          "global_phase_aligned_operator_norm": 9.175945061242295e-05,
+          "max_entry_absolute_difference": 5.9885029854276766e-05,
+          "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+          "cycle": 1,
+          "state_operator_error": 0.011184451350107238,
+          "isometry_defect": 5.2702466132155375e-11,
+          "average_leakage_difference": 4.9206939398693805e-06,
+          "worst_leakage_difference": 3.264698885807604e-05,
+          "status": "FAIL"
+        },
+        {
+          "global_phase_aligned_operator_norm": 0.0004231469595606885,
+          "max_entry_absolute_difference": 0.00022542413592599697,
+          "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+          "cycle": 2,
+          "state_operator_error": 0.031136467187591388,
+          "isometry_defect": 9.77772668245754e-11,
+          "average_leakage_difference": 3.1073443340190465e-05,
+          "worst_leakage_difference": 0.0004602380191535138,
+          "status": "FAIL"
+        },
+        {
+          "global_phase_aligned_operator_norm": 0.0007298745628137922,
+          "max_entry_absolute_difference": 0.00037274401992898435,
+          "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+          "cycle": 3,
+          "state_operator_error": 0.03937229165823182,
+          "isometry_defect": 1.5094511312570105e-10,
+          "average_leakage_difference": 3.726799402137271e-05,
+          "worst_leakage_difference": 0.000596684291643057,
+          "status": "FAIL"
+        }
+      ],
+      "result_path": "jobs/628119a87f79cd90754a13ee150c0fec93dc5beac1307ecdda12271fde5d62da/result.json"
+    }
+  ],
+  "selected": {},
+  "performance": {
+    "label": "spectral_closure",
+    "workers": 2,
+    "BLAS_threads_per_worker": 1,
+    "jobs": 2,
+    "jobs_reused": 0,
+    "wall_seconds": 3455.195679495926,
+    "jobs_per_minute": 0.034730305062637336,
+    "scalar_evaluations": 0,
+    "newly_simulated_scalar_evaluations": 0,
+    "estimated_startup_scheduling_IO_seconds": 164.7631947119953,
+    "overhead_note": "Wall minus max accumulated worker job time; startup/dispatch/I/O/imbalance estimate, not isolated scheduler cost",
+    "sampled_peak_worker_sum_RSS_bytes": 1112178688,
+    "sampled_peak_parent_plus_workers_RSS_bytes": 1135988736,
+    "memory_note": "Sampled summed RSS, conservative for shared pages, not a certified exact physical peak",
+    "scheduler_variant": "Incremental active-job disk monitor with full reconciliation once per batch",
+    "measured_campaign_output_bytes": 178133660,
+    "deterministic_job_ids": [
+      "a8bcea1f98bb9dc992ef688c881dc2137ba4e759ba668fbcb558e878f865c1b4",
+      "628119a87f79cd90754a13ee150c0fec93dc5beac1307ecdda12271fde5d62da"
+    ]
+  }
+}

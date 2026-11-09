@@ -1,0 +1,30 @@
+{
+  "run_id": "CL_2026-11-09_first-CZ-local-loop",
+  "parent_run": "VC_2026-11-08_frozen-controls",
+  "scope": "Owner-authorized bounded coordinate loop on first CZ and D4 controls in the complete four-mode sequence",
+  "limits": {"maximum_jobs": 24, "seconds_per_job": 5400, "campaign_wall_seconds": 14400, "search_wall_seconds": 7200, "confirmation_reserve_seconds": 6000, "disk_MiB": 500},
+  "parallel": {"workers": 2, "threads": 1, "aggregate_memory_GiB": 8, "host_memory_reserve_GiB": 4, "available_memory_fraction": 0.5, "memory_safety_factor": 1.5},
+  "numerics": {"map_tolerance": 0.0002, "leakage_tolerance": 0.0002, "isometry_guard": 1e-9, "search_levels": 7, "search_dt_ns": 0.025, "confirmation_levels": [9, 11], "confirmation_dt_ns": [0.0125, 0.00625], "charge_cutoff": 22},
+  "search": {
+    "sweeps": 2,
+    "shrink_per_sweep": 0.5,
+    "coordinates": [
+      {"name": "amplitude_delta", "step": 0.0005, "bounds": [-0.001, 0.001]},
+      {"name": "ramp_delta_ns", "step": 4, "bounds": [-8, 8]},
+      {"name": "hold_delta_ns", "step": 2, "bounds": [-4, 4]}
+    ],
+    "microwave_fallback": [
+      {"name": "D4_detuning_delta_MHz", "step": 0.05, "bounds": [-0.05, 0.05]},
+      {"name": "D4_drag_delta_ns", "step": 0.1, "bounds": [-0.1, 0.1]}
+    ],
+    "minimum_objective_improvement": 0.00001,
+    "maximum_overlap_regression": 0.0002,
+    "maximum_worst_leakage_regression": 0.0002,
+    "objective": "1 - average_target_overlap + 0.5 * worst_final_leakage + 0.25 * average_final_leakage",
+    "policy": "Deterministic +/- coordinate search around the current winner; shrink steps on second sweep. Microwave fallback only if practical targets remain unmet. All candidates include the confirmed smooth D4 controls. First ramp changes preserve CZ duration by compensating hold; hold_delta independently changes duration and recompiles subsequent timing. Stop on practical targets, two nonimproving sweeps, search allowance or resource cap."
+  },
+  "practical_targets": {"average_overlap_min": 0.99, "average_leakage_max": 0.005, "worst_leakage_max": 0.01},
+  "original_targets": {"average_overlap_min": 0.99, "average_leakage_max": 0.001, "worst_leakage_max": 0.001},
+  "frame_policy": "Fit additional output Z angles only on exploratory full-arm maps; freeze the selected angles for both arms and all confirmation resolutions. No leakage renormalization or internal arm-specific recalibration.",
+  "confirmation_policy": "At most one finalist, compared with the confirmed parent full map. Run both arms at L9/L11 dt=0.0125 and L9 dt=0.00625. No search-level numerical PASS is transferred to a modified waveform. Failed confirmation retains the parent as the validated reference."
+}

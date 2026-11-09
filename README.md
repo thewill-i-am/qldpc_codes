@@ -41,6 +41,11 @@ All active documentation, experiment notes and plot labels are in **English**.
 - [Autonomous pulse calibration: substantial improvement, remaining full-map failures, selected controls and benchmarks](docs/experiments/PC_2026-11-08_autonomous-calibration/note.md).
 - [Review for Navnil: complete assumptions, numbers, failed checks and practical next steps](docs/reviews/NAVNIL_E5_2026-11-08/README.md).
 - [New review for Navnil: autonomous calibration experiments, composition errors and numerical questions](docs/reviews/NAVNIL_PC_2026-11-08/README.md).
+- [Completed validation/composition/E6 loop: numerical checks pass, controls improve, Pauli reduction fails](docs/experiments/VC_2026-11-08_frozen-controls/note.md).
+- [Navnil follow-up: confirmed dynamics and the E6 reduction counterexamples](docs/reviews/NAVNIL_VC_2026-11-08/README.md).
+- [Coherent-memory loop: leakage-return witnesses and failed snapshot models](docs/experiments/ML_2026-11-09_coherent-memory-loop/note.md).
+- [Spectral successor: restricted BB8 endpoint agreement with full-state failures preserved](docs/experiments/SC_2026-11-09_spectral-closure/note.md).
+- [Navnil: memory effects, model failures and the endpoint predictor's validity range](docs/reviews/NAVNIL_ML_SC_2026-11-09/README.md).
 - Working branch: **`research/part-5-hamiltonian-dynamics`**.
 
 The local starter verifies BB8 matrices and distance, generates a two-transmon

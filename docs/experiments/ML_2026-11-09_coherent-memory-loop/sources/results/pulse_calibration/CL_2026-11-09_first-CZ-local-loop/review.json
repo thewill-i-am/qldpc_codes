@@ -1,0 +1,86 @@
+{
+  "status": "CONFIRMED_IMPROVEMENT",
+  "numerical_pass": true,
+  "improves_parent": true,
+  "checks": {
+    "full": {
+      "basis": {
+        "global_phase_aligned_operator_norm": 1.1621266448217924e-06,
+        "max_entry_absolute_difference": 3.5953583934877005e-07,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "average_leakage_difference": 1.567150924586258e-07,
+        "worst_leakage_difference": 1.173230712803175e-06,
+        "status": "PASS"
+      },
+      "time": {
+        "global_phase_aligned_operator_norm": 1.286259872208974e-05,
+        "max_entry_absolute_difference": 7.814180254718063e-06,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "average_leakage_difference": 5.255408996873712e-09,
+        "worst_leakage_difference": 1.4103018308730952e-08,
+        "status": "PASS"
+      }
+    },
+    "no_parasitic": {
+      "basis": {
+        "global_phase_aligned_operator_norm": 5.967313260485994e-07,
+        "max_entry_absolute_difference": 2.820548706397022e-07,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "average_leakage_difference": 3.4393857761827462e-09,
+        "worst_leakage_difference": 3.303119734399118e-07,
+        "status": "PASS"
+      },
+      "time": {
+        "global_phase_aligned_operator_norm": 1.2873865932139055e-05,
+        "max_entry_absolute_difference": 7.763722979263593e-06,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+        "average_leakage_difference": 4.725554170192936e-09,
+        "worst_leakage_difference": 1.0569347286271125e-08,
+        "status": "PASS"
+      }
+    }
+  },
+  "selected_variant": {
+    "hold_delta_ns": 1.0
+  },
+  "frozen_additional_output_angles_rad": [
+    1.8484275912360233,
+    0.00832848619453439,
+    0.004491289637112715,
+    0.00540567304305636
+  ],
+  "results": [
+    {
+      "arm": "full",
+      "metrics": {
+        "average_target_overlap": 0.9897747842297852,
+        "entanglement_overlap": 0.9893215413699106,
+        "average_final_leakage": 0.002973330012219888,
+        "worst_final_leakage": 0.012540503483256193,
+        "max_basis_population_transfer": 0.9969481221183495,
+        "computational_trace_preservation_defect": 0.012540503483256357,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "result_path": "jobs/3ef35541f156d09b494300ede68fe066bf6b7672d8b818c5d0be0daf7cd551f5/result.json",
+      "practical_targets": false,
+      "original_targets": false
+    },
+    {
+      "arm": "no_parasitic",
+      "metrics": {
+        "average_target_overlap": 0.9898531024220985,
+        "entanglement_overlap": 0.9893475901529643,
+        "average_final_leakage": 0.002058701271752228,
+        "worst_final_leakage": 0.008604660191315117,
+        "max_basis_population_transfer": 0.997648134350428,
+        "computational_trace_preservation_defect": 0.008604660191314744,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "result_path": "jobs/a20e13ba6d4b6ac193543710f0161b06c8cd9ca487af838bc5212c1eb1dd6e9c/result.json",
+      "practical_targets": false,
+      "original_targets": false
+    }
+  ],
+  "validated_reference": "new finalist",
+  "scope": "Finite closed-system four-mode sequence; no hardware, channel-reduction or QEC validation"
+}

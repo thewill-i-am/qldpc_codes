@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-09T03:39:40.486406+00:00",
+  "sources": {
+    "scripts/screen_e6_followup.py": "4864dd6cca968e30fdaf7d7437b67f03c6bf8949a7c735a9b4791f80db1d797f",
+    "src/qldpc_study/channel_screen.py": "f6b139f6a04c7f952b6777616ee9fa9f4468cc1602a91297196e7e314cefae4c",
+    "tests/test_channel_screen.py": "903333e0d75ddbb8161a33c2a2a24d0f4212c16a1df72ac371178024669b2e17"
+  },
+  "admission_sha256": "9a10d4fe750874be429ea543b1ce87769abf5f647b9527828cb0fedf5edb3424",
+  "reduction": "Flagged computational-return instrument Q=I-NdaggerN, N=Uideal_dagger M; Pauli twirl of computational return plus state-independent erasure approximation",
+  "inputs": "All 6^4 tensor products of 0,1,+,-,+i,-i, plus worst-leakage spectral witness",
+  "observables": "All 16 local ideal-relative X/Z output bit-pattern probabilities and erasure-flag probability; these are not BB8 detector/logical events",
+  "tolerances": {
+    "admission": "Numerically confirmed frozen full maps and explicit physical preparation, frames and leakage representation; imperfect gates alone do not bar a channel study",
+    "event_tolerance": 0.001,
+    "contrast_fraction": 0.2,
+    "scope": "Conditional coherent/leakage-aware local reduction and Pauli-reduction tests. Full G6 additionally requires representative BB8 X/Z detector singles/pairs and logical observables, repeated contexts and range; local algebra alone is not G6",
+    "stop": "Reject inadequate Pauli or memoryless reduction rather than normalize away leakage or silently reset leaked states"
+  },
+  "range": "One selected nominal schedule and its no-parasitic arm; no repeated-physical-cycle or parameter-range validity assumed",
+  "stopping": "If single-pass reduction fails, reject it before repeated-cycle/QEC use; retain coherent and state-dependent leakage reference"
+}

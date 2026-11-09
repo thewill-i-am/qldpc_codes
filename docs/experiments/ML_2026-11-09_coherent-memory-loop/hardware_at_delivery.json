@@ -1,0 +1,104 @@
+{
+  "at": "2026-11-09T15:37:56.019490+00:00",
+  "logical_CPUs": 12,
+  "physical_CPUs": 6,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "lscpu": {
+    "Architecture": "x86_64",
+    "CPU op-mode(s)": "32-bit, 64-bit",
+    "Address sizes": "48 bits physical, 48 bits virtual",
+    "Byte Order": "Little Endian",
+    "CPU(s)": "12",
+    "On-line CPU(s) list": "0-11",
+    "Vendor ID": "AuthenticAMD",
+    "Model name": "AMD Ryzen 5 Pro 7535U with Radeon Graphics",
+    "CPU family": "25",
+    "Model": "68",
+    "Thread(s) per core": "2",
+    "Core(s) per socket": "6",
+    "Socket(s)": "1",
+    "Stepping": "1",
+    "BogoMIPS": "5788.96",
+    "Flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr arat umip vaes vpclmulqdq rdpid fsrm",
+    "Hypervisor vendor": "Microsoft",
+    "Virtualization type": "full",
+    "L1d cache": "192 KiB (6 instances)",
+    "L1i cache": "192 KiB (6 instances)",
+    "L2 cache": "3 MiB (6 instances)",
+    "L3 cache": "16 MiB (1 instance)",
+    "NUMA node(s)": "1",
+    "NUMA node0 CPU(s)": "0-11",
+    "Vulnerability Gather data sampling": "Not affected",
+    "Vulnerability Ghostwrite": "Not affected",
+    "Vulnerability Indirect target selection": "Not affected",
+    "Vulnerability Itlb multihit": "Not affected",
+    "Vulnerability L1tf": "Not affected",
+    "Vulnerability Mds": "Not affected",
+    "Vulnerability Meltdown": "Not affected",
+    "Vulnerability Mmio stale data": "Not affected",
+    "Vulnerability Old microcode": "Not affected",
+    "Vulnerability Reg file data sampling": "Not affected",
+    "Vulnerability Retbleed": "Not affected",
+    "Vulnerability Spec rstack overflow": "Vulnerable: Safe RET, no microcode",
+    "Vulnerability Spec store bypass": "Mitigation; Speculative Store Bypass disabled via prctl",
+    "Vulnerability Spectre v1": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization",
+    "Vulnerability Spectre v2": "Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected",
+    "Vulnerability Srbds": "Not affected",
+    "Vulnerability Tsa": "Vulnerable: No microcode",
+    "Vulnerability Tsx async abort": "Not affected",
+    "Vulnerability Vmscape": "Not affected"
+  },
+  "available_RAM_bytes": 25765576704,
+  "process_limits": {
+    "RLIMIT_AS": [
+      -1,
+      -1
+    ],
+    "RLIMIT_CPU": [
+      -1,
+      -1
+    ],
+    "RLIMIT_FSIZE": [
+      -1,
+      -1
+    ],
+    "RLIMIT_NOFILE": [
+      1048576,
+      1048576
+    ]
+  },
+  "inherited_thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "numerical_environment": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "config": "Build Dependencies:\n  blas:\n    detection method: pkgconfig\n    found: true\n    include directory: /usr/local/include\n    lib directory: /usr/local/lib\n    name: openblas64\n    openblas configuration: USE_64BITINT=1 DYNAMIC_ARCH=1 DYNAMIC_OLDER= NO_CBLAS=\n      NO_LAPACK= NO_LAPACKE= NO_AFFINITY=1 USE_OPENMP= HASWELL MAX_THREADS=2\n    pc file directory: /usr/local/lib/pkgconfig\n    version: 0.3.23.dev\n  lapack:\n    detection method: internal\n    found: true\n    include directory: unknown\n    lib directory: unknown\n    name: dep140213194937296\n    openblas configuration: unknown\n    pc file directory: unknown\n    version: 1.26.4\nCompilers:\n  c:\n    args: -fno-strict-aliasing\n    commands: cc\n    linker: ld.bfd\n    linker args: -Wl,--strip-debug, -fno-strict-aliasing\n    name: gcc\n    version: 10.2.1\n  c++:\n    commands: c++\n    linker: ld.bfd\n    linker args: -Wl,--strip-debug\n    name: gcc\n    version: 10.2.1\n  cython:\n    commands: cython\n    linker: cython\n    name: cython\n    version: 3.0.8\nMachine Information:\n  build:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\n  host:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\nPython Information:\n  path: /opt/python/cp311-cp311/bin/python\n  version: '3.11'\nSIMD Extensions:\n  baseline:\n  - SSE\n  - SSE2\n  - SSE3\n  found:\n  - SSSE3\n  - SSE41\n  - POPCNT\n  - SSE42\n  - AVX\n  - F16C\n  - FMA3\n  - AVX2\n  not found:\n  - AVX512F\n  - AVX512CD\n  - AVX512_KNL\n  - AVX512_KNM\n  - AVX512_SKX\n  - AVX512_CLX\n  - AVX512_CNL\n  - AVX512_ICL\n\n",
+    "threadpools": "threadpoolctl unavailable"
+  },
+  "GPU_probe": null,
+  "GPU_device_interface_present": true,
+  "optional_backends": {
+    "cupy": false,
+    "torch": false,
+    "jax": false
+  },
+  "compute_policy": "Existing NumPy/SciPy CPU implementation. No new GPU backend or dependencies installed; GPU device presence alone is not a supported propagation backend.",
+  "scope": "Read-only delivery environment snapshot; numerical workers used the frozen one-thread initializer and registered process limits"
+}

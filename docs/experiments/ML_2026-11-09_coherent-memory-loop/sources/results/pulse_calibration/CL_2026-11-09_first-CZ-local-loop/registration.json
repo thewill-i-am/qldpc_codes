@@ -1,0 +1,4672 @@
+{
+  "at": "2026-11-09T05:15:14.632356+00:00",
+  "plan": {
+    "run_id": "VC_2026-11-08_frozen-controls",
+    "parent": "PC_2026-11-08_autonomous-calibration",
+    "scope": "Owner-authorized new bounded loop: frozen-control numerical validation, targeted spectator/composition iteration, conditional E6 admission",
+    "limits": {
+      "maximum_jobs": 24,
+      "seconds_per_job": 5400,
+      "campaign_wall_seconds": 14400,
+      "search_wall_seconds": 7200,
+      "confirmation_reserve_seconds": 6000,
+      "disk_MiB": 500
+    },
+    "parallel": {
+      "workers": 2,
+      "threads": 1,
+      "aggregate_memory_GiB": 8,
+      "host_memory_reserve_GiB": 4,
+      "available_memory_fraction": 0.5,
+      "memory_safety_factor": 1.5
+    },
+    "numerics": {
+      "map_tolerance": 0.0002,
+      "leakage_tolerance": 0.0002,
+      "isometry_guard": 1e-09,
+      "search_levels": 7,
+      "search_dt_ns": 0.025,
+      "confirmation_levels": [
+        9,
+        11
+      ],
+      "confirmation_dt_ns": [
+        0.0125,
+        0.00625
+      ],
+      "charge_cutoff": 22
+    },
+    "frozen_control_policy": "Reuse exact parent physical microwave carriers, pulse times, flux controls, frames and one common final output-phase fit; no recomputing physical carriers when changing retained levels",
+    "diagnosis": "Measure old/new charge eigenvector orthogonality; replace repeated charge/local diagonalization with divide-and-conquer Hermitian eigensolvers in a separately tested numerical variant, without projecting or renormalizing propagated states; retain old failures",
+    "confirmation_policy": "First compare stable L9 dt=0.025 with preserved original; evaluate L9 dt=0.0125 and L11 dt=0.0125 both arms. Only if step comparison fails admit L9 dt=0.00625. Stop unresolved numerical claims if finest comparison or isometry/basis fails",
+    "composition": {
+      "maximum_candidates": 8,
+      "maximum_full_finalists": 1,
+      "maximum_nonimproving_families": 3,
+      "policy": "Use full-model prefix diagnostics and spectator-conditioned maps; test small, physically specified microwave phase/detuning or CZ timing changes, preserve old schedule comparison and all regressions. Candidate maps are exploratory until selected fine-step/basis checks pass"
+    },
+    "aspirations": {
+      "average_overlap_min": 0.99,
+      "average_leakage_max": 0.001,
+      "worst_leakage_max": 0.001
+    },
+    "E6": {
+      "admission": "Numerically confirmed frozen full maps and explicit physical preparation, frames and leakage representation; imperfect gates alone do not bar a channel study",
+      "event_tolerance": 0.001,
+      "contrast_fraction": 0.2,
+      "scope": "Conditional coherent/leakage-aware local reduction and Pauli-reduction tests. Full G6 additionally requires representative BB8 X/Z detector singles/pairs and logical observables, repeated contexts and range; local algebra alone is not G6",
+      "stop": "Reject inadequate Pauli or memoryless reduction rather than normalize away leakage or silently reset leaked states"
+    },
+    "unchanged": [
+      "accepted C and inverse C",
+      "EJ",
+      "geometry and materials",
+      "historical G4/G5 records",
+      "software baseline and decoder"
+    ],
+    "termination": "Stop at confirmed success within scoped observables, three nonimproving families, concrete numerical/model limitation, or any registered resource cap; no automatic budget extension, EM, QEC Monte Carlo, commit or push",
+    "physical_plan": {
+      "scope": "New autonomous E5 control-calibration campaign; accepted physics fixed and earlier E5 records preserved",
+      "em_artifact": "data/em/bb8_glass_h2_p3_final.json",
+      "parent_experiment": "docs/experiments/E5_2026-11-08_nominal-dynamics-02",
+      "EJ_GHz": [
+        24,
+        18,
+        25,
+        19
+      ],
+      "node_order": [
+        "X0",
+        "D4",
+        "X1",
+        "D5"
+      ],
+      "intended_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "single_qubit": {
+        "targets": [
+          1,
+          3
+        ],
+        "gates": [
+          "x_pi",
+          "y_half_pi"
+        ],
+        "initial_durations_ns": [
+          20,
+          40,
+          80
+        ],
+        "initial_envelope": "hard_gaussian",
+        "smooth_envelope": "sin2",
+        "scale_bounds": [
+          0.5,
+          1.5
+        ],
+        "drag_factors": [
+          -1,
+          0,
+          0.5,
+          1,
+          1.5
+        ],
+        "drag_definition": "real drive = a [g cos(carrier+phase) + beta_ns dg/dt sin(carrier+phase)] n/n01; beta0=-1/(2*pi*alpha_GHz)",
+        "detuning_bounds_MHz": [
+          -5,
+          5
+        ],
+        "phase_bounds_rad": [
+          -0.2,
+          0.2
+        ],
+        "detuning_clock": "Use 2*pi*f01*(t-origin) + 2*pi*delta*(t-start-T/2): offsets are pulse-centered while the base carrier follows the common local reference. Moving a pulse in the schedule must not accumulate an unintended detuning phase.",
+        "objective": "1-average_overlap + 0.25*max(0,worst_leakage-0.001); report both raw metrics and all regressions, not just this search score",
+        "additional_durations_ns": [
+          160
+        ],
+        "local_optimization_max_evaluations": 80,
+        "amplitude_optimization_max_iterations": 18,
+        "composition_margin_overlap": 0.9995,
+        "composition_margin_worst_leakage": 0.0002,
+        "iteration_policy": "Duration/amplitude baseline, envelope-only comparison, targeted DRAG/amplitude comparison, then detuning/amplitude refinement. Phase or longer-duration follow-up only if the observed residual warrants it. Prefer overlap/leakage margin for composing multiple gates; use duration as a tie-breaker for comparable quality. The composition margin is a search objective, not a new hardware or G5 acceptance requirement."
+      },
+      "CZ": {
+        "initial_sin2_durations_ns": [
+          60,
+          150,
+          300
+        ],
+        "amplitude_window_around_crossing": 0.008,
+        "flat_top_initial_ramp_ns": 20,
+        "flat_top_followup_ramps_ns": [
+          40,
+          80,
+          160
+        ],
+        "initial_hold_ns": [
+          80,
+          160,
+          240,
+          320
+        ],
+        "crossing_offsets_Phi0": [
+          -0.001,
+          0,
+          0.001
+        ],
+        "hold_bounds_ns": [
+          0,
+          800
+        ],
+        "local_optimization_max_evaluations": 100,
+        "policy": "Use cheap intended-pair coefficient restrictions for search, not four-mode sweeps. Compare the complete CZ map and leakage after pair-derived local phase compensation. Change pulse-shape/ramp family only when phase/return/leakage data motivate it. No EJ, C or geometry fitting."
+      },
+      "numerics": {
+        "explore_levels": 9,
+        "charge_cutoff": 22,
+        "explore_dt_ns": 0.05,
+        "confirm_dt_ns": 0.025,
+        "additional_confirm_dt_ns": 0.0125,
+        "confirm_levels": 11,
+        "map_difference_working_tolerance": 0.0002,
+        "leakage_difference_working_tolerance": 0.0002,
+        "isometry_guard": 1e-09,
+        "note": "Working numerical comparisons are not physical error bars. Preserve earlier G5 failures and do not turn optimizer convergence into gate validation."
+      },
+      "aspirations": {
+        "average_overlap_min": 0.99,
+        "average_leakage_max": 0.001,
+        "worst_leakage_max": 0.001
+      },
+      "frame_variant": "Carrier-tracking software virtual-Z: do not jump or project the physical state. Accumulate local relative phases, shift subsequent microwave carrier phases by minus that offset, and apply the declared logical reference-frame change to the reported map. Record this as a new explicit control/frame variant, preserving the old computational-only ideal-unitary variant.",
+      "schedule": {
+        "local_start_ns": 540,
+        "external_slot_idle_ns": 150,
+        "settling_idle_ns": 10,
+        "policy": "Regenerate both actual local macro durations from selected rotation/CZ pulses; retain the distant slot only as the explicit 150 ns local-idle boundary hypothesis. Do not claim a new full-device round duration."
+      },
+      "parallel": {
+        "benchmark_layouts": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "full_system_layouts": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "aggregate_memory_GiB": 8,
+        "available_memory_fraction": 0.5,
+        "host_memory_reserve_GiB": 4,
+        "memory_safety_factor": 1.5,
+        "benchmark_metric_equivalence_tolerance": 1e-07,
+        "policy": "Benchmark identical deterministic isolated calibration tasks. Include process startup and output time in speedup. One BLAS/OpenMP thread unless a benchmarked alternative is faster. Full-system concurrency at most two and only after its separate smoke/profile benchmark. Process-local operator caches only; unique job/attempt directories and hash-verified completed-result reuse."
+      },
+      "limits": {
+        "address_space_GiB_per_worker": 8,
+        "seconds_per_job": 3600,
+        "campaign_wall_seconds": 14400,
+        "disk_MiB": 500,
+        "maximum_jobs": 240,
+        "maximum_scalar_evaluations_per_job": 150
+      },
+      "termination": "Stop when aspirations plus targeted numerical confirmation are met, or after three justified non-improving families, a concrete implementation/physical-model limitation, or resource exhaustion. No unbounded sweep or automatic budget extension. No EM, geometry/EJ changes, E6 matched-marginal claim or QEC sampling."
+    },
+    "common_output_angles_rad": [
+      0.05885990900304309,
+      0.1642453547392018,
+      -0.03311943104941142,
+      -0.02473123245653973
+    ],
+    "kernel_hashes": {
+      "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+      "src/qldpc_study/dynamics.py": "b1bbbda744f976aef83e8182db6836d34c0a29260e30b078aaf6b86400163226",
+      "src/qldpc_study/controls.py": "c2b6ff15cb3ceec0cd8d84c25a49b45e40e5449c5a31b0aac76661067b0d25ef",
+      "src/qldpc_study/pulse_calibration.py": "f473b97bb913db51b920bd8c0a83196ef696995ad920a549d93b2d8408cf2f9f",
+      "src/qldpc_study/stationary_propagation.py": "973b53018dea24b259c149bb9d86894c3f34c3c84240b02c1c70269887b664ae",
+      "src/qldpc_study/validated_propagation.py": "5a0eb2b9304cbb2ca70581cf26d8100cd83a911035e75373dce35ddade762c48",
+      "scripts/validation_followup_worker.py": "d73046abc267537cc65623ef0f5e0582836664eaa9dcd4c79cf9b6bb82dc61f0",
+      "scripts/pulse_calibration_worker.py": "49b8f21fa483782e5f9378ef99ebe0c5fc8149359264b74a42a5748f9190ff0a",
+      "scripts/pulse_calibration_pool.py": "3bcf5cd64c14cbeccb1506bde72714112bafc583ae54d0630ca0767b396fda38",
+      "scripts/pulse_pool_optimized.py": "8921aa49512b994ec04f05bec6ce4cf15a4f7e59d5400f772b2285ad00c6690e",
+      "configs/e5_stationary_acceleration.json": "c2f8b14e9ac7b958ca405056d79516e8be6143920dd0c8464f291b50dde12428",
+      "scripts/run_cz_local_loop.py": "ed2a8b212e49fe2d86f050948dd3873028cf97f7708a8f70ce0a737c4c7e5869",
+      "scripts/cz_local_loop_worker.py": "1275528693c4e2b76c65a69a1b0f7e3513af0c83f80eb669c6f9da8120d2f445",
+      "configs/e5_cz_local_loop.json": "e371a67cac09409fe6b236aa30fed5baa211329509e09e20d24ab912030fcf47",
+      "tests/test_cz_local_loop.py": "5775f408cfca19be4b527a95157663fd478fda87ed577d7f5c8227aa098b4126",
+      "src/qldpc_study/composition_analysis.py": "3c8989ce2e6e885e322a74b3dd1632a898d1e3ba1ec1aaaf8a2093b5bf6a35bf",
+      "scripts/validation_fused_worker.py": "0af18b48405f3e3c9d69d145e232967413d59ccfea1765b5ed01109c22765ef2",
+      "src/qldpc_study/fused_charge_propagation.py": "bd27859b94ce2b499dc27406d4305fd627fd96cae3125449a4baba7b7cd4e131"
+    },
+    "local_loop": {
+      "run_id": "CL_2026-11-09_first-CZ-local-loop",
+      "parent_run": "VC_2026-11-08_frozen-controls",
+      "scope": "Owner-authorized bounded coordinate loop on first CZ and D4 controls in the complete four-mode sequence",
+      "limits": {
+        "maximum_jobs": 24,
+        "seconds_per_job": 5400,
+        "campaign_wall_seconds": 14400,
+        "search_wall_seconds": 7200,
+        "confirmation_reserve_seconds": 6000,
+        "disk_MiB": 500
+      },
+      "parallel": {
+        "workers": 2,
+        "threads": 1,
+        "aggregate_memory_GiB": 8,
+        "host_memory_reserve_GiB": 4,
+        "available_memory_fraction": 0.5,
+        "memory_safety_factor": 1.5
+      },
+      "numerics": {
+        "map_tolerance": 0.0002,
+        "leakage_tolerance": 0.0002,
+        "isometry_guard": 1e-09,
+        "search_levels": 7,
+        "search_dt_ns": 0.025,
+        "confirmation_levels": [
+          9,
+          11
+        ],
+        "confirmation_dt_ns": [
+          0.0125,
+          0.00625
+        ],
+        "charge_cutoff": 22
+      },
+      "search": {
+        "sweeps": 2,
+        "shrink_per_sweep": 0.5,
+        "coordinates": [
+          {
+            "name": "amplitude_delta",
+            "step": 0.0005,
+            "bounds": [
+              -0.001,
+              0.001
+            ]
+          },
+          {
+            "name": "ramp_delta_ns",
+            "step": 4,
+            "bounds": [
+              -8,
+              8
+            ]
+          },
+          {
+            "name": "hold_delta_ns",
+            "step": 2,
+            "bounds": [
+              -4,
+              4
+            ]
+          }
+        ],
+        "microwave_fallback": [
+          {
+            "name": "D4_detuning_delta_MHz",
+            "step": 0.05,
+            "bounds": [
+              -0.05,
+              0.05
+            ]
+          },
+          {
+            "name": "D4_drag_delta_ns",
+            "step": 0.1,
+            "bounds": [
+              -0.1,
+              0.1
+            ]
+          }
+        ],
+        "minimum_objective_improvement": 1e-05,
+        "maximum_overlap_regression": 0.0002,
+        "maximum_worst_leakage_regression": 0.0002,
+        "objective": "1 - average_target_overlap + 0.5 * worst_final_leakage + 0.25 * average_final_leakage",
+        "policy": "Deterministic +/- coordinate search around the current winner; shrink steps on second sweep. Microwave fallback only if practical targets remain unmet. All candidates include the confirmed smooth D4 controls. First ramp changes preserve CZ duration by compensating hold; hold_delta independently changes duration and recompiles subsequent timing. Stop on practical targets, two nonimproving sweeps, search allowance or resource cap."
+      },
+      "practical_targets": {
+        "average_overlap_min": 0.99,
+        "average_leakage_max": 0.005,
+        "worst_leakage_max": 0.01
+      },
+      "original_targets": {
+        "average_overlap_min": 0.99,
+        "average_leakage_max": 0.001,
+        "worst_leakage_max": 0.001
+      },
+      "frame_policy": "Fit additional output Z angles only on exploratory full-arm maps; freeze the selected angles for both arms and all confirmation resolutions. No leakage renormalization or internal arm-specific recalibration.",
+      "confirmation_policy": "At most one finalist, compared with the confirmed parent full map. Run both arms at L9/L11 dt=0.0125 and L9 dt=0.00625. No search-level numerical PASS is transferred to a modified waveform. Failed confirmation retains the parent as the validated reference."
+    },
+    "local_controls": {
+      "arm": "full",
+      "singles": {
+        "1:x_pi": {
+          "parameters": {
+            "node": 1,
+            "gate": "x_pi",
+            "duration_ns": 80,
+            "scale": 1.0178014187201492,
+            "envelope": "sin2",
+            "drag_ns": 1.468861387000755,
+            "detuning_MHz": 0.5489012482389292,
+            "phase_offset": 0.0
+          },
+          "metrics": {
+            "average_target_overlap": 0.9998906898456239,
+            "entanglement_overlap": 0.999890630313638,
+            "average_final_leakage": 0.00010919109040408159,
+            "worst_final_leakage": 0.00021838215908120961,
+            "max_basis_population_transfer": 0.999890636589592,
+            "computational_trace_preservation_defect": 0.000218382159081264,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "coherent": {
+            "polar_coherent_error_angle_rad": 0.0008381745615522166,
+            "computational_basis_output_populations": [
+              [
+                1.6110919031521473e-07,
+                0.9998906240376835
+              ],
+              [
+                0.999890636589592,
+                1.9608272559505428e-07
+              ]
+            ],
+            "computational_survival_average": 0.9998908089095959,
+            "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+          },
+          "map": {
+            "real": [
+              [
+                0.00016230772027707547,
+                -0.21611854840743894
+              ],
+              [
+                -0.21611855239856803,
+                9.698755399310658e-05
+              ]
+            ],
+            "imag": [
+              [
+                0.0003671040646106678,
+                -0.9763111169457946
+              ],
+              [
+                -0.9763111224905408,
+                -0.00043206034296784115
+              ]
+            ]
+          },
+          "isometry_defect": 8.206615884128918e-12,
+          "score": 0.00010931015437609659,
+          "evaluation_seconds": 2.7663172170287
+        },
+        "1:y_half_pi": {
+          "parameters": {
+            "node": 1,
+            "gate": "y_half_pi",
+            "duration_ns": 80,
+            "scale": 1.0048562416547226,
+            "envelope": "sin2",
+            "drag_ns": 2.092359551592657,
+            "detuning_MHz": 0.14533216070750643,
+            "phase_offset": -0.00015429696535545166
+          },
+          "metrics": {
+            "average_target_overlap": 0.9999851147597969,
+            "entanglement_overlap": 0.999985109965379,
+            "average_final_leakage": 1.4875651367374232e-05,
+            "worst_final_leakage": 2.975129935822718e-05,
+            "max_basis_population_transfer": 0.5000029889109425,
+            "computational_trace_preservation_defect": 2.9751299358279654e-05,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "coherent": {
+            "polar_coherent_error_angle_rad": 0.00023940045130869657,
+            "computational_basis_output_populations": [
+              [
+                0.4999891661676907,
+                0.5000029889109425
+              ],
+              [
+                0.5000029871085407,
+                0.49997510651009164
+              ]
+            ],
+            "computational_survival_average": 0.9999851243486327,
+            "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+          },
+          "map": {
+            "real": [
+              [
+                0.7060918970292186,
+                -0.7060988581495984
+              ],
+              [
+                0.7061104582126733,
+                0.7060871518033183
+              ]
+            ],
+            "imag": [
+              [
+                -0.037727962009230384,
+                0.03778083417257665
+              ],
+              [
+                -0.03756338524719781,
+                -0.037630314486719156
+              ]
+            ]
+          },
+          "isometry_defect": 1.2953565254797757e-11,
+          "score": 1.488524020309967e-05,
+          "evaluation_seconds": 2.863836355973035
+        },
+        "3:x_pi": {
+          "parameters": {
+            "node": 3,
+            "gate": "x_pi",
+            "duration_ns": 80,
+            "scale": 1.0177128281189598,
+            "envelope": "sin2",
+            "drag_ns": 1.4933763844768382,
+            "detuning_MHz": 0.534013428534341,
+            "phase_offset": 0.0
+          },
+          "metrics": {
+            "average_target_overlap": 0.9998937913322772,
+            "entanglement_overlap": 0.9998937322338155,
+            "average_final_leakage": 0.00010609047079968015,
+            "worst_final_leakage": 0.00021218093281583084,
+            "max_basis_population_transfer": 0.9998937322596733,
+            "computational_trace_preservation_defect": 0.0002121809328159186,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "coherent": {
+            "polar_coherent_error_angle_rad": 0.0008354634945817168,
+            "computational_basis_output_populations": [
+              [
+                1.613561611177974e-07,
+                0.9998937322596733
+              ],
+              [
+                0.9998937322079577,
+                1.9323460864288803e-07
+              ]
+            ],
+            "computational_survival_average": 0.9998939095292003,
+            "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+          },
+          "map": {
+            "real": [
+              [
+                0.00014918686636460716,
+                -0.2164839819226801
+              ],
+              [
+                -0.2164839819495623,
+                7.889150698324903e-05
+              ]
+            ],
+            "imag": [
+              [
+                0.0003729603732598227,
+                -0.9762317439166656
+              ],
+              [
+                -0.9762317438842169,
+                -0.0004324473826592086
+              ]
+            ]
+          },
+          "isometry_defect": 4.348962301879157e-12,
+          "score": 0.000106208667722818,
+          "evaluation_seconds": 2.7025909801013768
+        },
+        "3:y_half_pi": {
+          "parameters": {
+            "node": 3,
+            "gate": "y_half_pi",
+            "duration_ns": 80,
+            "scale": 1.0048614665159294,
+            "envelope": "sin2",
+            "drag_ns": 2.096582129628502,
+            "detuning_MHz": 0.14472062998729615,
+            "phase_offset": 0.0
+          },
+          "metrics": {
+            "average_target_overlap": 0.9999848190723274,
+            "entanglement_overlap": 0.9999848182435496,
+            "average_final_leakage": 1.5179270116738586e-05,
+            "worst_final_leakage": 3.035854133659477e-05,
+            "max_basis_population_transfer": 0.5000058475233918,
+            "computational_trace_preservation_defect": 3.0358541336617706e-05,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "coherent": {
+            "polar_coherent_error_angle_rad": 9.856505283119638e-05,
+            "computational_basis_output_populations": [
+              [
+                0.4999863171844598,
+                0.5000058475233053
+              ],
+              [
+                0.5000058475233918,
+                0.49997162922860944
+              ]
+            ],
+            "computational_survival_average": 0.9999848207298833,
+            "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+          },
+          "map": {
+            "real": [
+              [
+                0.7060864281408787,
+                -0.7061031689527811
+              ],
+              [
+                0.7061031689576758,
+                0.7060811187939553
+              ]
+            ],
+            "imag": [
+              [
+                -0.03779250163346485,
+                0.03773807517806946
+              ],
+              [
+                -0.037738075087633396,
+                -0.03769725336527765
+              ]
+            ]
+          },
+          "isometry_defect": 4.1735629768379795e-12,
+          "score": 1.5180927672608924e-05,
+          "evaluation_seconds": 2.811518770060502
+        }
+      },
+      "czs": {
+        "0-1": {
+          "parameters": {
+            "pair": [
+              0,
+              1
+            ],
+            "shape": "plateau",
+            "amplitude": 0.21595771067088135,
+            "ramp_ns": 20,
+            "hold_ns": 572.1307469348549
+          },
+          "duration_ns": 612.1307469348549,
+          "metrics": {
+            "average_target_overlap": 0.9994754347800157,
+            "entanglement_overlap": 0.9993635931102158,
+            "average_final_leakage": 7.719854078502841e-05,
+            "worst_final_leakage": 0.0003087944267020637,
+            "max_basis_population_transfer": 9.092014228714651e-06,
+            "computational_trace_preservation_defect": 0.00030879442670158643,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "phase_corrections_rad": [
+            2.1093204674817683,
+            0.3311386424510109
+          ],
+          "conditional_phase_rad": 3.0871925453125546,
+          "conditional_phase_error_rad": -0.05440010827723851,
+          "minimum_relevant_diagonal_magnitude": 0.9998455908655018,
+          "map": {
+            "real": [
+              [
+                0.2819044660947146,
+                -1.3447281790662966e-14,
+                1.4353225368849132e-14,
+                9.213854533745924e-08
+              ],
+              [
+                -9.087208129568764e-15,
+                0.281903184510861,
+                -0.0017873059248086777,
+                -1.0605847817565856e-14
+              ],
+              [
+                -1.8630822111025144e-14,
+                -0.0028169025546976186,
+                0.2819031845301411,
+                1.327462606181879e-14
+              ],
+              [
+                8.275225623268691e-08,
+                -8.300688428062913e-15,
+                4.566685410453588e-15,
+                -0.2292839947189104
+              ]
+            ],
+            "imag": [
+              [
+                -0.9594424798981398,
+                4.81337255041098e-15,
+                9.328703175807007e-15,
+                -3.2783965215472445e-07
+              ],
+              [
+                -1.2924246458994629e-14,
+                -0.9594381181155548,
+                -0.002428487545727903,
+                -8.333391632889849e-15
+              ],
+              [
+                -6.184786997792396e-15,
+                0.001075673847433636,
+                -0.9594381181811732,
+                -6.23657399496687e-15
+              ],
+              [
+                -3.3033378732331644e-07,
+                6.394346542167253e-15,
+                2.161371750076638e-15,
+                0.9732009326644334
+              ]
+            ]
+          },
+          "uncorrected_map": {
+            "real": [
+              [
+                0.2819044660947146,
+                -1.3447281790662966e-14,
+                1.4353225368849132e-14,
+                9.213854533745924e-08
+              ],
+              [
+                -4.391593909327574e-15,
+                0.578520705022594,
+                -0.0009006566045252082,
+                -7.32030891871783e-15
+              ],
+              [
+                1.486461450556501e-14,
+                0.0005212736102777117,
+                0.6790659546573947,
+                -1.4542617294174544e-15
+              ],
+              [
+                1.4986117888751994e-07,
+                2.2177587709128562e-15,
+                -4.883723483388809e-15,
+                -0.45259807376452715
+              ]
+            ],
+            "imag": [
+              [
+                -0.9594424798981398,
+                4.81337255041098e-15,
+                9.328703175807007e-15,
+                -3.2783965215472445e-07
+              ],
+              [
+                -1.5176541142779958e-14,
+                -0.8156621247738812,
+                -0.002877643464596832,
+                -1.132883495206039e-14
+              ],
+              [
+                -1.2821948305217563e-14,
+                -0.002969896976654694,
+                0.7340710710091406,
+                1.4594371349878946e-14
+              ],
+              [
+                3.057940058624581e-07,
+                -1.0240636802227826e-14,
+                1.294367960773011e-15,
+                -0.8915414680191965
+              ]
+            ]
+          },
+          "isometry_defect": 2.3928393681874143e-10,
+          "score": 0.0005245652199843409,
+          "evaluation_seconds": 13.302386177936569,
+          "post_CNOT_phase_corrections_rad": [
+            -0.06353896640910067,
+            -0.010108106892727032
+          ]
+        },
+        "2-3": {
+          "parameters": {
+            "pair": [
+              2,
+              3
+            ],
+            "shape": "plateau",
+            "amplitude": 0.21106675804137393,
+            "ramp_ns": 20,
+            "hold_ns": 568.6049150900221
+          },
+          "duration_ns": 608.6049150900221,
+          "metrics": {
+            "average_target_overlap": 0.9984285098655246,
+            "entanglement_overlap": 0.9980456602853259,
+            "average_final_leakage": 4.0091813680920296e-05,
+            "worst_final_leakage": 0.0001603681168890203,
+            "max_basis_population_transfer": 0.0008025776631250459,
+            "computational_trace_preservation_defect": 0.00016036811688895298,
+            "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+          },
+          "phase_corrections_rad": [
+            -1.595133745125811,
+            0.34852702360331234
+          ],
+          "conditional_phase_rad": -3.0517195268759303,
+          "conditional_phase_error_rad": 0.08987312671386352,
+          "minimum_relevant_diagonal_magnitude": 0.999598630509576,
+          "map": {
+            "real": [
+              [
+                0.7692082408541367,
+                1.0860072589334913e-14,
+                7.183464541640233e-15,
+                -4.719421635890929e-08
+              ],
+              [
+                -8.877387358641934e-15,
+                0.7688995040312401,
+                0.025786964641218334,
+                1.4750749830625995e-14
+              ],
+              [
+                -2.5644950809628105e-15,
+                -0.016260209085723405,
+                0.7688995044288298,
+                -5.581415861255901e-15
+              ],
+              [
+                1.6370236790469646e-07,
+                -2.5616444449340257e-14,
+                1.719129132944545e-14,
+                -0.8233892700565257
+              ]
+            ],
+            "imag": [
+              [
+                -0.6389981865941492,
+                -2.0837822544800248e-15,
+                2.1270010552155558e-16,
+                -1.7777866383121197e-07
+              ],
+              [
+                1.4095265267487454e-14,
+                -0.6387417121318544,
+                -0.011730733895082161,
+                -2.8338664237449717e-14
+              ],
+              [
+                1.941763431794462e-14,
+                0.023198777200826855,
+                -0.638741712462141,
+                1.8965952672200794e-14
+              ],
+              [
+                8.386944877501362e-08,
+                -1.6515324436639948e-15,
+                -1.3426044387635263e-14,
+                0.5673356518319872
+              ]
+            ]
+          },
+          "uncorrected_map": {
+            "real": [
+              [
+                0.7692082408541367,
+                1.0860072589334913e-14,
+                7.183464541640233e-15,
+                -4.719421635890929e-08
+              ],
+              [
+                -1.3157377261842287e-14,
+                0.9408098705091003,
+                0.028242776202915376,
+                2.3541931002281303e-14
+              ],
+              [
+                1.9474291001413666e-14,
+                0.023587599552750953,
+                -0.6572637368988525,
+                1.9096159931845112e-14
+              ],
+              [
+                1.316464890204991e-07,
+                -9.725383167633231e-15,
+                -7.250544599606422e-15,
+                0.2754996706475436
+              ]
+            ],
+            "imag": [
+              [
+                -0.6389981865941492,
+                -2.0837822544800248e-15,
+                2.1270010552155558e-16,
+                -1.7777866383121197e-07
+              ],
+              [
+                1.0216062493239232e-14,
+                -0.3377487374799048,
+                -0.0022188410210538054,
+                -2.1597268253472492e-14
+              ],
+              [
+                2.0912071915431453e-15,
+                0.015690851170797236,
+                -0.7531280125634183,
+                5.118226219876641e-15
+              ],
+              [
+                -1.2845914379289954e-07,
+                2.3755982570319552e-14,
+                -2.0572524601558673e-14,
+                0.9612177502298525
+              ]
+            ]
+          },
+          "isometry_defect": 8.404958217862468e-10,
+          "score": 0.0015714901344754395,
+          "evaluation_seconds": 13.123751420993358,
+          "post_CNOT_phase_corrections_rad": [
+            0.02528669188364977,
+            -0.004930546882039423
+          ]
+        }
+      }
+    },
+    "frozen_carriers_GHz": [
+      0.0,
+      2.1525694929677286,
+      0.0,
+      2.212488167173259
+    ]
+  },
+  "input_hashes": {
+    "configs/e5_validation_followup.json": "d22d2bdb79a29d91f77d396ce171c5e4dc2d5fcf8078d3e594c878143785daac",
+    "data/em/bb8_glass_h2_p3_final.json": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235",
+    "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "docs/experiments/PC_2026-11-08_autonomous-calibration/full_review.json": "b733d3677cff37d21cd1aa20c6b11e3f78a46aa00b94428b186133a287dae776",
+    "docs/experiments/PC_2026-11-08_autonomous-calibration/common_phase_review.json": "2947ff93749aa75912347cc68221dc8886c732fd98c7d25a8c95fde9a0114e7c",
+    "docs/experiments/PC_2026-11-08_autonomous-calibration/single_selection_refined.json": "8c0da4ed248bb340f7a9a3831eb15b54fc1ff97794960c7997762473bed3ccaa",
+    "docs/experiments/PC_2026-11-08_autonomous-calibration/EXPORT_MANIFEST.json": "965348f5a275fcb74aa72f917b2cf1562387e8e187e7406bbb10b1ff908815bd",
+    "results/pulse_calibration/VC_2026-11-08_frozen-controls/finalist_confirmation_review.json": "83361f14a046f2a5d7ddf343f1072d7882d8e0bc57d2c68becba1aab383d22ac",
+    "results/pulse_calibration/VC_2026-11-08_frozen-controls/registration.json": "78cd4876583587578aa234a1d306ac80d53bec0c8628c9cfed1c12156ef06196"
+  },
+  "source_signature": "311f955cf8c33539b1ba038f0c3f19e946c90851ec826f447a30a575f4490573",
+  "parent_run": "VC_2026-11-08_frozen-controls",
+  "parent_review_sha256": "83361f14a046f2a5d7ddf343f1072d7882d8e0bc57d2c68becba1aab383d22ac",
+  "parent_selected": [
+    {
+      "status": "PASS",
+      "job": {
+        "kind": "full_followup",
+        "kernel": "fused",
+        "numerical_variant_hashes": {
+          "src/qldpc_study/fused_charge_propagation.py": "bd27859b94ce2b499dc27406d4305fd627fd96cae3125449a4baba7b7cd4e131",
+          "scripts/validation_fused_worker.py": "0af18b48405f3e3c9d69d145e232967413d59ccfea1765b5ed01109c22765ef2",
+          "tests/test_fused_charge_propagation.py": "acd592bb3040550c52143636db417795d515923ad870c9439e869e6345a084bc"
+        },
+        "arm": "full",
+        "numerics": {
+          "levels": 9,
+          "cutoff": 22,
+          "dt": 0.00625
+        },
+        "variant": {
+          "smooth_D4": true
+        }
+      },
+      "best": {
+        "map": {
+          "real": [
+            [
+              -0.9915998231660496,
+              0.0011861353823869943,
+              0.003826179143031362,
+              0.005790844570993566,
+              -0.0007967009939016708,
+              -0.00013190762595968768,
+              -8.022915979704526e-05,
+              -0.00034867778241726426,
+              8.197359206169856e-05,
+              -0.00011931132221932536,
+              5.802046892666603e-05,
+              -1.0433228724913165e-05,
+              -2.850529632205258e-05,
+              -1.5120657225424002e-05,
+              7.59381435727605e-05,
+              -1.1695001856382428e-05
+            ],
+            [
+              0.0004886279172332,
+              -0.9715677579004663,
+              -0.0038420803258202812,
+              -0.005835147421332086,
+              -6.991958814280915e-05,
+              -0.006425217189077835,
+              9.517091288090891e-05,
+              0.0003425983042432075,
+              -0.008522435721418385,
+              -3.16868132582875e-05,
+              -5.923621176087976e-05,
+              1.0460586354802008e-05,
+              0.005374861525486511,
+              6.0517794263628626e-05,
+              -7.673529947703135e-05,
+              1.1685960849462394e-05
+            ],
+            [
+              -0.002534881577501836,
+              0.0009602609391883912,
+              -0.0028426608504789545,
+              -0.9845041523939573,
+              -0.00017800194333609297,
+              0.0005330926235837054,
+              0.00021950088163430508,
+              -0.004280198579146725,
+              -0.00020586430120904143,
+              0.0004373162283916412,
+              -0.00870713784617237,
+              -0.00021725431012634992,
+              -0.023081481355604328,
+              0.020593543094863782,
+              0.004656488652120057,
+              0.0001843445228344083
+            ],
+            [
+              -0.0025058945692074085,
+              0.001031370566724176,
+              -0.9980918036202795,
+              -0.005061657200242863,
+              -0.00016762676588341082,
+              6.944313459710713e-05,
+              -0.00024824314071712696,
+              0.0009653890973087127,
+              -7.140967197866638e-05,
+              -0.00019368980163144973,
+              0.00015107276615254335,
+              9.726038606279386e-05,
+              0.02063275089349405,
+              -0.0227693522843589,
+              -0.00012969211057908725,
+              1.2685986637598324e-05
+            ],
+            [
+              -0.0015784129849327464,
+              0.0005658759461714158,
+              4.5022624668090024e-05,
+              -0.00025382608896060816,
+              -0.9597036557570068,
+              -0.006036223068212185,
+              0.005837774092484797,
+              0.007731495262390261,
+              0.0001121646717352221,
+              -8.649557185522092e-05,
+              9.59181442265748e-05,
+              1.0393751545881545e-05,
+              3.570450269612526e-05,
+              -8.02206494724031e-05,
+              0.00011137150933601983,
+              9.380170033254473e-06
+            ],
+            [
+              0.00012131157164569803,
+              -0.010549514949074506,
+              0.0001640217897179731,
+              0.00044274060744344917,
+              -0.004315044897611854,
+              -0.91890792194203,
+              -0.0057978702411555574,
+              -0.0077656389645742105,
+              0.006551010707417437,
+              0.00036720405523020863,
+              -9.353998307827892e-05,
+              -1.0298120733802185e-05,
+              -0.007774629658412414,
+              0.0003416276629385781,
+              -0.00011199503580920764,
+              -9.522830955529045e-06
+            ],
+            [
+              -8.808653931548779e-05,
+              0.0005813761519966449,
+              0.0003612334983173516,
+              -0.008558877912970171,
+              -0.00029125880442939064,
+              -0.0013631243097067406,
+              -0.013593212025023787,
+              -0.943586828663685,
+              -0.022352156264291073,
+              0.01970970822265968,
+              0.005617169325013647,
+              0.0002659950369336548,
+              6.754006895258172e-06,
+              0.0007338406433826985,
+              -0.008229396652674751,
+              3.111734442781988e-05
+            ],
+            [
+              -6.892263880288119e-05,
+              0.00019543057271403016,
+              -0.00102669524598393,
+              0.0017611218141203211,
+              -0.0003412028176709399,
+              -0.001323994846275265,
+              -0.9835223602318156,
+              -0.01503165803426192,
+              0.020204689718185218,
+              -0.021740800634167282,
+              -6.0648609942333436e-05,
+              4.419068731844899e-05,
+              0.0002096129521288353,
+              -4.529596886684066e-05,
+              -0.00011856029684676859,
+              0.00013590585950099403
+            ],
+            [
+              -0.00037488019297974017,
+              -0.002466872441677096,
+              -0.020605524175344194,
+              0.022481598075212068,
+              0.0005558989507964784,
+              0.009306715987612168,
+              0.00043062599195528177,
+              0.00015483153526848012,
+              -0.000831138146716992,
+              0.00020258538349354605,
+              0.0005236650274420138,
+              9.450016278853048e-05,
+              -0.9935232406763529,
+              0.00045633153898326896,
+              0.004742077437403934,
+              0.006584381767645104
+            ],
+            [
+              2.166758403201544e-05,
+              -0.0003585841640674538,
+              0.022904056935257114,
+              -0.020247052822738396,
+              1.226669569874907e-05,
+              0.00048103928107802126,
+              1.7881255805954666e-05,
+              0.0005945602285349944,
+              9.328780192742926e-05,
+              -0.003237956464226672,
+              -0.0004996315394227782,
+              -9.713797824186067e-05,
+              -0.00014157561703977579,
+              -0.9799741344456276,
+              -0.004768315685131569,
+              -0.006630013358303031
+            ],
+            [
+              -2.1824199380737973e-05,
+              0.00010446576471333157,
+              -0.00022886829701863797,
+              -0.0005719450379937464,
+              1.9827760011325282e-05,
+              6.174444406969685e-05,
+              3.373354244350498e-06,
+              0.0004354108574566454,
+              0.00023383302852688007,
+              4.436790630851912e-05,
+              -0.0025309332007264597,
+              -0.0025839351098106422,
+              -0.002533091574965148,
+              0.0014209183793630184,
+              -0.007561226281327823,
+              -0.9628262821405754
+            ],
+            [
+              -2.2122688459750437e-05,
+              0.0001534047762204072,
+              -0.0006479734794008456,
+              -0.0019644797821650713,
+              2.0518107941847547e-05,
+              1.4794283043668552e-05,
+              0.0005910363923311607,
+              0.009190242554399142,
+              0.00025567783124775335,
+              -0.00033194258528521683,
+              -0.00014667594719211362,
+              -0.0018024806866395674,
+              -0.002470269929822366,
+              0.0009787828604105686,
+              -0.9869460144244159,
+              -0.00934927295758412
+            ],
+            [
+              -0.0005683832017209516,
+              0.009337782173665002,
+              0.0009272998410046809,
+              0.00017020436382745473,
+              0.0004481916955608891,
+              -0.000696460183190691,
+              -0.01964674538600309,
+              0.02105169538063952,
+              -0.9594677786740112,
+              -0.0062793675603085184,
+              0.006925516091465801,
+              0.008640526960348149,
+              0.009544620296980163,
+              -7.5466518918875145e-06,
+              0.0005621612739501578,
+              6.575913175424707e-05
+            ],
+            [
+              1.9045653990501207e-05,
+              -0.0003778313984220015,
+              1.0158872031078015e-05,
+              0.001068179333350747,
+              -3.981020315899297e-05,
+              0.00019107935527363804,
+              0.022132254504991514,
+              -0.018721304109102468,
+              -0.004794448995704341,
+              -0.9265088036955414,
+              -0.006912331408816471,
+              -0.008681609556533862,
+              -0.0002470960195819698,
+              0.006225533499698276,
+              -0.0003502194265781962,
+              0.00011976558157203737
+            ],
+            [
+              -1.843272089830459e-05,
+              1.6874808553675837e-05,
+              0.00011211097455228225,
+              -0.0003891677316430349,
+              2.0341412346734734e-05,
+              0.00013037785611792407,
+              -0.0005018613339436504,
+              0.00017871558364564538,
+              4.5765980336546316e-05,
+              -0.0013219172573698777,
+              -0.021340553320294678,
+              -0.899457456676722,
+              0.0003520386929726389,
+              0.00010611566122547555,
+              -0.0026621033304297876,
+              0.006120779595248497
+            ],
+            [
+              -1.847446327805776e-05,
+              6.263623085188503e-05,
+              -0.0005157300262017141,
+              0.009275674423873113,
+              2.0628186164325214e-05,
+              8.498253002364004e-05,
+              7.144600576777723e-05,
+              -0.00025997408941282583,
+              2.7157379426609036e-05,
+              -0.0016625938653827917,
+              -0.9503077584052482,
+              -0.021997089099602816,
+              0.00031163498992965705,
+              -0.00020792183740068896,
+              0.009691330633914252,
+              -0.0014900029452476653
+            ]
+          ],
+          "imag": [
+            [
+              -0.12478619507226445,
+              -0.006576946216367787,
+              -0.013785547154776832,
+              -0.013063348574496973,
+              0.005455407754924166,
+              -0.00010808920224653875,
+              -2.8102102006387803e-05,
+              -0.00016173417933516208,
+              0.0015426968392964334,
+              -1.7276596673429093e-06,
+              -0.00011033752554647254,
+              -4.011731741624038e-06,
+              0.0016097251511745844,
+              0.00013548854805557964,
+              9.08609895654371e-05,
+              -6.788481358091326e-07
+            ],
+            [
+              -0.006486139589508838,
+              -0.23212665408969377,
+              0.01376813809121411,
+              0.013061608673191581,
+              -3.77833177182825e-05,
+              0.02603397086197728,
+              4.340363184567608e-05,
+              0.0001601354779278628,
+              -0.004042557754966093,
+              0.0008514237006478034,
+              0.00011011687698404567,
+              4.0292916050318455e-06,
+              -0.00799390583677612,
+              0.0005976885165359104,
+              -9.134164641839142e-05,
+              7.111613489864403e-07
+            ],
+            [
+              -0.014052392824079987,
+              0.014066603890132279,
+              0.04026975879927717,
+              -0.16052799470716395,
+              8.191885054273249e-05,
+              -0.00017304040412467978,
+              -0.0002228776851713391,
+              0.02635555956675858,
+              -0.0004225430549620463,
+              -0.0029450537449739744,
+              -0.0036542544756029646,
+              0.0006640394299186543,
+              -0.0013351027124560214,
+              0.0025512015498192486,
+              -0.008210917958768972,
+              0.0005911431261966718
+            ],
+            [
+              -0.01410292549112578,
+              0.014469863060877317,
+              -0.015808114449226182,
+              0.03983108724171556,
+              -8.185876152804828e-05,
+              7.979370856003762e-05,
+              0.005744716168389649,
+              2.699087125691768e-05,
+              -0.0024459062170745834,
+              -0.00015605712033629616,
+              0.002043805205045548,
+              0.00015342883019612183,
+              0.0006446449286732559,
+              -0.003450396970658932,
+              0.0013169213953733228,
+              8.274639677674374e-05
+            ],
+            [
+              0.005468727688765054,
+              0.00020332720574749706,
+              -0.0001315916642646174,
+              -7.486110654932569e-05,
+              -0.2792925519860364,
+              0.013155627646029594,
+              -0.012600927974483646,
+              -0.011528874730182815,
+              -0.001348207796385722,
+              6.144588900821125e-05,
+              0.00011462377848890826,
+              8.672159084946564e-06,
+              -0.0012238490697506882,
+              3.8888905297492947e-05,
+              -8.519878577665424e-05,
+              4.617216700542887e-06
+            ],
+            [
+              0.00012535641989075592,
+              0.024421418510215332,
+              0.00018411896716756795,
+              0.00012262583569033932,
+              0.013787830572799366,
+              -0.3916920676929377,
+              0.012618939536787471,
+              0.011549472005825163,
+              -0.007048013478806133,
+              -0.0009715460987639635,
+              -0.0001142983999570499,
+              -8.852781302335057e-06,
+              -0.005361214230766923,
+              -0.0007121264413154233,
+              8.685751558065442e-05,
+              -4.700472905023369e-06
+            ],
+            [
+              3.114340205199196e-05,
+              4.237607494087663e-05,
+              0.00011050284070866553,
+              0.0253443343105734,
+              -0.013924983133234927,
+              0.013656647680159518,
+              0.05518874047262409,
+              -0.32198322866816587,
+              -0.005703700690193387,
+              0.0063401133951288815,
+              -0.007330193188554388,
+              -0.001057637461545997,
+              -0.00044642868303970093,
+              -0.002879711889581902,
+              -0.005051148145732931,
+              -0.0009758562326226818
+            ],
+            [
+              -2.092887543167873e-05,
+              3.623118771391971e-05,
+              0.005755860495603761,
+              0.0003317465240119983,
+              -0.013841248072635011,
+              0.014024386397334086,
+              -0.16646316530865982,
+              0.05481406963795232,
+              0.00423924276843955,
+              -0.007894731331663669,
+              -0.0017396483775871082,
+              5.189994329077592e-06,
+              -0.0024572488938079244,
+              -0.0001308287047571431,
+              -0.0007132554509155847,
+              0.0003388690211074392
+            ],
+            [
+              0.0018081706129565302,
+              -0.009370741589051238,
+              -0.0024750777800901687,
+              0.005308581298123361,
+              -0.001328967095617031,
+              -0.0009979384907951106,
+              -0.0029327029943784968,
+              -0.00045432583661185184,
+              -0.024519385840254097,
+              -5.042904010747687e-06,
+              0.00019813307164351018,
+              -4.041379554612439e-05,
+              -0.09773787904003796,
+              -0.006733511023379306,
+              -0.013245639776912422,
+              -0.012705888519900338
+            ],
+            [
+              0.0003265689920009519,
+              0.0004252331065350835,
+              0.002058906358500977,
+              -0.005535911125212803,
+              5.756244557666922e-06,
+              -0.0006014667991219414,
+              -0.00014226624910076012,
+              -0.002605252669237651,
+              7.316618286248432e-05,
+              -0.006849156143276413,
+              -0.00020295706789226795,
+              3.699833249634549e-05,
+              -0.006566730682559864,
+              -0.1915584972516197,
+              0.013271454470611285,
+              0.012702595532307773
+            ],
+            [
+              1.2506031722649094e-07,
+              -8.098358400719505e-05,
+              -4.4548903121038594e-05,
+              0.0010143683767073488,
+              2.5753514081671787e-06,
+              0.00013298109800663556,
+              -4.266223807655121e-05,
+              -0.0010104514592346589,
+              -2.974026684626212e-05,
+              -3.334218874812278e-05,
+              -6.135652127501049e-05,
+              -0.005280631355186767,
+              -0.014094848057581037,
+              0.014414479017562203,
+              0.04102409084070835,
+              -0.24673226168415474
+            ],
+            [
+              3.2532725848862045e-07,
+              -7.108737412975439e-05,
+              0.0014027393529558003,
+              -0.00894886347494289,
+              2.6733481956993743e-06,
+              0.00012500800091398083,
+              -0.0013393293417714245,
+              -0.001055618517081777,
+              -0.00020747529808739574,
+              0.0002929685415200173,
+              -0.022680517697955822,
+              -0.0002330432548028139,
+              -0.014067913417054462,
+              0.014249338710961212,
+              -0.11836976509616766,
+              0.04044898193516244
+            ],
+            [
+              0.0012216347404848925,
+              0.0006983762561504942,
+              -0.0028332712361978304,
+              -0.00046428346452644087,
+              -0.0010810148610543046,
+              -0.009667884857848648,
+              -0.006464917715166719,
+              0.00951138621354077,
+              -0.276325153685873,
+              0.013250243626211366,
+              -0.011829908004267989,
+              -0.010844161279066303,
+              -0.022872909775999945,
+              -8.145256267228157e-07,
+              0.00022382355247923554,
+              0.00025073317392858475
+            ],
+            [
+              9.160058197308411e-06,
+              0.0005631825016542509,
+              -0.0001313119097200179,
+              -0.0024313245687913204,
+              0.0003110337212621244,
+              -0.0011062507303576912,
+              0.006016820579186959,
+              -0.009653308199757616,
+              0.013780398391202195,
+              -0.3720556117931267,
+              0.01190632277430833,
+              0.010869965637512278,
+              -4.985096089653672e-05,
+              -0.004811574298644662,
+              -0.00016743010236858186,
+              -0.00019077360211527117
+            ],
+            [
+              -3.0903228666277344e-06,
+              0.00011113645284922871,
+              4.294139698927373e-05,
+              0.00011718353441194936,
+              8.027031533968499e-07,
+              -2.7107807524805724e-05,
+              -1.7799278340821244e-05,
+              -0.0007162787369050538,
+              -0.01389518166751117,
+              0.013951541793226547,
+              0.05422338256072588,
+              -0.4216621752156955,
+              7.887729686233545e-05,
+              2.2688399883791018e-05,
+              -0.000792330183443792,
+              -0.002847830612446311
+            ],
+            [
+              -2.8364477318683986e-06,
+              0.00012934383194213107,
+              0.0012361104032135683,
+              0.0006659589202805227,
+              9.166090007189206e-07,
+              -4.56589278808218e-05,
+              -0.0014081000988206132,
+              -0.00926380020453607,
+              -0.013875825525980894,
+              0.013908539769007546,
+              -0.28922820430213336,
+              0.05401726924946753,
+              2.4156657843109576e-05,
+              1.9236159681671982e-05,
+              -0.020929653022232913,
+              -0.0007007060620026679
+            ]
+          ]
+        },
+        "corrected_map": {
+          "real": [
+            [
+              -0.9915998231660496,
+              0.0011861353823869943,
+              0.003826179143031362,
+              0.005790844570993566,
+              -0.0007967009939016708,
+              -0.00013190762595968768,
+              -8.022915979704526e-05,
+              -0.00034867778241726426,
+              8.197359206169856e-05,
+              -0.00011931132221932536,
+              5.802046892666603e-05,
+              -1.0433228724913165e-05,
+              -2.850529632205258e-05,
+              -1.5120657225424002e-05,
+              7.59381435727605e-05,
+              -1.1695001856382428e-05
+            ],
+            [
+              0.0006137295299937697,
+              -0.9669063545249459,
+              -0.004107111177881874,
+              -0.006086169856843358,
+              -6.917728550748065e-05,
+              -0.00692651658220643,
+              9.431542525737831e-05,
+              0.0003394436155054358,
+              -0.00844282036663774,
+              -4.811471956590782e-05,
+              -6.135060448045106e-05,
+              1.0380865994453316e-05,
+              0.005528155116558735,
+              4.897019690230229e-05,
+              -7.495796759902076e-05,
+              1.1670057315551573e-05
+            ],
+            [
+              -0.002132342933851081,
+              0.0005579591135308268,
+              -0.0039920843681041296,
+              -0.9795156263045982,
+              -0.00018026985049002605,
+              0.0005378190783976423,
+              0.00022577931003774177,
+              -0.005031479910562671,
+              -0.00019370739135382252,
+              0.0005212835102174473,
+              -0.008599174023435243,
+              -0.00023613849091082495,
+              -0.023033911660292786,
+              0.020512242855620266,
+              0.0048891892293124305,
+              0.00016737917200835244
+            ],
+            [
+              -0.0018280530231964038,
+              0.00033765703261714173,
+              -0.9961914500589671,
+              -0.006962183534182751,
+              -0.00016351688954950206,
+              6.554460673826111e-05,
+              -0.0005229023596611637,
+              0.0009629910099108086,
+              4.573390476271167e-05,
+              -0.00018599890425600803,
+              5.30825637344977e-05,
+              8.980578358806403e-05,
+              0.020578253711541847,
+              -0.02257812257931218,
+              -0.00019257170878370054,
+              8.711183705766538e-06
+            ],
+            [
+              -0.000616177529682048,
+              0.0005923801794075894,
+              2.1764224623456724e-05,
+              -0.00026290925164640117,
+              -0.993402278119535,
+              -0.003688218783941739,
+              0.0035879398043244036,
+              0.005637585415066642,
+              -0.00012094412359403568,
+              -7.46632647576432e-05,
+              0.00011417142916860314,
+              1.1728184840850972e-05,
+              -0.00017492086120586358,
+              -7.235379913256535e-05,
+              9.509231223128906e-05,
+              1.0033547488943418e-05
+            ],
+            [
+              0.00013902236793990712,
+              -0.0066987125689858765,
+              0.0001902006082456006,
+              0.0004562690687563079,
+              -0.0021601855842004396,
+              -0.9679230763173925,
+              -0.0038040363257098317,
+              -0.005911975178010975,
+              0.005398592080163919,
+              0.00021462418945358974,
+              -0.00010988844550445532,
+              -1.1528594019913879e-05,
+              -0.008501780744304565,
+              0.00022894022954887867,
+              -9.742674456215367e-05,
+              -1.0128658808598597e-05
+            ],
+            [
+              -8.27079964520671e-05,
+              0.000581442162395894,
+              0.00037334908732373617,
+              -0.004834718004233348,
+              -0.002285782970415983,
+              0.0006100174888819247,
+              -0.005535809935119561,
+              -0.9800163068963496,
+              -0.022939176007215012,
+              0.020415350541375027,
+              0.004507559280303192,
+              0.00011152609162640544,
+              -5.7355965164095824e-05,
+              0.00031315677743640484,
+              -0.008868871210425393,
+              -0.00010919089602369505
+            ],
+            [
+              -7.098984131777709e-05,
+              0.00019841873187818852,
+              -0.0003031548747031308,
+              0.0017887022002551483,
+              -0.0020593159065757346,
+              0.0004298047657536173,
+              -0.9965871189557881,
+              -0.008100493717986787,
+              0.020574969965351513,
+              -0.022553618388310232,
+              -0.0002764532184632844,
+              4.4493083473023594e-05,
+              -9.750127183046409e-05,
+              -6.120934153440127e-05,
+              -0.0002063132605763604,
+              0.00017698009856715645
+            ],
+            [
+              -0.0003006613903160583,
+              -0.0028478222173099906,
+              -0.02068946917660223,
+              0.02267978939100282,
+              0.0005011154107943095,
+              0.009258149954983983,
+              0.0003103974842201427,
+              0.00013613244575806017,
+              -0.001832626833161499,
+              0.00020220997306747096,
+              0.0005313257367865066,
+              9.276935635582594e-05,
+              -0.9966878486174532,
+              0.00018073075587707137,
+              0.004196724384019388,
+              0.006059550490314142
+            ],
+            [
+              2.8709912536499492e-05,
+              -0.00034932410764493667,
+              0.022943154419365504,
+              -0.020361802988403507,
+              1.2388059106732618e-05,
+              0.00046794757629182586,
+              1.4806979265712186e-05,
+              0.0005382002930705381,
+              9.484500710983006e-05,
+              -0.003385007535945845,
+              -0.0005038950102312505,
+              -9.631693133071873e-05,
+              -0.000283253007734291,
+              -0.9838797631315577,
+              -0.004480806638830147,
+              -0.006354346769589979
+            ],
+            [
+              -2.1821006889257323e-05,
+              0.00010346107520526616,
+              -0.00022939928454432593,
+              -0.0005594164886253003,
+              1.9857956425828316e-05,
+              6.337654778798997e-05,
+              2.84799598380422e-06,
+              0.0004229408615536904,
+              0.00023344926117907958,
+              4.395415731485021e-05,
+              -0.0025314966792192033,
+              -0.0026487353531804915,
+              -0.0027063843339070128,
+              0.001598229523390489,
+              -0.007055713712452179,
+              -0.9657902198255574
+            ],
+            [
+              -2.212442271870223e-05,
+              0.00015389821086652118,
+              -0.0006577684215300424,
+              -0.0019018431816484472,
+              2.049890864284591e-05,
+              1.3919612429167905e-05,
+              0.0006003892360107903,
+              0.009197400794728942,
+              0.00025712266465750084,
+              -0.0003339834950421193,
+              1.1955690976283494e-05,
+              -0.0018008066909483923,
+              -0.0023718182080652572,
+              0.0008790987255671822,
+              -0.9860939944322815,
+              -0.009631945377687634
+            ],
+            [
+              -0.00029675877313128576,
+              0.009273864804075778,
+              0.00030620402834744654,
+              6.801243838815266e-05,
+              0.00020907576428131757,
+              -0.0027282277379788063,
+              -0.020570269001586008,
+              0.022588561068702783,
+              -0.9962253841864036,
+              -0.003330644142229553,
+              0.004262948513767937,
+              0.006147826340134228,
+              0.004483835069019296,
+              -7.547965513505455e-06,
+              0.0005968124034529816,
+              0.00011737030902121227
+            ],
+            [
+              2.045485347041268e-05,
+              -0.0002621052618793316,
+              -1.5360314009872268e-05,
+              0.0005791480360923668,
+              2.0931879382658617e-05,
+              -2.5890759319401546e-05,
+              0.02287719950441808,
+              -0.02023173629354152,
+              -0.002046348477267655,
+              -0.9808746382372063,
+              -0.004485944519645479,
+              -0.006421897439623749,
+              -0.00025207140048015374,
+              0.00518053157468356,
+              -0.00037593777644982936,
+              8.07186695150215e-05
+            ],
+            [
+              -1.8686703176227776e-05,
+              3.7012079376478234e-05,
+              0.0001180932104263544,
+              -0.000361003141599072,
+              2.014246503180273e-05,
+              0.00012317529265964272,
+              -0.0004965844576059699,
+              4.403364099683285e-05,
+              -0.0025086745735887735,
+              0.0012646174299113173,
+              -0.0110118759231044,
+              -0.9616305161590144,
+              0.0003605386330074548,
+              0.00010847791079298431,
+              -0.0027623753297365476,
+              0.005493151193965117
+            ],
+            [
+              -1.8689315294475217e-05,
+              8.309249339568181e-05,
+              -0.0003050027843225158,
+              0.009258621810679166,
+              2.049726181988665e-05,
+              7.629757215103595e-05,
+              -0.00016154783267317388,
+              -0.0017828474004419402,
+              -0.002259579151901394,
+              0.0006518871148238443,
+              -0.9849755274053885,
+              -0.012795818380489203,
+              0.000311355768979301,
+              -0.0002019102459623497,
+              0.006110216726866281,
+              -0.0015850944310150724
+            ]
+          ],
+          "imag": [
+            [
+              -0.12478619507226445,
+              -0.006576946216367787,
+              -0.013785547154776832,
+              -0.013063348574496973,
+              0.005455407754924166,
+              -0.00010808920224653875,
+              -2.8102102006387803e-05,
+              -0.00016173417933516208,
+              0.0015426968392964334,
+              -1.7276596673429093e-06,
+              -0.00011033752554647254,
+              -4.011731741624038e-06,
+              0.0016097251511745844,
+              0.00013548854805557964,
+              9.08609895654371e-05,
+              -6.788481358091326e-07
+            ],
+            [
+              -0.006475499986881875,
+              -0.25083618819838416,
+              0.013691415029182117,
+              0.012946547919577764,
+              -3.9125836395880996e-05,
+              0.025905104184417455,
+              4.523249356934046e-05,
+              0.0001667183290886285,
+              -0.004206300997863986,
+              0.000850653481695314,
+              0.00010895301147918076,
+              4.230446658433695e-06,
+              -0.007888673396247558,
+              0.0005987452597196756,
+              -9.280574146935243e-05,
+              9.365861899479593e-07
+            ],
+            [
+              -0.014119082204827205,
+              0.014088297544446009,
+              0.040172097989285366,
+              -0.1885916249221006,
+              7.679955019381201e-05,
+              -0.00015773828226052633,
+              -0.0002165151328301397,
+              0.026222506170530187,
+              -0.0004282524843405381,
+              -0.0029313564345495925,
+              -0.0039015421770612806,
+              0.0006575609575282934,
+              -0.0019940397307340037,
+              0.003138556926338488,
+              -0.008074520974827734,
+              0.0005961688615874016
+            ],
+            [
+              -0.014206696911830383,
+              0.014502642861725961,
+              -0.06355894717374312,
+              0.03954319012050344,
+              -8.978761780721016e-05,
+              8.302583571372741e-05,
+              0.005726251970925776,
+              7.316372847729702e-05,
+              -0.0024465209939690596,
+              -0.00016514833235383252,
+              0.0020486934710374875,
+              0.00015790791578185022,
+              0.001631395323169057,
+              -0.004536190416850436,
+              0.0013092051566177866,
+              8.325872756022648e-05
+            ],
+            [
+              0.005658506458137589,
+              0.00010316618679350492,
+              -0.00013736710436809538,
+              -3.0176051921306034e-05,
+              -0.11039633279758097,
+              0.013996555643870902,
+              -0.01341602326077127,
+              -0.01268497545226,
+              -0.0013474485870669742,
+              7.538221356726782e-05,
+              9.645613380466247e-05,
+              6.759148964993274e-06,
+              -0.001211810236529384,
+              5.208288882249072e-05,
+              -0.00010305289100314656,
+              2.938401725369525e-06
+            ],
+            [
+              0.00010537319694949904,
+              0.02574539177464474,
+              0.00015692886986192983,
+              5.361788838065142e-05,
+              0.014284869009355303,
+              -0.2468589946379591,
+              0.01335598150639088,
+              0.012599365128292553,
+              -0.007965264517774802,
+              -0.0010162072118925238,
+              -9.868324179738321e-05,
+              -7.177363538162573e-06,
+              -0.004111837609806086,
+              -0.0007559232102532311,
+              0.00010293272318738188,
+              -3.1920253253129274e-06
+            ],
+            [
+              4.3457303446438645e-05,
+              -4.146050682526273e-05,
+              5.754109058585866e-05,
+              0.026309982413425873,
+              -0.013739184224843595,
+              0.01371094498592194,
+              0.05656789987682183,
+              -0.18329577460598237,
+              -0.002438297630850353,
+              0.0034471870210723444,
+              -0.008060163319806616,
+              -0.001084855884726324,
+              -0.00044278039580563863,
+              -0.0029551980457535073,
+              -0.0038184015386131475,
+              -0.0009702273053765885
+            ],
+            [
+              -1.2197966882393828e-05,
+              1.1653950160638769e-05,
+              0.005838846657938681,
+              0.00011022812330292926,
+              -0.013691449359652656,
+              0.014080186221709862,
+              -0.04289910036284442,
+              0.05625757704574677,
+              0.001694484223234193,
+              -0.005130642514172574,
+              -0.0017186123325318848,
+              -3.4410736019527035e-07,
+              -0.0024642449589705718,
+              -0.00012418249189375506,
+              -0.0006929824822890827,
+              0.00031934411036400466
+            ],
+            [
+              0.0018219821220366945,
+              -0.009262082173619282,
+              -0.0016307978871142918,
+              0.0043852526260091465,
+              -0.0013505778503269787,
+              -0.0013774988626189216,
+              -0.0029478532867111755,
+              -0.00046027462165383674,
+              -0.02446492492309261,
+              -1.3318981873304328e-05,
+              0.0001765636895655879,
+              -4.424253788864832e-05,
+              -0.05704783240054194,
+              -0.006746535819909472,
+              -0.013428394392727565,
+              -0.012964394864303005
+            ],
+            [
+              0.0003260253543153489,
+              0.0004328723431122633,
+              0.0015641562504188668,
+              -0.0050976895800407315,
+              5.490188188166051e-06,
+              -0.0006117075822880236,
+              -0.00014261899700748946,
+              -0.002617476605523778,
+              7.113598898907679e-05,
+              -0.006777685882423156,
+              -0.00019212773162000769,
+              3.908595864834259e-05,
+              -0.006562146237796199,
+              -0.17036599940113,
+              0.013371264342013274,
+              0.012842713401788712
+            ],
+            [
+              3.9367122339971426e-07,
+              -8.226325299404243e-05,
+              -4.1728532205801027e-05,
+              0.0010213312500867234,
+              2.3311088632156653e-06,
+              0.00013221105094129976,
+              -4.270052687537296e-05,
+              -0.0010157341157452599,
+              -3.261611805659093e-05,
+              -3.3885759773957797e-05,
+              -3.0200204380125232e-05,
+              -0.005248427306337165,
+              -0.014062602125162969,
+              0.014395897915000497,
+              0.041114049620440546,
+              -0.2348627467814403
+            ],
+            [
+              1.7059272101521704e-07,
+              -7.00127189872002e-05,
+              0.0013981731030081974,
+              -0.008962384215158352,
+              2.8167869179285935e-06,
+              0.00012510841495721924,
+              -0.001335162862003018,
+              -0.0009913159352165277,
+              -0.00020568200705806697,
+              0.000290639762052012,
+              -0.02268098882196773,
+              -0.0002456441453673112,
+              -0.01408484646078244,
+              0.014255835823207188,
+              -0.12526959256638753,
+              0.04038260358951305
+            ],
+            [
+              0.0013143002448937474,
+              -0.00129512042439891,
+              -0.0029653920459219362,
+              -0.0004897989068210353,
+              -0.0011514148907236631,
+              -0.009301065950798985,
+              -0.002157266448239538,
+              0.004837070905812484,
+              -0.06685052562108408,
+              0.014279573617907569,
+              -0.013028306355453856,
+              -0.012428144322080266,
+              -0.024375500021710166,
+              8.022614167775563e-07,
+              9.968568432009269e-05,
+              0.00023111814830869404
+            ],
+            [
+              5.314374056078276e-06,
+              0.0006254853535441358,
+              -0.00013080550855671207,
+              -0.002591704805585756,
+              0.00031287167411454017,
+              -0.001122333135486331,
+              0.0016347972935193047,
+              -0.005860924269566992,
+              0.014446403666734596,
+              -0.18635687713398444,
+              0.013016034314567037,
+              0.012340410476469237,
+              -1.253098374107846e-06,
+              -0.005922044173336603,
+              -9.673300455311244e-05,
+              -0.00021029231603900527
+            ],
+            [
+              3.498850359128025e-07,
+              0.00010614224557574294,
+              2.1606199148616332e-05,
+              0.00018670896026988664,
+              -2.949320439519879e-06,
+              -5.0606974548172606e-05,
+              7.473613103003706e-05,
+              -0.0007369230131029055,
+              -0.0136669206473852,
+              0.013956852309867143,
+              0.05722178799196444,
+              -0.24917756072876376,
+              1.2836020384400079e-05,
+              2.7999851063963884e-06,
+              -0.0002895924708005005,
+              -0.003924203360051093
+            ],
+            [
+              2.4642031495138024e-07,
+              0.00011725511425133427,
+              0.0013041931185274458,
+              -0.0008715270896599066,
+              -2.494893660514225e-06,
+              -5.903768786379114e-05,
+              -0.0014006258307618742,
+              -0.009094340872403342,
+              -0.013690638173840286,
+              0.013992381500545202,
+              -0.12868954993130147,
+              0.056903465079016675,
+              -2.752264867186109e-05,
+              5.3233193430422406e-05,
+              -0.022240447761626377,
+              -0.0004456157615468821
+            ]
+          ]
+        },
+        "metrics": {
+          "average_target_overlap": 0.9898406417758229,
+          "entanglement_overlap": 0.9893889049648242,
+          "average_final_leakage": 0.0029315692481977074,
+          "worst_final_leakage": 0.014797639370137117,
+          "max_basis_population_transfer": 0.9970439620517556,
+          "computational_trace_preservation_defect": 0.014797639370137198,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "uncorrected_metrics": {
+          "average_target_overlap": 0.9822555206642024,
+          "entanglement_overlap": 0.9813297137837275,
+          "average_final_leakage": 0.0029315692481978184,
+          "worst_final_leakage": 0.01479763937013645,
+          "max_basis_population_transfer": 0.9970439620517558,
+          "computational_trace_preservation_defect": 0.01479763937013737,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "score": 0.013608768066711407,
+        "isometry_defect": 9.851653968265883e-11,
+        "prefix": [
+          {
+            "time_ns": 620,
+            "kind": "split_endpoint",
+            "average_final_leakage": 1.609220385767607e-05,
+            "worst_final_leakage": 3.084797207297818e-05,
+            "isometry_defect": 1.3123411261088941e-11
+          },
+          {
+            "time_ns": 700,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.00017238363925442535,
+            "worst_final_leakage": 0.0003109890725754294,
+            "isometry_defect": 2.6141497107246087e-11
+          },
+          {
+            "time_ns": 720,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.006640209946314757,
+            "worst_final_leakage": 0.01675775625565734,
+            "isometry_defect": 2.8390908960954713e-11
+          },
+          {
+            "time_ns": null,
+            "kind": "constant_endpoint",
+            "average_final_leakage": 0.006094905132590256,
+            "worst_final_leakage": 0.012920977127945599,
+            "isometry_defect": 2.8387187910071393e-11
+          },
+          {
+            "time_ns": 1312.1307469348549,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0007246604857542582,
+            "worst_final_leakage": 0.004031783607987727,
+            "isometry_defect": 3.070408508679479e-11
+          },
+          {
+            "time_ns": 1392.1307469348549,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0007615101482347786,
+            "worst_final_leakage": 0.004160454519853807,
+            "isometry_defect": 4.380638087803012e-11
+          },
+          {
+            "time_ns": 1472.1307469348549,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0009581285456239375,
+            "worst_final_leakage": 0.004645951152514205,
+            "isometry_defect": 5.6880337853908985e-11
+          },
+          {
+            "time_ns": null,
+            "kind": "constant_endpoint",
+            "average_final_leakage": 0.0009581285456301547,
+            "worst_final_leakage": 0.004645951152624339,
+            "isometry_defect": 5.6875700709491236e-11
+          },
+          {
+            "time_ns": null,
+            "kind": "constant_endpoint",
+            "average_final_leakage": 0.0009581285456184974,
+            "worst_final_leakage": 0.004645951152574157,
+            "isometry_defect": 5.688310168651355e-11
+          },
+          {
+            "time_ns": 1712.1307469348549,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0009708467958546851,
+            "worst_final_leakage": 0.004697287099243885,
+            "isometry_defect": 6.544667108882565e-11
+          },
+          {
+            "time_ns": 1792.1307469348549,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0010985750699256114,
+            "worst_final_leakage": 0.005012379509516274,
+            "isometry_defect": 7.416943045098367e-11
+          },
+          {
+            "time_ns": 1812.1307469348549,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.006435824431299975,
+            "worst_final_leakage": 0.018027079225983345,
+            "isometry_defect": 7.761043708978825e-11
+          },
+          {
+            "time_ns": null,
+            "kind": "constant_endpoint",
+            "average_final_leakage": 0.006865583285619592,
+            "worst_final_leakage": 0.021354014247400355,
+            "isometry_defect": 7.76104206974415e-11
+          },
+          {
+            "time_ns": 2400.735662024877,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.002769271333804335,
+            "worst_final_leakage": 0.014500272452384944,
+            "isometry_defect": 8.107990383353554e-11
+          },
+          {
+            "time_ns": 2480.735662024877,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0028305529023751053,
+            "worst_final_leakage": 0.01456689585696247,
+            "isometry_defect": 8.978359814962658e-11
+          },
+          {
+            "time_ns": 2560.735662024877,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.002931569248176613,
+            "worst_final_leakage": 0.01479763937002232,
+            "isometry_defect": 9.851343888267992e-11
+          },
+          {
+            "time_ns": null,
+            "kind": "constant_endpoint",
+            "average_final_leakage": 0.0029315692481978184,
+            "worst_final_leakage": 0.014797639370137228,
+            "isometry_defect": 9.851653968265883e-11
+          }
+        ],
+        "stationary_segments": [
+          {
+            "status": "ACCELERATED",
+            "attempts": [
+              {
+                "prefix": 128,
+                "tail_operator_norm": 0.001315076732539444,
+                "eigen_residual_Frobenius_GHz": 1.098216079147675e-12,
+                "orthogonality_Frobenius": 4.6780464849738616e-14,
+                "computed_state_error_estimate": 0.0026301574131370182,
+                "eigensystem_build_seconds": 4.743402444059029
+              },
+              {
+                "prefix": 256,
+                "tail_operator_norm": 2.062218484047845e-05,
+                "eigen_residual_Frobenius_GHz": 2.2943739806211187e-12,
+                "orthogonality_Frobenius": 9.185840245926126e-14,
+                "computed_state_error_estimate": 4.125261787201307e-05,
+                "eigensystem_build_seconds": 14.952817408950068
+              },
+              {
+                "prefix": 384,
+                "tail_operator_norm": 2.9257496072420666e-08,
+                "eigen_residual_Frobenius_GHz": 3.5174203731340154e-12,
+                "orthogonality_Frobenius": 1.2965216198391838e-13,
+                "computed_state_error_estimate": 7.115994583209738e-08,
+                "eigensystem_build_seconds": 31.596571021014825
+              }
+            ],
+            "prefix": 384,
+            "tail_operator_norm": 2.9257496072420666e-08,
+            "eigen_residual_Frobenius_GHz": 3.5174203731340154e-12,
+            "orthogonality_Frobenius": 1.2965216198391838e-13,
+            "computed_state_error_estimate": 7.115994583209738e-08,
+            "eigensystem_build_seconds": 31.596571021014825,
+            "start_ns": 720,
+            "end_ns": 1292.1307469348549
+          },
+          {
+            "status": "ACCELERATED",
+            "attempts": [
+              {
+                "prefix": 128,
+                "tail_operator_norm": 0.001899127365399916,
+                "eigen_residual_Frobenius_GHz": 1.1689843731190778e-12,
+                "orthogonality_Frobenius": 4.379698662277615e-14,
+                "computed_state_error_estimate": 0.0037982548044244746,
+                "eigensystem_build_seconds": 4.82317281793803
+              },
+              {
+                "prefix": 256,
+                "tail_operator_norm": 8.18775313884014e-05,
+                "eigen_residual_Frobenius_GHz": 1.839141783336563e-12,
+                "orthogonality_Frobenius": 8.579748095549305e-14,
+                "computed_state_error_estimate": 0.00016375517867667902,
+                "eigensystem_build_seconds": 13.568989936029539
+              },
+              {
+                "prefix": 384,
+                "tail_operator_norm": 1.247154114028956e-06,
+                "eigen_residual_Frobenius_GHz": 2.738609816311066e-12,
+                "orthogonality_Frobenius": 1.1953439499355812e-13,
+                "computed_state_error_estimate": 2.4944807781250915e-06,
+                "eigensystem_build_seconds": 26.08805667597335
+              }
+            ],
+            "prefix": 384,
+            "tail_operator_norm": 1.247154114028956e-06,
+            "eigen_residual_Frobenius_GHz": 2.738609816311066e-12,
+            "orthogonality_Frobenius": 1.1953439499355812e-13,
+            "computed_state_error_estimate": 2.4944807781250915e-06,
+            "eigensystem_build_seconds": 26.08805667597335,
+            "start_ns": 1472.1307469348549,
+            "end_ns": 1482.1307469348549
+          },
+          {
+            "status": "ACCELERATED",
+            "attempts": [
+              {
+                "prefix": 128,
+                "tail_operator_norm": 0.0018991273653995511,
+                "eigen_residual_Frobenius_GHz": 1.1689843731190778e-12,
+                "orthogonality_Frobenius": 4.379698662277615e-14,
+                "computed_state_error_estimate": 0.003798255832716106,
+                "eigensystem_build_seconds": 4.82317281793803
+              },
+              {
+                "prefix": 256,
+                "tail_operator_norm": 8.187753138828341e-05,
+                "eigen_residual_Frobenius_GHz": 1.839141783336563e-12,
+                "orthogonality_Frobenius": 8.579748095549305e-14,
+                "computed_state_error_estimate": 0.00016375679647005135,
+                "eigensystem_build_seconds": 13.568989936029539
+              },
+              {
+                "prefix": 384,
+                "tail_operator_norm": 1.2471541140289555e-06,
+                "eigen_residual_Frobenius_GHz": 2.738609816311066e-12,
+                "orthogonality_Frobenius": 1.1953439499355812e-13,
+                "computed_state_error_estimate": 2.4968897851394825e-06,
+                "eigensystem_build_seconds": 26.08805667597335
+              }
+            ],
+            "prefix": 384,
+            "tail_operator_norm": 1.2471541140289555e-06,
+            "eigen_residual_Frobenius_GHz": 2.738609816311066e-12,
+            "orthogonality_Frobenius": 1.1953439499355812e-13,
+            "computed_state_error_estimate": 2.4968897851394825e-06,
+            "eigensystem_build_seconds": 26.08805667597335,
+            "start_ns": 1482.1307469348549,
+            "end_ns": 1632.1307469348549
+          },
+          {
+            "status": "ACCELERATED",
+            "attempts": [
+              {
+                "prefix": 128,
+                "tail_operator_norm": 0.0021775247214294463,
+                "eigen_residual_Frobenius_GHz": 1.0737036328523832e-12,
+                "orthogonality_Frobenius": 4.965327354621093e-14,
+                "computed_state_error_estimate": 0.004355053279024841,
+                "eigensystem_build_seconds": 5.402635758975521
+              },
+              {
+                "prefix": 256,
+                "tail_operator_norm": 9.175694318672208e-05,
+                "eigen_residual_Frobenius_GHz": 2.3904889459724257e-12,
+                "orthogonality_Frobenius": 9.591802846161198e-14,
+                "computed_state_error_estimate": 0.00018352242713756404,
+                "eigensystem_build_seconds": 16.955253439955413
+              },
+              {
+                "prefix": 384,
+                "tail_operator_norm": 1.4416187804970904e-06,
+                "eigen_residual_Frobenius_GHz": 3.648571846101557e-12,
+                "orthogonality_Frobenius": 1.3776131752777828e-13,
+                "computed_state_error_estimate": 2.8962731824208628e-06,
+                "eigensystem_build_seconds": 31.87559447507374
+              }
+            ],
+            "prefix": 384,
+            "tail_operator_norm": 1.4416187804970904e-06,
+            "eigen_residual_Frobenius_GHz": 3.648571846101557e-12,
+            "orthogonality_Frobenius": 1.3776131752777828e-13,
+            "computed_state_error_estimate": 2.8962731824208628e-06,
+            "eigensystem_build_seconds": 31.87559447507374,
+            "start_ns": 1812.1307469348549,
+            "end_ns": 2380.735662024877
+          },
+          {
+            "status": "ACCELERATED",
+            "attempts": [
+              {
+                "prefix": 128,
+                "tail_operator_norm": 0.003049719788471576,
+                "eigen_residual_Frobenius_GHz": 1.1689843731190778e-12,
+                "orthogonality_Frobenius": 4.379698662277615e-14,
+                "computed_state_error_estimate": 0.006099439650567794,
+                "eigensystem_build_seconds": 4.82317281793803
+              },
+              {
+                "prefix": 256,
+                "tail_operator_norm": 8.852448589252367e-05,
+                "eigen_residual_Frobenius_GHz": 1.839141783336563e-12,
+                "orthogonality_Frobenius": 8.579748095549305e-14,
+                "computed_state_error_estimate": 0.00017704908768492356,
+                "eigensystem_build_seconds": 13.568989936029539
+              },
+              {
+                "prefix": 384,
+                "tail_operator_norm": 2.093479117200571e-06,
+                "eigen_residual_Frobenius_GHz": 2.738609816311066e-12,
+                "orthogonality_Frobenius": 1.1953439499355812e-13,
+                "computed_state_error_estimate": 4.187130784468321e-06,
+                "eigensystem_build_seconds": 26.08805667597335
+              }
+            ],
+            "prefix": 384,
+            "tail_operator_norm": 2.093479117200571e-06,
+            "eigen_residual_Frobenius_GHz": 2.738609816311066e-12,
+            "orthogonality_Frobenius": 1.1953439499355812e-13,
+            "computed_state_error_estimate": 4.187130784468321e-06,
+            "eigensystem_build_seconds": 26.08805667597335,
+            "start_ns": 2560.735662024877,
+            "end_ns": 2570.735662024877
+          }
+        ],
+        "duration_ns": 2030.735662024877,
+        "microwave": [
+          {
+            "node": 1,
+            "start_ns": 540,
+            "duration_ns": 80,
+            "angle": 1.5707963267948966,
+            "phase": -1.5707963267948966,
+            "carrier_GHz": 2.1525694929677286,
+            "scale": 1.0048562416547226,
+            "envelope": "sin2",
+            "drag_ns": 2.092359551592657,
+            "detuning_MHz": 0.14533216070750643,
+            "phase_offset": -0.00015429696535545166,
+            "origin_ns": 540
+          },
+          {
+            "node": 1,
+            "start_ns": 620,
+            "duration_ns": 80,
+            "angle": 3.141592653589793,
+            "phase": 0,
+            "carrier_GHz": 2.1525694929677286,
+            "scale": 1.0178014187201492,
+            "envelope": "sin2",
+            "drag_ns": 1.468861387000755,
+            "detuning_MHz": 0.5489012482389292,
+            "phase_offset": 0.0,
+            "origin_ns": 540
+          },
+          {
+            "node": 1,
+            "start_ns": 1312.1307469348549,
+            "duration_ns": 80,
+            "angle": 1.5707963267948966,
+            "phase": -1.5707963267948966,
+            "carrier_GHz": 2.1525694929677286,
+            "scale": 1.0048562416547226,
+            "envelope": "sin2",
+            "drag_ns": 2.092359551592657,
+            "detuning_MHz": 0.14533216070750643,
+            "phase_offset": -0.00015429696535545166,
+            "origin_ns": 540
+          },
+          {
+            "node": 1,
+            "start_ns": 1392.1307469348549,
+            "duration_ns": 80,
+            "angle": 3.141592653589793,
+            "phase": 0,
+            "carrier_GHz": 2.1525694929677286,
+            "scale": 1.0178014187201492,
+            "envelope": "sin2",
+            "drag_ns": 1.468861387000755,
+            "detuning_MHz": 0.5489012482389292,
+            "phase_offset": 0.0,
+            "origin_ns": 540
+          },
+          {
+            "node": 3,
+            "start_ns": 1632.1307469348549,
+            "duration_ns": 80,
+            "angle": 1.5707963267948966,
+            "phase": -1.5707963267948966,
+            "carrier_GHz": 2.212488167173259,
+            "scale": 1.0048614665159294,
+            "envelope": "sin2",
+            "drag_ns": 2.096582129628502,
+            "detuning_MHz": 0.14472062998729615,
+            "phase_offset": 0.0,
+            "origin_ns": 540
+          },
+          {
+            "node": 3,
+            "start_ns": 1712.1307469348549,
+            "duration_ns": 80,
+            "angle": 3.141592653589793,
+            "phase": 0,
+            "carrier_GHz": 2.212488167173259,
+            "scale": 1.0177128281189598,
+            "envelope": "sin2",
+            "drag_ns": 1.4933763844768382,
+            "detuning_MHz": 0.534013428534341,
+            "phase_offset": 0.0,
+            "origin_ns": 540
+          },
+          {
+            "node": 3,
+            "start_ns": 2400.735662024877,
+            "duration_ns": 80,
+            "angle": 1.5707963267948966,
+            "phase": -1.5707963267948966,
+            "carrier_GHz": 2.212488167173259,
+            "scale": 1.0048614665159294,
+            "envelope": "sin2",
+            "drag_ns": 2.096582129628502,
+            "detuning_MHz": 0.14472062998729615,
+            "phase_offset": 0.0,
+            "origin_ns": 540
+          },
+          {
+            "node": 3,
+            "start_ns": 2480.735662024877,
+            "duration_ns": 80,
+            "angle": 3.141592653589793,
+            "phase": 0,
+            "carrier_GHz": 2.212488167173259,
+            "scale": 1.0177128281189598,
+            "envelope": "sin2",
+            "drag_ns": 1.4933763844768382,
+            "detuning_MHz": 0.534013428534341,
+            "phase_offset": 0.0,
+            "origin_ns": 540
+          }
+        ],
+        "flux": [
+          {
+            "node": 0,
+            "start_ns": 700,
+            "amplitude": 0.21595771067088135,
+            "ramp_ns": 20,
+            "hold_ns": 572.1307469348549
+          },
+          {
+            "node": 2,
+            "start_ns": 1792.1307469348549,
+            "amplitude": 0.21106675804137393,
+            "ramp_ns": 20,
+            "hold_ns": 568.6049150900221
+          }
+        ],
+        "frames": [
+          {
+            "time_ns": 1312.1307469348549,
+            "angles_rad": [
+              2.1093204674817683,
+              0.3311386424510109,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "time_ns": 1482.1307469348549,
+            "angles_rad": [
+              -0.06353896640910067,
+              -0.010108106892727032,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "time_ns": 2400.735662024877,
+            "angles_rad": [
+              0.0,
+              0.0,
+              -1.595133745125811,
+              0.34852702360331234
+            ]
+          },
+          {
+            "time_ns": 2570.735662024877,
+            "angles_rad": [
+              0.0,
+              0.0,
+              0.02528669188364977,
+              -0.004930546882039423
+            ]
+          }
+        ],
+        "events": [
+          {
+            "physical_pair": [
+              0,
+              1
+            ],
+            "local_pair": [
+              0,
+              1
+            ],
+            "start_ns": 540,
+            "cz_start_ns": 700,
+            "cz_end_ns": 1312.1307469348549,
+            "end_ns": 1482.1307469348549
+          },
+          {
+            "external_slot_local_idle_start_ns": 1482.1307469348549,
+            "external_slot_local_idle_end_ns": 1632.1307469348549
+          },
+          {
+            "physical_pair": [
+              2,
+              3
+            ],
+            "local_pair": [
+              2,
+              3
+            ],
+            "start_ns": 1632.1307469348549,
+            "cz_start_ns": 1792.1307469348549,
+            "cz_end_ns": 2400.735662024877,
+            "end_ns": 2570.735662024877
+          }
+        ],
+        "spectators": [
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "spectator_input_bits": [
+              0,
+              0
+            ],
+            "average_physical_final_leakage": 0.0007148304027010388,
+            "worst_physical_final_leakage": 0.00158773479819585,
+            "error_sector_return_average": 0.9981870763539754,
+            "conditional_error_diagonal_phase_rad": -0.011872269234663335,
+            "minimum_error_diagonal_magnitude": 0.9983191487511834,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "spectator_input_bits": [
+              0,
+              1
+            ],
+            "average_physical_final_leakage": 0.0011238070887646945,
+            "worst_physical_final_leakage": 0.002452861731388256,
+            "error_sector_return_average": 0.9977701263223421,
+            "conditional_error_diagonal_phase_rad": -0.028739765042431475,
+            "minimum_error_diagonal_magnitude": 0.9984207237392969,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "spectator_input_bits": [
+              1,
+              0
+            ],
+            "average_physical_final_leakage": 0.004681148591662243,
+            "worst_physical_final_leakage": 0.009462523721700644,
+            "error_sector_return_average": 0.9918516133518425,
+            "conditional_error_diagonal_phase_rad": 0.0005850597391288126,
+            "minimum_error_diagonal_magnitude": 0.9933467621374945,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "spectator_input_bits": [
+              1,
+              1
+            ],
+            "average_physical_final_leakage": 0.005206490909663297,
+            "worst_physical_final_leakage": 0.010565715058849956,
+            "error_sector_return_average": 0.9913239707617972,
+            "conditional_error_diagonal_phase_rad": -0.026234861050355995,
+            "minimum_error_diagonal_magnitude": 0.9933895038598854,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              2,
+              3
+            ],
+            "spectator_input_bits": [
+              0,
+              0
+            ],
+            "average_physical_final_leakage": 0.0007758603948209153,
+            "worst_physical_final_leakage": 0.001199849662478658,
+            "error_sector_return_average": 0.9982720721945462,
+            "conditional_error_diagonal_phase_rad": -0.013005234668105992,
+            "minimum_error_diagonal_magnitude": 0.9975057208686312,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              2,
+              3
+            ],
+            "spectator_input_bits": [
+              0,
+              1
+            ],
+            "average_physical_final_leakage": 0.0004653765798201537,
+            "worst_physical_final_leakage": 0.000905843095763692,
+            "error_sector_return_average": 0.9985823314774245,
+            "conditional_error_diagonal_phase_rad": -0.008020255759136674,
+            "minimum_error_diagonal_magnitude": 0.9970101818793864,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              2,
+              3
+            ],
+            "spectator_input_bits": [
+              1,
+              0
+            ],
+            "average_physical_final_leakage": 0.00509190572346685,
+            "worst_physical_final_leakage": 0.011107401978271203,
+            "error_sector_return_average": 0.9940262793668538,
+            "conditional_error_diagonal_phase_rad": -0.007979536482614957,
+            "minimum_error_diagonal_magnitude": 0.9933467621374945,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              2,
+              3
+            ],
+            "spectator_input_bits": [
+              1,
+              1
+            ],
+            "average_physical_final_leakage": 0.005393134294683577,
+            "worst_physical_final_leakage": 0.011556581174346103,
+            "error_sector_return_average": 0.9937130861391302,
+            "conditional_error_diagonal_phase_rad": -0.012946982555362307,
+            "minimum_error_diagonal_magnitude": 0.9939372508043056,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          }
+        ],
+        "evolution_file": "attempts/0001/evolution.npz",
+        "evolution_sha256": "55006cbc711b449a1c1cdc128d8a6dfbf4a65b9b02bb5a1f9c2e9c7fc23df7a5",
+        "additional_common_output_angles_rad": [
+          -0.01797542315489631,
+          0.008276873087421973,
+          0.00454362868910274,
+          0.005428469464415988
+        ],
+        "derived_map_policy": "Same frozen coarse full-arm output correction in both fine/basis arms; raw evolution archives unchanged"
+      },
+      "history": [],
+      "cache_hits": 0,
+      "pid": 474445,
+      "worker_wall_seconds": 1044.091229957994,
+      "worker_peak_RSS_KiB": 884408,
+      "source_signature": "64ffe71fed338119945f508c9a298d5151576b09298bd7daee649cc8a5eb4d6c",
+      "scope": "Execution PASS only"
+    },
+    {
+      "status": "PASS",
+      "job": {
+        "kind": "full_followup",
+        "kernel": "fused",
+        "numerical_variant_hashes": {
+          "src/qldpc_study/fused_charge_propagation.py": "bd27859b94ce2b499dc27406d4305fd627fd96cae3125449a4baba7b7cd4e131",
+          "scripts/validation_fused_worker.py": "0af18b48405f3e3c9d69d145e232967413d59ccfea1765b5ed01109c22765ef2",
+          "tests/test_fused_charge_propagation.py": "acd592bb3040550c52143636db417795d515923ad870c9439e869e6345a084bc"
+        },
+        "arm": "no_parasitic",
+        "numerics": {
+          "levels": 9,
+          "cutoff": 22,
+          "dt": 0.00625
+        },
+        "variant": {
+          "smooth_D4": true
+        }
+      },
+      "best": {
+        "map": {
+          "real": [
+            [
+              -0.9918822483337798,
+              -0.0002359097989307332,
+              0.004088616219466962,
+              0.005925755860947795,
+              7.455368227054287e-05,
+              -0.0005280351239820028,
+              -7.094419356776653e-05,
+              -1.2843003399788693e-05,
+              1.8317690564519058e-06,
+              -8.010551782689449e-05,
+              -0.0001231055239567812,
+              -1.9851876096507024e-05,
+              2.1992307197274433e-05,
+              1.3733186324440598e-05,
+              -2.2888982424414293e-05,
+              2.2450655347050326e-05
+            ],
+            [
+              -0.0002773529748631052,
+              -0.9741273702771126,
+              -0.004112743971087914,
+              -0.0059610785488797184,
+              0.009144066586671613,
+              0.0006123044521290857,
+              -9.639176911247224e-05,
+              -0.00015868657102649373,
+              -0.00045183281268494353,
+              -7.363369150181926e-05,
+              2.3020344637498278e-05,
+              -7.922092750394045e-05,
+              0.0004868253690060047,
+              -0.00011677882927225731,
+              4.579367600227466e-05,
+              1.2417304201536878e-05
+            ],
+            [
+              -0.0024979276384562406,
+              0.0010806714851417543,
+              -0.004131829145932669,
+              -0.9824465250292106,
+              -0.00032137361133515737,
+              0.00033334847184592883,
+              0.007448949782332768,
+              0.0002644310212637792,
+              0.00027976467933423687,
+              0.009916903348596353,
+              -0.0006472949343899916,
+              -0.0002217083405220044,
+              0.0044406811931385435,
+              2.489418100320556e-05,
+              0.00019749707647301535,
+              5.011626496764647e-05
+            ],
+            [
+              -0.002476111687291661,
+              0.0010485371461931437,
+              -0.9976723103583043,
+              -0.0052880874479907195,
+              0.00026498493189066713,
+              -0.00023417496763273742,
+              0.00036793571187094675,
+              0.000996820081523596,
+              0.009918194718726278,
+              0.0003243525315327188,
+              0.0003960061557591413,
+              0.0002382957660277794,
+              -1.555097892502843e-05,
+              0.005424788621848453,
+              1.9530311901024808e-05,
+              0.0004408660423543553
+            ],
+            [
+              5.8473446543961456e-05,
+              -0.012124407494180119,
+              -0.0002557114860801132,
+              0.0004655250369250835,
+              -0.9746663336937685,
+              -0.00012101374384856994,
+              0.0054253423908810685,
+              0.007178755155107853,
+              0.00023589813794423826,
+              2.0198750473986888e-05,
+              1.8187808608574058e-05,
+              7.165190001726373e-05,
+              -5.732974287094795e-05,
+              -8.375412774237843e-05,
+              -7.869379574483385e-05,
+              2.187857577234179e-05
+            ],
+            [
+              8.521585998695025e-05,
+              -9.828179717673342e-08,
+              0.00036428967814239744,
+              -0.00038224940003427034,
+              -0.00022407075102299703,
+              -0.9466020634621628,
+              -0.005446987023947208,
+              -0.007203718899824206,
+              0.0004469020691896785,
+              0.00039888211534952174,
+              1.4463109869987235e-05,
+              -2.7812632582949592e-05,
+              -0.0003747514992295234,
+              0.00021095605271948862,
+              -1.9767546665291548e-05,
+              -0.00011680179561029151
+            ],
+            [
+              -8.150031433272726e-05,
+              0.00010543739046893214,
+              -0.003519965474417919,
+              0.0003165798453206963,
+              -0.001061142449686245,
+              -0.0003374891158792502,
+              -0.008556719128634841,
+              -0.9596375749380439,
+              0.005677931159718647,
+              -1.5250519425486689e-05,
+              4.740749394137497e-05,
+              0.00042307654140674494,
+              0.0003282462980522426,
+              0.00957311548338901,
+              -0.0007518673559992194,
+              -8.748078080079396e-05
+            ],
+            [
+              4.0803494882608745e-05,
+              -9.332238082811007e-06,
+              0.00024213273023017789,
+              -0.0076275043381362215,
+              -0.0010705858480625809,
+              -0.00034226021413106243,
+              -0.9886625212954631,
+              -0.010143723196601784,
+              2.6178945611735083e-05,
+              0.006487003294520527,
+              -2.5244207561060598e-05,
+              0.00033128095905320045,
+              0.009896305739759994,
+              0.0002787664507764849,
+              6.734115668749596e-05,
+              0.0001385914566603603
+            ],
+            [
+              -0.00026748855773136833,
+              -0.0005867402102295939,
+              -0.00045647560609368123,
+              -0.002324920484808189,
+              0.0005384652247361954,
+              0.0005495081259005094,
+              -0.009958937891223726,
+              2.5963570262521085e-05,
+              -0.0007418511106313027,
+              -0.0073712585384146856,
+              3.245748949398191e-05,
+              0.00035787528569487825,
+              -0.9964724443588321,
+              -0.0002245401831068376,
+              0.003318408170735658,
+              0.0051740959190247696
+            ],
+            [
+              0.00011548043381477071,
+              -0.0006809988492132566,
+              -0.003525640102728376,
+              -0.00038720420245909326,
+              2.2890473202598195e-05,
+              0.0006624093470549969,
+              -1.0888824009535269e-05,
+              -0.009948927106530212,
+              0.002190240750156776,
+              0.0020910727518192525,
+              -0.0005381685140480366,
+              -0.0008603475474930381,
+              -0.0005248584795687541,
+              -0.984150638792457,
+              -0.0033415094443372977,
+              -0.0052066746682485265
+            ],
+            [
+              -3.922396196475268e-05,
+              2.2331372397641627e-05,
+              -0.0003044049312728448,
+              -0.000517785925495276,
+              2.19088463848945e-05,
+              8.366168692772776e-05,
+              -7.345996534958265e-05,
+              0.0006731686977727585,
+              3.549056050596011e-05,
+              -0.0003824717410130875,
+              -0.0015528167544076978,
+              0.001160914363559564,
+              -0.0032491378890302253,
+              0.0018745745693805624,
+              -0.00163056167567596,
+              -0.9882936502842241
+            ],
+            [
+              -2.255320681695303e-05,
+              1.767605078827006e-05,
+              -0.00014019059312754244,
+              -5.1357432827788824e-05,
+              0.00012370178426670465,
+              -1.7775638700510813e-05,
+              0.0003852309035880127,
+              0.0004178687225290208,
+              0.0003132960141231682,
+              -0.0006430770665989159,
+              -0.0023484679743608914,
+              -0.007837023427016268,
+              -0.003251289543720255,
+              0.0018601101375135345,
+              -0.9959169496373473,
+              -0.0029700104419430654
+            ],
+            [
+              -0.0004941898822504905,
+              0.0004959174735298435,
+              -0.009932952600125755,
+              -1.8230762464834437e-05,
+              0.0004983048309374794,
+              -0.0006480545600396157,
+              -0.00034886922245984587,
+              -0.0012753956740343374,
+              -0.9803327549191431,
+              -0.00030991716143613426,
+              0.005026785760307652,
+              0.006814659487011184,
+              0.0075765602311931,
+              -0.005020331033741649,
+              0.00034758136807068127,
+              0.0007697029612274659
+            ],
+            [
+              2.708782381588009e-05,
+              -0.0006225875965552871,
+              2.1681233369448513e-05,
+              -0.00958704465043773,
+              0.00011911936147710578,
+              0.0003675709516473929,
+              -0.0025593075909350776,
+              -0.00035761136721956663,
+              -0.00031663479116233957,
+              -0.9553913440331883,
+              -0.005030941620294821,
+              -0.006818397178607637,
+              0.007244629330848365,
+              0.010652979511200526,
+              7.362227487037164e-05,
+              -0.0003818511117691327
+            ],
+            [
+              -1.9207093055433897e-05,
+              0.00012037571300991421,
+              8.264472428290804e-05,
+              -0.0005647162511298253,
+              1.588389871963021e-05,
+              -2.4451939780052877e-05,
+              -0.00045379307668385883,
+              0.00042377058719265227,
+              -0.0015000581184386752,
+              9.742627930652506e-05,
+              -0.0073892197063313405,
+              -0.9656797361074851,
+              0.00031697231410975676,
+              2.9740981861218672e-05,
+              0.002139645315925449,
+              0.009862613511923812
+            ],
+            [
+              8.301030461691259e-05,
+              2.1545105937031775e-05,
+              -0.0003922094238645242,
+              0.0005496317447567008,
+              2.1130703411771307e-05,
+              -1.7933085078400955e-05,
+              0.00033688971755587284,
+              -0.00023521002492695464,
+              -0.0014933586803783153,
+              7.431624405404554e-05,
+              -0.990198746549167,
+              -0.008366291100247726,
+              0.0007456913633952573,
+              -0.00038759733559702234,
+              0.005946273754875223,
+              -0.002749255707553166
+            ]
+          ],
+          "imag": [
+            [
+              -0.122823968335023,
+              -0.000662245508748407,
+              -0.013541410480034885,
+              -0.01282970038737268,
+              -0.0007794422013083206,
+              -0.00033823570584665797,
+              0.00010456421416283228,
+              -1.852014395671365e-06,
+              0.0017892952509830121,
+              0.00014115804570595828,
+              -2.2047132306391467e-05,
+              -6.2721906702124995e-06,
+              0.001355809903696864,
+              2.5659168708720218e-05,
+              -4.527582387392411e-06,
+              -0.00010102474829930257
+            ],
+            [
+              -0.000510871491707689,
+              -0.2231304181750792,
+              0.013578200229916413,
+              0.01285579439819701,
+              0.008959193392670128,
+              -0.0007358930112541854,
+              -9.424551751987423e-05,
+              -9.722274968511127e-06,
+              -0.0002290917931208389,
+              0.001518765877925005,
+              9.95205088825096e-06,
+              -1.664924344377637e-05,
+              -4.113830171375751e-05,
+              0.001351658115272214,
+              -8.935672263859519e-05,
+              1.0700574428992067e-05
+            ],
+            [
+              -0.013954667688658067,
+              0.014143178843535735,
+              0.04430538793455618,
+              -0.17695234580662486,
+              -0.0002154602484406733,
+              4.8795357613216034e-05,
+              0.001148077797490722,
+              -0.0012452929518168327,
+              -0.00032834931175884733,
+              0.001704630945326201,
+              -0.00025557010497403304,
+              0.0015095823002573285,
+              -0.008948510010227324,
+              8.648710092368409e-06,
+              9.317734519444636e-05,
+              0.0014506984049621424
+            ],
+            [
+              -0.01391390653841132,
+              0.014103081579259798,
+              -0.0382323597838311,
+              0.044047635100144755,
+              -3.9471140230746966e-05,
+              -0.00018210707576020544,
+              -0.0012072715809087996,
+              0.007338028671305909,
+              0.00038973305172641847,
+              -0.00031984521342546304,
+              0.001828566926715036,
+              0.00016963210253080594,
+              1.9887979412640394e-05,
+              -0.008514303627878438,
+              0.0012463524135837717,
+              -0.00010068554738071349
+            ],
+            [
+              -0.0006901124558944,
+              0.004098642771519499,
+              -3.250575891080437e-05,
+              2.718383518675596e-05,
+              -0.22154875776741448,
+              -0.0006831461346644606,
+              -0.013096773753793844,
+              -0.012168303247195802,
+              -0.0015907471708663556,
+              2.1099459208493255e-05,
+              4.584119209872185e-06,
+              -7.994022622480396e-05,
+              -0.0012858841709111409,
+              0.0001255851035689495,
+              -2.585821079887388e-05,
+              7.137932020080472e-06
+            ],
+            [
+              -0.00039838398309295804,
+              -0.00025265732496193653,
+              -1.580636436510337e-05,
+              -4.865018823128322e-05,
+              -0.0005865932803758566,
+              -0.3188633286146551,
+              0.013091621135644016,
+              0.012158289676501618,
+              9.896348233132491e-05,
+              -0.0015770928306855407,
+              -9.834117188920133e-05,
+              -7.3664274266718475e-06,
+              -0.00033518614772252856,
+              -0.001541844912883232,
+              4.488583725901596e-06,
+              -3.828226544855678e-05
+            ],
+            [
+              -3.795410527752323e-05,
+              -5.188218112986814e-05,
+              0.006489355851225951,
+              -0.00017459002640735067,
+              -0.014116637603662196,
+              0.014181747480451305,
+              0.04367606383170379,
+              -0.2743445307598417,
+              -0.008371748351816317,
+              3.566398009727885e-06,
+              0.00010277957246610843,
+              -0.001459426644504923,
+              -0.0002556730132625765,
+              0.0026873789323332356,
+              -0.00030212097464858543,
+              -0.0015663772890810983
+            ],
+            [
+              4.632561626184145e-06,
+              -0.00011138561564653091,
+              -0.0006857424745634794,
+              -0.0015115911693601076,
+              -0.014089374669334902,
+              0.014156513858828768,
+              -0.13786673376426314,
+              0.04352422494943635,
+              8.826548232160828e-06,
+              -0.007673640981872137,
+              -0.00167681824794673,
+              -6.247110816033636e-05,
+              0.001445250476677438,
+              -0.00022909610053489018,
+              -0.0012083486896384363,
+              0.00011351271735173053
+            ],
+            [
+              0.001473464770855451,
+              -0.00010654586598555467,
+              -0.00014642618496670958,
+              -0.00978201504555395,
+              -0.0014037789113281124,
+              -2.280898840876262e-05,
+              -0.0005888749181099045,
+              1.0176922411092256e-05,
+              -0.027813960836301617,
+              -0.0004847418538945209,
+              3.405634885455767e-05,
+              3.484362484571356e-06,
+              -0.06669933563074484,
+              -0.0008226843211706033,
+              -0.013760195178278038,
+              -0.013114164802743208
+            ],
+            [
+              -6.379009259000364e-05,
+              0.0015662165277757708,
+              -0.009281185063958692,
+              -0.0001431019625292583,
+              -1.9910254156743077e-06,
+              -0.001339134158420862,
+              -1.5267091436574175e-05,
+              -0.001669795677712543,
+              0.007320537219305175,
+              -0.027745671474544324,
+              -3.159389612192806e-05,
+              -5.920571846848475e-05,
+              -0.00024228182105984864,
+              -0.16776372299888462,
+              0.013768168538765623,
+              0.013118411401882796
+            ],
+            [
+              -0.00010767144704280794,
+              1.0951196999611034e-05,
+              0.00018056212535743127,
+              0.00130026751409268,
+              -4.407532840114779e-06,
+              1.6234605177292204e-05,
+              -0.00014534881383497104,
+              -0.0013101781462220533,
+              -0.00021661120407431432,
+              -2.6805141937884126e-05,
+              0.001526733189398944,
+              -0.02716560687746419,
+              -0.013767142386819116,
+              0.014059551640107503,
+              0.04455644019880169,
+              -0.12100737818799776
+            ],
+            [
+              4.1182187608115695e-06,
+              -0.00010269175489166025,
+              0.0017986909724894149,
+              -0.0002270251638011211,
+              -2.0598254216702564e-07,
+              -8.416498534995884e-07,
+              -0.0015940294179673028,
+              9.366409191609143e-05,
+              -8.869205666122744e-05,
+              -0.00018302724638899777,
+              -0.027525137960715224,
+              0.00888824079611202,
+              -0.01370743992186155,
+              0.014002864422607945,
+              0.017935812087830443,
+              0.043991358462107354
+            ],
+            [
+              0.0013242344588768934,
+              9.415782559592573e-05,
+              -0.0019420749178216713,
+              -1.4011066270509666e-05,
+              -0.0015584592047858535,
+              -0.00010959495122930768,
+              -0.00016075565689271175,
+              -0.009863780404387793,
+              -0.19171645899344306,
+              -0.0009817228941851953,
+              -0.013228625053795521,
+              -0.012355719978776082,
+              -0.027110666690817617,
+              0.005898775495048588,
+              0.0002996296336639737,
+              0.00031097022163269433
+            ],
+            [
+              7.995438097133903e-06,
+              0.0012659219568660137,
+              4.009527098260993e-06,
+              -0.0029864133787595643,
+              -6.307636550559427e-05,
+              -0.001397278062281814,
+              -0.009658317228738505,
+              -0.00018816870697439995,
+              -0.0004658191166371482,
+              -0.2904600193547771,
+              0.013235711218904385,
+              0.012364922309614784,
+              0.001824985989078589,
+              -0.02571969770841664,
+              -0.0002966870774247869,
+              -0.00024544920466519805
+            ],
+            [
+              -5.978764164631774e-06,
+              3.425906989605475e-05,
+              -0.00010619159369047631,
+              0.0014127310758738916,
+              -0.00011266362182180242,
+              7.550157937365139e-06,
+              9.49426270724405e-05,
+              -0.0016962519346469267,
+              -0.014075933571336371,
+              0.014159451032078945,
+              0.043725078320392304,
+              -0.24456317718413143,
+              -0.00015806996527637727,
+              9.107545049809731e-05,
+              0.009743476005597773,
+              -0.026583721795612438
+            ],
+            [
+              9.659069782986474e-06,
+              5.5969622719186275e-06,
+              0.001218341373136187,
+              0.00020952716893091815,
+              6.028885375169067e-07,
+              -0.0001046305186566381,
+              -0.001281898928356417,
+              -0.00019850731731522512,
+              -0.014044184769090643,
+              0.014124782026992664,
+              -0.1075746020897025,
+              0.04329906885981102,
+              -6.21101891534697e-05,
+              -4.3194258084517706e-05,
+              -0.027709732880355782,
+              0.0007106761461537235
+            ]
+          ]
+        },
+        "corrected_map": {
+          "real": [
+            [
+              -0.9918822483337798,
+              -0.0002359097989307332,
+              0.004088616219466962,
+              0.005925755860947795,
+              7.455368227054287e-05,
+              -0.0005280351239820028,
+              -7.094419356776653e-05,
+              -1.2843003399788693e-05,
+              1.8317690564519058e-06,
+              -8.010551782689449e-05,
+              -0.0001231055239567812,
+              -1.9851876096507024e-05,
+              2.1992307197274433e-05,
+              1.3733186324440598e-05,
+              -2.2888982424414293e-05,
+              2.2450655347050326e-05
+            ],
+            [
+              -0.00026744068711321954,
+              -0.9696391314910644,
+              -0.0043740583026828294,
+              -0.006208104986893202,
+              0.008969436667678,
+              0.0006263942706663327,
+              -9.45547261258523e-05,
+              -0.00015846935378562328,
+              -0.0004473268096193616,
+              -0.00010293453137931281,
+              2.2823965968534563e-05,
+              -7.888481279245885e-05,
+              0.0004875287106456735,
+              -0.00014284619030240653,
+              4.7509869511578355e-05,
+              1.2208453124692689e-05
+            ],
+            [
+              -0.0020981962757501303,
+              0.0006761326076773896,
+              -0.0053960319935469694,
+              -0.9769895638494187,
+              -0.0003150862956239998,
+              0.00033181820211101347,
+              0.007413105891204124,
+              0.0002999034669911224,
+              0.0002890320305998435,
+              0.009864150101236598,
+              -0.000639728542540333,
+              -0.0002647494806237518,
+              0.004694544292249219,
+              2.463690749713453e-05,
+              0.00019475419118241978,
+              8.64657518883914e-06
+            ],
+            [
+              -0.0018073507703141578,
+              0.00037235820245078,
+              -0.9946992069711973,
+              -0.0073901594420254044,
+              0.0002665703694968982,
+              -0.0002251909178637517,
+              0.0004252944222673782,
+              0.0006444776959300073,
+              0.009888176137517508,
+              0.00033928871651245715,
+              0.0003080366327674723,
+              0.00022990404963965373,
+              -1.6485002295511256e-05,
+              0.00582606894635981,
+              -4.0142838293006405e-05,
+              0.0004451796656778328
+            ],
+            [
+              -6.0864599282220696e-05,
+              -0.011240815160150058,
+              -0.000257495615723424,
+              0.00046328086448944145,
+              -0.9982300907946504,
+              -0.0002364913950641019,
+              0.0030965099925963934,
+              0.0049832815726047796,
+              -4.068366223618219e-05,
+              2.3520993487234224e-05,
+              1.8704754160154037e-05,
+              5.686506855636471e-05,
+              -0.00027722342732691105,
+              -6.095188760512308e-05,
+              -8.196459872961868e-05,
+              2.277913868944292e-05
+            ],
+            [
+              2.3415913950805718e-05,
+              -3.8657859674198926e-05,
+              0.00035760958975561234,
+              -0.00038519631269814876,
+              -0.00031097198440424014,
+              -0.9841776059615188,
+              -0.003385122779710334,
+              -0.005263719936149801,
+              0.00045677041419341525,
+              0.0001535121904871468,
+              -7.152228946647741e-07,
+              -2.8611072306050088e-05,
+              -0.00042151756000990596,
+              -2.683272824358031e-05,
+              -1.885091612728583e-05,
+              -0.00012127610917333935
+            ],
+            [
+              -8.6101914689569e-05,
+              9.690442362862614e-05,
+              -0.002552663545704087,
+              0.0002882607369598275,
+              -0.00307519696500395,
+              0.0017003706210976899,
+              -0.0022028980362890633,
+              -0.989067286588064,
+              0.004418281778561044,
+              -1.4581193110469233e-05,
+              6.166089856199424e-05,
+              0.0002093464042206432,
+              0.00028817518965563803,
+              0.009859610455008291,
+              -0.0007874304385921762,
+              -0.00031127257687757557
+            ],
+            [
+              4.106286808789299e-05,
+              -2.3107428724176146e-05,
+              0.00015500196636661378,
+              -0.007756253172323305,
+              -0.0028138877940465635,
+              0.0014203493709520772,
+              -0.998132261030396,
+              -0.004654046010257484,
+              2.7073176938233884e-05,
+              0.0054826813096225365,
+              -0.0002335123672390662,
+              0.0003209444103378671,
+              0.009999205729506093,
+              0.00024812229430763787,
+              -8.34045946582237e-05,
+              0.0001516283019980967
+            ],
+            [
+              -0.00020703996161456012,
+              -0.0005906047578130326,
+              -0.0004620790419754342,
+              -0.0027227989029790438,
+              0.0004806384627159921,
+              0.0005481166531478007,
+              -0.009974684804674838,
+              2.635783603118482e-05,
+              -0.0018780738928332321,
+              -0.007384911616119597,
+              3.38223547000482e-05,
+              0.000357718642401788,
+              -0.9983659463967757,
+              -0.0002579782010455374,
+              0.002753213339803433,
+              0.004633755636934305
+            ],
+            [
+              0.00011407694792320119,
+              -0.0006470412335666606,
+              -0.0037251074794591287,
+              -0.0003902021789152995,
+              2.2842176129819638e-05,
+              0.0006333565087896315,
+              -1.1215752819021136e-05,
+              -0.00998264450688855,
+              0.0023477082361082133,
+              0.0014918328810212096,
+              -0.0005387249851135831,
+              -0.0008614248551228194,
+              -0.0005299647056625164,
+              -0.9875418025097773,
+              -0.003043613554249268,
+              -0.004922366215209507
+            ],
+            [
+              -4.054625101289305e-05,
+              2.246447219040235e-05,
+              -0.0003021594463966207,
+              -0.0005017425255934856,
+              2.1852937213488705e-05,
+              8.38551710516039e-05,
+              -7.524340806245185e-05,
+              0.000656991543734129,
+              3.282174063625608e-05,
+              -0.0003827726961159241,
+              -0.001533907526068494,
+              0.000826462009511908,
+              -0.003418342883299967,
+              0.0020474827701096776,
+              -0.0010820208875469836,
+              -0.9897081900711764
+            ],
+            [
+              -2.2581458114524268e-05,
+              1.8393846901534146e-05,
+              -0.00015276724938051474,
+              -4.9768357603574237e-05,
+              0.00012370019935631772,
+              -1.7769317417509627e-05,
+              0.00039637015901516665,
+              0.0004172034133329063,
+              0.0003139086656189664,
+              -0.0006417812412387866,
+              -0.002155899100680843,
+              -0.007898996301339329,
+              -0.003155339879144743,
+              0.0017621282934636919,
+              -0.9960180345011647,
+              -0.003277614350146807
+            ],
+            [
+              -0.0002025188720551686,
+              0.0005046093622429187,
+              -0.010118937465414183,
+              -2.078461053407542e-05,
+              0.000156933884511839,
+              -0.000656564668148858,
+              -0.0003750016809997461,
+              -0.0033355189486368145,
+              -0.99869771765391,
+              -0.0005108063513096163,
+              0.0021110556726798377,
+              0.004043244672864966,
+              0.0016629034041263217,
+              -0.003657140277438668,
+              0.0004031552381075158,
+              0.0008181028650777147
+            ],
+            [
+              2.8121358053164e-05,
+              -0.00036671557940088305,
+              2.2047466538960985e-05,
+              -0.009983050063440269,
+              0.00010471577155690928,
+              9.115098119544666e-05,
+              -0.004374213701843027,
+              -0.0003871911184178542,
+              -0.0004005393084849563,
+              -0.9934760295861086,
+              -0.0023834632703630273,
+              -0.004305316222223052,
+              0.007460598497153059,
+              0.005491920776592784,
+              1.5012518742547879e-05,
+              -0.00042202434809064914
+            ],
+            [
+              -1.9978724403293353e-05,
+              0.00012462153748599972,
+              6.172113891525945e-05,
+              -0.00029546545135215234,
+              -5.092003644840666e-06,
+              -2.2647887701509355e-05,
+              -0.000428615186335899,
+              0.00010481491072900782,
+              -0.00406138781992865,
+              0.002697995398506758,
+              0.0007724475753681258,
+              -0.9941775421520023,
+              0.000282523282421989,
+              4.597228994463901e-05,
+              0.0038938606757341694,
+              0.004809061870060916
+            ],
+            [
+              8.346723226832692e-05,
+              2.2172845820804977e-05,
+              -0.00018609838869479406,
+              0.0005766435653212772,
+              2.0941217643599715e-05,
+              -3.4928280222380905e-05,
+              0.00012106223450257384,
+              -0.0002647037516418049,
+              -0.0037870530948158733,
+              0.002400687159990731,
+              -0.9943896038564981,
+              -0.001117406446118178,
+              0.0007252647574771589,
+              -0.00038941670880500374,
+              0.0012991732579709448,
+              -0.002594576976502085
+            ]
+          ],
+          "imag": [
+            [
+              -0.122823968335023,
+              -0.000662245508748407,
+              -0.013541410480034885,
+              -0.01282970038737268,
+              -0.0007794422013083206,
+              -0.00033823570584665797,
+              0.00010456421416283228,
+              -1.852014395671365e-06,
+              0.0017892952509830121,
+              0.00014115804570595828,
+              -2.2047132306391467e-05,
+              -6.2721906702124995e-06,
+              0.001355809903696864,
+              2.5659168708720218e-05,
+              -4.527582387392411e-06,
+              -0.00010102474829930257
+            ],
+            [
+              -0.0005161296664419345,
+              -0.241891032738386,
+              0.013496288320132816,
+              0.012738341318489598,
+              0.009134019151132851,
+              -0.0007239374861037695,
+              -9.60884722143408e-05,
+              -1.2783362839125574e-05,
+              -0.00023777019512519212,
+              0.0015170616977312483,
+              1.0394525558134368e-05,
+              -1.8175229641835046e-05,
+              -3.173414678058911e-05,
+              0.0013491522973569446,
+              -8.845618656433779e-05,
+              1.0938254387519319e-05
+            ],
+            [
+              -0.014020341121965233,
+              0.014168281595023114,
+              0.044169245531787305,
+              -0.2049504802574549,
+              -0.00022455454355381648,
+              5.829984008925124e-05,
+              0.0013604398313050241,
+              -0.0012372292476893643,
+              -0.00032022184751017254,
+              0.0019872799162270237,
+              -0.00027396022065731215,
+              0.001502631365976593,
+              -0.008817977928660474,
+              9.35645355141745e-06,
+              9.878217394729968e-05,
+              0.0014515380597530038
+            ],
+            [
+              -0.014016469150275771,
+              0.014137103294072358,
+              -0.0859374181668739,
+              0.04374406897162796,
+              -2.6743656191776942e-05,
+              -0.00019310606675971588,
+              -0.001188278592135813,
+              0.0073773276703210785,
+              0.0008639739600283837,
+              -0.0003039550823891465,
+              0.0018454244264527557,
+              0.0001808426118896641,
+              1.9120914464566675e-05,
+              -0.008244914704937963,
+              0.0012458588702027311,
+              -7.947019579388915e-05
+            ],
+            [
+              -0.0006899056792674955,
+              0.006119166952192161,
+              1.1874188767323594e-05,
+              -5.31353130928655e-05,
+              -0.0509411418839542,
+              -0.0006522306245246965,
+              -0.013833706975431608,
+              -0.013220023988663603,
+              -0.0016076284809407692,
+              1.7318763378911945e-05,
+              1.393808710203804e-06,
+              -9.105382212206544e-05,
+              -0.0012569534485248855,
+              0.00013809865875410543,
+              -1.1965162328243571e-05,
+              3.276124527016034e-06
+            ],
+            [
+              -0.0004067225537785853,
+              -0.00024968240507020756,
+              -7.121932371454089e-05,
+              1.0258914428382864e-05,
+              -0.0005455234210937302,
+              -0.17065675729339078,
+              0.013769573536045935,
+              0.013115289790133858,
+              2.959761812603351e-05,
+              -0.001619494595828365,
+              -9.939645915153975e-05,
+              -3.0353460633914985e-06,
+              -0.0002740645661210867,
+              -0.0015559782120125895,
+              7.452935407672785e-06,
+              -2.000741486145458e-05
+            ],
+            [
+              -2.5870362010239583e-05,
+              -6.647057024649535e-05,
+              0.006927178727834883,
+              -0.0002181976702707262,
+              -0.013818416847022896,
+              0.014083486793174898,
+              0.0444518079983157,
+              -0.13384729878534068,
+              -0.0090996625676933,
+              5.717197301662981e-06,
+              9.491598699189192e-05,
+              -0.0015050229146493016,
+              -0.00030011561432671964,
+              0.0012863231552538133,
+              -0.0001911410702031386,
+              -0.0015376280699969551
+            ],
+            [
+              -4.761157965990863e-07,
+              -0.00010936129469948725,
+              -0.0007105247292611619,
+              -0.0005516040413185881,
+              -0.013846973247373724,
+              0.014089238246045242,
+              -0.013885488233313249,
+              0.04444764485856164,
+              5.503475039275282e-06,
+              -0.008420580937138688,
+              -0.0016606711537835946,
+              -0.00010317169504698231,
+              0.00020371797700614386,
+              -0.0002619753507991254,
+              -0.0012073462886532736,
+              9.540223735839938e-05
+            ],
+            [
+              0.0014831665495701944,
+              -8.247494108812122e-05,
+              -0.00012764625168630543,
+              -0.009678813963810892,
+              -0.0014246145788590506,
+              -4.525002679529377e-05,
+              -0.00018133019003885613,
+              9.107206503172991e-06,
+              -0.027760396231443156,
+              -0.00018305061368472397,
+              3.270125141488328e-05,
+              -1.1146020425979809e-05,
+              -0.02591468339222036,
+              -0.0008128191889435787,
+              -0.013884330031997936,
+              -0.013314687219381354
+            ],
+            [
+              -6.626731063817304e-05,
+              0.0015805477805407547,
+              -0.009202940214512649,
+              -0.00013471275237133398,
+              -2.484539252864618e-06,
+              -0.0013531171309569571,
+              -1.5028554752402763e-05,
+              -0.001454708501881706,
+              0.007271566939868554,
+              -0.027784335613468384,
+              -1.9972836533765924e-05,
+              -4.0625589882297554e-05,
+              -0.00023089892841531993,
+              -0.14648663722601996,
+              0.013837072190707145,
+              0.013227716721089603
+            ],
+            [
+              -0.00010718050769288243,
+              1.0675504582598413e-05,
+              0.0001842951769583399,
+              0.0013065421198173552,
+              -4.676861212064743e-06,
+              1.5203636169086296e-05,
+              -0.0001444336309020247,
+              -0.0013183645102780846,
+              -0.00021703162662883445,
+              -2.209550669341621e-05,
+              0.0015457301853337667,
+              -0.027177838025260255,
+              -0.013726107913501038,
+              0.014035413654150774,
+              0.04457313456967646,
+              -0.1088339251983752
+            ],
+            [
+              3.960380399929149e-06,
+              -0.0001025656165113887,
+              0.0017976664830922002,
+              -0.00022737880615182553,
+              6.591955561616439e-07,
+              -9.65952484743743e-07,
+              -0.001591296116838945,
+              9.658438427548158e-05,
+              -8.649868802232033e-05,
+              -0.00018752046528367993,
+              -0.02754088997564691,
+              0.008833211085256564,
+              -0.013729844250960289,
+              0.014015531586029646,
+              0.010969907868576904,
+              0.0439695101807899
+            ],
+            [
+              0.0013988590523198664,
+              -1.3008774345446745e-05,
+              0.00020568644538293554,
+              -9.832123017570058e-06,
+              -0.0016286419352974457,
+              3.014303670293211e-05,
+              -8.322172102347677e-05,
+              -0.00936990455312192,
+              0.020257832293023043,
+              -0.0008938150588246675,
+              -0.013993160466484496,
+              -0.013518711944308417,
+              -0.028100307215865983,
+              0.0068282209264544915,
+              0.00021921810779670044,
+              0.00014090006890080497
+            ],
+            [
+              2.620391324021867e-06,
+              0.0013622383785830735,
+              -2.478047327486358e-07,
+              -0.001081111201110248,
+              -8.486847089084325e-05,
+              -0.0014419382394735562,
+              -0.008983284562261938,
+              -0.00011565634469148901,
+              -0.0003959965943760432,
+              -0.10072249865318472,
+              0.01395756167444287,
+              0.013447903034849598,
+              0.00039331675021426533,
+              -0.02729153035031233,
+              -0.00030531636960529106,
+              -0.00016718562512597662
+            ],
+            [
+              -2.347044054472098e-06,
+              1.1552858841583672e-05,
+              -0.00011957134285991918,
+              0.0014924522451613639,
+              -0.00011366380874941028,
+              1.1915344163989202e-05,
+              0.0001767237418228283,
+              -0.0017452409492250394,
+              -0.013560501806330888,
+              0.013900372881307084,
+              0.04433831713919896,
+              -0.06292467754087377,
+              -0.00021363088897459194,
+              8.405838591566433e-05,
+              0.009184293973278091,
+              -0.02794348463814111
+            ],
+            [
+              -4.150835955610379e-06,
+              1.970402171642541e-06,
+              0.001266314069806031,
+              0.00011609861298941762,
+              -2.8871274423379493e-06,
+              -0.00010024547977586369,
+              -0.001319887676923097,
+              -0.0001570376856699683,
+              -0.013606155769858892,
+              0.013919471662891553,
+              0.05705408332815377,
+              0.044085775412653384,
+              -0.00018413124830010606,
+              2.1261829574653412e-05,
+              -0.028310768564529673,
+              0.001153966136084967
+            ]
+          ]
+        },
+        "metrics": {
+          "average_target_overlap": 0.9899421730292249,
+          "entanglement_overlap": 0.9894365560903576,
+          "average_final_leakage": 0.0019679559488978704,
+          "worst_final_leakage": 0.00724789926288294,
+          "max_basis_population_transfer": 0.997807511016341,
+          "computational_trace_preservation_defect": 0.007247899262882782,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "uncorrected_metrics": {
+          "average_target_overlap": 0.9882234570315063,
+          "entanglement_overlap": 0.9876104203427815,
+          "average_final_leakage": 0.0019679559488978704,
+          "worst_final_leakage": 0.007247899262882385,
+          "max_basis_population_transfer": 0.997807511016341,
+          "computational_trace_preservation_defect": 0.007247899262882758,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "score": 0.011619801786495798,
+        "isometry_defect": 9.602146352396003e-11,
+        "prefix": [
+          {
+            "time_ns": 620,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.00181373110202121,
+            "worst_final_leakage": 0.006966564854079871,
+            "isometry_defect": 1.2848421478808477e-11
+          },
+          {
+            "time_ns": 700,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0009284535169428176,
+            "worst_final_leakage": 0.0032693379075871,
+            "isometry_defect": 2.55941847794737e-11
+          },
+          {
+            "time_ns": 720,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0073342424107903925,
+            "worst_final_leakage": 0.01921813914586301,
+            "isometry_defect": 2.7734809821266747e-11
+          },
+          {
+            "time_ns": null,
+            "kind": "constant_endpoint",
+            "average_final_leakage": 0.006587294919833342,
+            "worst_final_leakage": 0.014322853661389745,
+            "isometry_defect": 2.7731901274406007e-11
+          },
+          {
+            "time_ns": 1312.1307469348549,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0014615788594464219,
+            "worst_final_leakage": 0.007482541719022295,
+            "isometry_defect": 2.999077125159941e-11
+          },
+          {
+            "time_ns": 1392.1307469348549,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0014040074880927733,
+            "worst_final_leakage": 0.007426074894997803,
+            "isometry_defect": 4.284514363024483e-11
+          },
+          {
+            "time_ns": 1472.1307469348549,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0015472590773346617,
+            "worst_final_leakage": 0.008387917733960415,
+            "isometry_defect": 5.564602595153157e-11
+          },
+          {
+            "time_ns": null,
+            "kind": "constant_endpoint",
+            "average_final_leakage": 0.0015283007348707578,
+            "worst_final_leakage": 0.007064132796302247,
+            "isometry_defect": 5.564522041407241e-11
+          },
+          {
+            "time_ns": null,
+            "kind": "constant_endpoint",
+            "average_final_leakage": 0.0014657821334213006,
+            "worst_final_leakage": 0.006835763946283158,
+            "isometry_defect": 5.563969788249396e-11
+          },
+          {
+            "time_ns": 1712.1307469348549,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0015485755369384346,
+            "worst_final_leakage": 0.00553058073615964,
+            "isometry_defect": 6.388249601803418e-11
+          },
+          {
+            "time_ns": 1792.1307469348549,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.001710364358523786,
+            "worst_final_leakage": 0.005882338233593742,
+            "isometry_defect": 7.234597663082965e-11
+          },
+          {
+            "time_ns": 1812.1307469348549,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.006855507983222098,
+            "worst_final_leakage": 0.01999847152693468,
+            "isometry_defect": 7.571772132841606e-11
+          },
+          {
+            "time_ns": null,
+            "kind": "constant_endpoint",
+            "average_final_leakage": 0.006544168126014771,
+            "worst_final_leakage": 0.01921892404375003,
+            "isometry_defect": 7.571707651131465e-11
+          },
+          {
+            "time_ns": 2400.735662024877,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.001770469319441581,
+            "worst_final_leakage": 0.007261119278859196,
+            "isometry_defect": 7.912739495512409e-11
+          },
+          {
+            "time_ns": 2480.735662024877,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0018245764912763196,
+            "worst_final_leakage": 0.008475683207931017,
+            "isometry_defect": 8.755671899170863e-11
+          },
+          {
+            "time_ns": 2560.735662024877,
+            "kind": "split_endpoint",
+            "average_final_leakage": 0.0018893375625289588,
+            "worst_final_leakage": 0.008452721305442612,
+            "isometry_defect": 9.602281137556631e-11
+          },
+          {
+            "time_ns": null,
+            "kind": "constant_endpoint",
+            "average_final_leakage": 0.0019679559488979814,
+            "worst_final_leakage": 0.007247899262882718,
+            "isometry_defect": 9.602146352396003e-11
+          }
+        ],
+        "stationary_segments": [
+          {
+            "status": "ACCELERATED",
+            "attempts": [
+              {
+                "prefix": 128,
+                "tail_operator_norm": 0.00022660151868754495,
+                "eigen_residual_Frobenius_GHz": 1.0961578507696548e-12,
+                "orthogonality_Frobenius": 4.9538425141598755e-14,
+                "computed_state_error_estimate": 0.00045320697804532534,
+                "eigensystem_build_seconds": 3.000796699896455
+              },
+              {
+                "prefix": 256,
+                "tail_operator_norm": 6.088319735871743e-06,
+                "eigen_residual_Frobenius_GHz": 2.2491353556932406e-12,
+                "orthogonality_Frobenius": 8.925503428717579e-14,
+                "computed_state_error_estimate": 1.2184725028418827e-05,
+                "eigensystem_build_seconds": 11.653859119978733
+              },
+              {
+                "prefix": 384,
+                "tail_operator_norm": 2.6263940721625757e-06,
+                "eigen_residual_Frobenius_GHz": 3.4920993906885523e-12,
+                "orthogonality_Frobenius": 1.2980957832104467e-13,
+                "computed_state_error_estimate": 5.265342074685681e-06,
+                "eigensystem_build_seconds": 25.732765873079188
+              }
+            ],
+            "prefix": 384,
+            "tail_operator_norm": 2.6263940721625757e-06,
+            "eigen_residual_Frobenius_GHz": 3.4920993906885523e-12,
+            "orthogonality_Frobenius": 1.2980957832104467e-13,
+            "computed_state_error_estimate": 5.265342074685681e-06,
+            "eigensystem_build_seconds": 25.732765873079188,
+            "start_ns": 720,
+            "end_ns": 1292.1307469348549
+          },
+          {
+            "status": "ACCELERATED",
+            "attempts": [
+              {
+                "prefix": 128,
+                "tail_operator_norm": 0.0005106724486536431,
+                "eigen_residual_Frobenius_GHz": 3.041341438360964e-12,
+                "orthogonality_Frobenius": 4.708093541747639e-14,
+                "computed_state_error_estimate": 0.0010213450885887283,
+                "eigensystem_build_seconds": 3.0847279629670084
+              },
+              {
+                "prefix": 256,
+                "tail_operator_norm": 2.0272761852965512e-05,
+                "eigen_residual_Frobenius_GHz": 1.8313866017004757e-12,
+                "orthogonality_Frobenius": 9.057891281874497e-14,
+                "computed_state_error_estimate": 4.0545639137660554e-05,
+                "eigensystem_build_seconds": 10.227109311963432
+              },
+              {
+                "prefix": 384,
+                "tail_operator_norm": 1.9172830199274504e-06,
+                "eigen_residual_Frobenius_GHz": 2.7049998006146325e-12,
+                "orthogonality_Frobenius": 1.1693217888373753e-13,
+                "computed_state_error_estimate": 3.8347364677336476e-06,
+                "eigensystem_build_seconds": 24.645537325995974
+              }
+            ],
+            "prefix": 384,
+            "tail_operator_norm": 1.9172830199274504e-06,
+            "eigen_residual_Frobenius_GHz": 2.7049998006146325e-12,
+            "orthogonality_Frobenius": 1.1693217888373753e-13,
+            "computed_state_error_estimate": 3.8347364677336476e-06,
+            "eigensystem_build_seconds": 24.645537325995974,
+            "start_ns": 1472.1307469348549,
+            "end_ns": 1482.1307469348549
+          },
+          {
+            "status": "ACCELERATED",
+            "attempts": [
+              {
+                "prefix": 128,
+                "tail_operator_norm": 0.0005106724486537536,
+                "eigen_residual_Frobenius_GHz": 3.041341438360964e-12,
+                "orthogonality_Frobenius": 4.708093541747639e-14,
+                "computed_state_error_estimate": 0.0010213477638926069,
+                "eigensystem_build_seconds": 3.0847279629670084
+              },
+              {
+                "prefix": 256,
+                "tail_operator_norm": 2.02727618533862e-05,
+                "eigen_residual_Frobenius_GHz": 1.8313866017004757e-12,
+                "orthogonality_Frobenius": 9.057891281874497e-14,
+                "computed_state_error_estimate": 4.0547250110296186e-05,
+                "eigensystem_build_seconds": 10.227109311963432
+              },
+              {
+                "prefix": 384,
+                "tail_operator_norm": 1.9172830199274504e-06,
+                "eigen_residual_Frobenius_GHz": 2.7049998006146325e-12,
+                "orthogonality_Frobenius": 1.1693217888373753e-13,
+                "computed_state_error_estimate": 3.837115909834088e-06,
+                "eigensystem_build_seconds": 24.645537325995974
+              }
+            ],
+            "prefix": 384,
+            "tail_operator_norm": 1.9172830199274504e-06,
+            "eigen_residual_Frobenius_GHz": 2.7049998006146325e-12,
+            "orthogonality_Frobenius": 1.1693217888373753e-13,
+            "computed_state_error_estimate": 3.837115909834088e-06,
+            "eigensystem_build_seconds": 24.645537325995974,
+            "start_ns": 1482.1307469348549,
+            "end_ns": 1632.1307469348549
+          },
+          {
+            "status": "ACCELERATED",
+            "attempts": [
+              {
+                "prefix": 128,
+                "tail_operator_norm": 0.0006904827422979501,
+                "eigen_residual_Frobenius_GHz": 1.0893735300195578e-12,
+                "orthogonality_Frobenius": 4.769180789442265e-14,
+                "computed_state_error_estimate": 0.0013809693767370618,
+                "eigensystem_build_seconds": 3.0269235520390794
+              },
+              {
+                "prefix": 256,
+                "tail_operator_norm": 2.025540870576373e-05,
+                "eigen_residual_Frobenius_GHz": 2.4107070312051412e-12,
+                "orthogonality_Frobenius": 9.794853529513817e-14,
+                "computed_state_error_estimate": 4.051943041591255e-05,
+                "eigensystem_build_seconds": 11.151806453010067
+              },
+              {
+                "prefix": 384,
+                "tail_operator_norm": 2.168625981393938e-06,
+                "eigen_residual_Frobenius_GHz": 3.68175885280977e-12,
+                "orthogonality_Frobenius": 1.3791492426091367e-13,
+                "computed_state_error_estimate": 4.350406150390097e-06,
+                "eigensystem_build_seconds": 27.68004434707109
+              }
+            ],
+            "prefix": 384,
+            "tail_operator_norm": 2.168625981393938e-06,
+            "eigen_residual_Frobenius_GHz": 3.68175885280977e-12,
+            "orthogonality_Frobenius": 1.3791492426091367e-13,
+            "computed_state_error_estimate": 4.350406150390097e-06,
+            "eigensystem_build_seconds": 27.68004434707109,
+            "start_ns": 1812.1307469348549,
+            "end_ns": 2380.735662024877
+          },
+          {
+            "status": "ACCELERATED",
+            "attempts": [
+              {
+                "prefix": 128,
+                "tail_operator_norm": 0.0011188347136921045,
+                "eigen_residual_Frobenius_GHz": 3.041341438360964e-12,
+                "orthogonality_Frobenius": 4.708093541747639e-14,
+                "computed_state_error_estimate": 0.002237669618665651,
+                "eigensystem_build_seconds": 3.0847279629670084
+              },
+              {
+                "prefix": 256,
+                "tail_operator_norm": 2.29066706842946e-05,
+                "eigen_residual_Frobenius_GHz": 1.8313866017004757e-12,
+                "orthogonality_Frobenius": 9.057891281874497e-14,
+                "computed_state_error_estimate": 4.581345680031873e-05,
+                "eigensystem_build_seconds": 10.227109311963432
+              },
+              {
+                "prefix": 384,
+                "tail_operator_norm": 1.6939257955031103e-06,
+                "eigen_residual_Frobenius_GHz": 2.7049998006146325e-12,
+                "orthogonality_Frobenius": 1.1693217888373753e-13,
+                "computed_state_error_estimate": 3.3880220188849678e-06,
+                "eigensystem_build_seconds": 24.645537325995974
+              }
+            ],
+            "prefix": 384,
+            "tail_operator_norm": 1.6939257955031103e-06,
+            "eigen_residual_Frobenius_GHz": 2.7049998006146325e-12,
+            "orthogonality_Frobenius": 1.1693217888373753e-13,
+            "computed_state_error_estimate": 3.3880220188849678e-06,
+            "eigensystem_build_seconds": 24.645537325995974,
+            "start_ns": 2560.735662024877,
+            "end_ns": 2570.735662024877
+          }
+        ],
+        "duration_ns": 2030.735662024877,
+        "microwave": [
+          {
+            "node": 1,
+            "start_ns": 540,
+            "duration_ns": 80,
+            "angle": 1.5707963267948966,
+            "phase": -1.5707963267948966,
+            "carrier_GHz": 2.1525694929677286,
+            "scale": 1.0048562416547226,
+            "envelope": "sin2",
+            "drag_ns": 2.092359551592657,
+            "detuning_MHz": 0.14533216070750643,
+            "phase_offset": -0.00015429696535545166,
+            "origin_ns": 540
+          },
+          {
+            "node": 1,
+            "start_ns": 620,
+            "duration_ns": 80,
+            "angle": 3.141592653589793,
+            "phase": 0,
+            "carrier_GHz": 2.1525694929677286,
+            "scale": 1.0178014187201492,
+            "envelope": "sin2",
+            "drag_ns": 1.468861387000755,
+            "detuning_MHz": 0.5489012482389292,
+            "phase_offset": 0.0,
+            "origin_ns": 540
+          },
+          {
+            "node": 1,
+            "start_ns": 1312.1307469348549,
+            "duration_ns": 80,
+            "angle": 1.5707963267948966,
+            "phase": -1.5707963267948966,
+            "carrier_GHz": 2.1525694929677286,
+            "scale": 1.0048562416547226,
+            "envelope": "sin2",
+            "drag_ns": 2.092359551592657,
+            "detuning_MHz": 0.14533216070750643,
+            "phase_offset": -0.00015429696535545166,
+            "origin_ns": 540
+          },
+          {
+            "node": 1,
+            "start_ns": 1392.1307469348549,
+            "duration_ns": 80,
+            "angle": 3.141592653589793,
+            "phase": 0,
+            "carrier_GHz": 2.1525694929677286,
+            "scale": 1.0178014187201492,
+            "envelope": "sin2",
+            "drag_ns": 1.468861387000755,
+            "detuning_MHz": 0.5489012482389292,
+            "phase_offset": 0.0,
+            "origin_ns": 540
+          },
+          {
+            "node": 3,
+            "start_ns": 1632.1307469348549,
+            "duration_ns": 80,
+            "angle": 1.5707963267948966,
+            "phase": -1.5707963267948966,
+            "carrier_GHz": 2.212488167173259,
+            "scale": 1.0048614665159294,
+            "envelope": "sin2",
+            "drag_ns": 2.096582129628502,
+            "detuning_MHz": 0.14472062998729615,
+            "phase_offset": 0.0,
+            "origin_ns": 540
+          },
+          {
+            "node": 3,
+            "start_ns": 1712.1307469348549,
+            "duration_ns": 80,
+            "angle": 3.141592653589793,
+            "phase": 0,
+            "carrier_GHz": 2.212488167173259,
+            "scale": 1.0177128281189598,
+            "envelope": "sin2",
+            "drag_ns": 1.4933763844768382,
+            "detuning_MHz": 0.534013428534341,
+            "phase_offset": 0.0,
+            "origin_ns": 540
+          },
+          {
+            "node": 3,
+            "start_ns": 2400.735662024877,
+            "duration_ns": 80,
+            "angle": 1.5707963267948966,
+            "phase": -1.5707963267948966,
+            "carrier_GHz": 2.212488167173259,
+            "scale": 1.0048614665159294,
+            "envelope": "sin2",
+            "drag_ns": 2.096582129628502,
+            "detuning_MHz": 0.14472062998729615,
+            "phase_offset": 0.0,
+            "origin_ns": 540
+          },
+          {
+            "node": 3,
+            "start_ns": 2480.735662024877,
+            "duration_ns": 80,
+            "angle": 3.141592653589793,
+            "phase": 0,
+            "carrier_GHz": 2.212488167173259,
+            "scale": 1.0177128281189598,
+            "envelope": "sin2",
+            "drag_ns": 1.4933763844768382,
+            "detuning_MHz": 0.534013428534341,
+            "phase_offset": 0.0,
+            "origin_ns": 540
+          }
+        ],
+        "flux": [
+          {
+            "node": 0,
+            "start_ns": 700,
+            "amplitude": 0.21595771067088135,
+            "ramp_ns": 20,
+            "hold_ns": 572.1307469348549
+          },
+          {
+            "node": 2,
+            "start_ns": 1792.1307469348549,
+            "amplitude": 0.21106675804137393,
+            "ramp_ns": 20,
+            "hold_ns": 568.6049150900221
+          }
+        ],
+        "frames": [
+          {
+            "time_ns": 1312.1307469348549,
+            "angles_rad": [
+              2.1093204674817683,
+              0.3311386424510109,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "time_ns": 1482.1307469348549,
+            "angles_rad": [
+              -0.06353896640910067,
+              -0.010108106892727032,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "time_ns": 2400.735662024877,
+            "angles_rad": [
+              0.0,
+              0.0,
+              -1.595133745125811,
+              0.34852702360331234
+            ]
+          },
+          {
+            "time_ns": 2570.735662024877,
+            "angles_rad": [
+              0.0,
+              0.0,
+              0.02528669188364977,
+              -0.004930546882039423
+            ]
+          }
+        ],
+        "events": [
+          {
+            "physical_pair": [
+              0,
+              1
+            ],
+            "local_pair": [
+              0,
+              1
+            ],
+            "start_ns": 540,
+            "cz_start_ns": 700,
+            "cz_end_ns": 1312.1307469348549,
+            "end_ns": 1482.1307469348549
+          },
+          {
+            "external_slot_local_idle_start_ns": 1482.1307469348549,
+            "external_slot_local_idle_end_ns": 1632.1307469348549
+          },
+          {
+            "physical_pair": [
+              2,
+              3
+            ],
+            "local_pair": [
+              2,
+              3
+            ],
+            "start_ns": 1632.1307469348549,
+            "cz_start_ns": 1792.1307469348549,
+            "cz_end_ns": 2400.735662024877,
+            "end_ns": 2570.735662024877
+          }
+        ],
+        "spectators": [
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "spectator_input_bits": [
+              0,
+              0
+            ],
+            "average_physical_final_leakage": 0.0007359645486797461,
+            "worst_physical_final_leakage": 0.001639541856337301,
+            "error_sector_return_average": 0.9986935484901918,
+            "conditional_error_diagonal_phase_rad": 0.10189378319029022,
+            "minimum_error_diagonal_magnitude": 0.9987022247597371,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "spectator_input_bits": [
+              0,
+              1
+            ],
+            "average_physical_final_leakage": 0.0014657511131082046,
+            "worst_physical_final_leakage": 0.0022818196861730256,
+            "error_sector_return_average": 0.9979615017323716,
+            "conditional_error_diagonal_phase_rad": 0.10245031618859902,
+            "minimum_error_diagonal_magnitude": 0.9983472074333897,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "spectator_input_bits": [
+              1,
+              0
+            ],
+            "average_physical_final_leakage": 0.0026907282857497883,
+            "worst_physical_final_leakage": 0.005413980527996243,
+            "error_sector_return_average": 0.9947744535770597,
+            "conditional_error_diagonal_phase_rad": 0.10201689307748074,
+            "minimum_error_diagonal_magnitude": 0.9960250261325261,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "spectator_input_bits": [
+              1,
+              1
+            ],
+            "average_physical_final_leakage": 0.0029793798480539646,
+            "worst_physical_final_leakage": 0.006063687070944179,
+            "error_sector_return_average": 0.9944904672724706,
+            "conditional_error_diagonal_phase_rad": 0.10203245870450761,
+            "minimum_error_diagonal_magnitude": 0.9956742061377555,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              2,
+              3
+            ],
+            "spectator_input_bits": [
+              0,
+              0
+            ],
+            "average_physical_final_leakage": 0.0006977716135896372,
+            "worst_physical_final_leakage": 0.0010345894106101872,
+            "error_sector_return_average": 0.9991263280680281,
+            "conditional_error_diagonal_phase_rad": -0.011532241427000045,
+            "minimum_error_diagonal_magnitude": 0.9982551313308832,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              2,
+              3
+            ],
+            "spectator_input_bits": [
+              0,
+              1
+            ],
+            "average_physical_final_leakage": 0.001074629305533481,
+            "worst_physical_final_leakage": 0.0019164911345124214,
+            "error_sector_return_average": 0.9987499309291461,
+            "conditional_error_diagonal_phase_rad": -0.010963772297422734,
+            "minimum_error_diagonal_magnitude": 0.9980827604917379,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              2,
+              3
+            ],
+            "spectator_input_bits": [
+              1,
+              0
+            ],
+            "average_physical_final_leakage": 0.0028473667411913484,
+            "worst_physical_final_leakage": 0.004900122698532239,
+            "error_sector_return_average": 0.9962183205229854,
+            "conditional_error_diagonal_phase_rad": -0.01165505908545228,
+            "minimum_error_diagonal_magnitude": 0.9960250261325261,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          },
+          {
+            "pair": [
+              2,
+              3
+            ],
+            "spectator_input_bits": [
+              1,
+              1
+            ],
+            "average_physical_final_leakage": 0.003252056135277237,
+            "worst_physical_final_leakage": 0.005570776601594218,
+            "error_sector_return_average": 0.9957935112431453,
+            "conditional_error_diagonal_phase_rad": -0.011627557327156455,
+            "minimum_error_diagonal_magnitude": 0.9956742061377555,
+            "qualification": "Conditioned on spectator INPUT labels in ideal-relative error map; sector loss also includes computational spectator errors, not just physical leakage"
+          }
+        ],
+        "evolution_file": "attempts/0001/evolution.npz",
+        "evolution_sha256": "dbba1b6fa278e2f65f1ef11e542675156e115d99f71b15a49f1e388552eba693",
+        "additional_common_output_angles_rad": [
+          -0.01797542315489631,
+          0.008276873087421973,
+          0.00454362868910274,
+          0.005428469464415988
+        ],
+        "derived_map_policy": "Same frozen coarse full-arm output correction in both fine/basis arms; raw evolution archives unchanged"
+      },
+      "history": [],
+      "cache_hits": 0,
+      "pid": 474442,
+      "worker_wall_seconds": 1040.7884586059954,
+      "worker_peak_RSS_KiB": 971456,
+      "source_signature": "64ffe71fed338119945f508c9a298d5151576b09298bd7daee649cc8a5eb4d6c",
+      "scope": "Execution PASS only"
+    }
+  ],
+  "environment": {
+    "python": "/home/aguilw/quantum-metal/.venv/bin/python",
+    "versions": {
+      "numpy": "1.26.4",
+      "scipy": "1.17.1"
+    }
+  },
+  "scientific_scope": "New exploratory targets; historical criteria/results retained. Closed-system local motif only. No QEC or hardware validation."
+}

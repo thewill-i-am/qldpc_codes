@@ -38,6 +38,34 @@ notes, plot labels and user-facing project text are written in English.
 
 ## 2. Current state: distinguish this project from prior work
 
+**Latest memory-loop update:** the
+[ML loop](docs/experiments/ML_2026-11-09_coherent-memory-loop/note.md) and
+[spectral successor](docs/experiments/SC_2026-11-09_spectral-closure/note.md)
+completed inside the original shared six-active-hour / 24-job envelope.
+Continuous three-block numerical references pass and show resolved population
+return, invalidating absorbing computational-only leakage models. Targeted
+second-CZ trials retain the confirmed CL parent. Snapshot ranks 64/128/256 and
+spectral full-state reconstruction fail their declared criteria. The fixed
+spectral candidates nevertheless reproduce **all registered instrumented BB8
+endpoint contexts** within 2.92e-5 absolute event error, versus 1e-3, with zero
+relative-contrast failures. Generic local-input relative tests retain five
+failures. Only endpoint surrogates for the declared controls/readouts are
+exported; no general state, hardware or unconditional full G6 claim is made.
+See the [new Navnil review](docs/reviews/NAVNIL_ML_SC_2026-11-09/README.md).
+
+**Latest bounded-loop update:**
+[`VC_2026-11-08_frozen-controls`](docs/experiments/VC_2026-11-08_frozen-controls/note.md)
+completed 24 jobs within four active hours. Frozen-reference and selected
+full-sequence time/basis/isometry comparisons now pass their working thresholds.
+Joint smooth controls improve full-arm overlap to 0.98984064 and average leakage
+to 0.00293157 over 2030.735662 ns; functionality aspirations remain unmet.
+The conditional local E6 Pauli screen fails at up to 0.086357 absolute outcome
+discrepancy versus 0.001 tolerance. A coherent, input-dependent leakage reference
+is retained for nominal single-pass measurements. **G6 is NOT PASSED**; actual
+BB8 detector/logical, repeated-context and leakage-memory validation remains.
+Historical G4/G5 decisions and accepted physics are preserved. See the
+[Navnil follow-up](docs/reviews/NAVNIL_VC_2026-11-08/README.md).
+
 **Latest Part 5 update (November 8):** the owner-directed autonomous pulse
 calibration reached its registered 240-job ceiling. Full-arm two-CNOT overlap
 improved from 0.027019 to 0.985702 after one common output-frame fit; average
@@ -269,20 +297,35 @@ completed; isometry/static/charge-cutoff checks pass, while some endpoint-map
 time-step and retained-level checks fail. The fixed 60 ns CZ / 20 ns zero-DRAG
 rotation hypothesis also fails gate-functionality checks. **G5 remains OPEN**;
 implementation completion is distinct from validated dynamics or gate performance.
-**Subsequent review direction:** the owner requested practical progress rather
+**Historical initial-review direction:** the owner requested practical progress rather
 than numerical perfection of a clearly poor pulse sequence. The
 [Navnil review packet](docs/reviews/NAVNIL_E5_2026-11-08/README.md) documents the
 original criteria, their rationale/limitations, all assumptions and measured
 outcomes. Proposed next: use the current maps as exploratory evidence, review
 the control/frame model, and perform a small isolated-operation pulse study;
 confirm a promising candidate at an observable-justified numerical tolerance.
-This is a prospective workflow proposal, not a change to the registered FAILs
-or an already executed new study. Reviewer response is pending. Do not use the
-current maps as a validated E6 reduction or inject them into scientific QEC.
+This was a prospective workflow proposal at that review, not a change to the
+registered FAILs. The subsequent PC/VC records above document its execution and
+the new local E6 findings. Reviewer response is pending. The original E5 maps
+are not a validated E6 reduction and must not be injected into scientific QEC.
 
 ### Part 6 / E6 — Validate the reduced noise channel
 
 **Owners:** both. **Dependencies:** E5 and E1 circuit context.
+
+**Executed local development screen:** the bounded follow-up above provides a
+numerically checked nominal reference, a coherent computational-return/erasure
+instrument and exhaustive product-input local X/Z tests. Its simple Pauli
+reduction is rejected. This is not full G6: retain coherence/state-dependent
+leakage and validate representative BB8 observables, repeated physical contexts
+and the declared range before scientific circuit-fault injection.
+
+**Subsequent memory/context study:** ML/SC above validate the repeated numerical
+reference and demonstrate a useful endpoint-only validity subrange. The
+stronger state tests and wider generic relative tests remain failed, so the
+success is restricted to the declared instrumented BB8 outputs. Unconditional
+leakage readout/reset, other windows/controls, general round reuse and an
+independent matched-marginal fault interface remain open before full G6/E7.
 
 6.1. Specify reduction, retained mechanisms and omitted coherent/leakage effects.
 6.2. Predeclare observables, tolerance and parameter range, including detector

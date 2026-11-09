@@ -1,0 +1,17 @@
+{
+  "run_id": "SC_2026-11-09_spectral-closure",
+  "parent": "ML_2026-11-09_coherent-memory-loop",
+  "scope": "One successor model-family test after the closed ML snapshot family failed; no new physical propagation, controls or accepted physics",
+  "shared_series_limits": {"maximum_jobs": 24, "active_seconds": 21600, "disk_MiB": 500},
+  "maximum_new_jobs": 2,
+  "one_candidate_per_arm": true,
+  "spectral_prefix": 512,
+  "occupation_projection_tolerance": 0.00001,
+  "union_orthogonality_cutoff": 1e-10,
+  "maximum_basis_dimension": 600,
+  "operator_images": {"charge_nodes": [1,3], "cosine_nodes": [0,2]},
+  "model_seconds_reserve_for_contexts": 300,
+  "method": "Select exact complete-H eigenvectors at idle and both CZ plateaus using first-cycle occupation; preserve their phases, the entire input embedding and drive/flux response directions. Project the unchanged full H into the union. No later-cycle state is used for basis construction.",
+  "acceptance": {"state_error": 0.0002, "map_error": 0.0002, "leakage_error": 0.0002, "isometry_guard": 1e-9, "event_error": 0.001, "relative_contrast_fraction": 0.2},
+  "stopping": "One closure-enriched basis per arm, or earlier rank/resource admission rejection. All ML failures remain unchanged. New time, jobs and outputs must fit inside the UNUSED original ML-series envelope; no automatic extension, EM, QEC Monte Carlo, commit or push."
+}

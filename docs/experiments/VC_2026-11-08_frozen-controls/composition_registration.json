@@ -1,0 +1,67 @@
+{
+  "source_hashes": {
+    "scripts/run_validation_followup.py": "5f402829c2ac81a9c8f28cd27625fa9dea160733ca18d01a15420326323bd082",
+    "src/qldpc_study/composition_analysis.py": "3c8989ce2e6e885e322a74b3dd1632a898d1e3ba1ec1aaaf8a2093b5bf6a35bf",
+    "tests/test_composition_analysis.py": "344b2e6a2c68ff2ef78bd5f3090d4118db1d60cf4ccf77f7472299b424953e5d"
+  },
+  "families": [
+    [
+      "hold_timing",
+      [
+        {
+          "hold_shift": [
+            "0-1",
+            -4
+          ]
+        },
+        {
+          "hold_shift": [
+            "0-1",
+            4
+          ]
+        },
+        {
+          "hold_shift": [
+            "2-3",
+            -4
+          ]
+        },
+        {
+          "hold_shift": [
+            "2-3",
+            4
+          ]
+        }
+      ]
+    ],
+    [
+      "ramp_shape",
+      [
+        {
+          "ramp": [
+            "0-1",
+            40
+          ]
+        },
+        {
+          "ramp": [
+            "2-3",
+            40
+          ]
+        }
+      ]
+    ],
+    [
+      "microwave_composition",
+      [
+        {
+          "smooth_D4": true
+        }
+      ]
+    ]
+  ],
+  "policy": "Fit only coarse full-arm common output phases to avoid confusing expected local dynamical phases with waveform quality; freeze selected angles for both fine/basis arms. Retain raw and corrected metrics; no state repair or leakage renormalization.",
+  "comparison_margin": 0.0001,
+  "physical_parameters": "UNCHANGED",
+  "budget": "UNCHANGED"
+}

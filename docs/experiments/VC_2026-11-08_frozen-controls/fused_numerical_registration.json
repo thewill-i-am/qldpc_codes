@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-09T01:28:24.209868+00:00",
+  "source_hashes": {
+    "src/qldpc_study/fused_charge_propagation.py": "bd27859b94ce2b499dc27406d4305fd627fd96cae3125449a4baba7b7cd4e131",
+    "scripts/validation_fused_worker.py": "0af18b48405f3e3c9d69d145e232967413d59ccfea1765b5ed01109c22765ef2",
+    "tests/test_fused_charge_propagation.py": "acd592bb3040550c52143636db417795d515923ad870c9439e869e6345a084bc"
+  },
+  "numerical_change": "Persist full retained state in charge coordinates within driven/ramp segments; fuse adjacent local Yoshida factors and use small skew-Hermitian expm. Interaction remains diagonal and exact; constant-segment accelerator unchanged.",
+  "verification": "3 tests passed: factor equivalence with frames and time-dependent drives/flux, independent dense exponential convergence, nonisometric inputs not repaired",
+  "physical_controls": "UNCHANGED",
+  "budget": "Original new-campaign limits unchanged; all earlier work counted",
+  "rationale": "Avoid repeated coordinate transforms and reduce tensor operations; compare complete maps with prior numerical kernels before interpreting results"
+}

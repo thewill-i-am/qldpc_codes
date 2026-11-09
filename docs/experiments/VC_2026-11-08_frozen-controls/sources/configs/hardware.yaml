@@ -1,0 +1,130 @@
+schema_version: 1
+scope: BB8 local physical motif; complete-device routing and gate performance are not certified
+architecture: grounded flux-tunable Xmon islands with direct capacitive edges and adiabatic CZ
+alternative: floating single-transmon coupler; separate future model only if direct-coupling selectivity fails
+decision_status: READY_FOR_GEOMETRY
+baseline_schedule: reference/bb8-baseline/qualification/schedule.json
+source_device_id: 'SQuADDS:qubit-TransmonCross-cap_matrix:train:2'
+
+# Each numerical physical input has a unit, role, evidence state, source and dependency.
+geometry:
+  cross_length: {value: 210, unit: um, role: fixed, evidence: original_simulated_geometry, source: 'SQuADDS raw row 2', dependency: none}
+  cross_width: {value: 30, unit: um, role: fixed, evidence: original_simulated_geometry, source: 'SQuADDS raw row 2', dependency: none}
+  cross_gap: {value: 30, unit: um, role: fixed, evidence: original_simulated_geometry, source: 'SQuADDS raw row 2', dependency: none}
+  intended_tip_gap: {value: 20, unit: um, role: fixed, evidence: hypothesis, source: 'E2 local capacitive-edge definition; below twice moat gap to expose facing tips', dependency: capacitance_extraction}
+  pair_spacing: {value: 100, unit: um, role: sweep, evidence: hypothesis, source: 'E2 edge-to-edge distance between rows; separate moats', dependency: geometry_checks}
+  pair_spacing_range: {value: [80, 120, 160], unit: um, role: sweep, evidence: hypothesis, source: 'E2 bounded pilot range, ground strip at least 20 um', dependency: E3_geometry_checks}
+  chip_size: {value: [2000, 2000], unit: um, role: fixed, evidence: hypothesis, source: 'E2 fixed local crop, not a full BB8 chip', dependency: domain_convergence}
+  chip_center: {value: [0, 0, 0], unit: um, role: fixed, evidence: convention, source: 'SQDMetal z=0 metal interface', dependency: none}
+  metal_layer: {value: 1, unit: index, role: fixed, evidence: convention, source: Quantum_Metal, dependency: none}
+  junction_marker_width: {value: 30, unit: um, role: derived, evidence: symbolic_only, source: 'TransmonCross rect_jj line; not physical JJ area', dependency: cross_width}
+  fine_mesh_min: {value: 12, unit: um, role: fixed, evidence: numerical_pilot, source: 'SQDMetal Xmon capacitance example', dependency: E3_mesh_study}
+  fine_mesh_max: {value: 100, unit: um, role: fixed, evidence: numerical_pilot, source: 'SQDMetal Xmon capacitance example', dependency: E3_mesh_study}
+  taper_distance_min: {value: 10, unit: um, role: fixed, evidence: numerical_pilot, source: 'SQDMetal Xmon capacitance example', dependency: E3_mesh_study}
+  taper_distance_max: {value: 200, unit: um, role: fixed, evidence: numerical_pilot, source: 'SQDMetal Model defaults made explicit', dependency: E3_mesh_study}
+  geometry_tolerance: {value: 0.001, unit: um, role: fixed, evidence: numerical_parameter, source: SQDMetal_fuse_threshold, dependency: none}
+  fillet_resolution: {value: 12, unit: segments_per_quarter_circle, role: fixed, evidence: numerical_parameter, source: SQDMetal_example, dependency: none}
+  distance_sampling: {value: 120, unit: points, role: fixed, evidence: numerical_parameter, source: SQDMetal_Model, dependency: mesh_generation}
+  connection_pads: {}
+  pad_policy: Raw row-2 cross geometry retained; readout claw removed explicitly for this new unloaded motif, not a replay of its capacitance result
+  center_rule: 'x=+/- (2*cross_length+intended_tip_gap)/2; y=+/- (2*cross_length+pair_spacing)/2'
+  overlap_rule: Facing intended horizontal tips have fixed cross_width overlap; spacing sweep changes both row centers symmetrically about y=0 while keeping each pair rigid
+  nodes:
+    - {id: X0, stim_id: 8, row: lower, column: left, orientation_deg: 0, junction_to: GND}
+    - {id: D4, stim_id: 4, row: lower, column: right, orientation_deg: 0, junction_to: GND}
+    - {id: X1, stim_id: 9, row: upper, column: left, orientation_deg: 180, junction_to: GND}
+    - {id: D5, stim_id: 5, row: upper, column: right, orientation_deg: 180, junction_to: GND}
+  terminal_order: [X0, D4, X1, D5]
+  intended_edges: [[X0, D4], [X1, D5]]
+  parasitic_pairs: [[X0, X1], [D4, D5], [X0, D5], [X1, D4]]
+  reference_layer: 1
+  full_graph_policy: All 32 incidence IDs are retained in the exported map; local horizontal/vertical and periodic-boundary links require distinct geometry qualification. No global planar embedding is asserted.
+
+stack:
+  substrate: {value: silicon, unit: material, role: fixed, evidence: simulation_reference, source: 'SQDMetal Xmon capacitance example; not inferred from database row', dependency: none}
+  substrate_thickness: {value: 280, unit: um, role: fixed, evidence: simulation_reference, source: 'Palace_Capacitance_Xmon_Gmsh cell 2', dependency: domain_study}
+  relative_permittivity: {value: 11.45, unit: dimensionless, role: fixed, evidence: library_material_model, source: 'SQDMetal Utilities/Materials.py silicon', dependency: material_sensitivity}
+  relative_permeability: {value: 1, unit: dimensionless, role: fixed, evidence: approximation, source: nonmagnetic_dielectric, dependency: none}
+  substrate_loss_tangent: {value: 0, unit: dimensionless, role: fixed, evidence: electrostatic_only, source: 'No loss prediction in E2', dependency: future_open_system_model}
+  superstrate: {value: vacuum, unit: material, role: fixed, evidence: hypothesis, source: explicit_local_enclosure, dependency: domain_study}
+  superstrate_permittivity: {value: 1, unit: dimensionless, role: fixed, evidence: physical_constant_model, source: vacuum, dependency: none}
+  conductor: {value: aluminium, unit: material, role: fixed, evidence: hypothesis, source: 'Xmon mechanism literature and SQuADDS WM1 material precedent; not a copied process', dependency: future_fabrication}
+  conductor_physical_thickness: {value: 100, unit: nm, role: fixed, evidence: hypothesis, source: 'Thin-film model choice; not taken from any candidate row', dependency: thickness_sensitivity}
+  conductor_em_thickness: {value: 0, unit: nm, role: fixed, evidence: approximation, source: 'SQDMetal sheet-PEC electrostatic formulation; t/gap=0.005', dependency: future_thickness_check}
+  oxide_or_trench_thickness: {value: 0, unit: nm, role: fixed, evidence: approximation, source: 'No resolved surface films or substrate trenches in capacitance pilot', dependency: future_interface_sensitivity}
+  outer_xy_padding: {value: 400, unit: um, role: fixed, evidence: hypothesis, source: 'Fixed E2 enclosure; vary separately for domain checks', dependency: domain_convergence}
+  vacuum_above: {value: 560, unit: um, role: fixed, evidence: hypothesis, source: E2_enclosure, dependency: domain_convergence}
+  vacuum_below_substrate: {value: 280, unit: um, role: fixed, evidence: hypothesis, source: E2_enclosure, dependency: domain_convergence}
+  boundaries: All six outer enclosure faces and the connected top ground plane are zero-potential Dirichlet; substrate/vacuum interfaces enforce electrostatic continuity
+  substrate_z: '[-280,0] um; vacuum spans to +560 and -560 um, with explicit lateral vacuum padding'
+  ground_return: One connected top sheet, ideal zero-impedance external bond to enclosure; no full readout cuts or isolated ground islands
+  floating_conductors: none_in_primary_motif
+  external_nodes: Four signal islands; each independently excited for Maxwell extraction, all other signal terminals at 0 V in that solve
+  junction_em: Open gap in electrostatics; symbolic JJ line is not a metallic short, no junction dielectric volume
+  surface_charge: 'Palace v0.16.0 SurfaceFlux TwoSided=true on sheet terminals; use actual terminal-V.csv voltages, not an assumed 1 V'
+
+electrical:
+  EJmax_over_h: {value: {X0: 24, D4: 18, X1: 25, D5: 19}, unit: GHz, role: fixed, evidence: hypothesis, source: 'E2 transmon-range inputs; not fitted to returned EM', dependency: spectral_validation}
+  full_graph_EJmax_rule: 'D_i: (17.2+0.2*i) GHz; X_j: (24+j) GHz; Z_j: (28+j) GHz; apply the explicit D5 override of 19 GHz'
+  full_graph_EJmax_overrides: {D5: 19}
+  SQUID_asymmetry: {value: 0, unit: dimensionless, role: fixed, evidence: approximation, source: 'Symmetric effective SQUID, negligible loop inductance', dependency: control_model_validation}
+  idle_flux: {value: 0, unit: Phi0, role: fixed, evidence: hypothesis, source: 'Initial sweet-spot reference', dependency: spectral_validation}
+  flux_range: {value: [0, 0.3], unit: Phi0, role: calibrable, evidence: hypothesis, source: 'Bounded frequency-lowering family; avoid half-flux singularity', dependency: extracted_spectrum}
+  junction_capacitance_total: {value: 0, unit: fF, role: fixed, evidence: explicit_approximation, source: 'SQDMetal examples and raw dataset Cj=0 convention; not a measured JJ capacitance', dependency: future_CJ_sensitivity}
+  junction_capacitance_policy: C_node=C_EM plus the explicitly modeled total SQUID junction capacitance once; current total is zero, no hidden 1 fF or duplicate shunt
+  readout_load: {value: 0, unit: fF, role: fixed, evidence: conditional_unloaded_model, source: 'Claws/resonators physically absent from this motif; abstract preparation/readout only', dependency: later_loaded_variant}
+  frequency_acceptance_band: {value: [4, 7], unit: GHz, role: target, evidence: design_target, source: 'Broad transmon working band; not an independent fixed frequency', dependency: C_EM_and_EJ}
+  anharmonicity_acceptance_band: {value: [-400, -100], unit: MHz, role: target, evidence: design_target, source: 'Broad weak-anharmonic transmon range', dependency: extracted_spectrum}
+  intended_exchange_band: {value: [5, 40], unit: MHz, role: target, evidence: design_target, source: 'Direct-Xmon precedent near 30 MHz; geometry-dependent and not guaranteed', dependency: C_EM_and_spectrum}
+  C_EM: {value: null, unit: F, role: derived, evidence: pending, source: Palace, dependency: converged_geometry_extraction}
+  frequencies: {value: null, unit: Hz, role: derived, evidence: pending, source: multilevel_spectrum, dependency: C_EM_and_EJ}
+  g_exchange: {value: null, unit: rad/s, role: derived, evidence: pending, source: charge_matrix_elements, dependency: C_EM_inverse_and_spectrum}
+  lambda: {value: null, unit: rad/s, role: derived, evidence: pending, source: 'Unintended conditional interaction from dressed energies; see contract convention', dependency: multi_transmon_spectrum}
+  matrix_convention: Q=C_Maxwell*V; reference ground excluded; off-diagonals nonpositive; branch capacitance c_ij=-C_ij; grounded removal uses principal submatrix, never floating-node Schur reduction
+  Hamiltonian: 'H=(2e)^2/2 n^T C_node^-1 n - sum_i EJ_i(Phi_i) cos(phi_i) + H_drive; EJ(Phi)=EJmax*cos(pi*Phi/Phi0) in declared symmetric range'
+  bias_charge: {value: 0, unit: Cooper_pairs, role: fixed, evidence: approximation, source: 'Transmon sweet charge point', dependency: charge_sensitivity}
+  maximum_lumped_feature: {value: 1000, unit: um, role: target, evidence: approximation_budget, source: 'Only sub-mm motif links; inspect electrical length at 7 GHz', dependency: eigenmode_spot_check}
+
+control:
+  native_gate: Flux-tuned adiabatic CZ via the |11>-|20> avoided crossing of the higher-frequency check, with separately tracked local Z phases
+  cnot_order: 'Temporal H_target, corrected CZ, H_target; matrix multiplication right to left'
+  pulse_family: 'Phi(t)=Phi_idle+A*sin(pi*t/T)^2 for 0<=t<=T, return to idle; A bounded by flux_range, not optimized in E2'
+  drive_family: 'Local resonant Gaussian/DRAG microwave rotations, calibrated on the isolated intended model; abstract ideal voltage source with zero added load in this motif'
+  single_rotation_time: {value: 20, unit: ns, role: target, evidence: reference_scale_not_calibrated, source: 'Barends 2014 supplement Table S3', dependency: local_drive_calibration}
+  hadamard_time: {value: 40, unit: ns, role: derived, evidence: target, source: 'Temporal Ry(pi/2) then Rx(pi), global phase irrelevant', dependency: single_rotation_time}
+  cz_time: {value: 60, unit: ns, role: target, evidence: hypothesis, source: 'More conservative than published 38-45 ns, not transferred fidelity', dependency: extracted_g_and_leakage}
+  settling_idle: {value: 10, unit: ns, role: fixed, evidence: hypothesis, source: 'Explicit per-CNOT idle budget', dependency: pulse_distortion_model}
+  reset_time: {value: 500, unit: ns, role: target, evidence: abstract_interface, source: 'E2 budget, not calibrated reset hardware', dependency: future_reset_model}
+  measurement_time: {value: 500, unit: ns, role: target, evidence: abstract_interface, source: 'E2 budget, not a simulated resonator', dependency: future_readout_model}
+  virtual_Z_time: {value: 0, unit: ns, role: fixed, evidence: frame_update, source: software_phase_tracking, dependency: calibrated_phase}
+  schedule_variant: BB8-CZ-serial-v1
+  concurrency: Within each baseline layer, execute its eight disjoint directed interactions in saved list order, one at a time; preserve layer order and global check-H/reset/readout
+  timing_formula: '500 + 40 + 32*(40+60+40+10) + 40 + 500 = 5880 ns per round; 3 rounds + 500 ns final readout = 18140 ns'
+  baseline_reference_round: {value: 165, unit: ns, role: fixed, evidence: preserved_software_reference, source: Part1, dependency: none}
+  recalibration_policy: Primary geometry comparison holds all controls/EJ fixed after nominal calibration; a separately labeled recalibrated arm may retune bounded flux amplitude and virtual-Z phases at fixed duration
+  decoherence_policy: Retain SI1000 only as fixed software comparator; a physical-duration variant needs explicit T1/Tphi channels and matching idles for every control arm, never silently stretch SI1000 timing
+  ancillary_modes: No coupler/bus mode in this architecture. Spectator qubits remain dynamical and are not reset between gates; check reset occurs only at scheduled boundaries
+
+validation:
+  em_signal_budget: 'Require numerical uncertainty of each reported contrast below 20% of that contrast and propagated phase uncertainty below 0.01 rad per 60 ns gate (5% of a 0.2 rad pilot signal); otherwise unresolved'
+  near_zero_budget: 'Use absolute C tolerance obtained from local derivatives d(lambda)/d(C) and delta_lambda=0.01/(60 ns), not a universal percentage or 1 MHz'
+  mesh_plan: Three levels 12/8/5 um near islands at fixed geometry, materials and enclosure; independent padding study after mesh gate; FEM p=1/2 spot comparison without assuming p=2 is cheaper
+  domain_plan: Vary each enclosure padding independently by factors 1/1.5/2 at fixed local mesh; top ground extent is a separate finite-chip physical assumption
+  solver_tolerance: {value: 1.0e-8, unit: relative_residual, role: fixed, evidence: numerical_pilot, source: SQDMetal_and_Palace_examples, dependency: residual_sensitivity_check}
+  fem_order: {value: 1, unit: polynomial_degree, role: fixed, evidence: numerical_pilot, source: 'SQuADDS tutorial 7 capacitance pilot', dependency: E3_convergence}
+  solver_max_iterations: {value: 200, unit: iterations, role: fixed, evidence: resource_bound, source: SQDMetal_example, dependency: solver_check}
+  basis_plan: Charge cutoffs 10/14/18 per isolated node; retain 3/4/5 levels per node in four-mode dynamics; compare relevant spectra, leakage and selected detector probabilities
+  channel_plan: Compare coherent and reduced channels for six local input states per qubit or an informationally complete set, both memory contexts and 1/3 rounds; compare detector singles/pairs and logical events
+  channel_tolerance: 'Absolute event difference <=1e-3 and <=20% of the nonzero correlation contrast; numerical dynamics contribution <=2e-4; confidence intervals included for sampled comparisons'
+  leakage_policy: Retain population outside computational space explicitly without renormalization; model persistence/reset and report leakage separately; reject Pauli-only reduction when it fails chosen observables
+  matched_control: Same one-qubit reduced Pauli marginals per insertion window, product channel on that support; compose overlapping mechanisms explicitly. This comparison is separate from pL(lambda)/pL(0)
+  decoder_policy: BP+OSD primary; BP+LSD separate robustness arm
+  cache_policy: SHA256 of geometry WKT, material/terminal/boundary data, mesh bytes, full config, solver binary and version; cache disabled in E2
+
+resources:
+  memory_cap: {value: 8, unit: GiB_address_space, role: fixed, evidence: execution_budget, source: 'Measured host approximately 25 GiB available; E2 small pilot', dependency: before_each_run}
+  wall_seconds: {value: 600, unit: s, role: fixed, evidence: execution_budget, source: bounded_E2_pilot, dependency: none}
+  mesh_max_tetrahedra: {value: 500000, unit: elements, role: fixed, evidence: execution_budget, source: bounded_E2_pilot, dependency: before_PDE}
+  mesh_max_nodes: {value: 150000, unit: nodes, role: fixed, evidence: execution_budget, source: bounded_E2_pilot, dependency: before_PDE}
+  disk_budget: {value: 500, unit: MiB_per_run, role: fixed, evidence: execution_budget, source: bounded_E2_pilot, dependency: before_and_after_run}
+  threads: {value: 1, unit: threads, role: fixed, evidence: execution_budget, source: reproducible_small_pilot, dependency: none}

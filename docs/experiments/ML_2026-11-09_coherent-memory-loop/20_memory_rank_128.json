@@ -1,0 +1,82 @@
+{
+  "results": [
+    {
+      "job": {
+        "kind": "projected_memory",
+        "arm": "full",
+        "rank": 128,
+        "rtol": 1e-10,
+        "reference_result": "jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/result.json",
+        "reference_sha256": "bf7f40e6e0cc808e9825937f7a48dab269ef582187f8cc836add6f1fa0adfb97",
+        "model_source_hashes": {
+          "src/qldpc_study/coherent_memory_model.py": "6bcc00046d70ec8a65d40ec021dc1f5ef618518867c9874f133b01f6c63d4ac3",
+          "scripts/memory_model_worker.py": "3c65394d77e24ceedcb9d1e190f2ff3937a9682dfb70fb8061eb08a203b54e00",
+          "scripts/memory_dispatch.py": "efcae96d7823509e3e0bc6a00aa19ae0d2e3f14d030bc091715d38fc3129d1c0",
+          "scripts/second_cz_worker.py": "12ddc0d2f6a9e87de39df25fc313580674acdf88ff153542ffe09566cb0f935c",
+          "tests/test_coherent_memory_model.py": "3b964274188f4cc80de65a08efa5323fbe19a1d7e31f7dde5718fee3fb3d0b58"
+        }
+      },
+      "result_path": "jobs/b761c5596504d809c9180e43903a3b300c702002d4372d393b02978edc704f25/result.json",
+      "metrics": {
+        "average_target_overlap": 0.5739284201261328,
+        "entanglement_overlap": 0.5508130675019108,
+        "average_final_leakage": 0.05622593788631591,
+        "worst_final_leakage": 0.25480476217893455,
+        "max_basis_population_transfer": 0.9835472853742447,
+        "computational_trace_preservation_defect": 0.2548047621789341,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "isometry_defect": 9.237799390467581e-11
+    },
+    {
+      "job": {
+        "kind": "projected_memory",
+        "arm": "no_parasitic",
+        "rank": 128,
+        "rtol": 1e-10,
+        "reference_result": "jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json",
+        "reference_sha256": "e0053e8da2c9ebc572e892dae512103dd39d1dc3ebcdf2b1f1daaff3021f1e05",
+        "model_source_hashes": {
+          "src/qldpc_study/coherent_memory_model.py": "6bcc00046d70ec8a65d40ec021dc1f5ef618518867c9874f133b01f6c63d4ac3",
+          "scripts/memory_model_worker.py": "3c65394d77e24ceedcb9d1e190f2ff3937a9682dfb70fb8061eb08a203b54e00",
+          "scripts/memory_dispatch.py": "efcae96d7823509e3e0bc6a00aa19ae0d2e3f14d030bc091715d38fc3129d1c0",
+          "scripts/second_cz_worker.py": "12ddc0d2f6a9e87de39df25fc313580674acdf88ff153542ffe09566cb0f935c",
+          "tests/test_coherent_memory_model.py": "3b964274188f4cc80de65a08efa5323fbe19a1d7e31f7dde5718fee3fb3d0b58"
+        }
+      },
+      "result_path": "jobs/db5d6d4bc4ba8871ec043d0ca8184654eaacf9f6dbe247f317f36c12613201b1/result.json",
+      "metrics": {
+        "average_target_overlap": 0.7685127738233204,
+        "entanglement_overlap": 0.7588719565542653,
+        "average_final_leakage": 0.077234149871797,
+        "worst_final_leakage": 0.37003596359384827,
+        "max_basis_population_transfer": 0.9868730701640843,
+        "computational_trace_preservation_defect": 0.3700359635938482,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "isometry_defect": 8.392637922488059e-10
+    }
+  ],
+  "performance": {
+    "label": "20_memory_rank_128",
+    "workers": 2,
+    "BLAS_threads_per_worker": 1,
+    "jobs": 2,
+    "jobs_reused": 0,
+    "wall_seconds": 299.4292568740202,
+    "jobs_per_minute": 0.4007624413618605,
+    "scalar_evaluations": 0,
+    "newly_simulated_scalar_evaluations": 0,
+    "estimated_startup_scheduling_IO_seconds": 0.2926850179210305,
+    "overhead_note": "Wall minus max accumulated worker job time; startup/dispatch/I/O/imbalance estimate, not isolated scheduler cost",
+    "sampled_peak_worker_sum_RSS_bytes": 2219261952,
+    "sampled_peak_parent_plus_workers_RSS_bytes": 2304020480,
+    "memory_note": "Sampled summed RSS, conservative for shared pages, not a certified exact physical peak",
+    "scheduler_variant": "Incremental active-job disk monitor with full reconciliation once per batch",
+    "measured_campaign_output_bytes": 175833176,
+    "deterministic_job_ids": [
+      "b761c5596504d809c9180e43903a3b300c702002d4372d393b02978edc704f25",
+      "db5d6d4bc4ba8871ec043d0ca8184654eaacf9f6dbe247f317f36c12613201b1"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "coarse_results": [
+    {
+      "arm": "no_parasitic",
+      "metrics": {
+        "average_target_overlap": 0.9859209155118507,
+        "entanglement_overlap": 0.9851599330216715,
+        "average_final_leakage": 0.001903364645279737,
+        "worst_final_leakage": 0.008393046773521151,
+        "max_basis_population_transfer": 0.998005204884008,
+        "computational_trace_preservation_defect": 0.00839304677352102,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "isometry_defect": 2.2163808092489073e-10,
+      "worker_seconds": 1367.361105218064
+    },
+    {
+      "arm": "full",
+      "metrics": {
+        "average_target_overlap": 0.9857131617279995,
+        "entanglement_overlap": 0.9850377059693315,
+        "average_final_leakage": 0.003479546133310585,
+        "worst_final_leakage": 0.014840854520327684,
+        "max_basis_population_transfer": 0.9974089849597885,
+        "computational_trace_preservation_defect": 0.014840854520327866,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "isometry_defect": 2.2112138293881088e-10,
+      "worker_seconds": 1373.2177090790356
+    }
+  ],
+  "elapsed_seconds": 1380.023598
+}
+Traceback (most recent call last):
+  File "/tmp/opencode/transition_validation_kernel.py", line 62, in <module>
+    subprocess.run([sys.executable,'scripts/run_validation_followup.py','all'],cwd=root,stdout=output,stderr=subprocess.STDOUT,check=True)
+  File "/home/aguilw/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/aguilw/quantum-metal/.venv/bin/python', 'scripts/run_validation_followup.py', 'all']' died with <Signals.SIGTERM: 15>.

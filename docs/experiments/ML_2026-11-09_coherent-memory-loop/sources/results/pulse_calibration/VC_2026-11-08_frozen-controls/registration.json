@@ -1,0 +1,275 @@
+{
+  "at": "2026-11-09T01:05:05.719228+00:00",
+  "parent_commit": "2011420de94be524e528d1866c47bf605e447406",
+  "plan": {
+    "run_id": "VC_2026-11-08_frozen-controls",
+    "parent": "PC_2026-11-08_autonomous-calibration",
+    "scope": "Owner-authorized new bounded loop: frozen-control numerical validation, targeted spectator/composition iteration, conditional E6 admission",
+    "limits": {
+      "maximum_jobs": 32,
+      "seconds_per_job": 5400,
+      "campaign_wall_seconds": 14400,
+      "disk_MiB": 500,
+      "address_space_GiB_per_worker": 8
+    },
+    "parallel": {
+      "workers": 2,
+      "threads": 1,
+      "aggregate_memory_GiB": 8,
+      "host_memory_reserve_GiB": 4,
+      "available_memory_fraction": 0.5,
+      "memory_safety_factor": 1.5
+    },
+    "numerics": {
+      "charge_cutoff": 22,
+      "levels": [
+        9,
+        11
+      ],
+      "dt_ns": [
+        0.025,
+        0.0125,
+        0.00625
+      ],
+      "map_tolerance": 0.0002,
+      "leakage_tolerance": 0.0002,
+      "isometry_guard": 1e-09
+    },
+    "frozen_control_policy": "Reuse exact parent physical microwave carriers, pulse times, flux controls, frames and one common final output-phase fit; no recomputing physical carriers when changing retained levels",
+    "diagnosis": "Measure old/new charge eigenvector orthogonality; replace repeated charge/local diagonalization with divide-and-conquer Hermitian eigensolvers in a separately tested numerical variant, without projecting or renormalizing propagated states; retain old failures",
+    "confirmation_policy": "First compare stable L9 dt=0.025 with preserved original; evaluate L9 dt=0.0125 and L11 dt=0.0125 both arms. Only if step comparison fails admit L9 dt=0.00625. Stop unresolved numerical claims if finest comparison or isometry/basis fails",
+    "composition": {
+      "maximum_candidates": 8,
+      "maximum_full_finalists": 1,
+      "maximum_nonimproving_families": 3,
+      "policy": "Use full-model prefix diagnostics and spectator-conditioned maps; test small, physically specified microwave phase/detuning or CZ timing changes, preserve old schedule comparison and all regressions. Candidate maps are exploratory until selected fine-step/basis checks pass"
+    },
+    "aspirations": {
+      "average_overlap_min": 0.99,
+      "average_leakage_max": 0.001,
+      "worst_leakage_max": 0.001
+    },
+    "E6": {
+      "admission": "Numerically confirmed frozen full maps and explicit physical preparation, frames and leakage representation; imperfect gates alone do not bar a channel study",
+      "event_tolerance": 0.001,
+      "contrast_fraction": 0.2,
+      "scope": "Conditional coherent/leakage-aware local reduction and Pauli-reduction tests. Full G6 additionally requires representative BB8 X/Z detector singles/pairs and logical observables, repeated contexts and range; local algebra alone is not G6",
+      "stop": "Reject inadequate Pauli or memoryless reduction rather than normalize away leakage or silently reset leaked states"
+    },
+    "unchanged": [
+      "accepted C and inverse C",
+      "EJ",
+      "geometry and materials",
+      "historical G4/G5 records",
+      "software baseline and decoder"
+    ],
+    "termination": "Stop at confirmed success within scoped observables, three nonimproving families, concrete numerical/model limitation, or any registered resource cap; no automatic budget extension, EM, QEC Monte Carlo, commit or push",
+    "physical_plan": {
+      "scope": "New autonomous E5 control-calibration campaign; accepted physics fixed and earlier E5 records preserved",
+      "em_artifact": "data/em/bb8_glass_h2_p3_final.json",
+      "parent_experiment": "docs/experiments/E5_2026-11-08_nominal-dynamics-02",
+      "EJ_GHz": [
+        24,
+        18,
+        25,
+        19
+      ],
+      "node_order": [
+        "X0",
+        "D4",
+        "X1",
+        "D5"
+      ],
+      "intended_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "single_qubit": {
+        "targets": [
+          1,
+          3
+        ],
+        "gates": [
+          "x_pi",
+          "y_half_pi"
+        ],
+        "initial_durations_ns": [
+          20,
+          40,
+          80
+        ],
+        "initial_envelope": "hard_gaussian",
+        "smooth_envelope": "sin2",
+        "scale_bounds": [
+          0.5,
+          1.5
+        ],
+        "drag_factors": [
+          -1,
+          0,
+          0.5,
+          1,
+          1.5
+        ],
+        "drag_definition": "real drive = a [g cos(carrier+phase) + beta_ns dg/dt sin(carrier+phase)] n/n01; beta0=-1/(2*pi*alpha_GHz)",
+        "detuning_bounds_MHz": [
+          -5,
+          5
+        ],
+        "phase_bounds_rad": [
+          -0.2,
+          0.2
+        ],
+        "detuning_clock": "Use 2*pi*f01*(t-origin) + 2*pi*delta*(t-start-T/2): offsets are pulse-centered while the base carrier follows the common local reference. Moving a pulse in the schedule must not accumulate an unintended detuning phase.",
+        "objective": "1-average_overlap + 0.25*max(0,worst_leakage-0.001); report both raw metrics and all regressions, not just this search score",
+        "additional_durations_ns": [
+          160
+        ],
+        "local_optimization_max_evaluations": 80,
+        "amplitude_optimization_max_iterations": 18,
+        "composition_margin_overlap": 0.9995,
+        "composition_margin_worst_leakage": 0.0002,
+        "iteration_policy": "Duration/amplitude baseline, envelope-only comparison, targeted DRAG/amplitude comparison, then detuning/amplitude refinement. Phase or longer-duration follow-up only if the observed residual warrants it. Prefer overlap/leakage margin for composing multiple gates; use duration as a tie-breaker for comparable quality. The composition margin is a search objective, not a new hardware or G5 acceptance requirement."
+      },
+      "CZ": {
+        "initial_sin2_durations_ns": [
+          60,
+          150,
+          300
+        ],
+        "amplitude_window_around_crossing": 0.008,
+        "flat_top_initial_ramp_ns": 20,
+        "flat_top_followup_ramps_ns": [
+          40,
+          80,
+          160
+        ],
+        "initial_hold_ns": [
+          80,
+          160,
+          240,
+          320
+        ],
+        "crossing_offsets_Phi0": [
+          -0.001,
+          0,
+          0.001
+        ],
+        "hold_bounds_ns": [
+          0,
+          800
+        ],
+        "local_optimization_max_evaluations": 100,
+        "policy": "Use cheap intended-pair coefficient restrictions for search, not four-mode sweeps. Compare the complete CZ map and leakage after pair-derived local phase compensation. Change pulse-shape/ramp family only when phase/return/leakage data motivate it. No EJ, C or geometry fitting."
+      },
+      "numerics": {
+        "explore_levels": 9,
+        "charge_cutoff": 22,
+        "explore_dt_ns": 0.05,
+        "confirm_dt_ns": 0.025,
+        "additional_confirm_dt_ns": 0.0125,
+        "confirm_levels": 11,
+        "map_difference_working_tolerance": 0.0002,
+        "leakage_difference_working_tolerance": 0.0002,
+        "isometry_guard": 1e-09,
+        "note": "Working numerical comparisons are not physical error bars. Preserve earlier G5 failures and do not turn optimizer convergence into gate validation."
+      },
+      "aspirations": {
+        "average_overlap_min": 0.99,
+        "average_leakage_max": 0.001,
+        "worst_leakage_max": 0.001
+      },
+      "frame_variant": "Carrier-tracking software virtual-Z: do not jump or project the physical state. Accumulate local relative phases, shift subsequent microwave carrier phases by minus that offset, and apply the declared logical reference-frame change to the reported map. Record this as a new explicit control/frame variant, preserving the old computational-only ideal-unitary variant.",
+      "schedule": {
+        "local_start_ns": 540,
+        "external_slot_idle_ns": 150,
+        "settling_idle_ns": 10,
+        "policy": "Regenerate both actual local macro durations from selected rotation/CZ pulses; retain the distant slot only as the explicit 150 ns local-idle boundary hypothesis. Do not claim a new full-device round duration."
+      },
+      "parallel": {
+        "benchmark_layouts": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "full_system_layouts": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "aggregate_memory_GiB": 8,
+        "available_memory_fraction": 0.5,
+        "host_memory_reserve_GiB": 4,
+        "memory_safety_factor": 1.5,
+        "benchmark_metric_equivalence_tolerance": 1e-07,
+        "policy": "Benchmark identical deterministic isolated calibration tasks. Include process startup and output time in speedup. One BLAS/OpenMP thread unless a benchmarked alternative is faster. Full-system concurrency at most two and only after its separate smoke/profile benchmark. Process-local operator caches only; unique job/attempt directories and hash-verified completed-result reuse."
+      },
+      "limits": {
+        "address_space_GiB_per_worker": 8,
+        "seconds_per_job": 3600,
+        "campaign_wall_seconds": 14400,
+        "disk_MiB": 500,
+        "maximum_jobs": 240,
+        "maximum_scalar_evaluations_per_job": 150
+      },
+      "termination": "Stop when aspirations plus targeted numerical confirmation are met, or after three justified non-improving families, a concrete implementation/physical-model limitation, or resource exhaustion. No unbounded sweep or automatic budget extension. No EM, geometry/EJ changes, E6 matched-marginal claim or QEC sampling."
+    },
+    "common_output_angles_rad": [
+      0.05885990900304309,
+      0.1642453547392018,
+      -0.03311943104941142,
+      -0.02473123245653973
+    ],
+    "kernel_hashes": {
+      "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+      "src/qldpc_study/dynamics.py": "b1bbbda744f976aef83e8182db6836d34c0a29260e30b078aaf6b86400163226",
+      "src/qldpc_study/controls.py": "c2b6ff15cb3ceec0cd8d84c25a49b45e40e5449c5a31b0aac76661067b0d25ef",
+      "src/qldpc_study/pulse_calibration.py": "f473b97bb913db51b920bd8c0a83196ef696995ad920a549d93b2d8408cf2f9f",
+      "src/qldpc_study/stationary_propagation.py": "973b53018dea24b259c149bb9d86894c3f34c3c84240b02c1c70269887b664ae",
+      "src/qldpc_study/validated_propagation.py": "5a0eb2b9304cbb2ca70581cf26d8100cd83a911035e75373dce35ddade762c48",
+      "scripts/validation_followup_worker.py": "d73046abc267537cc65623ef0f5e0582836664eaa9dcd4c79cf9b6bb82dc61f0",
+      "scripts/pulse_calibration_worker.py": "49b8f21fa483782e5f9378ef99ebe0c5fc8149359264b74a42a5748f9190ff0a",
+      "scripts/pulse_calibration_pool.py": "3bcf5cd64c14cbeccb1506bde72714112bafc583ae54d0630ca0767b396fda38",
+      "scripts/pulse_pool_optimized.py": "8921aa49512b994ec04f05bec6ce4cf15a4f7e59d5400f772b2285ad00c6690e",
+      "configs/e5_stationary_acceleration.json": "c2f8b14e9ac7b958ca405056d79516e8be6143920dd0c8464f291b50dde12428"
+    }
+  },
+  "input_hashes": {
+    "configs/e5_validation_followup.json": "d22d2bdb79a29d91f77d396ce171c5e4dc2d5fcf8078d3e594c878143785daac",
+    "data/em/bb8_glass_h2_p3_final.json": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235",
+    "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "docs/experiments/PC_2026-11-08_autonomous-calibration/full_review.json": "b733d3677cff37d21cd1aa20c6b11e3f78a46aa00b94428b186133a287dae776",
+    "docs/experiments/PC_2026-11-08_autonomous-calibration/common_phase_review.json": "2947ff93749aa75912347cc68221dc8886c732fd98c7d25a8c95fde9a0114e7c",
+    "docs/experiments/PC_2026-11-08_autonomous-calibration/single_selection_refined.json": "8c0da4ed248bb340f7a9a3831eb15b54fc1ff97794960c7997762473bed3ccaa",
+    "docs/experiments/PC_2026-11-08_autonomous-calibration/EXPORT_MANIFEST.json": "965348f5a275fcb74aa72f917b2cf1562387e8e187e7406bbb10b1ff908815bd"
+  },
+  "source_signature": "64ffe71fed338119945f508c9a298d5151576b09298bd7daee649cc8a5eb4d6c"
+}

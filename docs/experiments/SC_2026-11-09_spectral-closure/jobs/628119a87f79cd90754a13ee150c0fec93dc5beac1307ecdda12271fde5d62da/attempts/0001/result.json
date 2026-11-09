@@ -1,0 +1,25 @@
+{
+  "status": "FAIL",
+  "job": {
+    "kind": "projected_memory",
+    "arm": "no_parasitic",
+    "rank": 600,
+    "rtol": 1e-10,
+    "reference_result": "../ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json",
+    "reference_sha256": "e0053e8da2c9ebc572e892dae512103dd39d1dc3ebcdf2b1f1daaff3021f1e05",
+    "model_source_hashes": {
+      "scripts/spectral_closure_worker.py": "b160657deb4061e64b72b4f222e9c286fa9d3a2d43f28e9ce4562bb5534dda24",
+      "src/qldpc_study/spectral_closure.py": "ed4e2fe01275524fb124326c025c75dc35ff7117041ef3d45c282ced3cc22739",
+      "tests/test_spectral_closure.py": "0131d7a6cb154d17de615896f5596a7e66745d08e2abd1f488848e5244cc77ef",
+      "src/qldpc_study/coherent_memory_model.py": "6bcc00046d70ec8a65d40ec021dc1f5ef618518867c9874f133b01f6c63d4ac3",
+      "scripts/memory_model_worker.py": "3c65394d77e24ceedcb9d1e190f2ff3937a9682dfb70fb8061eb08a203b54e00",
+      "scripts/second_cz_worker.py": "12ddc0d2f6a9e87de39df25fc313580674acdf88ff153542ffe09566cb0f935c",
+      "configs/e6_spectral_closure.json": "03faa7425f69cdba60fc3172ed34ec0881ccafc6e96fc15233d7d967740698c0"
+    }
+  },
+  "source_signature": "cad31efd9007f48ee7e2d005d8a997b6ad7a2d641d3667dc9de9369a0b338265",
+  "error": "TypeError: dict() got multiple values for keyword argument 'source_snapshots'",
+  "history": [],
+  "pid": 500173,
+  "worker_wall_seconds": 0.9138985150493681
+}

@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "scripts/validate_memory_contexts.py": "e262a220978fb30b0e549d027c4284623e5ce84f5a23ce26833541a624f7098c",
+    "src/qldpc_study/clifford_context.py": "359ce7bdb3fb8a7356f7798cff479b67c6ecc2d6849226324653e286e617d0bc",
+    "tests/test_clifford_context.py": "b896baa67ea74352046a3943b6f13877957f3ef5b7477a4fff03d3ffa20bdd4b"
+  },
+  "physical_selection_sha256": "e73f53d5dad4349e875de1c5a595b575290a40791581fdf03d8a577eba4f3fa0",
+  "support": [
+    8,
+    4,
+    9,
+    5
+  ],
+  "insertion": "Before first CX layer in round 1, containing 8->4 and 9->5",
+  "model_review": "memory_model_review.json",
+  "model_review_sha256": "fa09ec90e9025781d78976104eb4eda4c00033169f2a668d463b8e0b03e7c4f3",
+  "contexts": "Frozen SI1000 p=.001 BB8 X/Z memory, one/three syndrome rounds; one/three-fold local gate blocks with the same ideal target for odd folds",
+  "observables": "All detector singles/pairs, two raw logical parity events and their union, JOINT with computational return, plus explicit erasure flag",
+  "qualification": "Instrumented local-window response only. Leaked branch has no assigned hardware readout/reset outcome. These are not decoded failure probabilities or a complete G6/QEC injection.",
+  "implementation_audit": "Initial direct Stim object equality rejected round-off differences despite identical canonical serialized circuits; canonical text is now checked and the exact frozen parsed three-round circuits are used. Identity detector/logical responses are independently checked against the Stim DEM.",
+  "tolerance": 0.001
+}

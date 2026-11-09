@@ -24,10 +24,22 @@ Software-baseline completion does not advance physical-model or channel-validati
 | `E5_2026-11-08_nominal-dynamics` | First registered implementation attempt | File-handling FAIL after static/control selection; preserved source/logs | [Failure note](E5_2026-11-08_nominal-dynamics/note.md). |
 | `E5_2026-11-08_nominal-dynamics-02` | Full charge Hamiltonian, finite pulses, dynamic spectators, two-CNOT schedule, numerical comparisons | 36 cases completed; G5 numerical checks partly FAIL; tested gate functionality FAIL; no E6/QEC | [Report](E5_2026-11-08_nominal-dynamics-02/note.md), [cases](E5_2026-11-08_nominal-dynamics-02/cases.csv), [summary](E5_2026-11-08_nominal-dynamics-02/summary.json). |
 | `PC_2026-11-08_autonomous-calibration` | Autonomous microwave/CZ/CNOT calibration, composition feedback, two shared-control four-mode arms and measured process parallelism | Substantial improvement; stopped at 240 jobs; isolated aspirations/selected numerics PASS; full aspirations/time/isometry FAIL; full basis NOT RUN | [Report](PC_2026-11-08_autonomous-calibration/note.md), [trial history](PC_2026-11-08_autonomous-calibration/calibration_history.csv), [selected controls](PC_2026-11-08_autonomous-calibration/selected_controls.json), [benchmarks](PC_2026-11-08_autonomous-calibration/parallel_benchmarks.csv). |
+| `VC_2026-11-08_frozen-controls` | Frozen-control numerical diagnosis, joint full-model composition loop and conditional local E6 reduction screen | 24 jobs; working full-map numerics PASS; confirmed control improvement; aspirations unmet; selected Pauli reduction FAIL; G6 NOT PASSED | [Report](VC_2026-11-08_frozen-controls/note.md), [checks](VC_2026-11-08_frozen-controls/numerical_checks.csv), [selected metrics](VC_2026-11-08_frozen-controls/selected_metrics.csv), [E6 counterexamples](VC_2026-11-08_frozen-controls/candidate_e6_review.json). |
+| `ML_2026-11-09_coherent-memory-loop` | CP error decomposition, leakage checkpoints, targeted second-CZ trials, continuous repetitions and snapshot-memory models | Repeated numerics PASS; controls retained; absorbing models contradicted by return witnesses; snapshot ranks 64/128/256 FAIL; Pauli/polar BB8 context reductions FAIL | [Report](ML_2026-11-09_coherent-memory-loop/note.md), [numerics](ML_2026-11-09_coherent-memory-loop/repeated_numerical_checks.csv), [model failures](ML_2026-11-09_coherent-memory-loop/memory_model_review.json), [contexts](ML_2026-11-09_coherent-memory-loop/bb8_context_review.json). |
+| `SC_2026-11-09_spectral-closure` | One spectral/operator-enriched successor per arm, using only unused ML-series resources | Full-state reconstruction FAIL; restricted BB8 endpoint predictions PASS, max 2.92e-5 and zero relative failures; broader local relative tests retain five failures; full G6 not declared passed | [Report](SC_2026-11-09_spectral-closure/note.md), [state failures](SC_2026-11-09_spectral-closure/model_checks.csv), [endpoint checks](SC_2026-11-09_spectral-closure/diagnostic_bb8_context_review.json), [restricted operators](SC_2026-11-09_spectral-closure/endpoint_surrogates.json). |
 
 ## Historical saved-evidence reviews
 
-Latest Part 5 review: [Navnil calibration follow-up](../reviews/NAVNIL_PC_2026-11-08/README.md),
+Latest dynamics/E6 review: [Navnil memory and endpoint-validity follow-up](../reviews/NAVNIL_ML_SC_2026-11-09/README.md).
+Continuous references pass; reduced full-state models fail; spectral endpoint
+predictions meet the predeclared BB8 output criteria in a restricted range.
+Reviewer response pending.
+
+Preceding dynamics/E6 review: [Navnil validation and reduction follow-up](../reviews/NAVNIL_VC_2026-11-08/README.md).
+Numerical failures are resolved for the new scoped reference, joint controls
+improve, and the local Pauli reduction is rejected. Reviewer response pending.
+
+Preceding Part 5 review: [Navnil calibration follow-up](../reviews/NAVNIL_PC_2026-11-08/README.md),
 covering the autonomous 240-job campaign, selected controls, full-map improvements,
 composition regressions, numerical failures and questions for the next experiment.
 Prepared for review; reviewer response pending.

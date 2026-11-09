@@ -1,0 +1,16 @@
+{
+  "scope": "Development checks, separate from physical propagation outcomes",
+  "audits": [
+    {
+      "issue": "Direct Stim object equality rejected generated/frozen circuits despite identical canonical serialized text",
+      "resolution": "Check canonical text and use the exact frozen parsed three-round circuit; independently compare identity detector/logical responses against Stim DEM",
+      "maximum_identity_response_difference_across_X_Z_one_three_rounds": 1.049160758270773e-14,
+      "scientific_criteria_changed": false
+    },
+    {
+      "issue": "A test fixture used a 0.3 ns window while its floating-point pulse-duration sum was 0.30000000000000004 ns",
+      "resolution": "Use exactly representable dyadic fixture durations; runtime control-window validation was retained",
+      "scientific_criteria_changed": false
+    }
+  ]
+}

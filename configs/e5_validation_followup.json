@@ -1,0 +1,16 @@
+{
+  "run_id": "VC_2026-11-08_frozen-controls",
+  "parent": "PC_2026-11-08_autonomous-calibration",
+  "scope": "Owner-authorized new bounded loop: frozen-control numerical validation, targeted spectator/composition iteration, conditional E6 admission",
+  "limits": {"maximum_jobs": 32, "seconds_per_job": 5400, "campaign_wall_seconds": 14400, "disk_MiB": 500, "address_space_GiB_per_worker": 8},
+  "parallel": {"workers": 2, "threads": 1, "aggregate_memory_GiB": 8, "host_memory_reserve_GiB": 4},
+  "numerics": {"charge_cutoff": 22, "levels": [9, 11], "dt_ns": [0.025, 0.0125, 0.00625], "map_tolerance": 0.0002, "leakage_tolerance": 0.0002, "isometry_guard": 1e-9},
+  "frozen_control_policy": "Reuse exact parent physical microwave carriers, pulse times, flux controls, frames and one common final output-phase fit; no recomputing physical carriers when changing retained levels",
+  "diagnosis": "Measure old/new charge eigenvector orthogonality; replace repeated charge/local diagonalization with divide-and-conquer Hermitian eigensolvers in a separately tested numerical variant, without projecting or renormalizing propagated states; retain old failures",
+  "confirmation_policy": "First compare stable L9 dt=0.025 with preserved original; evaluate L9 dt=0.0125 and L11 dt=0.0125 both arms. Only if step comparison fails admit L9 dt=0.00625. Stop unresolved numerical claims if finest comparison or isometry/basis fails",
+  "composition": {"maximum_candidates": 8, "maximum_full_finalists": 1, "maximum_nonimproving_families": 3, "policy": "Use full-model prefix diagnostics and spectator-conditioned maps; test small, physically specified microwave phase/detuning or CZ timing changes, preserve old schedule comparison and all regressions. Candidate maps are exploratory until selected fine-step/basis checks pass"},
+  "aspirations": {"average_overlap_min": 0.99, "average_leakage_max": 0.001, "worst_leakage_max": 0.001},
+  "E6": {"admission": "Numerically confirmed frozen full maps and explicit physical preparation, frames and leakage representation; imperfect gates alone do not bar a channel study", "event_tolerance": 0.001, "contrast_fraction": 0.2, "scope": "Conditional coherent/leakage-aware local reduction and Pauli-reduction tests. Full G6 additionally requires representative BB8 X/Z detector singles/pairs and logical observables, repeated contexts and range; local algebra alone is not G6", "stop": "Reject inadequate Pauli or memoryless reduction rather than normalize away leakage or silently reset leaked states"},
+  "unchanged": ["accepted C and inverse C", "EJ", "geometry and materials", "historical G4/G5 records", "software baseline and decoder"],
+  "termination": "Stop at confirmed success within scoped observables, three nonimproving families, concrete numerical/model limitation, or any registered resource cap; no automatic budget extension, EM, QEC Monte Carlo, commit or push"
+}

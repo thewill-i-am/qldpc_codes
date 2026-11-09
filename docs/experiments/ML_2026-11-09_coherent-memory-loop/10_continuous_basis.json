@@ -1,0 +1,128 @@
+{
+  "results": [
+    {
+      "job": {
+        "kind": "memory",
+        "arm": "full",
+        "numerics": {
+          "levels": 9,
+          "cutoff": 22,
+          "dt": 0.0125
+        },
+        "cycles": 3,
+        "variant": {},
+        "save_snapshots": true
+      },
+      "result_path": "jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/result.json",
+      "metrics": {
+        "average_target_overlap": 0.948628325191378,
+        "entanglement_overlap": 0.9460471306958198,
+        "average_final_leakage": 0.010072562879691938,
+        "worst_final_leakage": 0.07048133971034554,
+        "max_basis_population_transfer": 0.9937722295278263,
+        "computational_trace_preservation_defect": 0.0704813397103454,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "isometry_defect": 1.335556022370475e-10
+    },
+    {
+      "job": {
+        "kind": "memory",
+        "arm": "no_parasitic",
+        "numerics": {
+          "levels": 9,
+          "cutoff": 22,
+          "dt": 0.0125
+        },
+        "cycles": 3,
+        "variant": {},
+        "save_snapshots": true
+      },
+      "result_path": "jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json",
+      "metrics": {
+        "average_target_overlap": 0.944865967413544,
+        "entanglement_overlap": 0.9416581262625063,
+        "average_final_leakage": 0.0038085741698518083,
+        "worst_final_leakage": 0.015894632101779216,
+        "max_basis_population_transfer": 0.9896712613166988,
+        "computational_trace_preservation_defect": 0.015894632101779254,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "isometry_defect": 1.3223306407122785e-10
+    },
+    {
+      "job": {
+        "kind": "memory",
+        "arm": "full",
+        "numerics": {
+          "levels": 11,
+          "cutoff": 22,
+          "dt": 0.0125
+        },
+        "cycles": 3,
+        "variant": {},
+        "save_snapshots": false
+      },
+      "result_path": "jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/result.json",
+      "metrics": {
+        "average_target_overlap": 0.9486277200330998,
+        "entanglement_overlap": 0.9460465635054848,
+        "average_final_leakage": 0.010073775525057949,
+        "worst_final_leakage": 0.07050284829030562,
+        "max_basis_population_transfer": 0.9937721983244385,
+        "computational_trace_preservation_defect": 0.07050284829030574,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "isometry_defect": 1.3073814782335568e-10
+    },
+    {
+      "job": {
+        "kind": "memory",
+        "arm": "no_parasitic",
+        "numerics": {
+          "levels": 11,
+          "cutoff": 22,
+          "dt": 0.0125
+        },
+        "cycles": 3,
+        "variant": {},
+        "save_snapshots": false
+      },
+      "result_path": "jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/result.json",
+      "metrics": {
+        "average_target_overlap": 0.9448659799518682,
+        "entanglement_overlap": 0.9416581380553617,
+        "average_final_leakage": 0.0038085497040292182,
+        "worst_final_leakage": 0.01589177970492406,
+        "max_basis_population_transfer": 0.9896712542754843,
+        "computational_trace_preservation_defect": 0.01589177970492393,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "isometry_defect": 1.2563222813491962e-10
+    }
+  ],
+  "performance": {
+    "label": "10_continuous_basis",
+    "workers": 2,
+    "BLAS_threads_per_worker": 1,
+    "jobs": 4,
+    "jobs_reused": 1,
+    "wall_seconds": 8061.1526814380195,
+    "jobs_per_minute": 0.022329312830716663,
+    "scalar_evaluations": 0,
+    "newly_simulated_scalar_evaluations": 0,
+    "estimated_startup_scheduling_IO_seconds": 0.6442877819063142,
+    "overhead_note": "Wall minus max accumulated worker job time; startup/dispatch/I/O/imbalance estimate, not isolated scheduler cost",
+    "sampled_peak_worker_sum_RSS_bytes": 2081136640,
+    "sampled_peak_parent_plus_workers_RSS_bytes": 2165854208,
+    "memory_note": "Sampled summed RSS, conservative for shared pages, not a certified exact physical peak",
+    "scheduler_variant": "Incremental active-job disk monitor with full reconciliation once per batch",
+    "measured_campaign_output_bytes": 123058411,
+    "deterministic_job_ids": [
+      "3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5",
+      "e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab",
+      "cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e",
+      "a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9"
+    ]
+  }
+}

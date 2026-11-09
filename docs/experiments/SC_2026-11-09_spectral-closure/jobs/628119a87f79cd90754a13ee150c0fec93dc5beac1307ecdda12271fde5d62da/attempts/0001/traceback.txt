@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/memory_model_worker.py", line 47, in run_projected
+    save(attempt/'training.json',dict(**training,source_snapshots={str(p.relative_to(base_directory)):sha(p) for p in files}))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'source_snapshots'

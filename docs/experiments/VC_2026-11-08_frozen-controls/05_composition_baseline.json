@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "job": {
+        "kind": "full_followup",
+        "kernel": "fused",
+        "numerical_variant_hashes": {
+          "src/qldpc_study/fused_charge_propagation.py": "bd27859b94ce2b499dc27406d4305fd627fd96cae3125449a4baba7b7cd4e131",
+          "scripts/validation_fused_worker.py": "0af18b48405f3e3c9d69d145e232967413d59ccfea1765b5ed01109c22765ef2",
+          "tests/test_fused_charge_propagation.py": "acd592bb3040550c52143636db417795d515923ad870c9439e869e6345a084bc"
+        },
+        "arm": "full",
+        "numerics": {
+          "levels": 7,
+          "cutoff": 22,
+          "dt": 0.025
+        },
+        "variant": {}
+      },
+      "metrics": {
+        "average_target_overlap": 0.9857777710740211,
+        "entanglement_overlap": 0.9851028003316352,
+        "average_final_leakage": 0.003422697047806178,
+        "worst_final_leakage": 0.014706692448597014,
+        "max_basis_population_transfer": 0.9974046892999814,
+        "computational_trace_preservation_defect": 0.014706692448597274,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      },
+      "isometry_defect": 2.200537969655637e-11,
+      "score": 0.01764890203812816,
+      "result_path": "jobs/f2bfc042ef0640d4a4917b332766deed95a9d9fb6726e584e839728c7fcba3b4/result.json"
+    }
+  ],
+  "performance": {
+    "label": "05_composition_baseline",
+    "workers": 2,
+    "BLAS_threads_per_worker": 1,
+    "jobs": 1,
+    "jobs_reused": 1,
+    "wall_seconds": 0.022150441072881222,
+    "jobs_per_minute": 0.0,
+    "scalar_evaluations": 0,
+    "newly_simulated_scalar_evaluations": 0,
+    "estimated_startup_scheduling_IO_seconds": 0.022150441072881222,
+    "overhead_note": "Wall minus max accumulated worker job time; startup/dispatch/I/O/imbalance estimate, not isolated scheduler cost",
+    "sampled_peak_worker_sum_RSS_bytes": 0,
+    "sampled_peak_parent_plus_workers_RSS_bytes": 0,
+    "memory_note": "Sampled summed RSS, conservative for shared pages, not a certified exact physical peak",
+    "scheduler_variant": "Incremental active-job disk monitor with full reconciliation once per batch",
+    "measured_campaign_output_bytes": 40920997,
+    "deterministic_job_ids": [
+      "f2bfc042ef0640d4a4917b332766deed95a9d9fb6726e584e839728c7fcba3b4"
+    ]
+  }
+}

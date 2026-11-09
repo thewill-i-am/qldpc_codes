@@ -1,0 +1,10 @@
+{
+  "scope": "Numerical acceleration for selected four-mode confirmations only; physical Hamiltonian and selected controls unchanged",
+  "method": "Integrate driven/ramp segments with the tested fourth-order split. On truly constant-H segments, use a low-eigenvector block of the FULL retained Hamiltonian and keep the entire orthogonal residual with a unit-modulus phase. Never discard or renormalize the residual.",
+  "eigenvector_prefixes": [128, 256, 384, 512],
+  "eigensolver_tolerance": 1e-12,
+  "maximum_computed_state_error_estimate_per_segment": 1e-5,
+  "admission_formula": "2*||residual_state||_2 + 2*pi*T_ns*||H_GHz Q-Q diag(E_GHz)||_F + 4*||Q^T Q-I||_F; if this exceeds the segment budget at the largest prefix, fall back to the original split propagator for that segment",
+  "interpretation": "A computed finite-model residual estimate, not an interval-certified error bound, continuum certificate, RWA, ZZ-only model or permission to weaken previous numerical checks. Record each prefix, residual, estimate, fallback and sum of accepted segment estimates.",
+  "memory_policy": "Reuse existing 8 GiB per-worker and 8 GiB aggregate scheduling limits. Profile a short two-arm constant-H workload first. Forecast 512 eigenvectors at D=6561: 26.9 MB per real eigenvector block, plus the existing sparse Hamiltonian/workspace; admit concurrency only from measured RSS with the registered safety factor."
+}
