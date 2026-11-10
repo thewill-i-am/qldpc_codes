@@ -1,0 +1,56 @@
+{
+  "job": {
+    "kind": "combined",
+    "basis": "z",
+    "bridge": "dark",
+    "leaked_one": 0.5,
+    "baseline": false,
+    "sub_jobs": [
+      {
+        "kind": "sample",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "decoder_result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/result.json",
+        "compiled_result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/result.json",
+        "target": 5000,
+        "previous_target": 0,
+        "arms": [
+          "full",
+          "independent_full",
+          "no_parasitic",
+          "independent_no_parasitic"
+        ]
+      },
+      {
+        "kind": "sample",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "decoder_result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/result.json",
+        "compiled_result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/result.json",
+        "target": 50000,
+        "previous_target": 5000,
+        "arms": [
+          "full",
+          "independent_full",
+          "no_parasitic",
+          "independent_no_parasitic"
+        ]
+      }
+    ]
+  },
+  "stages": [
+    {
+      "target": 5000,
+      "result_path": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/e209540da2c0475a3bc58e4112e0e40efce552cb3eb5a12026ddcaffe4671abc/result.json",
+      "shots": 20000
+    },
+    {
+      "target": 50000,
+      "result_path": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/7cda656b3129caa6f98aadb3aba42aac150f7eefec49e9e67c41f59bd2e63a85/result.json",
+      "shots": 180000
+    }
+  ],
+  "qualification": "Original fixed seeds, target sizes and stage data retained; administrative packaging only."
+}

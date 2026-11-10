@@ -1,0 +1,714 @@
+{
+  "at": "2026-11-10T13:56:46.747152+00:00",
+  "source_commit": "1d7565b2ca1749448fc4cb27682f9ec294f43a05",
+  "branch": "research/part-7-circuit-fault-integration",
+  "plan": {
+    "config": {
+      "run_id": "E7P_2026-11-10_coherent-flag-pilot",
+      "part6_commit": "1d7565b2ca1749448fc4cb27682f9ec294f43a05",
+      "source_run": "E6W2_2026-11-10_stable-window",
+      "memory_bases": [
+        "x",
+        "z"
+      ],
+      "bridges": [
+        "dark",
+        "randomize"
+      ],
+      "leaked_one_probabilities": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "physical_arms": [
+        "full",
+        "independent_full",
+        "no_parasitic",
+        "independent_no_parasitic"
+      ],
+      "baseline_arms": [
+        "ideal_window",
+        "native_stim"
+      ],
+      "pilot_shots_per_arm": 1024,
+      "main_stages": [
+        5000,
+        50000
+      ],
+      "independent_repeats": 2,
+      "master_seed": 2026111007,
+      "decoder": "Frozen G1 SI1000 baseline DEM and exact saved BP+OSD configuration: product_sum, 80 iterations, OSD_0, one thread. Same decoder for every physical/control arm; flags retained for diagnostics but not passed as extra decoder information. No decoder adaptation or tuning.",
+      "exact_method": "Reduce commuting deferred raw-record Paulis to independent uniform environment bits and joint Born probabilities on the <=4-qubit coherent core. Sample the original categorical Pauli channels exactly. Independently use their exact binary XOR factorization and a Walsh-Hadamard transform over all 2^18 detector/logical outcomes to construct the fixed decoder's failure POVM. No Pauli twirling of the physical process.",
+      "admission": {
+        "baseline_record_guard": 1e-10,
+        "physical_event_guard": 1e-09,
+        "probability_roundoff_guard": 1e-09,
+        "decoded_reference_variation": 0.0002,
+        "pilot_family_false_alarm": 0.001,
+        "analysis_reserve_seconds": 180
+      },
+      "statistics": "Primary outcome is any of the two decoded logical observables wrong, including every leakage sector; no discarded shots. Report per-arm 95% Wilson intervals and conservative simultaneous 95% Clopper-Pearson bands over 52 final arms, with differences/ratios derived from those bands. Pilot and native-reference calibration shots are not added to the fixed main cohort. Two independent repeat seeds per stage/arm. No effect-based early stopping or pooling of leakage hypotheses. Exact finite-model rates have numerical/model qualifications, not sampling confidence intervals.",
+      "limits": {
+        "maximum_jobs": 48,
+        "seconds_per_job": 1800,
+        "campaign_wall_seconds": 7200,
+        "disk_MiB": 512
+      },
+      "parallel": {
+        "workers": 2,
+        "threads": 1,
+        "aggregate_memory_GiB": 8,
+        "host_memory_reserve_GiB": 4,
+        "available_memory_fraction": 0.5,
+        "memory_safety_factor": 1.5
+      },
+      "loop": "Build/audit both exhaustive frozen decoder tables. Validate baseline and deterministic-Pauli full-record parity recovery and measurement conversion. Run all twelve analytic/pilot contexts and require their exact event/decoded-risk checks and a simultaneous Hoeffding stochastic sanity bound. If all pass and runtime admission fits, run the fixed 5000 then 50000 total-shot stages for every physical/control context and the two baselines; retain every attempt. Stop at fixed cohort completion, a failed integration/numerical gate or any registered resource cap. No automatic extension.",
+      "scope": "One initial-window insertion into frozen three-round BB8, under the E6W canonical logical-coordinate and leakage-response hypotheses. No reuse on later leakage-bearing inputs, full-device dynamics, geometry/coupling sweep, physical spacing crossover, hardware calibration or unconditional hardware logical-risk claim. No push or additional commit is inferred."
+    },
+    "limits": {
+      "maximum_jobs": 48,
+      "seconds_per_job": 1800,
+      "campaign_wall_seconds": 7200,
+      "disk_MiB": 512
+    },
+    "parallel": {
+      "workers": 2,
+      "threads": 1,
+      "aggregate_memory_GiB": 8,
+      "host_memory_reserve_GiB": 4,
+      "available_memory_fraction": 0.5,
+      "memory_safety_factor": 1.5
+    },
+    "sources": {
+      "configs/e7_circuit_pilot.json": "7f7b8faac47e5a143f0142fdaccb72d0ac03871ef42b7897f8df8848ccbb67f5",
+      "docs/PART_7_COHERENT_FLAG_PILOT.md": "6847700346ba644d613e1616eb6fcbb1fbf52940cf2cf80ee469c67a987fbbe9",
+      "scripts/run_e7_circuit_pilot.py": "0914bd3e0f1145004d3abce47bffba9e2e18c2784bf30fd6135568ed4dc59aa3",
+      "scripts/e7_pilot_worker.py": "a3f1c01357d4dc6a8932b72a6195733ea3add730acf4fdd8a90e84f6387bddd6",
+      "scripts/export_e7_pilot.py": "df168325f130f3a44a691f5054804d6ee783bf1268c08cfbe6dfdced1604e783",
+      "scripts/verify_e7_pilot.py": "4d951aef75e490291f36518c9c38333a930734f21ef764716e935dfb82aaf104",
+      "src/qldpc_study/e7_sampler.py": "1bc4d3159966a0c2866ecc7119f0b3598f8004fe59f3f69f1a9f46f7012d44c5",
+      "src/qldpc_study/e7_support.py": "670b48244d6fae3fb58900f975014f9d921bc96e039e4c21d081386335c2040b",
+      "src/qldpc_study/window_context.py": "ee298a0b847fc80d221df8a2d585f7d2f7e8c83571a578b1c7469c1f4e4a0b3f",
+      "src/qldpc_study/window_interface.py": "3bbcf487e6f868650ea606a747808ac45f565e483bbbfe90bbd9a48de3d7e5f9",
+      "src/qldpc_study/clifford_context.py": "359ce7bdb3fb8a7356f7798cff479b67c6ecc2d6849226324653e286e617d0bc",
+      "src/qldpc_study/dynamics.py": "b1bbbda744f976aef83e8182db6836d34c0a29260e30b078aaf6b86400163226",
+      "src/qldpc_study/channel_screen.py": "f6b139f6a04c7f952b6777616ee9fa9f4468cc1602a91297196e7e314cefae4c",
+      "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+      "scripts/pulse_calibration_worker.py": "49b8f21fa483782e5f9378ef99ebe0c5fc8149359264b74a42a5748f9190ff0a",
+      "scripts/pulse_calibration_pool.py": "3bcf5cd64c14cbeccb1506bde72714112bafc583ae54d0630ca0767b396fda38",
+      "scripts/pulse_pool_optimized.py": "8921aa49512b994ec04f05bec6ce4cf15a4f7e59d5400f772b2285ad00c6690e",
+      "tests/test_e7_sampler.py": "09cb04d683120086c4618f1f27dbbd1784e3e5d0b896e6a7fccd6ba97d9af11d",
+      "tests/test_e7_records.py": "d8959fabcb464727c02c450cbc45d4b8cddef3a05c896706cfefb34c27a0a604"
+    },
+    "inputs": {
+      "docs/experiments/E6W2_2026-11-10_stable-window/review.json": "9679a1f5f648a18fd69171bf2b095d010a1fd0e5aaba95cc8799971172158e0b",
+      "docs/experiments/E6W2_2026-11-10_stable-window/window_followup_review.json": "0a971c1186867c772e6c6d9d3eeb91672d61c35d8388828a3f4546487e04d700",
+      "docs/experiments/E6W2_2026-11-10_stable-window/window_process_library.json": "c34efa017f7feb5977143df042493a94ef976f489b17f96f5492d5b59fec9783",
+      "docs/experiments/E6W2_2026-11-10_stable-window/EXPORT_MANIFEST.json": "008e80c27585715214b4442d28649c11b7c314dec6536245d2371337f6c52841",
+      "reference/bb8-baseline/qualification/primary_circuit.stim": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93",
+      "reference/bb8-baseline/qualification/z_basis_circuit.stim": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f",
+      "reference/bb8-baseline/qualification/decoders.json": "0e3a829413adaec7bb98560dd47090700565b067d0624774a3f7c50799c752b6",
+      "reference/bb8-baseline/qualification/schedule.json": "0a64d513b881eee5402209c8980a26a06f9e955fa906d6ea3d118cad2d042664",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/91c7bc27fc163780d64838c60825a24b969c4ee76d4d48de139a8f9ca5ff782a/result.json": "92bb88560a5092fde5b43e0515e8e8202ae49ea958424461e49b1ccc15505bba",
+      "docs/experiments/E6W2_2026-11-10_stable-window/window_process_full.npz": "aa6ee90841c9e913b75bd9b233af0baa5982ceac173b705d5d6593a6b231dc4d",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/bb91e30592693770dda2653d8168351ce4fbcd348c136a785b69ac820fe2a77c/result.json": "196fa49abaef99ab7ed6a903c2beab8cb8df7092c648b555bf9b03ec164561af",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/bb91e30592693770dda2653d8168351ce4fbcd348c136a785b69ac820fe2a77c/attempts/0001/process.npz": "de0fbdb97acfb7ea3b86a8b783b31c55e9e4bc03434d6b009064a647c8658d2f",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/7602364a3876bb1b3f16bc46d0e4df972271602002b7bbd723dd1cef4723b864/result.json": "d45d5276c9568eaa71342286aa8f9e9e88571fb7c0e0f63370260605be50001a",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/7602364a3876bb1b3f16bc46d0e4df972271602002b7bbd723dd1cef4723b864/attempts/0001/process.npz": "493451f0d3b471c6e8944de01a2285cc316f8eb7ff3d6a2ff91ae4a14164d472",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/3f35e849993c7eccab2c26144740076c5be909a17312258bcb9ecd9711697538/result.json": "aa6a03aeebad35c8e14f4e4a108d461f6b67c1f9b5c9dbf44a6ea40b98ed22ee",
+      "docs/experiments/E6W2_2026-11-10_stable-window/window_process_no_parasitic.npz": "3cb44d2e40b07e2d734a71d9f49b71ae93c9b7ec3763b6e95be3ce687599d94b",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/c16dcb77a2b20dbeda18355e2ad5e5369e333eb327b11cc676200367ff3f79ae/result.json": "a13428b60f121632f5d51589452e3dbd5f6a4a0365d7512a8edbbd6c6f1bb278",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/c16dcb77a2b20dbeda18355e2ad5e5369e333eb327b11cc676200367ff3f79ae/attempts/0001/process.npz": "ca63c402cd06adaebff8a523f3c5f21f3838ff2b6219fde652af214b974311bc",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/cdce3d871fbcff2a52ae1a595bee2e2577dc31e1cd4391f706f38a418a82db7d/result.json": "d25c8785ec390e77c360a5c1a52e64c98ddefb1231262c62af6b4eac67de5ff7",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/cdce3d871fbcff2a52ae1a595bee2e2577dc31e1cd4391f706f38a418a82db7d/attempts/0001/process.npz": "e9b5348bede782a26ff2a0f1af92d087b7912fdd90b54943a25b2e7ac55cb00f"
+    },
+    "window_review": "docs/experiments/E6W2_2026-11-10_stable-window/review.json",
+    "physical_sources": [
+      {
+        "arm": "full",
+        "role": "reference",
+        "archive": "docs/experiments/E6W2_2026-11-10_stable-window/window_process_full.npz"
+      },
+      {
+        "arm": "full",
+        "role": "time",
+        "archive": "results/e6/E6W2_2026-11-10_stable-window/jobs/bb91e30592693770dda2653d8168351ce4fbcd348c136a785b69ac820fe2a77c/attempts/0001/process.npz"
+      },
+      {
+        "arm": "full",
+        "role": "basis",
+        "archive": "results/e6/E6W2_2026-11-10_stable-window/jobs/7602364a3876bb1b3f16bc46d0e4df972271602002b7bbd723dd1cef4723b864/attempts/0001/process.npz"
+      },
+      {
+        "arm": "no_parasitic",
+        "role": "reference",
+        "archive": "docs/experiments/E6W2_2026-11-10_stable-window/window_process_no_parasitic.npz"
+      },
+      {
+        "arm": "no_parasitic",
+        "role": "time",
+        "archive": "results/e6/E6W2_2026-11-10_stable-window/jobs/c16dcb77a2b20dbeda18355e2ad5e5369e333eb327b11cc676200367ff3f79ae/attempts/0001/process.npz"
+      },
+      {
+        "arm": "no_parasitic",
+        "role": "basis",
+        "archive": "results/e6/E6W2_2026-11-10_stable-window/jobs/cdce3d871fbcff2a52ae1a595bee2e2577dc31e1cd4391f706f38a418a82db7d/attempts/0001/process.npz"
+      }
+    ]
+  },
+  "source_signature": "469e2fd8002f9ae71e801514e28df763b94bf55500e011aa9656b324da2a701b",
+  "decoder_jobs": [
+    {
+      "kind": "decoder",
+      "basis": "x"
+    },
+    {
+      "kind": "decoder",
+      "basis": "z"
+    }
+  ],
+  "integration_jobs": [
+    {
+      "kind": "integration",
+      "basis": "x",
+      "bridge": "dark",
+      "leaked_one": 0.0,
+      "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json"
+    },
+    {
+      "kind": "integration",
+      "basis": "x",
+      "bridge": "dark",
+      "leaked_one": 0.5,
+      "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json"
+    },
+    {
+      "kind": "integration",
+      "basis": "x",
+      "bridge": "dark",
+      "leaked_one": 1.0,
+      "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json"
+    },
+    {
+      "kind": "integration",
+      "basis": "x",
+      "bridge": "randomize",
+      "leaked_one": 0.0,
+      "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json"
+    },
+    {
+      "kind": "integration",
+      "basis": "x",
+      "bridge": "randomize",
+      "leaked_one": 0.5,
+      "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json"
+    },
+    {
+      "kind": "integration",
+      "basis": "x",
+      "bridge": "randomize",
+      "leaked_one": 1.0,
+      "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json"
+    },
+    {
+      "kind": "integration",
+      "basis": "z",
+      "bridge": "dark",
+      "leaked_one": 0.0,
+      "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json"
+    },
+    {
+      "kind": "integration",
+      "basis": "z",
+      "bridge": "dark",
+      "leaked_one": 0.5,
+      "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json"
+    },
+    {
+      "kind": "integration",
+      "basis": "z",
+      "bridge": "dark",
+      "leaked_one": 1.0,
+      "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json"
+    },
+    {
+      "kind": "integration",
+      "basis": "z",
+      "bridge": "randomize",
+      "leaked_one": 0.0,
+      "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json"
+    },
+    {
+      "kind": "integration",
+      "basis": "z",
+      "bridge": "randomize",
+      "leaked_one": 0.5,
+      "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json"
+    },
+    {
+      "kind": "integration",
+      "basis": "z",
+      "bridge": "randomize",
+      "leaked_one": 1.0,
+      "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json"
+    }
+  ],
+  "sampling_stages": [
+    {
+      "target": 5000,
+      "jobs": [
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "dark",
+          "leaked_one": 0.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/217c512c7bc3b4950aab7b465838600a4d7ce34edbe232054ee0ced8c14614ea/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "dark",
+          "leaked_one": 0.5,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/c58115543dd8aae8687fa0e1749155a8531f1fd3235769af5ebb971e3ebbae1a/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "dark",
+          "leaked_one": 1.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/5a8c640cddc6ee4172526e30ee983a53ef82c4b5b029ff2efcd26eb9504360f5/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "randomize",
+          "leaked_one": 0.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/a906226abf93631bf888c2b7fbf21602c36dcedcc7f41f594d0fcab74867a88e/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "randomize",
+          "leaked_one": 0.5,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/16f3d03235272148044ac97c58fe37742b552ce1c285df7cf706f6294e67488f/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "randomize",
+          "leaked_one": 1.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/4750d80e1b2c0fbab2fbcbb56fc41055fa7425e7ff63e301edb5ff3c3a2ac36f/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "dark",
+          "leaked_one": 0.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/4388449028c7dabf3d3c46808c829007ac50c73a80c30109482720c873dcefe0/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "dark",
+          "leaked_one": 0.5,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/7640f8191df19ec8b479df62d75602eef51d37333a497aca5469d16398b4f8b8/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "dark",
+          "leaked_one": 1.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/4f1249cb9170e9d23781b72c46eeba13b3ae787c3b45a47f028a25dcbfd27bdb/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "randomize",
+          "leaked_one": 0.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/f57dacfd4e6d5f8a4ed5717c11e55cd08a50639786a6ed83fe54fa748d7061c7/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "randomize",
+          "leaked_one": 0.5,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/d575dd5059a5478f310398a87ae8b6999f436a57e8418b8127178c96c6a62aba/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "randomize",
+          "leaked_one": 1.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/2dad21166515dddb7a3100ddc4b2f1102fa0e392eb4c247ac943f056d9c61a16/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "dark",
+          "leaked_one": 0.5,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/c58115543dd8aae8687fa0e1749155a8531f1fd3235769af5ebb971e3ebbae1a/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "ideal_window",
+            "native_stim"
+          ],
+          "baseline": true
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "dark",
+          "leaked_one": 0.5,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/7640f8191df19ec8b479df62d75602eef51d37333a497aca5469d16398b4f8b8/result.json",
+          "target": 5000,
+          "previous_target": 0,
+          "arms": [
+            "ideal_window",
+            "native_stim"
+          ],
+          "baseline": true
+        }
+      ]
+    },
+    {
+      "target": 50000,
+      "jobs": [
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "dark",
+          "leaked_one": 0.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/217c512c7bc3b4950aab7b465838600a4d7ce34edbe232054ee0ced8c14614ea/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "dark",
+          "leaked_one": 0.5,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/c58115543dd8aae8687fa0e1749155a8531f1fd3235769af5ebb971e3ebbae1a/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "dark",
+          "leaked_one": 1.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/5a8c640cddc6ee4172526e30ee983a53ef82c4b5b029ff2efcd26eb9504360f5/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "randomize",
+          "leaked_one": 0.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/a906226abf93631bf888c2b7fbf21602c36dcedcc7f41f594d0fcab74867a88e/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "randomize",
+          "leaked_one": 0.5,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/16f3d03235272148044ac97c58fe37742b552ce1c285df7cf706f6294e67488f/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "randomize",
+          "leaked_one": 1.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/4750d80e1b2c0fbab2fbcbb56fc41055fa7425e7ff63e301edb5ff3c3a2ac36f/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "dark",
+          "leaked_one": 0.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/4388449028c7dabf3d3c46808c829007ac50c73a80c30109482720c873dcefe0/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "dark",
+          "leaked_one": 0.5,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/7640f8191df19ec8b479df62d75602eef51d37333a497aca5469d16398b4f8b8/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "dark",
+          "leaked_one": 1.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/4f1249cb9170e9d23781b72c46eeba13b3ae787c3b45a47f028a25dcbfd27bdb/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "randomize",
+          "leaked_one": 0.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/f57dacfd4e6d5f8a4ed5717c11e55cd08a50639786a6ed83fe54fa748d7061c7/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "randomize",
+          "leaked_one": 0.5,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/d575dd5059a5478f310398a87ae8b6999f436a57e8418b8127178c96c6a62aba/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "randomize",
+          "leaked_one": 1.0,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/2dad21166515dddb7a3100ddc4b2f1102fa0e392eb4c247ac943f056d9c61a16/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "full",
+            "independent_full",
+            "no_parasitic",
+            "independent_no_parasitic"
+          ]
+        },
+        {
+          "kind": "sample",
+          "basis": "x",
+          "bridge": "dark",
+          "leaked_one": 0.5,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/71126f2503601d4f0094f07b62e479aa293122b8c3f0a818abf6a274887ea3c9/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/c58115543dd8aae8687fa0e1749155a8531f1fd3235769af5ebb971e3ebbae1a/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "ideal_window",
+            "native_stim"
+          ],
+          "baseline": true
+        },
+        {
+          "kind": "sample",
+          "basis": "z",
+          "bridge": "dark",
+          "leaked_one": 0.5,
+          "decoder_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/e12693c813fb818803b3f2e6d82a48a97c0471764923f543611c206e954abbdc/result.json",
+          "compiled_result": "results/e7/E7P_2026-11-10_coherent-flag-pilot/jobs/7640f8191df19ec8b479df62d75602eef51d37333a497aca5469d16398b4f8b8/result.json",
+          "target": 50000,
+          "previous_target": 5000,
+          "arms": [
+            "ideal_window",
+            "native_stim"
+          ],
+          "baseline": true
+        }
+      ]
+    }
+  ],
+  "scope": "One initial-window insertion into frozen three-round BB8, under the E6W canonical logical-coordinate and leakage-response hypotheses. No reuse on later leakage-bearing inputs, full-device dynamics, geometry/coupling sweep, physical spacing crossover, hardware calibration or unconditional hardware logical-risk claim. No push or additional commit is inferred.",
+  "registered_before_decoded_risk_and_sampling": true
+}

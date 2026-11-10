@@ -1,5 +1,13 @@
 # E6W — Scheduled BB8 window, matched control and leakage-response sensitivity
 
+> **Quantitative record correction:** the subsequent independent E7 check found
+> that cross-sector queries used sector-specific internal wire IDs instead of
+> semantic measurement indices. The detector/CQ numerical tables and descriptive
+> event examples below are historical and superseded by the
+> [corrected E7 reference report](../NAVNIL_E7_2026-11-10/README.md). Physical Choi,
+> canonical-codec, pair-marginal and input-coherence witnesses are unchanged.
+> The original Part 6 commit/export bytes remain preserved.
+
 **Runs:** `E6W_2026-11-10_scheduled-window` and `E6W2_2026-11-10_stable-window`.
 **Result:** `PASS_DECLARED_WINDOW_ALGEBRA_HYPOTHESIS_SENSITIVE`.
 **Branch:** `research/part-6-channel-validation`, based on `b34ac4a`.

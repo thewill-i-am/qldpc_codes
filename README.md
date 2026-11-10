@@ -54,7 +54,11 @@ All active documentation, experiment notes and plot labels are in **English**.
 - [E6R3: exact-control recovery within the same cumulative eight-hour allowance](docs/PART_6_RESET_TRANSFER_RECOVERY.md).
 - [Completed transfer loop: verified two-motif instruments, rank20/L5 recommended delivery and full stopping report](docs/reviews/NAVNIL_E6_TRANSFER_2026-11-09/README.md).
 - [Scheduled BB8 window: coherent local flags and operational pair-marginal control pass; leakage-response sensitivity remains](docs/reviews/NAVNIL_E6_WINDOW_2026-11-10/README.md).
-- Working branch: **`research/part-6-channel-validation`**, from Part 5 checkpoint `b34ac4a`.
+- [Registered Part 7 coherent/flag-aware integration and fixed-decoder sampling loop](docs/PART_7_COHERENT_FLAG_PILOT.md).
+- [Completed E7: 2.6 million decoded shots, exact conditional model rates and semantic-record correction](docs/reviews/NAVNIL_E7_2026-11-10/README.md).
+- [E7 closure: exhaustive flag-sector stress, internal-wire invariance and convex-channel linearity](docs/experiments/E7C_2026-11-10_closure-audit/note.md).
+- Part 6 checkpoint: **`1d7565b`** on `research/part-6-channel-validation`.
+- Working branch: **`research/part-7-circuit-fault-integration`**.
 
 The local starter verifies BB8 matrices and distance, generates a two-transmon
 geometry prototype, and runs a Z-only code-capacity development experiment.

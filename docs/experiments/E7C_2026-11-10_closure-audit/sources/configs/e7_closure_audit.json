@@ -1,0 +1,20 @@
+{
+  "run_id":"E7C_2026-11-10_closure-audit",
+  "source_run":"E7R_2026-11-10_record-aligned-pilot",
+  "master_seed":2026111071,
+  "state_families":["pure","mixed"],
+  "random_record_parities":64,
+  "mixture_weights":[0.0,0.1,0.25,0.5,0.75,0.9,1.0],
+  "sampling_weights":[0.25,0.5,0.75],
+  "sampling_context":{"bridge":"dark","leaked_one":0.5},
+  "shots_per_diagnostic_method":4096,
+  "diagnostic_family_false_alarm":0.001,
+  "guards":{"exact":1e-10,"cdf_roundoff":1e-9},
+  "limits":{"maximum_jobs":12,"seconds_per_job":900,"campaign_wall_seconds":3600,"disk_MiB":256},
+  "parallel":{"workers":2,"threads":1,"aggregate_memory_GiB":8,"host_memory_reserve_GiB":4,"available_memory_fraction":0.5,"memory_safety_factor":1.5},
+  "sector_audit":"Every sector has unit trace independently, for pure and mixed arbitrary coherent live-core states. Check all 32 records, registered event parities and fixed random raw parities against independent Heisenberg pullback, including full live-core characteristic-operator equality, then randomly rename every internal wire while fixing the physical 16 labels. Check Stim conversion, real readout/reset ordering, equal-weight all-sector mixtures and conditional data. Keep legacy unaligned evaluations diagnostic only.",
+  "mixture_audit":"s is a software convex-channel parameter, not physical coupling. Normalize only complete trace within existing 1e-9 roundoff guard, then mix unnormalized sector density blocks E_s=(1-s)E_ideal+sE_physical. Compare decoded POVM, independently reconstructed full 2^18 outcome distribution and saved endpoint distributions/rates. Test raw-record characteristic and flag-weight affine laws. Never interpolate amplitudes or reinterpret s as geometry.",
+  "sampling_audit":"For dark/unbiased X/Z contexts only, independently compare density-mixture sampling and a global ideal/physical branch sampler at s=.25/.5/.75 for all four physical/control arms. All sectors included. These diagnostic shots do not alter the original E7R 50000-shot cohorts, intervals or stopping decision.",
+  "stop":"Complete the fixed twelve contexts, fail an exact/semantic/numerical gate, or any resource cap. Preserve every outcome. No new Hamiltonian/EM, parameter fitting, decoder changes, hypothesis selection, push or extension.",
+  "scope":"E7 software/interface closure only, under the existing single-insertion coordinate/leakage hypotheses. Passing these audits is not physical leakage calibration, general later-window admission or a physical coupling/spacing sweep."
+}

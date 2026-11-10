@@ -1,0 +1,22 @@
+{
+  "run_id":"E7P_2026-11-10_coherent-flag-pilot",
+  "part6_commit":"1d7565b2ca1749448fc4cb27682f9ec294f43a05",
+  "source_run":"E6W2_2026-11-10_stable-window",
+  "memory_bases":["x","z"],
+  "bridges":["dark","randomize"],
+  "leaked_one_probabilities":[0.0,0.5,1.0],
+  "physical_arms":["full","independent_full","no_parasitic","independent_no_parasitic"],
+  "baseline_arms":["ideal_window","native_stim"],
+  "pilot_shots_per_arm":1024,
+  "main_stages":[5000,50000],
+  "independent_repeats":2,
+  "master_seed":2026111007,
+  "decoder":"Frozen G1 SI1000 baseline DEM and exact saved BP+OSD configuration: product_sum, 80 iterations, OSD_0, one thread. Same decoder for every physical/control arm; flags retained for diagnostics but not passed as extra decoder information. No decoder adaptation or tuning.",
+  "exact_method":"Reduce commuting deferred raw-record Paulis to independent uniform environment bits and joint Born probabilities on the <=4-qubit coherent core. Sample the original categorical Pauli channels exactly. Independently use their exact binary XOR factorization and a Walsh-Hadamard transform over all 2^18 detector/logical outcomes to construct the fixed decoder's failure POVM. No Pauli twirling of the physical process.",
+  "admission":{"baseline_record_guard":1e-10,"physical_event_guard":1e-9,"probability_roundoff_guard":1e-9,"decoded_reference_variation":0.0002,"pilot_family_false_alarm":0.001,"analysis_reserve_seconds":180},
+  "statistics":"Primary outcome is any of the two decoded logical observables wrong, including every leakage sector; no discarded shots. Report per-arm 95% Wilson intervals and conservative simultaneous 95% Clopper-Pearson bands over 52 final arms, with differences/ratios derived from those bands. Pilot and native-reference calibration shots are not added to the fixed main cohort. Two independent repeat seeds per stage/arm. No effect-based early stopping or pooling of leakage hypotheses. Exact finite-model rates have numerical/model qualifications, not sampling confidence intervals.",
+  "limits":{"maximum_jobs":48,"seconds_per_job":1800,"campaign_wall_seconds":7200,"disk_MiB":512},
+  "parallel":{"workers":2,"threads":1,"aggregate_memory_GiB":8,"host_memory_reserve_GiB":4,"available_memory_fraction":0.5,"memory_safety_factor":1.5},
+  "loop":"Build/audit both exhaustive frozen decoder tables. Validate baseline and deterministic-Pauli full-record parity recovery and measurement conversion. Run all twelve analytic/pilot contexts and require their exact event/decoded-risk checks and a simultaneous Hoeffding stochastic sanity bound. If all pass and runtime admission fits, run the fixed 5000 then 50000 total-shot stages for every physical/control context and the two baselines; retain every attempt. Stop at fixed cohort completion, a failed integration/numerical gate or any registered resource cap. No automatic extension.",
+  "scope":"One initial-window insertion into frozen three-round BB8, under the E6W canonical logical-coordinate and leakage-response hypotheses. No reuse on later leakage-bearing inputs, full-device dynamics, geometry/coupling sweep, physical spacing crossover, hardware calibration or unconditional hardware logical-risk claim. No push or additional commit is inferred."
+}

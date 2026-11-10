@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "job": {
+    "kind": "process",
+    "arm": "no_parasitic",
+    "role": "basis",
+    "levels": 11,
+    "source_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/result.json"
+  },
+  "best": {
+    "archive": "attempts/0001/process.npz",
+    "sha256": "e9b5348bede782a26ff2a0f1af92d087b7912fdd90b54943a25b2e7ac55cb00f",
+    "codec": {
+      "stable": {
+        "codec_assignment_defect": 6.868162757973481e-13,
+        "port_map_defect": 3.6245524848858995e-13,
+        "isometry_defect": 4.188907686613663e-11
+      },
+      "legacy": {
+        "codec_assignment_defect": 72.66188427363103,
+        "port_map_defect": 25.1981784476342,
+        "isometry_defect": 5222.720684607301
+      },
+      "qualification": "Same rank-one unitary convention, stable direction/denominator construction. No propagated-state normalization or projection."
+    },
+    "process_checks": {
+      "trace_preservation_defect": 4.188907797750967e-11,
+      "minimum_Choi_eigenvalue": -1.1726907193853952e-14
+    },
+    "contexts": [
+      {
+        "basis": "x",
+        "prefix_product_error": 2.220446049250313e-16,
+        "physical_vs_Choi_maximum": 3.400070669496773e-16,
+        "operational_pair_marginal_error": 1.8901270253664054e-16,
+        "pair_channel_checks": [
+          {
+            "trace_preservation_defect": 2.2143470884944522e-11,
+            "minimum_Choi_eigenvalue": 1.1594138782473626e-09
+          },
+          {
+            "trace_preservation_defect": 3.146475343956576e-11,
+            "minimum_Choi_eigenvalue": 2.9806853689617623e-10
+          }
+        ],
+        "intersector_trace_distance_lower_bound": 0.032563214842445724,
+        "full_state_claim": "FAIL",
+        "interpretation": "Local-flag observable algebra only; no claim that comp/leak coherence can be discarded before arbitrary later Hamiltonian evolution"
+      },
+      {
+        "basis": "z",
+        "prefix_product_error": 2.220446049250313e-16,
+        "physical_vs_Choi_maximum": 9.020562075079397e-17,
+        "operational_pair_marginal_error": 2.7779716657091494e-16,
+        "pair_channel_checks": [
+          {
+            "trace_preservation_defect": 2.297565997913117e-11,
+            "minimum_Choi_eigenvalue": 1.6972313640740945e-09
+          },
+          {
+            "trace_preservation_defect": 3.1308197059861e-11,
+            "minimum_Choi_eigenvalue": 5.443428883737739e-10
+          }
+        ],
+        "intersector_trace_distance_lower_bound": 0.030549101481152946,
+        "full_state_claim": "FAIL",
+        "interpretation": "Local-flag observable algebra only; no claim that comp/leak coherence can be discarded before arbitrary later Hamiltonian evolution"
+      }
+    ]
+  },
+  "source_signature": "beacd2e4b9f36c43a59e50308736d4dc1a33bd06c84577dfa1272493308e91b0",
+  "pid": 534092,
+  "history": [],
+  "cache_hits": 0,
+  "worker_wall_seconds": 1.4890182859962806,
+  "worker_peak_RSS_KiB": 111788
+}

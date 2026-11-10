@@ -34,10 +34,18 @@ Software-baseline completion does not advance physical-model or channel-validati
 | `E6R3_2026-11-09_exact-control-recovery` | Exact no-parasitic pair factorization and full-arm retry within the same owner total | Two-motif transfer PASS; recommended rank20/L5 working contrast bound 3.07e-5 versus 8e-5, zero relative failures; cumulative 6.19 h/8 h; full G6 open | [Report](E6R3_2026-11-09_exact-control-recovery/note.md), [stricter input audit](E6R3_2026-11-09_exact-control-recovery/domain_budget_note.md), [recommended library](E6R3_2026-11-09_exact-control-recovery/domain_budget_instrument_library.json). |
 | `E6W_2026-11-10_scheduled-window` | First registered scheduled-window attempt | Numerical cancellation in unitary coordinate-codec construction trips guard before any process admission; failure retained | [Report](E6W_2026-11-10_scheduled-window/note.md), [closure](E6W_2026-11-10_scheduled-window/closure.json). |
 | `E6W2_2026-11-10_stable-window` | Stable same-convention codec; six saved processes and twelve real-schedule contexts | Conditional local-flag algebra PASS, zero numerical/relative failures; matched pair controls pass; population/full-state failures and leakage-hypothesis sensitivity up to 1.978e-3 retained | [Report](E6W2_2026-11-10_stable-window/note.md), [follow-up](E6W2_2026-11-10_stable-window/window_followup_review.json), [conditional library](E6W2_2026-11-10_stable-window/window_process_library.json). |
+| `E7P_2026-11-10_coherent-flag-pilot` | Frozen exhaustive decoder tables and independent full-record integration gate | Baseline/decoder gates PASS; physical gate detects a cross-sector record-identity error in E6W reference; large cohort not admitted; failure preserved | [Report](E7P_2026-11-10_coherent-flag-pilot/note.md), [review](E7P_2026-11-10_coherent-flag-pilot/review.json). |
+| `E7R_2026-11-10_record-aligned-pilot` | Independent corrected Heisenberg references, all twelve pilots and fixed 5000/50000-shot stages | Scoped G7 PASS; 52 arms and 2.6M decoded shots, no discarded flags; exact finite-model rates certified; Monte Carlo correlation contrasts unresolved; 167.78 s cumulative | [Report](E7R_2026-11-10_record-aligned-pilot/note.md), [logical rates](E7R_2026-11-10_record-aligned-pilot/logical_rates.csv), [corrected window](E7R_2026-11-10_record-aligned-pilot/corrected_window_review.json), [recovery](E7R_2026-11-10_record-aligned-pilot/record_correction_note.md). |
+| `E7C_2026-11-10_closure-audit` | All-sector coherent-state/operator stress, internal-wire renaming and convex-channel audit | PASS: 384 sector states, 192 operators, 336 mixture points, 8 complete midpoint distributions and 196608 diagnostic records; original E7R cohort unchanged; s is not physical coupling | [Report](E7C_2026-11-10_closure-audit/note.md), [sector checks](E7C_2026-11-10_closure-audit/sector_checks.csv), [mixtures](E7C_2026-11-10_closure-audit/mixture_checks.csv), [diagnostic counts](E7C_2026-11-10_closure-audit/diagnostic_sampling.csv). |
 
 ## Historical saved-evidence reviews
 
-Latest E6 review: [Navnil scheduled-window loop](../reviews/NAVNIL_E6_WINDOW_2026-11-10/README.md).
+Latest E7 review: [Navnil complete-record integration and decoded sampling](../reviews/NAVNIL_E7_2026-11-10/README.md).
+The original E6W2 quantitative detector/CQ predictions are superseded by semantic
+record-index alignment in E7R; physical process/Choi/marginal artifacts are unchanged.
+All pilots and fixed sampling stages pass for the conditional single-window scope.
+
+Preceding E6 review (record numbers superseded): [Navnil scheduled-window loop](../reviews/NAVNIL_E6_WINDOW_2026-11-10/README.md).
 The conditional observable interface and preparation-specific linear CPTP
 matched control pass. Leakage-response sensitivity exceeds the absolute budget;
 full-state and population-only failures remain. No unconditional hardware G6

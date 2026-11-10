@@ -1,0 +1,56 @@
+{
+  "job": {
+    "kind": "combined",
+    "basis": "x",
+    "bridge": "randomize",
+    "leaked_one": 0.5,
+    "baseline": false,
+    "sub_jobs": [
+      {
+        "kind": "sample",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "decoder_result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ff04ebd1a93ad8ba2e306fd960b0337a150e2089559527562a13e4189c7e799c/result.json",
+        "compiled_result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/result.json",
+        "target": 5000,
+        "previous_target": 0,
+        "arms": [
+          "full",
+          "independent_full",
+          "no_parasitic",
+          "independent_no_parasitic"
+        ]
+      },
+      {
+        "kind": "sample",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "decoder_result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ff04ebd1a93ad8ba2e306fd960b0337a150e2089559527562a13e4189c7e799c/result.json",
+        "compiled_result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/result.json",
+        "target": 50000,
+        "previous_target": 5000,
+        "arms": [
+          "full",
+          "independent_full",
+          "no_parasitic",
+          "independent_no_parasitic"
+        ]
+      }
+    ]
+  },
+  "stages": [
+    {
+      "target": 5000,
+      "result_path": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d571171147b5630795452eab30211045c990fc4abf8bd7f06d0f0d889891b26b/result.json",
+      "shots": 20000
+    },
+    {
+      "target": 50000,
+      "result_path": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/4768710d061f9696df7c2abd1c8105dc7826907ff7a981268d178ace76bfb43a/result.json",
+      "shots": 180000
+    }
+  ],
+  "qualification": "Original fixed seeds, target sizes and stage data retained; administrative packaging only."
+}

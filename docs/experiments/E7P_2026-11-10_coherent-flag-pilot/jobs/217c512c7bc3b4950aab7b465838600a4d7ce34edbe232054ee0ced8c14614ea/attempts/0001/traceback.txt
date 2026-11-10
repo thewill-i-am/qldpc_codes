@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/e7_pilot_worker.py", line 243, in run_job
+    best=decoder_job(job,plan,attempt) if job['kind']=='decoder' else validation_job(job,plan,attempt) if job['kind']=='integration' else sampling_job(job,plan,attempt)
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/e7_pilot_worker.py", line 154, in validation_job
+    assert error<=config['admission']['physical_event_guard'],(arm,role,error)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('full', 'reference', 0.0014224223983343443)

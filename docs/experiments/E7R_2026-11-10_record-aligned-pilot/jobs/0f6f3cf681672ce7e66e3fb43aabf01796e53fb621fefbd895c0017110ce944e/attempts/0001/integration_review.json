@@ -1,0 +1,155 @@
+{
+  "status": "PASS",
+  "job": {
+    "kind": "integration",
+    "basis": "z",
+    "bridge": "dark",
+    "leaked_one": 0.5,
+    "decoder_result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/result.json"
+  },
+  "event_errors": [
+    {
+      "role": "reference",
+      "arm": "full",
+      "maximum_error": 3.3997693549281394e-11
+    },
+    {
+      "role": "reference",
+      "arm": "independent_full",
+      "maximum_error": 6.799549812086525e-11
+    },
+    {
+      "role": "reference",
+      "arm": "no_parasitic",
+      "maximum_error": 3.353994859622844e-11
+    },
+    {
+      "role": "reference",
+      "arm": "independent_no_parasitic",
+      "maximum_error": 6.708023025936427e-11
+    },
+    {
+      "role": "time",
+      "arm": "full",
+      "maximum_error": 1.321859288694327e-11
+    },
+    {
+      "role": "time",
+      "arm": "independent_full",
+      "maximum_error": 2.6437019240432846e-11
+    },
+    {
+      "role": "time",
+      "arm": "no_parasitic",
+      "maximum_error": 1.2530643189734292e-11
+    },
+    {
+      "role": "time",
+      "arm": "independent_no_parasitic",
+      "maximum_error": 2.5061008823712427e-11
+    },
+    {
+      "role": "basis",
+      "arm": "full",
+      "maximum_error": 6.42480513235455e-12
+    },
+    {
+      "role": "basis",
+      "arm": "independent_full",
+      "maximum_error": 1.2849443731255406e-11
+    },
+    {
+      "role": "basis",
+      "arm": "no_parasitic",
+      "maximum_error": 6.185829626303985e-12
+    },
+    {
+      "role": "basis",
+      "arm": "independent_no_parasitic",
+      "maximum_error": 1.2371381696851813e-11
+    }
+  ],
+  "exact_rates": {
+    "reference": {
+      "full": 0.08054115866462191,
+      "independent_full": 0.08167303258400545,
+      "no_parasitic": 0.07959755361208481,
+      "independent_no_parasitic": 0.07995018401507185
+    },
+    "time": {
+      "full": 0.0805410487869982,
+      "independent_full": 0.08167291885506803,
+      "no_parasitic": 0.07959752736564664,
+      "independent_no_parasitic": 0.0799501582766339
+    },
+    "basis": {
+      "full": 0.08054109110628607,
+      "independent_full": 0.08167307490098477,
+      "no_parasitic": 0.07959754601739687,
+      "independent_no_parasitic": 0.07995017655882239
+    }
+  },
+  "decoded_numerical_variations": [
+    {
+      "arm": "full",
+      "time": 1.0987762370795462e-07,
+      "basis": 4.2319287865688615e-08
+    },
+    {
+      "arm": "independent_full",
+      "time": 1.1372893742034318e-07,
+      "basis": 1.5604591674378554e-07
+    },
+    {
+      "arm": "no_parasitic",
+      "time": 2.624643817561445e-08,
+      "basis": 1.865175022763843e-08
+    },
+    {
+      "arm": "independent_no_parasitic",
+      "time": 2.5738437950395543e-08,
+      "basis": 1.828218848531904e-08
+    }
+  ],
+  "pilot": [
+    {
+      "arm": "full",
+      "seed": 5489234636372461330,
+      "shots": 1024,
+      "failures": 82,
+      "event_maximum_sampling_difference": 0.0263671875,
+      "failure_rate_sampling_difference": 0.00046303366462191464,
+      "Hoeffding_bound": 0.08958167782699622
+    },
+    {
+      "arm": "independent_full",
+      "seed": 5095087022008204231,
+      "shots": 1024,
+      "failures": 86,
+      "event_maximum_sampling_difference": 0.033203125,
+      "failure_rate_sampling_difference": 0.0023113424159945523,
+      "Hoeffding_bound": 0.08958167782699622
+    },
+    {
+      "arm": "no_parasitic",
+      "seed": 16028979484209675443,
+      "shots": 1024,
+      "failures": 70,
+      "event_maximum_sampling_difference": 0.0244140625,
+      "failure_rate_sampling_difference": 0.011238178612084815,
+      "Hoeffding_bound": 0.08958167782699622
+    },
+    {
+      "arm": "independent_no_parasitic",
+      "seed": 8207586543172306943,
+      "shots": 1024,
+      "failures": 79,
+      "event_maximum_sampling_difference": 0.01260150635482643,
+      "failure_rate_sampling_difference": 0.002801746515071854,
+      "Hoeffding_bound": 0.08958167782699622
+    }
+  ],
+  "maximum_probability_roundoff_correction": 1.3599099624208585e-10,
+  "exact_baseline_rate": 0.07748304780178203,
+  "scope": "One initial-window insertion into frozen three-round BB8, under the E6W canonical logical-coordinate and leakage-response hypotheses. No reuse on later leakage-bearing inputs, full-device dynamics, geometry/coupling sweep, physical spacing crossover, hardware calibration or unconditional hardware logical-risk claim. No push or additional commit is inferred."
+}

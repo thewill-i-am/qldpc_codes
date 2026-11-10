@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "job": {
+    "kind": "combined",
+    "basis": "z",
+    "bridge": "dark",
+    "leaked_one": 1.0,
+    "baseline": false,
+    "sub_jobs": [
+      {
+        "kind": "sample",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "decoder_result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/result.json",
+        "compiled_result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/result.json",
+        "target": 5000,
+        "previous_target": 0,
+        "arms": [
+          "full",
+          "independent_full",
+          "no_parasitic",
+          "independent_no_parasitic"
+        ]
+      },
+      {
+        "kind": "sample",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "decoder_result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/result.json",
+        "compiled_result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/result.json",
+        "target": 50000,
+        "previous_target": 5000,
+        "arms": [
+          "full",
+          "independent_full",
+          "no_parasitic",
+          "independent_no_parasitic"
+        ]
+      }
+    ]
+  },
+  "best": {
+    "archive": "attempts/0001/combined_index.npz",
+    "sha256": "92e6bdedc890a23ccfe04c3dac9f211fd44b8a69f11ed83e0d9676605475ee5e",
+    "review": "attempts/0001/combined_review.json",
+    "review_sha256": "3a0c1e40b9784712736d0e9d8598ae5d170d93c4cfb619a7fd295c444af1b34c",
+    "stages": [
+      {
+        "target": 5000,
+        "result_path": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/cffb32357f41714ff7a2db8a136826cbd1b66b99c902fade0e7f4efba6458943/result.json",
+        "shots": 20000
+      },
+      {
+        "target": 50000,
+        "result_path": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/cfb7fb497b23c9a9f4aaa3491fce9cdc67438f022cacc4de038a8a88497e34f4/result.json",
+        "shots": 180000
+      }
+    ]
+  },
+  "source_signature": "0ececdfc87f0b87f8cecfa4535b34a414951e3b102e3c37babd5d28c22b19626",
+  "pid": 557882,
+  "history": [],
+  "cache_hits": 0,
+  "worker_wall_seconds": 2.1499420419568196,
+  "worker_peak_RSS_KiB": 181008
+}

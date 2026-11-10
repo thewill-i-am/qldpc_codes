@@ -1,0 +1,329 @@
+{
+  "at": "2026-11-10T17:36:45.531707+00:00",
+  "plan": {
+    "config": {
+      "run_id": "E7C_2026-11-10_closure-audit",
+      "source_run": "E7R_2026-11-10_record-aligned-pilot",
+      "master_seed": 2026111071,
+      "state_families": [
+        "pure",
+        "mixed"
+      ],
+      "random_record_parities": 64,
+      "mixture_weights": [
+        0.0,
+        0.1,
+        0.25,
+        0.5,
+        0.75,
+        0.9,
+        1.0
+      ],
+      "sampling_weights": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "sampling_context": {
+        "bridge": "dark",
+        "leaked_one": 0.5
+      },
+      "shots_per_diagnostic_method": 4096,
+      "diagnostic_family_false_alarm": 0.001,
+      "guards": {
+        "exact": 1e-10,
+        "cdf_roundoff": 1e-09
+      },
+      "limits": {
+        "maximum_jobs": 12,
+        "seconds_per_job": 900,
+        "campaign_wall_seconds": 3600,
+        "disk_MiB": 256
+      },
+      "parallel": {
+        "workers": 2,
+        "threads": 1,
+        "aggregate_memory_GiB": 8,
+        "host_memory_reserve_GiB": 4,
+        "available_memory_fraction": 0.5,
+        "memory_safety_factor": 1.5
+      },
+      "sector_audit": "Every sector has unit trace independently, for pure and mixed arbitrary coherent live-core states. Check all 32 records, registered event parities and fixed random raw parities against independent Heisenberg pullback, including full live-core characteristic-operator equality, then randomly rename every internal wire while fixing the physical 16 labels. Check Stim conversion, real readout/reset ordering, equal-weight all-sector mixtures and conditional data. Keep legacy unaligned evaluations diagnostic only.",
+      "mixture_audit": "s is a software convex-channel parameter, not physical coupling. Normalize only complete trace within existing 1e-9 roundoff guard, then mix unnormalized sector density blocks E_s=(1-s)E_ideal+sE_physical. Compare decoded POVM, independently reconstructed full 2^18 outcome distribution and saved endpoint distributions/rates. Test raw-record characteristic and flag-weight affine laws. Never interpolate amplitudes or reinterpret s as geometry.",
+      "sampling_audit": "For dark/unbiased X/Z contexts only, independently compare density-mixture sampling and a global ideal/physical branch sampler at s=.25/.5/.75 for all four physical/control arms. All sectors included. These diagnostic shots do not alter the original E7R 50000-shot cohorts, intervals or stopping decision.",
+      "stop": "Complete the fixed twelve contexts, fail an exact/semantic/numerical gate, or any resource cap. Preserve every outcome. No new Hamiltonian/EM, parameter fitting, decoder changes, hypothesis selection, push or extension.",
+      "scope": "E7 software/interface closure only, under the existing single-insertion coordinate/leakage hypotheses. Passing these audits is not physical leakage calibration, general later-window admission or a physical coupling/spacing sweep."
+    },
+    "limits": {
+      "maximum_jobs": 12,
+      "seconds_per_job": 900,
+      "campaign_wall_seconds": 3600,
+      "disk_MiB": 256
+    },
+    "parallel": {
+      "workers": 2,
+      "threads": 1,
+      "aggregate_memory_GiB": 8,
+      "host_memory_reserve_GiB": 4,
+      "available_memory_fraction": 0.5,
+      "memory_safety_factor": 1.5
+    },
+    "sources": {
+      "configs/e7_closure_audit.json": "69fba922eab80e6dc12f1b94bed598ddc94c814dbdb0048802d90d8d1a9af25b",
+      "docs/E7_CLOSURE_AUDIT.md": "ecf3c8fbac4dc49e11f1d5a38c211c5503caf32a5a2f39329e43a7df9dd91c05",
+      "src/qldpc_study/e7_closure_checks.py": "6c365877437e5081a20597dcaea9250c12770269d3b90bb57a2c6fa12d86e59a",
+      "src/qldpc_study/e7_sampler.py": "1bc4d3159966a0c2866ecc7119f0b3598f8004fe59f3f69f1a9f46f7012d44c5",
+      "src/qldpc_study/e7_support.py": "670b48244d6fae3fb58900f975014f9d921bc96e039e4c21d081386335c2040b",
+      "src/qldpc_study/window_context.py": "ee298a0b847fc80d221df8a2d585f7d2f7e8c83571a578b1c7469c1f4e4a0b3f",
+      "src/qldpc_study/window_record_alignment.py": "1c7ceae9699c76bd410f04d5e924281867ff98bfac9c748d7f208211a99cef7e",
+      "src/qldpc_study/window_interface.py": "3bbcf487e6f868650ea606a747808ac45f565e483bbbfe90bbd9a48de3d7e5f9",
+      "src/qldpc_study/clifford_context.py": "359ce7bdb3fb8a7356f7798cff479b67c6ecc2d6849226324653e286e617d0bc",
+      "src/qldpc_study/channel_screen.py": "f6b139f6a04c7f952b6777616ee9fa9f4468cc1602a91297196e7e314cefae4c",
+      "src/qldpc_study/dynamics.py": "b1bbbda744f976aef83e8182db6836d34c0a29260e30b078aaf6b86400163226",
+      "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+      "scripts/run_e7_closure_audit.py": "d9303d6d5dee657fb25fcf9429a5aa0a041c689ce59cee44549e00863948b47e",
+      "scripts/e7_closure_worker.py": "449b1c51d24c60e90394ab2b73310044a7997b40d097018c87b2a7bd249611f0",
+      "scripts/export_e7_closure.py": "1f6cf5d07d7229268351eb876a1fdf658309f031c4b322ebefe38a86ed51dc68",
+      "scripts/verify_e7_closure.py": "b6a48e44d7e9065eb3663e11184f32c2c8b266cceafccf7167bcd62a02117a8e",
+      "scripts/pulse_calibration_worker.py": "49b8f21fa483782e5f9378ef99ebe0c5fc8149359264b74a42a5748f9190ff0a",
+      "scripts/pulse_calibration_pool.py": "3bcf5cd64c14cbeccb1506bde72714112bafc583ae54d0630ca0767b396fda38",
+      "scripts/pulse_pool_optimized.py": "8921aa49512b994ec04f05bec6ce4cf15a4f7e59d5400f772b2285ad00c6690e",
+      "tests/test_e7_closure_checks.py": "20b2395186705c7c64b13baa2f23983ae0ed3f00453345e55e48aa636b8b52e6",
+      "tests/test_e7_records.py": "d8959fabcb464727c02c450cbc45d4b8cddef3a05c896706cfefb34c27a0a604",
+      "tests/test_window_record_alignment.py": "5cde036324830777307fcc548a42bcdc23ba7c6209f08d2be71abbc016336c9f"
+    },
+    "inputs": {
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/registration.json": "866c07e090a1e827a125c459913b6fab28077032d649d5ac2a8b42e0792b7747",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/review.json": "a6e58cfce159527cfa896a06d63d52f1e3642fc216892bcd6cc2201627a8812a",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/closure.json": "a536dac119c71e5baf5687dbd6f54bb9ef5032a2cf07f4611b180afdb6fcf8bd",
+      "docs/experiments/E7R_2026-11-10_record-aligned-pilot/EXPORT_MANIFEST.json": "d5143c23ddfa11dec2f414056d478521facaea842be72d740afd8cc7550ae383",
+      "docs/experiments/E7R_2026-11-10_record-aligned-pilot/RECOVERY_MANIFEST.json": "2dc55e681630861beed70cd41ffa7bdb5e94e804f0f478f2148e9431a0ce9af0",
+      "docs/experiments/E7R_2026-11-10_record-aligned-pilot/RECOVERY_CLOSURE.json": "f5c0445e91376fd368966ce5e50391d1b3e6ba611036080f3ab096cb86e2a12e",
+      "reference/bb8-baseline/qualification/primary_circuit.stim": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93",
+      "reference/bb8-baseline/qualification/z_basis_circuit.stim": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f",
+      "reference/bb8-baseline/qualification/decoders.json": "0e3a829413adaec7bb98560dd47090700565b067d0624774a3f7c50799c752b6",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/result.json": "101d91809c31fe3e3c174bba2e3e5ad7a8e1349b21d1c225f063d1ce8ab520cd",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ff04ebd1a93ad8ba2e306fd960b0337a150e2089559527562a13e4189c7e799c/result.json": "4abc694ace649cd4a5d21dad9dccae78c83deae38d3566d93a8e2874cb9d65d7",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/attempts/0001/compiled_model.npz": "2f90e3795adbbf072c883adcfe94e7dd4cb186340e716fa3ffd9e3d96438efb3",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/attempts/0001/exact_joint.npz": "2e7d36557cdc40392538faeb8cb00dc7bab45bf1f584ac6d2578439d36b37441",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ff04ebd1a93ad8ba2e306fd960b0337a150e2089559527562a13e4189c7e799c/imported_decoder.npz": "c568170b0879b7e327c35afcb37cf926484f49f90b909fd2fa54a62e9d9be360",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d9ec4d7556086ee508884aeda5c7a8f1a0e329f603ab31b380802304569a09a5/result.json": "f8f34b1b25606c8236a8f5bb72a39072a291afe63a5077b65495953ca24527e8",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d9ec4d7556086ee508884aeda5c7a8f1a0e329f603ab31b380802304569a09a5/attempts/0001/compiled_model.npz": "d89e5c236553355ef45f01a428e88418e86b0e07fcabddc14627f8629c897797",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d9ec4d7556086ee508884aeda5c7a8f1a0e329f603ab31b380802304569a09a5/attempts/0001/exact_joint.npz": "548699c872ad5e71b9cd8e28edbf827cdd8ea95c86b636f9478a6cacabd2a31b",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1667f34020a86a94d096467cff7abc04f2bc34ccadd5f7aa97ee5272e4efef71/result.json": "ad5397412e5af857389872ecc63d721475502a529063540760c30d02eac49222",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1667f34020a86a94d096467cff7abc04f2bc34ccadd5f7aa97ee5272e4efef71/attempts/0001/compiled_model.npz": "3bed8709d2ce5c18c410f312fb8b074a2ad35ba57770acb460fe68fe246e46d7",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1667f34020a86a94d096467cff7abc04f2bc34ccadd5f7aa97ee5272e4efef71/attempts/0001/exact_joint.npz": "c909763be04f19f6682f2ab1a9bfcd7ba1cee3dd67b1917759f72645febb6283",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/109cb6cabc8a3cddeaa3889d458601be49117147ba75d999d6312eb1a597f5dd/result.json": "bf4b9441904cfbc72567d5233967b302ca2ab25fa2dd8cdc4d14d313acab6020",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/109cb6cabc8a3cddeaa3889d458601be49117147ba75d999d6312eb1a597f5dd/attempts/0001/compiled_model.npz": "f7e36ffa635870dda9e23d478881a83594761ceab990190a81bc4ee592c52e37",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/109cb6cabc8a3cddeaa3889d458601be49117147ba75d999d6312eb1a597f5dd/attempts/0001/exact_joint.npz": "3e5dcf827b089158056097128e4233c8c8e8fb04272f55f20d122ec0e07d8c5e",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/result.json": "7419be3846bf5fa6c158ffd228bbf87d81727c9245cf77de70eda7725cfbcf22",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/attempts/0001/compiled_model.npz": "6efc5ebf2bde53e8ace566d034733bd7a3e72ae7a7c60aafb005decf89e97056",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/attempts/0001/exact_joint.npz": "c640c68a13fcffdae2b99e74962054453ecf54d348d05e57eabf645448beb814",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/af1cd1d65e5fbe346a479ac24b96e71bca1ec0b8293b7736d279abf69c95a5c4/result.json": "f00883c1964d0cdec76c17320d299d2839d7d8dfd82c239635b657eef4972f29",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/af1cd1d65e5fbe346a479ac24b96e71bca1ec0b8293b7736d279abf69c95a5c4/attempts/0001/compiled_model.npz": "016e80f259aa58bdbe41ce543330cc5036f5c2e78ac1688823345c6592029a58",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/af1cd1d65e5fbe346a479ac24b96e71bca1ec0b8293b7736d279abf69c95a5c4/attempts/0001/exact_joint.npz": "e1cf0c7c91ae0abad8e0563e9ea8f225359674301044706cd3e2f2b7e75fdef6",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b867dd3deca64ec993ef9dc33c41055c6c524c3616ab1d994dc21ba7d92af7c1/result.json": "0653492fa070797bbe041f35269f99b9a1166fecaf0dcc6c777fa5ffd76e5251",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/result.json": "677043856fbaab0b6749b144c9044510d766a2677c974ec97fdbfb9a10eefd81",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b867dd3deca64ec993ef9dc33c41055c6c524c3616ab1d994dc21ba7d92af7c1/attempts/0001/compiled_model.npz": "d4319d3000fd32e116828ce5ff1d2c6161ad0539d5debf2446edb493d6ce77cc",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b867dd3deca64ec993ef9dc33c41055c6c524c3616ab1d994dc21ba7d92af7c1/attempts/0001/exact_joint.npz": "8a64e179d9c3e7b78a1e03141027ee8cca56596a75de4e5d9cfa25906d33c53f",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/imported_decoder.npz": "424afcc61d719d4fc557785c9f4b06f3a11ada45eb643264080dcb6a2a82b45b",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/result.json": "ab8fbd899794fc93323cff80969d187eb30f1d83d5108e76882a804eaa4206c5",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/attempts/0001/compiled_model.npz": "6504358c298decf55113c0f59a943bac0a8083f6d89520205a4b2792d6417d71",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/attempts/0001/exact_joint.npz": "b50c639b123f3373eed2b24049d6f19c1e677bcd6213eb89b719fb123c32320d",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/result.json": "3a98fecc1bcb52e08f90bb9930e0fa677b22ef7c16cb02f36be664ef024041d2",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/attempts/0001/compiled_model.npz": "16f7b65db028a8f7492662c829929e70ff9e3c477bdbe968d5a2e07d0797bb64",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/attempts/0001/exact_joint.npz": "df860d45a1f889ac5928f762fc3c5606962491b5d608090318a295a08bd66290",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3335d7ed48240fc75126f6e466349823821b117aba9b8908c89a6ca7c7934252/result.json": "fd3b625fcd7f191bf5cf5fc050bf220b592b0a6789b1c0261364acd8dea6dbb5",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3335d7ed48240fc75126f6e466349823821b117aba9b8908c89a6ca7c7934252/attempts/0001/compiled_model.npz": "360e27122ee04be600b1c4fef0e95c805aa8003787bc96c3c686f239177f4788",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3335d7ed48240fc75126f6e466349823821b117aba9b8908c89a6ca7c7934252/attempts/0001/exact_joint.npz": "a6a90fe2b3ef56d5249fab073af8b3f704d79e9245e0446b1914a023623320dc",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/result.json": "0028f0019260d6cbac5d749c8cd90d41b9da9052471ae534e2880ca8de3b6c8e",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/attempts/0001/compiled_model.npz": "664f7d5d5d8e675f592fdf302eef8745ce6b5092a3254a66f5cc44cbfe930613",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/attempts/0001/exact_joint.npz": "2ed1cfc7de5c4d81f807b3ff9f5c777516d9cf5c91f9afb4fb77383dbab0a09b",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1467d00c1644373cc8bc8991faba98c142bd5f243cfd88a217654f944105378f/result.json": "f89897a83815090f71c9766fb93d70ea145be39b4324afb4b0a27c6cfdd5f544",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1467d00c1644373cc8bc8991faba98c142bd5f243cfd88a217654f944105378f/attempts/0001/compiled_model.npz": "492075294a0f441780182fcb8a981fc8b8420f36796fcbd7312ebb2b81e5a06e",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1467d00c1644373cc8bc8991faba98c142bd5f243cfd88a217654f944105378f/attempts/0001/exact_joint.npz": "a6a90fe2b3ef56d5249fab073af8b3f704d79e9245e0446b1914a023623320dc"
+    },
+    "contexts": [
+      {
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "compiled_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/attempts/0001/exact_joint.npz",
+        "decoder_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ff04ebd1a93ad8ba2e306fd960b0337a150e2089559527562a13e4189c7e799c/imported_decoder.npz"
+      },
+      {
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "compiled_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d9ec4d7556086ee508884aeda5c7a8f1a0e329f603ab31b380802304569a09a5/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d9ec4d7556086ee508884aeda5c7a8f1a0e329f603ab31b380802304569a09a5/attempts/0001/exact_joint.npz",
+        "decoder_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ff04ebd1a93ad8ba2e306fd960b0337a150e2089559527562a13e4189c7e799c/imported_decoder.npz"
+      },
+      {
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "compiled_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1667f34020a86a94d096467cff7abc04f2bc34ccadd5f7aa97ee5272e4efef71/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1667f34020a86a94d096467cff7abc04f2bc34ccadd5f7aa97ee5272e4efef71/attempts/0001/exact_joint.npz",
+        "decoder_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ff04ebd1a93ad8ba2e306fd960b0337a150e2089559527562a13e4189c7e799c/imported_decoder.npz"
+      },
+      {
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "compiled_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/109cb6cabc8a3cddeaa3889d458601be49117147ba75d999d6312eb1a597f5dd/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/109cb6cabc8a3cddeaa3889d458601be49117147ba75d999d6312eb1a597f5dd/attempts/0001/exact_joint.npz",
+        "decoder_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ff04ebd1a93ad8ba2e306fd960b0337a150e2089559527562a13e4189c7e799c/imported_decoder.npz"
+      },
+      {
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "compiled_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/attempts/0001/exact_joint.npz",
+        "decoder_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ff04ebd1a93ad8ba2e306fd960b0337a150e2089559527562a13e4189c7e799c/imported_decoder.npz"
+      },
+      {
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "compiled_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/af1cd1d65e5fbe346a479ac24b96e71bca1ec0b8293b7736d279abf69c95a5c4/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/af1cd1d65e5fbe346a479ac24b96e71bca1ec0b8293b7736d279abf69c95a5c4/attempts/0001/exact_joint.npz",
+        "decoder_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ff04ebd1a93ad8ba2e306fd960b0337a150e2089559527562a13e4189c7e799c/imported_decoder.npz"
+      },
+      {
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "compiled_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b867dd3deca64ec993ef9dc33c41055c6c524c3616ab1d994dc21ba7d92af7c1/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b867dd3deca64ec993ef9dc33c41055c6c524c3616ab1d994dc21ba7d92af7c1/attempts/0001/exact_joint.npz",
+        "decoder_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/imported_decoder.npz"
+      },
+      {
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "compiled_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/attempts/0001/exact_joint.npz",
+        "decoder_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/imported_decoder.npz"
+      },
+      {
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "compiled_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/attempts/0001/exact_joint.npz",
+        "decoder_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/imported_decoder.npz"
+      },
+      {
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "compiled_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3335d7ed48240fc75126f6e466349823821b117aba9b8908c89a6ca7c7934252/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3335d7ed48240fc75126f6e466349823821b117aba9b8908c89a6ca7c7934252/attempts/0001/exact_joint.npz",
+        "decoder_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/imported_decoder.npz"
+      },
+      {
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "compiled_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/attempts/0001/exact_joint.npz",
+        "decoder_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/imported_decoder.npz"
+      },
+      {
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "compiled_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1467d00c1644373cc8bc8991faba98c142bd5f243cfd88a217654f944105378f/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1467d00c1644373cc8bc8991faba98c142bd5f243cfd88a217654f944105378f/attempts/0001/exact_joint.npz",
+        "decoder_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/imported_decoder.npz"
+      }
+    ],
+    "physical_arms": [
+      "full",
+      "independent_full",
+      "no_parasitic",
+      "independent_no_parasitic"
+    ]
+  },
+  "source_signature": "5f4958ec27332bcabf209fffdc5ae11b7e049b48c9f235e4ef0ad2890bf6b80b",
+  "jobs": [
+    {
+      "context_index": 0,
+      "basis": "x",
+      "bridge": "dark",
+      "leaked_one": 0.0
+    },
+    {
+      "context_index": 1,
+      "basis": "x",
+      "bridge": "dark",
+      "leaked_one": 0.5
+    },
+    {
+      "context_index": 2,
+      "basis": "x",
+      "bridge": "dark",
+      "leaked_one": 1.0
+    },
+    {
+      "context_index": 3,
+      "basis": "x",
+      "bridge": "randomize",
+      "leaked_one": 0.0
+    },
+    {
+      "context_index": 4,
+      "basis": "x",
+      "bridge": "randomize",
+      "leaked_one": 0.5
+    },
+    {
+      "context_index": 5,
+      "basis": "x",
+      "bridge": "randomize",
+      "leaked_one": 1.0
+    },
+    {
+      "context_index": 6,
+      "basis": "z",
+      "bridge": "dark",
+      "leaked_one": 0.0
+    },
+    {
+      "context_index": 7,
+      "basis": "z",
+      "bridge": "dark",
+      "leaked_one": 0.5
+    },
+    {
+      "context_index": 8,
+      "basis": "z",
+      "bridge": "dark",
+      "leaked_one": 1.0
+    },
+    {
+      "context_index": 9,
+      "basis": "z",
+      "bridge": "randomize",
+      "leaked_one": 0.0
+    },
+    {
+      "context_index": 10,
+      "basis": "z",
+      "bridge": "randomize",
+      "leaked_one": 0.5
+    },
+    {
+      "context_index": 11,
+      "basis": "z",
+      "bridge": "randomize",
+      "leaked_one": 1.0
+    }
+  ],
+  "source_commit": "1d7565b2ca1749448fc4cb27682f9ec294f43a05",
+  "scope": "E7 software/interface closure only, under the existing single-insertion coordinate/leakage hypotheses. Passing these audits is not physical leakage calibration, general later-window admission or a physical coupling/spacing sweep.",
+  "registered_before_audit": true
+}

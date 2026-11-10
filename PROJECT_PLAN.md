@@ -38,7 +38,45 @@ notes, plot labels and user-facing project text are written in English.
 
 ## 2. Current state: distinguish this project from prior work
 
-**Latest scheduled-window loop:**
+**E7 closure audits complete:**
+[E7C](docs/experiments/E7C_2026-11-10_closure-audit/note.md) passes all sixteen
+flag sectors in twelve contexts, using 384 unit-trace pure/mixed state cases
+and 192 full live-core operator checks. Random internal-wire permutations
+preserve raw records, conversion, actual resets and conditional flagged data;
+largest operator error is 1.33e-15. All 336 convex-channel mixture points obey
+the fixed-decoder affine risk law, with maximum error 5.14e-16. Independent
+readback also verifies eight full midpoint distributions and 196608 diagnostic
+records. These diagnostics do not alter the original E7R 50000-shot cohorts or
+intervals. The software parameter s is not physical coupling strength. The
+fixed audit family closes in 301.17 active seconds of 3600, with 125 tests
+passing; E7 is ready for checkpoint at its declared single-insertion scope.
+
+**Completed Part 7 scoped integration and sampling:** Part 6 is committed as
+`1d7565b` on `research/part-6-channel-validation`; the new work is on
+`research/part-7-circuit-fault-integration`. The
+[E7 report](docs/reviews/NAVNIL_E7_2026-11-10/README.md) records all twelve passing
+coherent/flag-aware pilots and **52 arms x 50000 shots = 2.6 million decoded
+shots**, with zero discarded leakage shots and the original BP+OSD settings.
+Independent full-record/converter audits and exhaustive 2^18 outcome Fourier
+calculations certify the conditional finite-model decoded rates. Cumulative
+execution including recovery is 167.78 s / 7200 s; 41/48 worker definitions.
+All Monte Carlo correlation-difference simultaneous bands include zero at this
+cohort size; exact conditional model differences are reported separately.
+Nominal finite-model risk ratios span 1.0273--1.0709 over registered physical
+arms/hypotheses, not a spacing crossover or unique hardware prediction.
+
+**Important E6W quantitative correction:** the independent E7 gate caught an
+internal-record-wire identity mismatch when combining flag sectors. A leaked
+measurement allocates extra wires; queries must be mapped by semantic
+measurement index in each sector. The old E7 attempt and Part 6 commit remain
+sealed. The [prospective recovery](docs/E7_RECORD_ALIGNMENT_RECOVERY.md)
+recomputed all twelve references with the original Heisenberg method and the
+correct mapping, without changing physical Choi blocks, matched marginals,
+states, hypotheses, decoder, seeds or tolerances. Corrected event/CQ predictions
+supersede E6W2's quantitative record-based tables. Source physical-process and
+pair-marginal checks remain valid.
+
+**Preceding scheduled-window loop (record predictions superseded as above):**
 [E6W/E6W2](docs/reviews/NAVNIL_E6_WINDOW_2026-11-10/README.md) complete the frozen
 three-round X/Z circuit-context test with measurements/resets at their actual
 positions. Six saved physical references and twelve leakage/readout contexts
@@ -428,6 +466,14 @@ not evidence of repeated-cycle equivalence.
 
 **Owner:** Dan; physical review by William. **Dependencies:** G1 and G6.
 
+**Executed scoped pilot:** E7R now validates complete 32-record integration,
+measurement conversion, all leakage sectors and the fixed baseline BP+OSD at
+the tested first-window insertion. All twelve pilots pass and the fixed final
+cohort completes. **G7 passes for that conditional single-window interface**;
+this does not extend physical G6 or authorize arbitrary later-window injection.
+The E7 cross-check also supersedes E6W2's cross-sector record predictions by
+semantic measurement-index alignment, with all original evidence preserved.
+
 7.1. Map each fault to qubits, round, layer and exact Stim insertion position.
 7.2. Build baseline, correlated and matched-marginal independent arms with the
 same code, schedule and baseline noise. Verify composed marginal probabilities
@@ -442,6 +488,12 @@ recovery and absence of double-counted noise.
 ### Part 8 / E8 — Estimate logical risk and compare decoders
 
 **Owners:** Dan and joint analysis. **Dependency:** G7.
+
+**Exploratory nominal points available:** E7R provides exact finite-model
+decoded rates and 50000-shot/arm estimates across 52 registered arms, preserving
+all leakage-response hypotheses. Monte Carlo correlation differences remain
+unresolved under the simultaneous bands. A confirmatory coupling/parameter grid
+and geometry/spacing interpretation are not included in this nominal pilot.
 
 8.1. Freeze the validated coupling grid, rounds, BP+OSD configuration, assumed
 noise knowledge, stopping rule and statistical methods.
