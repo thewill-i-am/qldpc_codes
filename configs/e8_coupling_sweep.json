@@ -1,0 +1,15 @@
+{
+  "run_id":"E8A_2026-11-10_fixed-control-coupling",
+  "source_e7":"E7R_2026-11-10_record-aligned-pilot",
+  "source_physical_registration":"results/e6/E6R_2026-11-09_reset-transfer/registration.json",
+  "scales":[0.0,0.25,0.5,0.75,1.0],
+  "new_scales":[0.25,0.5,0.75],
+  "configurations":[{"role":"time","levels":9,"dt":0.0125},{"role":"reference","levels":9,"dt":0.00625},{"role":"basis","levels":11,"dt":0.0125}],
+  "conditional_finer_dt":0.003125,
+  "policy":"Scale only the four cross-pair inverse-capacitance/charge-interaction coefficients. Keep diagonal charging energies, intended couplings, EJ, CJ=0 assumption, local modes, controls, carrier/frame convention, shared nominal full-arm input embedding, SI1000 schedule and decoder fixed. H(scale)=H_no_parasitic+scale*(H_full-H_no_parasitic). The positive-energy coefficient interpolation is a counterfactual Hamiltonian study, not geometry or spacing. It is distinct from E7C's convex channel mixture s.",
+  "admission":{"isometry_guard":1e-9,"decoded_reference_variation":0.0002,"channel_guard":1e-9,"endpoint_rate_guard":1e-10,"resolved_contrast_floor":0.0004,"contrast_fraction":0.2},
+  "limits":{"maximum_jobs":12,"seconds_per_job":7200,"campaign_wall_seconds":14400,"disk_MiB":256},
+  "parallel":{"workers":2,"threads":1,"aggregate_memory_GiB":8,"host_memory_reserve_GiB":4,"available_memory_fraction":0.5,"memory_safety_factor":1.5},
+  "loop":"Reuse verified scale0/no-parasitic and scale1/full process endpoints at all three numerical settings. Propagate one complete physical motif at three new scales and three settings (nine jobs). Analyze full and operational pair-marginal matched controls using the frozen E7 decoded-failure POVMs in all twelve declared circuit/leakage contexts. If a new scale fails the time check, admit at most one finer L9 job for that scale within the same twelve-job/four-hour caps. Preserve failures; no retuning, threshold relaxation or extension.",
+  "scope":"Conditional single-window BB8 fixed-control coupling-coefficient sweep. Exact finite-model logical rates, not a new Monte Carlo cohort. No new EM, geometry-to-spacing conversion, hardware calibration, other insertion windows, decoder adaptation, push or extra commit. Compare physical scale0 separately from the ideal SI1000 baseline."
+}

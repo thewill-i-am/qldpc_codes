@@ -37,8 +37,14 @@ Software-baseline completion does not advance physical-model or channel-validati
 | `E7P_2026-11-10_coherent-flag-pilot` | Frozen exhaustive decoder tables and independent full-record integration gate | Baseline/decoder gates PASS; physical gate detects a cross-sector record-identity error in E6W reference; large cohort not admitted; failure preserved | [Report](E7P_2026-11-10_coherent-flag-pilot/note.md), [review](E7P_2026-11-10_coherent-flag-pilot/review.json). |
 | `E7R_2026-11-10_record-aligned-pilot` | Independent corrected Heisenberg references, all twelve pilots and fixed 5000/50000-shot stages | Scoped G7 PASS; 52 arms and 2.6M decoded shots, no discarded flags; exact finite-model rates certified; Monte Carlo correlation contrasts unresolved; 167.78 s cumulative | [Report](E7R_2026-11-10_record-aligned-pilot/note.md), [logical rates](E7R_2026-11-10_record-aligned-pilot/logical_rates.csv), [corrected window](E7R_2026-11-10_record-aligned-pilot/corrected_window_review.json), [recovery](E7R_2026-11-10_record-aligned-pilot/record_correction_note.md). |
 | `E7C_2026-11-10_closure-audit` | All-sector coherent-state/operator stress, internal-wire renaming and convex-channel audit | PASS: 384 sector states, 192 operators, 336 mixture points, 8 complete midpoint distributions and 196608 diagnostic records; original E7R cohort unchanged; s is not physical coupling | [Report](E7C_2026-11-10_closure-audit/note.md), [sector checks](E7C_2026-11-10_closure-audit/sector_checks.csv), [mixtures](E7C_2026-11-10_closure-audit/mixture_checks.csv), [diagnostic counts](E7C_2026-11-10_closure-audit/diagnostic_sampling.csv). |
+| `E8A_2026-11-10_fixed-control-coupling` | Five fixed-control Hamiltonian coefficient scales; nine new full-H references and six reused endpoint configurations | PASS: 360 conditional rates recomputed, 120 numerical checks, no registered factor-two point; ratios 0.9910--1.0216 to each curve's zero counterpart; no spacing inference | [Report](E8A_2026-11-10_fixed-control-coupling/note.md), [risk grid](E8A_2026-11-10_fixed-control-coupling/logical_risk_grid.csv), [numerics](E8A_2026-11-10_fixed-control-coupling/numerical_checks.csv), [fixed-control audit](E8A_2026-11-10_fixed-control-coupling/FOLLOWUP_REVIEW.json). |
 
 ## Historical saved-evidence reviews
+
+Latest E8 review: [Navnil first coefficient-risk grid](../reviews/NAVNIL_E8_2026-11-10/README.md).
+The registered finite-model grid passes with fixed controls and decoder; absent
+factor-two points and sub-floor contrasts remain explicit. Geometry-to-spacing
+interpretation and unconditional hardware calibration are not established.
 
 Latest E7 review: [Navnil complete-record integration and decoded sampling](../reviews/NAVNIL_E7_2026-11-10/README.md).
 The original E6W2 quantitative detector/CQ predictions are superseded by semantic

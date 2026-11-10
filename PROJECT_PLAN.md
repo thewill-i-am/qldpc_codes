@@ -38,6 +38,24 @@ notes, plot labels and user-facing project text are written in English.
 
 ## 2. Current state: distinguish this project from prior work
 
+**First E8 coefficient grid complete:** E7 is checkpointed as `db32b19` on
+`research/part-7-circuit-fault-integration`. On the new
+`research/part-8-coupling-risk` branch,
+[E8A](docs/reviews/NAVNIL_E8_2026-11-10/README.md) passes the registered
+0/.25/.5/.75/1 cross-pair coefficient grid: nine new full-H references and six
+validated endpoint configurations, with all controls/modes/shared nominal input
+embedding/decoder fixed. All 120 time/basis decoded-rate checks pass; largest
+variations are 3.23e-7 in time and 1.57e-7 in retained levels, versus 2e-4.
+Independent audit recomputes 360 rates and checks fixed controls/preparation.
+No factor-two point is observed; per-curve ratios to its own zero-coupling
+counterpart span 0.9910--1.0216. Only 29/120 scale-versus-zero contrasts exceed
+the predeclared 4e-4 floor and meet the working relative rule; 91 remain
+sub-floor, including zero contrasts. Risk is not generally affine/monotonic in
+the Hamiltonian coefficient. Active execution is 8919.18 s / 14400 s (2.48 h),
+with 126 tests passing and no new Monte Carlo cohort. This is a counterfactual
+fixed-control Hamiltonian study, not new EM, geometry-to-spacing evidence,
+hardware calibration or a continuous threshold between sampled points.
+
 **E7 closure audits complete:**
 [E7C](docs/experiments/E7C_2026-11-10_closure-audit/note.md) passes all sixteen
 flag sectors in twelve contexts, using 384 unit-trace pure/mixed state cases
@@ -49,7 +67,7 @@ readback also verifies eight full midpoint distributions and 196608 diagnostic
 records. These diagnostics do not alter the original E7R 50000-shot cohorts or
 intervals. The software parameter s is not physical coupling strength. The
 fixed audit family closes in 301.17 active seconds of 3600, with 125 tests
-passing; E7 is ready for checkpoint at its declared single-insertion scope.
+passing; E7 is checkpointed as `db32b19` at its declared single-insertion scope.
 
 **Completed Part 7 scoped integration and sampling:** Part 6 is committed as
 `1d7565b` on `research/part-6-channel-validation`; the new work is on
@@ -494,6 +512,14 @@ decoded rates and 50000-shot/arm estimates across 52 registered arms, preserving
 all leakage-response hypotheses. Monte Carlo correlation differences remain
 unresolved under the simultaneous bands. A confirmatory coupling/parameter grid
 and geometry/spacing interpretation are not included in this nominal pilot.
+
+**First registered coefficient grid executed:** E8A above now adds nine full-H
+interior references to the reused zero/nominal endpoints, evaluating complete
+and matched-independent processes over five coupling scales. Its conditional
+numerical checks pass, with absent factor-two crossings explicitly retained.
+This advances the finite-model parameter study; a physical geometry/spacing
+mapping, broader parameter range or hardware logical-risk certificate is not
+inferred from the coefficient grid.
 
 8.1. Freeze the validated coupling grid, rounds, BP+OSD configuration, assumed
 noise knowledge, stopping rule and statistical methods.

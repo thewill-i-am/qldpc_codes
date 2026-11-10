@@ -57,8 +57,11 @@ All active documentation, experiment notes and plot labels are in **English**.
 - [Registered Part 7 coherent/flag-aware integration and fixed-decoder sampling loop](docs/PART_7_COHERENT_FLAG_PILOT.md).
 - [Completed E7: 2.6 million decoded shots, exact conditional model rates and semantic-record correction](docs/reviews/NAVNIL_E7_2026-11-10/README.md).
 - [E7 closure: exhaustive flag-sector stress, internal-wire invariance and convex-channel linearity](docs/experiments/E7C_2026-11-10_closure-audit/note.md).
+- [Registered Part 8 fixed-control coupling-coefficient sweep](docs/PART_8_FIXED_CONTROL_COUPLING.md).
+- [Completed first E8 grid: fixed-control full-H references, conditional logical-risk curves and absent factor-two points](docs/reviews/NAVNIL_E8_2026-11-10/README.md).
 - Part 6 checkpoint: **`1d7565b`** on `research/part-6-channel-validation`.
-- Working branch: **`research/part-7-circuit-fault-integration`**.
+- Part 7 checkpoint: **`db32b19`** on `research/part-7-circuit-fault-integration`.
+- Working branch: **`research/part-8-coupling-risk`**.
 
 The local starter verifies BB8 matrices and distance, generates a two-transmon
 geometry prototype, and runs a Z-only code-capacity development experiment.
