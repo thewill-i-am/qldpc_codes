@@ -27,10 +27,34 @@ Software-baseline completion does not advance physical-model or channel-validati
 | `VC_2026-11-08_frozen-controls` | Frozen-control numerical diagnosis, joint full-model composition loop and conditional local E6 reduction screen | 24 jobs; working full-map numerics PASS; confirmed control improvement; aspirations unmet; selected Pauli reduction FAIL; G6 NOT PASSED | [Report](VC_2026-11-08_frozen-controls/note.md), [checks](VC_2026-11-08_frozen-controls/numerical_checks.csv), [selected metrics](VC_2026-11-08_frozen-controls/selected_metrics.csv), [E6 counterexamples](VC_2026-11-08_frozen-controls/candidate_e6_review.json). |
 | `ML_2026-11-09_coherent-memory-loop` | CP error decomposition, leakage checkpoints, targeted second-CZ trials, continuous repetitions and snapshot-memory models | Repeated numerics PASS; controls retained; absorbing models contradicted by return witnesses; snapshot ranks 64/128/256 FAIL; Pauli/polar BB8 context reductions FAIL | [Report](ML_2026-11-09_coherent-memory-loop/note.md), [numerics](ML_2026-11-09_coherent-memory-loop/repeated_numerical_checks.csv), [model failures](ML_2026-11-09_coherent-memory-loop/memory_model_review.json), [contexts](ML_2026-11-09_coherent-memory-loop/bb8_context_review.json). |
 | `SC_2026-11-09_spectral-closure` | One spectral/operator-enriched successor per arm, using only unused ML-series resources | Full-state reconstruction FAIL; restricted BB8 endpoint predictions PASS, max 2.92e-5 and zero relative failures; broader local relative tests retain five failures; full G6 not declared passed | [Report](SC_2026-11-09_spectral-closure/note.md), [state failures](SC_2026-11-09_spectral-closure/model_checks.csv), [endpoint checks](SC_2026-11-09_spectral-closure/diagnostic_bb8_context_review.json), [restricted operators](SC_2026-11-09_spectral-closure/endpoint_surrogates.json). |
+| `E6B_2026-11-09_readout-reset` | Four saved-state boundary cases; 48 readout and eight reset comparisons | Two absolute readout failures, 344 relative-contrast failures and four control-arm post-reset failures retained; reference checks and geometric reset-span closure pass | [Report](E6B_2026-11-09_readout-reset/note.md), [checks](E6B_2026-11-09_readout-reset/review.json). |
+| `E6I_2026-11-09_reset-instruments` | Four reference-derived terminal quantum-data/readout/loss instruments | L4 absolute budget PASS; L5 smallest contrast-qualified cutoff; input-domain nonclosure blocks round reuse; full G6 open | [Report](E6I_2026-11-09_reset-instruments/note.md), [library](E6I_2026-11-09_reset-instruments/instrument_library.json), [precision](E6I_2026-11-09_reset-instruments/contrast_precision_review.json). |
+| `E6R_2026-11-09_reset-transfer` | Shared reachable input domain and one new 40 ns driven reset/preparation pilot | Rank25 reference input bound PASS; pilot isometry PASS; corrected forecast 5.86 h exceeds 4 h allowance, so full two-block transfer NOT TESTED; operational controller failure retained | [Report](E6R_2026-11-09_reset-transfer/note.md), [cost closure](E6R_2026-11-09_reset-transfer/review.json), [domain checks](E6R_2026-11-09_reset-transfer/input_domain_checks.csv). |
+| `E6R2_2026-11-09_reset-transfer-8h` | Owner-authorized eight-hour attempt with corrected admission | Two full-arm L9 references complete; L11 reaches 9000 s/job limit; partial execution retained | [Report](E6R2_2026-11-09_reset-transfer-8h/note.md), [closure](E6R2_2026-11-09_reset-transfer-8h/closure.json). |
+| `E6R3_2026-11-09_exact-control-recovery` | Exact no-parasitic pair factorization and full-arm retry within the same owner total | Two-motif transfer PASS; recommended rank20/L5 working contrast bound 3.07e-5 versus 8e-5, zero relative failures; cumulative 6.19 h/8 h; full G6 open | [Report](E6R3_2026-11-09_exact-control-recovery/note.md), [stricter input audit](E6R3_2026-11-09_exact-control-recovery/domain_budget_note.md), [recommended library](E6R3_2026-11-09_exact-control-recovery/domain_budget_instrument_library.json). |
+| `E6W_2026-11-10_scheduled-window` | First registered scheduled-window attempt | Numerical cancellation in unitary coordinate-codec construction trips guard before any process admission; failure retained | [Report](E6W_2026-11-10_scheduled-window/note.md), [closure](E6W_2026-11-10_scheduled-window/closure.json). |
+| `E6W2_2026-11-10_stable-window` | Stable same-convention codec; six saved processes and twelve real-schedule contexts | Conditional local-flag algebra PASS, zero numerical/relative failures; matched pair controls pass; population/full-state failures and leakage-hypothesis sensitivity up to 1.978e-3 retained | [Report](E6W2_2026-11-10_stable-window/note.md), [follow-up](E6W2_2026-11-10_stable-window/window_followup_review.json), [conditional library](E6W2_2026-11-10_stable-window/window_process_library.json). |
 
 ## Historical saved-evidence reviews
 
-Latest dynamics/E6 review: [Navnil memory and endpoint-validity follow-up](../reviews/NAVNIL_ML_SC_2026-11-09/README.md).
+Latest E6 review: [Navnil scheduled-window loop](../reviews/NAVNIL_E6_WINDOW_2026-11-10/README.md).
+The conditional observable interface and preparation-specific linear CPTP
+matched control pass. Leakage-response sensitivity exceeds the absolute budget;
+full-state and population-only failures remain. No unconditional hardware G6
+or decoded-QEC conclusion is made.
+
+Preceding E6 review: [Navnil completed two-motif transfer loop](../reviews/NAVNIL_E6_TRANSFER_2026-11-09/README.md).
+Time/basis comparisons and declared two-record/coherent-data transfer pass;
+rank20/L5 delivery respects both aggregate and initial input-component targets.
+The loop stays within one cumulative eight-hour allowance; earlier resource
+and interrupted-analysis records remain preserved. Full G6 remains open.
+
+Preceding E6 review: [Navnil boundary/instrument follow-up](../reviews/NAVNIL_E6_2026-11-09/README.md).
+Five-level reference-derived terminal instruments meet the declared contrast
+precision rule; original-input-domain nonclosure blocks arbitrary round reuse.
+Full G6 remains open. Prepared for review; reviewer response pending.
+
+Preceding dynamics/E6 review: [Navnil memory and endpoint-validity follow-up](../reviews/NAVNIL_ML_SC_2026-11-09/README.md).
 Continuous references pass; reduced full-state models fail; spectral endpoint
 predictions meet the predeclared BB8 output criteria in a restricted range.
 Reviewer response pending.

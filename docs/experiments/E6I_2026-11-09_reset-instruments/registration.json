@@ -1,0 +1,131 @@
+{
+  "at": "2026-11-09T18:17:45.590552+00:00",
+  "plan": {
+    "config": {
+      "run_id": "E6I_2026-11-09_reset-instruments",
+      "parent": "E6B_2026-11-09_readout-reset",
+      "scope": "Reference-derived coherent data-output instruments after declared terminal all-level ancilla ground reset; distinct model study after boundary-surrogate transfer failures",
+      "limits": {
+        "maximum_jobs": 4,
+        "campaign_wall_seconds": 1800,
+        "seconds_per_job": 600,
+        "disk_MiB": 128
+      },
+      "parallel": {
+        "workers": 2,
+        "threads": 1,
+        "aggregate_memory_GiB": 8,
+        "available_memory_fraction": 0.5,
+        "host_memory_reserve_GiB": 4,
+        "memory_safety_factor": 1.5
+      },
+      "data_levels": [
+        2,
+        3,
+        4,
+        5,
+        9
+      ],
+      "readout_bases": [
+        "Z",
+        "X"
+      ],
+      "leaked_bit_assignments": {
+        "zero": 0.0,
+        "one": 1.0,
+        "unbiased": 0.5
+      },
+      "boundary": "Ideal isolated-level ancilla readout followed by complete all-level reset to |0>. Keep two-bit readout record and coherent multilevel data output. This is an explicit theoretical terminal boundary, not an actual BB8 mid-round reset or measured hardware response.",
+      "input_domain": "Complete 16-dimensional initial dressed computational domain. Empirical probes include 16 basis states, all 6^2 data product states with plus ancillas and worst discarded-population witnesses. Uniform truncation bounds use the complete 16x16 loss effect.",
+      "acceptance": {
+        "event_or_trace_tolerance": 0.001,
+        "model_truncation_budget": 0.0008,
+        "reference_budget": 0.0002,
+        "numerical_guard": 1e-09
+      },
+      "model": "Project only data output to the selected isolated-level cutoff and put all omitted probability in an explicit outcome-resolved data flag. Never renormalize. Uniform conservative trace-distance bound sqrt(pmax)+pmax uses the worst-input omitted effect. Choose the smallest COMMON cutoff passing every case/readout hypothesis; level 9 is the exact finite-data-output fallback, not evidence of a new predictive dynamical model.",
+      "reuse_check": "Measure reset output outside the original 16-dimensional input embedding, separately from reduced-basis coverage; positive escape blocks automatic repeated-round composition.",
+      "termination": "Complete fixed cutoff/hypothesis family or resource cap. Preserve E6B/SC failures. No new propagation, accepted-physics change, Monte Carlo QEC, commit or push. No unconditional hardware G6 or arbitrary round reuse claim."
+    },
+    "limits": {
+      "maximum_jobs": 4,
+      "campaign_wall_seconds": 1800,
+      "seconds_per_job": 600,
+      "disk_MiB": 128
+    },
+    "parallel": {
+      "workers": 2,
+      "threads": 1,
+      "aggregate_memory_GiB": 8,
+      "available_memory_fraction": 0.5,
+      "host_memory_reserve_GiB": 4,
+      "memory_safety_factor": 1.5
+    },
+    "sources": {
+      "src/qldpc_study/reset_instruments.py": "3a88f1db63c2b67fd413ace8972282a2cb308292b28a76d38bfb3f543f5ca5a1",
+      "scripts/e6_instrument_worker.py": "497767aeccc312e08de39eedfec3a6bc809219dbbba21a7c3a3a36d6a3f2c233",
+      "tests/test_reset_instruments.py": "e30bce6f5b75bc875c244b67aa34b9b1e1e0aebc177b6d69f2262cf60f075888",
+      "src/qldpc_study/boundary_channels.py": "a06df3697b074a9521d54d1b87bf9ab7e7e227091b3a988ac12887ca123dcb1c",
+      "src/qldpc_study/reduction_diagnostics.py": "7b9ac4a9f5eb81d17108e71fb828afd0c1756b6b1676f5b7370704ce514eff16",
+      "configs/e6_reset_instruments.json": "e2f7f9daa9c48b31cd7efdd2247ddde7d7c85226ce19290dec52bcbfb6dafc63"
+    }
+  },
+  "input_hashes": {
+    "results/e6/E6B_2026-11-09_readout-reset/registration.json": "59f4451d21454892af05e39d20b359de6417d0ff2f6b2950f4638617471c8681",
+    "results/e6/E6B_2026-11-09_readout-reset/review.json": "de0209e76ca7e87f29397e26e86e0890a13671a2b3d38055ef064af8426f9866",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/result.json": "bf7f40e6e0cc808e9825937f7a48dab269ef582187f8cc836add6f1fa0adfb97",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/result.json": "6990f3fedf10cffc03ff153d2f2916f28a3a10aa04d448500820d71ce2e8e40c",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json": "ac8fae0a7db4de5da04d8235589be15055754f60f8c07cde14deba44a87d0ca9",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json": "e0053e8da2c9ebc572e892dae512103dd39d1dc3ebcdf2b1f1daaff3021f1e05",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/result.json": "7546b3bbe27f2643c39fd2932f6ac8dfa61b03c9ca45eb507c81bab9273f846c"
+  },
+  "jobs": [
+    {
+      "kind": "reset_instrument",
+      "arm": "full",
+      "folds": 1,
+      "reference_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json",
+      "reference_sha256": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+      "time_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/result.json",
+      "time_sha256": "bf7f40e6e0cc808e9825937f7a48dab269ef582187f8cc836add6f1fa0adfb97",
+      "basis_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/result.json",
+      "basis_sha256": "6990f3fedf10cffc03ff153d2f2916f28a3a10aa04d448500820d71ce2e8e40c"
+    },
+    {
+      "kind": "reset_instrument",
+      "arm": "full",
+      "folds": 3,
+      "reference_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json",
+      "reference_sha256": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+      "time_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/result.json",
+      "time_sha256": "bf7f40e6e0cc808e9825937f7a48dab269ef582187f8cc836add6f1fa0adfb97",
+      "basis_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/result.json",
+      "basis_sha256": "6990f3fedf10cffc03ff153d2f2916f28a3a10aa04d448500820d71ce2e8e40c"
+    },
+    {
+      "kind": "reset_instrument",
+      "arm": "no_parasitic",
+      "folds": 1,
+      "reference_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json",
+      "reference_sha256": "ac8fae0a7db4de5da04d8235589be15055754f60f8c07cde14deba44a87d0ca9",
+      "time_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json",
+      "time_sha256": "e0053e8da2c9ebc572e892dae512103dd39d1dc3ebcdf2b1f1daaff3021f1e05",
+      "basis_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/result.json",
+      "basis_sha256": "7546b3bbe27f2643c39fd2932f6ac8dfa61b03c9ca45eb507c81bab9273f846c"
+    },
+    {
+      "kind": "reset_instrument",
+      "arm": "no_parasitic",
+      "folds": 3,
+      "reference_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json",
+      "reference_sha256": "ac8fae0a7db4de5da04d8235589be15055754f60f8c07cde14deba44a87d0ca9",
+      "time_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json",
+      "time_sha256": "e0053e8da2c9ebc572e892dae512103dd39d1dc3ebcdf2b1f1daaff3021f1e05",
+      "basis_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/result.json",
+      "basis_sha256": "7546b3bbe27f2643c39fd2932f6ac8dfa61b03c9ca45eb507c81bab9273f846c"
+    }
+  ],
+  "source_signature": "d0f99559f4bddf3b25c1a3268e7b22c61ae3f945d7132e84b3af0988ad89ab80",
+  "scope": "A distinct reference-derived representation experiment. E6B surrogate failures are preserved, no physical reset/readout hypothesis is selected as hardware truth."
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/e6_window_worker.py", line 179, in run_window
+    best=build_process(job,attempt) if job['kind']=='process' else window(job,plan,attempt)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/e6_window_worker.py", line 44, in build_process
+    port,codec=port_states(W,V,M,job['levels'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/src/qldpc_study/window_interface.py", line 42, in port_states
+    assert max(checks.values())<1e-9
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

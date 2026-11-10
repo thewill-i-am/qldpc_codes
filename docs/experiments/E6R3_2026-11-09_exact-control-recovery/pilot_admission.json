@@ -1,0 +1,35 @@
+{
+  "status": "ADMIT",
+  "corrected_forecast_seconds": 12599.752253051145,
+  "analysis_reserve_seconds": 900,
+  "remaining_seconds": 15549.183987524011,
+  "factorized_control_forecast_seconds": 599.7522530511449,
+  "full_arm_retry_ceiling_seconds": 12000,
+  "validation": {
+    "status": "PASS",
+    "same_split_operator_difference": 5.4929300636075346e-14,
+    "Hamiltonian_Frobenius_difference": 1.9131948672901813e-13,
+    "qualifier": "Same-split comparison tests exact factorization at full retained size and carried frames. Constant pair segments in subsequent jobs use complete finite-pair eigensystems, not a truncation."
+  },
+  "performance": {
+    "label": "full_size_factorization_validation",
+    "workers": 2,
+    "BLAS_threads_per_worker": 1,
+    "jobs": 1,
+    "jobs_reused": 0,
+    "wall_seconds": 39.70916558697354,
+    "jobs_per_minute": 1.510986169391653,
+    "scalar_evaluations": 0,
+    "newly_simulated_scalar_evaluations": 0,
+    "estimated_startup_scheduling_IO_seconds": 1.1132061489624903,
+    "overhead_note": "Wall minus max accumulated worker job time; startup/dispatch/I/O/imbalance estimate, not isolated scheduler cost",
+    "sampled_peak_worker_sum_RSS_bytes": 165347328,
+    "sampled_peak_parent_plus_workers_RSS_bytes": 241893376,
+    "memory_note": "Sampled summed RSS, conservative for shared pages, not a certified exact physical peak",
+    "scheduler_variant": "Incremental active-job disk monitor with full reconciliation once per batch",
+    "measured_campaign_output_bytes": 23671089,
+    "deterministic_job_ids": [
+      "7e4bf236b0ffb7f400753b0e2827c955482ac18edc2057b055f810809c97b122"
+    ]
+  }
+}

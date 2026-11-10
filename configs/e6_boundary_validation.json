@@ -1,0 +1,18 @@
+{
+  "run_id": "E6B_2026-11-09_readout-reset",
+  "parent_commit": "b34ac4ab6dd3a5a211dceaefe51f99d958ee290a",
+  "reference_run": "ML_2026-11-09_coherent-memory-loop",
+  "surrogate_run": "SC_2026-11-09_spectral-closure",
+  "scope": "New E6 branch: unconditional local readout, terminal ancilla reset and reduced-space closure under explicit boundary hypotheses; saved complete-state trajectories only",
+  "limits": {"maximum_jobs": 4, "campaign_wall_seconds": 3600, "seconds_per_job": 1500, "disk_MiB": 256},
+  "parallel": {"workers": 2, "threads": 1, "aggregate_memory_GiB": 8, "available_memory_fraction": 0.5, "host_memory_reserve_GiB": 4, "memory_safety_factor": 1.5},
+  "arms": ["full", "no_parasitic"],
+  "folds": [1, 3],
+  "inputs": "All 6^4 product states of 0,1,+,-,+i,-i; additionally ancillas X0/X1 fixed to + with all 6^2 data states. No Monte Carlo or confidence intervals for exact matrix probabilities.",
+  "readout": {"bases": ["Z", "X"], "leaked_bit_assignments": {"zero": 0.0, "one": 1.0, "unbiased": 0.5}, "families": ["direct_isolated_levels", "dephased_dressed_comp_and_leak"], "physical_hypothesis": "Ideal H on isolated levels 0/1 with identity on higher levels for X readout; level >=2 assignment as declared. Nested family measures calibrated dressed computational return versus its complement, then sums both branches without a flag or postselection. These are hypotheses, not measured readout calibration."},
+  "reset": {"ancilla_axes": [0, 2], "data_axes": [1, 3], "families": ["all_levels_to_ground", "reset_01_preserve_leaked_block"], "physical_hypothesis": "Terminal reset in fixed isolated-idle levels. All-level reset traces out each ancilla and prepares |0>; partial reset uses |0><0|, |0><1| and sum_{n>=2}|n><n| Kraus operators. No state renormalization or implicit erasure absorption."},
+  "independent_control": "Construct genuine product quantum-to-classical channels in the ideal-relative error frame. First use one-bit Choi marginals with other INPUT qubits maximally mixed and test operational matching across the input ensemble. Also construct fixed-context controls using the exact frozen noisy BB8 X/Z pre-window product spectator preparations; check their marginal equality at that fixed context. Each is a linear CP map with fixed preparation convention, not nonlinear input-by-input refitting, and is not yet a validated Pauli/process-level QEC control.",
+  "acceptance": {"absolute_probability_difference": 0.001, "relative_contrast_fraction": 0.2, "resolved_contrast_floor": 0.0004, "numerical_guard": 1e-9, "reference_boundary_tolerance": 0.0002, "reset_trace_distance": 0.001, "reset_projection_escape_probability": 4e-8},
+  "observables": ["All 16 unconditional local readout patterns", "Ancilla/data single and pair readout marginals", "Reset output trace distance on complete 6^4 input ensemble and relevant ancilla-plus subset", "Worst-input reduced-basis escape after each reset", "Input-conditioned marginals of Choi-marginal product control"],
+  "termination": "Complete fixed hypothesis family, a concrete CP/numerical inconsistency, or registered resource cap. Preserve failures and restrict validity; no selecting a hardware hypothesis by agreement alone, no new propagation or accepted-physics changes, no QEC Monte Carlo, no commit/push. Full G6 is not automatically closed."
+}

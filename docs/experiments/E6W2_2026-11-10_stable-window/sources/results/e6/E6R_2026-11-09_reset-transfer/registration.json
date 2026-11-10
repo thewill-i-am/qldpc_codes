@@ -1,0 +1,953 @@
+{
+  "at": "2026-11-09T18:55:23.848764+00:00",
+  "plan": {
+    "config": {
+      "run_id": "E6R_2026-11-09_reset-transfer",
+      "parent": "E6I_2026-11-09_reset-instruments",
+      "limits": {
+        "maximum_jobs": 12,
+        "seconds_per_job": 5400,
+        "campaign_wall_seconds": 14400,
+        "disk_MiB": 512
+      },
+      "parallel": {
+        "workers": 2,
+        "threads": 1,
+        "aggregate_memory_GiB": 8,
+        "available_memory_fraction": 0.5,
+        "host_memory_reserve_GiB": 4,
+        "memory_safety_factor": 1.5
+      },
+      "boundary": "Instantaneous ideal isolated-level X readout, unbiased leaked-level bit assignment, complete all-level ancilla ground reset, then ideal lab-frame Hadamard on ancilla levels 0/1. No data projection, redressing, frame reset or physical waiting interval. Repeat at the terminal end of a motif, not inside the frozen BB8 syndrome circuit.",
+      "reference_input_ranks": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        25
+      ],
+      "reference_input_bound": 1e-06,
+      "model_input_ranks": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        25
+      ],
+      "model_input_bound": 1e-05,
+      "output_data_levels": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        9
+      ],
+      "numerics": {
+        "charge_cutoff": 22,
+        "configurations": [
+          [
+            9,
+            0.0125
+          ],
+          [
+            9,
+            0.00625
+          ],
+          [
+            11,
+            0.0125
+          ]
+        ],
+        "conditional_time": [
+          9,
+          0.003125
+        ],
+        "conditional_basis_time": [
+          11,
+          0.00625
+        ],
+        "isometry_guard": 1e-09,
+        "reference_budget": 0.0002
+      },
+      "acceptance": {
+        "absolute_budget": 0.001,
+        "relative_fraction": 0.2,
+        "resolved_contrast_floor": 0.0004,
+        "guard": 2e-09
+      },
+      "pilot": {
+        "arm": "full",
+        "levels": 9,
+        "dt": 0.025,
+        "duration_ns": 40,
+        "forecast_safety_factor": 2,
+        "eigensystem_reserve_seconds_per_job": 900
+      },
+      "probes": "All 6^4 initial product inputs for joint two-record probabilities; 16 basis and 36 plus-ancilla/data-product inputs for unnormalized quantum-record output; complete omitted-input effects for uniform compression bounds.",
+      "loop": "Build one common data basis from first-boundary states of both arms and all saved numerical references, never from second-block outputs. Run a driven pilot; admit six second-block jobs only if forecast fits the remaining active allowance. If time comparison fails, admit one finer L9 pair. If the same-step L9/L11 comparison fails, admit one fine-step L11 pair; retain all failures. Stop at scoped success, concrete numerical/domain limitation, 12 jobs or four active hours. No physical control optimization or budget extension.",
+      "scope": "Two motif blocks with an explicit ideal boundary and new full-H propagation from its reachable multilevel input domain. Input compression error is bounded analytically and flagged, not represented as an exact unpropagated full-domain reference. This is not hardware reset calibration, a full BB8 round, decoded QEC, automatic G6, commit or push."
+    },
+    "limits": {
+      "maximum_jobs": 12,
+      "seconds_per_job": 5400,
+      "campaign_wall_seconds": 14400,
+      "disk_MiB": 512
+    },
+    "parallel": {
+      "workers": 2,
+      "threads": 1,
+      "aggregate_memory_GiB": 8,
+      "available_memory_fraction": 0.5,
+      "host_memory_reserve_GiB": 4,
+      "memory_safety_factor": 1.5
+    },
+    "inherited": {
+      "physical_plan": {
+        "scope": "New autonomous E5 control-calibration campaign; accepted physics fixed and earlier E5 records preserved",
+        "em_artifact": "data/em/bb8_glass_h2_p3_final.json",
+        "parent_experiment": "docs/experiments/E5_2026-11-08_nominal-dynamics-02",
+        "EJ_GHz": [
+          24,
+          18,
+          25,
+          19
+        ],
+        "node_order": [
+          "X0",
+          "D4",
+          "X1",
+          "D5"
+        ],
+        "intended_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "single_qubit": {
+          "targets": [
+            1,
+            3
+          ],
+          "gates": [
+            "x_pi",
+            "y_half_pi"
+          ],
+          "initial_durations_ns": [
+            20,
+            40,
+            80
+          ],
+          "initial_envelope": "hard_gaussian",
+          "smooth_envelope": "sin2",
+          "scale_bounds": [
+            0.5,
+            1.5
+          ],
+          "drag_factors": [
+            -1,
+            0,
+            0.5,
+            1,
+            1.5
+          ],
+          "drag_definition": "real drive = a [g cos(carrier+phase) + beta_ns dg/dt sin(carrier+phase)] n/n01; beta0=-1/(2*pi*alpha_GHz)",
+          "detuning_bounds_MHz": [
+            -5,
+            5
+          ],
+          "phase_bounds_rad": [
+            -0.2,
+            0.2
+          ],
+          "detuning_clock": "Use 2*pi*f01*(t-origin) + 2*pi*delta*(t-start-T/2): offsets are pulse-centered while the base carrier follows the common local reference. Moving a pulse in the schedule must not accumulate an unintended detuning phase.",
+          "objective": "1-average_overlap + 0.25*max(0,worst_leakage-0.001); report both raw metrics and all regressions, not just this search score",
+          "additional_durations_ns": [
+            160
+          ],
+          "local_optimization_max_evaluations": 80,
+          "amplitude_optimization_max_iterations": 18,
+          "composition_margin_overlap": 0.9995,
+          "composition_margin_worst_leakage": 0.0002,
+          "iteration_policy": "Duration/amplitude baseline, envelope-only comparison, targeted DRAG/amplitude comparison, then detuning/amplitude refinement. Phase or longer-duration follow-up only if the observed residual warrants it. Prefer overlap/leakage margin for composing multiple gates; use duration as a tie-breaker for comparable quality. The composition margin is a search objective, not a new hardware or G5 acceptance requirement."
+        },
+        "CZ": {
+          "initial_sin2_durations_ns": [
+            60,
+            150,
+            300
+          ],
+          "amplitude_window_around_crossing": 0.008,
+          "flat_top_initial_ramp_ns": 20,
+          "flat_top_followup_ramps_ns": [
+            40,
+            80,
+            160
+          ],
+          "initial_hold_ns": [
+            80,
+            160,
+            240,
+            320
+          ],
+          "crossing_offsets_Phi0": [
+            -0.001,
+            0,
+            0.001
+          ],
+          "hold_bounds_ns": [
+            0,
+            800
+          ],
+          "local_optimization_max_evaluations": 100,
+          "policy": "Use cheap intended-pair coefficient restrictions for search, not four-mode sweeps. Compare the complete CZ map and leakage after pair-derived local phase compensation. Change pulse-shape/ramp family only when phase/return/leakage data motivate it. No EJ, C or geometry fitting."
+        },
+        "numerics": {
+          "explore_levels": 9,
+          "charge_cutoff": 22,
+          "explore_dt_ns": 0.05,
+          "confirm_dt_ns": 0.025,
+          "additional_confirm_dt_ns": 0.0125,
+          "confirm_levels": 11,
+          "map_difference_working_tolerance": 0.0002,
+          "leakage_difference_working_tolerance": 0.0002,
+          "isometry_guard": 1e-09,
+          "note": "Working numerical comparisons are not physical error bars. Preserve earlier G5 failures and do not turn optimizer convergence into gate validation."
+        },
+        "aspirations": {
+          "average_overlap_min": 0.99,
+          "average_leakage_max": 0.001,
+          "worst_leakage_max": 0.001
+        },
+        "frame_variant": "Carrier-tracking software virtual-Z: do not jump or project the physical state. Accumulate local relative phases, shift subsequent microwave carrier phases by minus that offset, and apply the declared logical reference-frame change to the reported map. Record this as a new explicit control/frame variant, preserving the old computational-only ideal-unitary variant.",
+        "schedule": {
+          "local_start_ns": 540,
+          "external_slot_idle_ns": 150,
+          "settling_idle_ns": 10,
+          "policy": "Regenerate both actual local macro durations from selected rotation/CZ pulses; retain the distant slot only as the explicit 150 ns local-idle boundary hypothesis. Do not claim a new full-device round duration."
+        },
+        "parallel": {
+          "benchmark_layouts": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "full_system_layouts": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "aggregate_memory_GiB": 8,
+          "available_memory_fraction": 0.5,
+          "host_memory_reserve_GiB": 4,
+          "memory_safety_factor": 1.5,
+          "benchmark_metric_equivalence_tolerance": 1e-07,
+          "policy": "Benchmark identical deterministic isolated calibration tasks. Include process startup and output time in speedup. One BLAS/OpenMP thread unless a benchmarked alternative is faster. Full-system concurrency at most two and only after its separate smoke/profile benchmark. Process-local operator caches only; unique job/attempt directories and hash-verified completed-result reuse."
+        },
+        "limits": {
+          "address_space_GiB_per_worker": 8,
+          "seconds_per_job": 3600,
+          "campaign_wall_seconds": 14400,
+          "disk_MiB": 500,
+          "maximum_jobs": 240,
+          "maximum_scalar_evaluations_per_job": 150
+        },
+        "termination": "Stop when aspirations plus targeted numerical confirmation are met, or after three justified non-improving families, a concrete implementation/physical-model limitation, or resource exhaustion. No unbounded sweep or automatic budget extension. No EM, geometry/EJ changes, E6 matched-marginal claim or QEC sampling."
+      },
+      "local_controls": {
+        "arm": "full",
+        "singles": {
+          "1:x_pi": {
+            "parameters": {
+              "node": 1,
+              "gate": "x_pi",
+              "duration_ns": 80,
+              "scale": 1.0178014187201492,
+              "envelope": "sin2",
+              "drag_ns": 1.468861387000755,
+              "detuning_MHz": 0.5489012482389292,
+              "phase_offset": 0.0
+            },
+            "metrics": {
+              "average_target_overlap": 0.9998906898456239,
+              "entanglement_overlap": 0.999890630313638,
+              "average_final_leakage": 0.00010919109040408159,
+              "worst_final_leakage": 0.00021838215908120961,
+              "max_basis_population_transfer": 0.999890636589592,
+              "computational_trace_preservation_defect": 0.000218382159081264,
+              "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+            },
+            "coherent": {
+              "polar_coherent_error_angle_rad": 0.0008381745615522166,
+              "computational_basis_output_populations": [
+                [
+                  1.6110919031521473e-07,
+                  0.9998906240376835
+                ],
+                [
+                  0.999890636589592,
+                  1.9608272559505428e-07
+                ]
+              ],
+              "computational_survival_average": 0.9998908089095959,
+              "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+            },
+            "map": {
+              "real": [
+                [
+                  0.00016230772027707547,
+                  -0.21611854840743894
+                ],
+                [
+                  -0.21611855239856803,
+                  9.698755399310658e-05
+                ]
+              ],
+              "imag": [
+                [
+                  0.0003671040646106678,
+                  -0.9763111169457946
+                ],
+                [
+                  -0.9763111224905408,
+                  -0.00043206034296784115
+                ]
+              ]
+            },
+            "isometry_defect": 8.206615884128918e-12,
+            "score": 0.00010931015437609659,
+            "evaluation_seconds": 2.7663172170287
+          },
+          "1:y_half_pi": {
+            "parameters": {
+              "node": 1,
+              "gate": "y_half_pi",
+              "duration_ns": 80,
+              "scale": 1.0048562416547226,
+              "envelope": "sin2",
+              "drag_ns": 2.092359551592657,
+              "detuning_MHz": 0.14533216070750643,
+              "phase_offset": -0.00015429696535545166
+            },
+            "metrics": {
+              "average_target_overlap": 0.9999851147597969,
+              "entanglement_overlap": 0.999985109965379,
+              "average_final_leakage": 1.4875651367374232e-05,
+              "worst_final_leakage": 2.975129935822718e-05,
+              "max_basis_population_transfer": 0.5000029889109425,
+              "computational_trace_preservation_defect": 2.9751299358279654e-05,
+              "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+            },
+            "coherent": {
+              "polar_coherent_error_angle_rad": 0.00023940045130869657,
+              "computational_basis_output_populations": [
+                [
+                  0.4999891661676907,
+                  0.5000029889109425
+                ],
+                [
+                  0.5000029871085407,
+                  0.49997510651009164
+                ]
+              ],
+              "computational_survival_average": 0.9999851243486327,
+              "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+            },
+            "map": {
+              "real": [
+                [
+                  0.7060918970292186,
+                  -0.7060988581495984
+                ],
+                [
+                  0.7061104582126733,
+                  0.7060871518033183
+                ]
+              ],
+              "imag": [
+                [
+                  -0.037727962009230384,
+                  0.03778083417257665
+                ],
+                [
+                  -0.03756338524719781,
+                  -0.037630314486719156
+                ]
+              ]
+            },
+            "isometry_defect": 1.2953565254797757e-11,
+            "score": 1.488524020309967e-05,
+            "evaluation_seconds": 2.863836355973035
+          },
+          "3:x_pi": {
+            "parameters": {
+              "node": 3,
+              "gate": "x_pi",
+              "duration_ns": 80,
+              "scale": 1.0177128281189598,
+              "envelope": "sin2",
+              "drag_ns": 1.4933763844768382,
+              "detuning_MHz": 0.534013428534341,
+              "phase_offset": 0.0
+            },
+            "metrics": {
+              "average_target_overlap": 0.9998937913322772,
+              "entanglement_overlap": 0.9998937322338155,
+              "average_final_leakage": 0.00010609047079968015,
+              "worst_final_leakage": 0.00021218093281583084,
+              "max_basis_population_transfer": 0.9998937322596733,
+              "computational_trace_preservation_defect": 0.0002121809328159186,
+              "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+            },
+            "coherent": {
+              "polar_coherent_error_angle_rad": 0.0008354634945817168,
+              "computational_basis_output_populations": [
+                [
+                  1.613561611177974e-07,
+                  0.9998937322596733
+                ],
+                [
+                  0.9998937322079577,
+                  1.9323460864288803e-07
+                ]
+              ],
+              "computational_survival_average": 0.9998939095292003,
+              "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+            },
+            "map": {
+              "real": [
+                [
+                  0.00014918686636460716,
+                  -0.2164839819226801
+                ],
+                [
+                  -0.2164839819495623,
+                  7.889150698324903e-05
+                ]
+              ],
+              "imag": [
+                [
+                  0.0003729603732598227,
+                  -0.9762317439166656
+                ],
+                [
+                  -0.9762317438842169,
+                  -0.0004324473826592086
+                ]
+              ]
+            },
+            "isometry_defect": 4.348962301879157e-12,
+            "score": 0.000106208667722818,
+            "evaluation_seconds": 2.7025909801013768
+          },
+          "3:y_half_pi": {
+            "parameters": {
+              "node": 3,
+              "gate": "y_half_pi",
+              "duration_ns": 80,
+              "scale": 1.0048614665159294,
+              "envelope": "sin2",
+              "drag_ns": 2.096582129628502,
+              "detuning_MHz": 0.14472062998729615,
+              "phase_offset": 0.0
+            },
+            "metrics": {
+              "average_target_overlap": 0.9999848190723274,
+              "entanglement_overlap": 0.9999848182435496,
+              "average_final_leakage": 1.5179270116738586e-05,
+              "worst_final_leakage": 3.035854133659477e-05,
+              "max_basis_population_transfer": 0.5000058475233918,
+              "computational_trace_preservation_defect": 3.0358541336617706e-05,
+              "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+            },
+            "coherent": {
+              "polar_coherent_error_angle_rad": 9.856505283119638e-05,
+              "computational_basis_output_populations": [
+                [
+                  0.4999863171844598,
+                  0.5000058475233053
+                ],
+                [
+                  0.5000058475233918,
+                  0.49997162922860944
+                ]
+              ],
+              "computational_survival_average": 0.9999848207298833,
+              "polar_note": "Polar factor diagnoses coherent error only; overlap/leakage metrics always retain the nonunitary computational map"
+            },
+            "map": {
+              "real": [
+                [
+                  0.7060864281408787,
+                  -0.7061031689527811
+                ],
+                [
+                  0.7061031689576758,
+                  0.7060811187939553
+                ]
+              ],
+              "imag": [
+                [
+                  -0.03779250163346485,
+                  0.03773807517806946
+                ],
+                [
+                  -0.037738075087633396,
+                  -0.03769725336527765
+                ]
+              ]
+            },
+            "isometry_defect": 4.1735629768379795e-12,
+            "score": 1.5180927672608924e-05,
+            "evaluation_seconds": 2.811518770060502
+          }
+        },
+        "czs": {
+          "0-1": {
+            "parameters": {
+              "pair": [
+                0,
+                1
+              ],
+              "shape": "plateau",
+              "amplitude": 0.21595771067088135,
+              "ramp_ns": 20,
+              "hold_ns": 572.1307469348549
+            },
+            "duration_ns": 612.1307469348549,
+            "metrics": {
+              "average_target_overlap": 0.9994754347800157,
+              "entanglement_overlap": 0.9993635931102158,
+              "average_final_leakage": 7.719854078502841e-05,
+              "worst_final_leakage": 0.0003087944267020637,
+              "max_basis_population_transfer": 9.092014228714651e-06,
+              "computational_trace_preservation_defect": 0.00030879442670158643,
+              "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+            },
+            "phase_corrections_rad": [
+              2.1093204674817683,
+              0.3311386424510109
+            ],
+            "conditional_phase_rad": 3.0871925453125546,
+            "conditional_phase_error_rad": -0.05440010827723851,
+            "minimum_relevant_diagonal_magnitude": 0.9998455908655018,
+            "map": {
+              "real": [
+                [
+                  0.2819044660947146,
+                  -1.3447281790662966e-14,
+                  1.4353225368849132e-14,
+                  9.213854533745924e-08
+                ],
+                [
+                  -9.087208129568764e-15,
+                  0.281903184510861,
+                  -0.0017873059248086777,
+                  -1.0605847817565856e-14
+                ],
+                [
+                  -1.8630822111025144e-14,
+                  -0.0028169025546976186,
+                  0.2819031845301411,
+                  1.327462606181879e-14
+                ],
+                [
+                  8.275225623268691e-08,
+                  -8.300688428062913e-15,
+                  4.566685410453588e-15,
+                  -0.2292839947189104
+                ]
+              ],
+              "imag": [
+                [
+                  -0.9594424798981398,
+                  4.81337255041098e-15,
+                  9.328703175807007e-15,
+                  -3.2783965215472445e-07
+                ],
+                [
+                  -1.2924246458994629e-14,
+                  -0.9594381181155548,
+                  -0.002428487545727903,
+                  -8.333391632889849e-15
+                ],
+                [
+                  -6.184786997792396e-15,
+                  0.001075673847433636,
+                  -0.9594381181811732,
+                  -6.23657399496687e-15
+                ],
+                [
+                  -3.3033378732331644e-07,
+                  6.394346542167253e-15,
+                  2.161371750076638e-15,
+                  0.9732009326644334
+                ]
+              ]
+            },
+            "uncorrected_map": {
+              "real": [
+                [
+                  0.2819044660947146,
+                  -1.3447281790662966e-14,
+                  1.4353225368849132e-14,
+                  9.213854533745924e-08
+                ],
+                [
+                  -4.391593909327574e-15,
+                  0.578520705022594,
+                  -0.0009006566045252082,
+                  -7.32030891871783e-15
+                ],
+                [
+                  1.486461450556501e-14,
+                  0.0005212736102777117,
+                  0.6790659546573947,
+                  -1.4542617294174544e-15
+                ],
+                [
+                  1.4986117888751994e-07,
+                  2.2177587709128562e-15,
+                  -4.883723483388809e-15,
+                  -0.45259807376452715
+                ]
+              ],
+              "imag": [
+                [
+                  -0.9594424798981398,
+                  4.81337255041098e-15,
+                  9.328703175807007e-15,
+                  -3.2783965215472445e-07
+                ],
+                [
+                  -1.5176541142779958e-14,
+                  -0.8156621247738812,
+                  -0.002877643464596832,
+                  -1.132883495206039e-14
+                ],
+                [
+                  -1.2821948305217563e-14,
+                  -0.002969896976654694,
+                  0.7340710710091406,
+                  1.4594371349878946e-14
+                ],
+                [
+                  3.057940058624581e-07,
+                  -1.0240636802227826e-14,
+                  1.294367960773011e-15,
+                  -0.8915414680191965
+                ]
+              ]
+            },
+            "isometry_defect": 2.3928393681874143e-10,
+            "score": 0.0005245652199843409,
+            "evaluation_seconds": 13.302386177936569,
+            "post_CNOT_phase_corrections_rad": [
+              -0.06353896640910067,
+              -0.010108106892727032
+            ]
+          },
+          "2-3": {
+            "parameters": {
+              "pair": [
+                2,
+                3
+              ],
+              "shape": "plateau",
+              "amplitude": 0.21106675804137393,
+              "ramp_ns": 20,
+              "hold_ns": 568.6049150900221
+            },
+            "duration_ns": 608.6049150900221,
+            "metrics": {
+              "average_target_overlap": 0.9984285098655246,
+              "entanglement_overlap": 0.9980456602853259,
+              "average_final_leakage": 4.0091813680920296e-05,
+              "worst_final_leakage": 0.0001603681168890203,
+              "max_basis_population_transfer": 0.0008025776631250459,
+              "computational_trace_preservation_defect": 0.00016036811688895298,
+              "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+            },
+            "phase_corrections_rad": [
+              -1.595133745125811,
+              0.34852702360331234
+            ],
+            "conditional_phase_rad": -3.0517195268759303,
+            "conditional_phase_error_rad": 0.08987312671386352,
+            "minimum_relevant_diagonal_magnitude": 0.999598630509576,
+            "map": {
+              "real": [
+                [
+                  0.7692082408541367,
+                  1.0860072589334913e-14,
+                  7.183464541640233e-15,
+                  -4.719421635890929e-08
+                ],
+                [
+                  -8.877387358641934e-15,
+                  0.7688995040312401,
+                  0.025786964641218334,
+                  1.4750749830625995e-14
+                ],
+                [
+                  -2.5644950809628105e-15,
+                  -0.016260209085723405,
+                  0.7688995044288298,
+                  -5.581415861255901e-15
+                ],
+                [
+                  1.6370236790469646e-07,
+                  -2.5616444449340257e-14,
+                  1.719129132944545e-14,
+                  -0.8233892700565257
+                ]
+              ],
+              "imag": [
+                [
+                  -0.6389981865941492,
+                  -2.0837822544800248e-15,
+                  2.1270010552155558e-16,
+                  -1.7777866383121197e-07
+                ],
+                [
+                  1.4095265267487454e-14,
+                  -0.6387417121318544,
+                  -0.011730733895082161,
+                  -2.8338664237449717e-14
+                ],
+                [
+                  1.941763431794462e-14,
+                  0.023198777200826855,
+                  -0.638741712462141,
+                  1.8965952672200794e-14
+                ],
+                [
+                  8.386944877501362e-08,
+                  -1.6515324436639948e-15,
+                  -1.3426044387635263e-14,
+                  0.5673356518319872
+                ]
+              ]
+            },
+            "uncorrected_map": {
+              "real": [
+                [
+                  0.7692082408541367,
+                  1.0860072589334913e-14,
+                  7.183464541640233e-15,
+                  -4.719421635890929e-08
+                ],
+                [
+                  -1.3157377261842287e-14,
+                  0.9408098705091003,
+                  0.028242776202915376,
+                  2.3541931002281303e-14
+                ],
+                [
+                  1.9474291001413666e-14,
+                  0.023587599552750953,
+                  -0.6572637368988525,
+                  1.9096159931845112e-14
+                ],
+                [
+                  1.316464890204991e-07,
+                  -9.725383167633231e-15,
+                  -7.250544599606422e-15,
+                  0.2754996706475436
+                ]
+              ],
+              "imag": [
+                [
+                  -0.6389981865941492,
+                  -2.0837822544800248e-15,
+                  2.1270010552155558e-16,
+                  -1.7777866383121197e-07
+                ],
+                [
+                  1.0216062493239232e-14,
+                  -0.3377487374799048,
+                  -0.0022188410210538054,
+                  -2.1597268253472492e-14
+                ],
+                [
+                  2.0912071915431453e-15,
+                  0.015690851170797236,
+                  -0.7531280125634183,
+                  5.118226219876641e-15
+                ],
+                [
+                  -1.2845914379289954e-07,
+                  2.3755982570319552e-14,
+                  -2.0572524601558673e-14,
+                  0.9612177502298525
+                ]
+              ]
+            },
+            "isometry_defect": 8.404958217862468e-10,
+            "score": 0.0015714901344754395,
+            "evaluation_seconds": 13.123751420993358,
+            "post_CNOT_phase_corrections_rad": [
+              0.02528669188364977,
+              -0.004930546882039423
+            ]
+          }
+        }
+      },
+      "frozen_carriers_GHz": [
+        0.0,
+        2.1525694929677286,
+        0.0,
+        2.212488167173259
+      ],
+      "base_variant": {
+        "hold_delta_ns": 1.0
+      },
+      "common_output_angles_rad": [
+        0.05885990900304309,
+        0.1642453547392018,
+        -0.03311943104941142,
+        -0.02473123245653973
+      ],
+      "base_extra_angles": [
+        1.8484275912360233,
+        0.00832848619453439,
+        0.004491289637112715,
+        0.00540567304305636
+      ]
+    },
+    "sources": {
+      "src/qldpc_study/baseline.py": "0021bf451b6bbdf7dbf151421c2595a62b98c66919a93ad438ab2a8afeedc1b4",
+      "src/qldpc_study/boundary_channels.py": "a06df3697b074a9521d54d1b87bf9ab7e7e227091b3a988ac12887ca123dcb1c",
+      "src/qldpc_study/channel_screen.py": "f6b139f6a04c7f952b6777616ee9fa9f4468cc1602a91297196e7e314cefae4c",
+      "src/qldpc_study/clifford_context.py": "359ce7bdb3fb8a7356f7798cff479b67c6ecc2d6849226324653e286e617d0bc",
+      "src/qldpc_study/codes.py": "72ad237dda9e1c81e69f1909ba0caa8f2abe261402552207e21bfa0d2e54f333",
+      "src/qldpc_study/coherent_memory_model.py": "6bcc00046d70ec8a65d40ec021dc1f5ef618518867c9874f133b01f6c63d4ac3",
+      "src/qldpc_study/composition_analysis.py": "3c8989ce2e6e885e322a74b3dd1632a898d1e3ba1ec1aaaf8a2093b5bf6a35bf",
+      "src/qldpc_study/controls.py": "c2b6ff15cb3ceec0cd8d84c25a49b45e40e5449c5a31b0aac76661067b0d25ef",
+      "src/qldpc_study/dynamics.py": "b1bbbda744f976aef83e8182db6836d34c0a29260e30b078aaf6b86400163226",
+      "src/qldpc_study/experiment.py": "a8eacb90d73720b2f40f31fe47a78f130b2cc0fc7f2b47583b36874f02691f67",
+      "src/qldpc_study/fused_charge_propagation.py": "bd27859b94ce2b499dc27406d4305fd627fd96cae3125449a4baba7b7cd4e131",
+      "src/qldpc_study/geometry.py": "b54edb2839bb5e4d51ae77f4fe93e10dda8f41fc83077abf66c125fc50dabb5f",
+      "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+      "src/qldpc_study/memory_dynamics.py": "56af26c8466b1d7ff08b298356c552c9e5c716af64c6e6d4d82e3f612554c967",
+      "src/qldpc_study/pulse_calibration.py": "f473b97bb913db51b920bd8c0a83196ef696995ad920a549d93b2d8408cf2f9f",
+      "src/qldpc_study/reduction_diagnostics.py": "7b9ac4a9f5eb81d17108e71fb828afd0c1756b6b1676f5b7370704ce514eff16",
+      "src/qldpc_study/reset_instruments.py": "3a88f1db63c2b67fd413ace8972282a2cb308292b28a76d38bfb3f543f5ca5a1",
+      "src/qldpc_study/reset_transfer.py": "58339927bde9dd76dad87fea1304963ad6bd7e191335b5f34f646d8fe09351c6",
+      "src/qldpc_study/spectral_closure.py": "ed4e2fe01275524fb124326c025c75dc35ff7117041ef3d45c282ced3cc22739",
+      "src/qldpc_study/stationary_propagation.py": "973b53018dea24b259c149bb9d86894c3f34c3c84240b02c1c70269887b664ae",
+      "src/qldpc_study/validated_propagation.py": "5a0eb2b9304cbb2ca70581cf26d8100cd83a911035e75373dce35ddade762c48",
+      "src/qldpc_study/__init__.py": "eb1c0e2867a361d35a1af894ca336488fa96922051ea3c057cd7def46b5d9146",
+      "src/qldpc_study/__main__.py": "f445b0b9e3ee3fc1e925147c2431a100445a6d281a13abf8e4d066b254378ff5",
+      "scripts/e6_transfer_worker.py": "321430c1efebfdb4d9c79838c960ad1f2874485cad2edf7974a136ab08cd2552",
+      "scripts/run_e6_reset_transfer.py": "ae2a72298f06c877e87efb280009695420d5aff1eaaec8442571382c8aa115aa",
+      "scripts/pulse_calibration_worker.py": "49b8f21fa483782e5f9378ef99ebe0c5fc8149359264b74a42a5748f9190ff0a",
+      "scripts/pulse_calibration_pool.py": "3bcf5cd64c14cbeccb1506bde72714112bafc583ae54d0630ca0767b396fda38",
+      "scripts/pulse_pool_optimized.py": "8921aa49512b994ec04f05bec6ce4cf15a4f7e59d5400f772b2285ad00c6690e",
+      "scripts/cz_local_loop_worker.py": "1275528693c4e2b76c65a69a1b0f7e3513af0c83f80eb669c6f9da8120d2f445",
+      "configs/e5_stationary_acceleration.json": "c2f8b14e9ac7b958ca405056d79516e8be6143920dd0c8464f291b50dde12428",
+      "configs/e6_reset_transfer.json": "63c758cbbdae9f75824b97054dc34be61c2545f1fe2749db4b9736a9acb1d560",
+      "tests/test_reset_transfer.py": "a814c2d269bbd79db2133d2360b297b99fd171772ce0f2265b925d25a3a94d31",
+      "docs/PART_6_RESET_TRANSFER.md": "2005555628a94e1f3f0553e373bad2e0ccf979effac15f4358938621a6b83a6d"
+    },
+    "inputs": {
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/registration.json": "0a375a19c35ba4f7dd7c63e01ecdb273885044c83687011816988aa8faf5ac0c",
+      "results/e6/E6I_2026-11-09_reset-instruments/registration.json": "90e3f52b3d15f7b460ac675f3e24c952a505f0dc3cc86f056a3afe641dc1263b",
+      "results/e6/E6I_2026-11-09_reset-instruments/review.json": "7d966996d51691a2ffe096ebb2219ae70d1e394687af748c7dfd4ef938d5f660",
+      "results/e6/E6I_2026-11-09_reset-instruments/contrast_precision_review.json": "634393b9f61164e232ce7255ad067cc0b69737f32746a578104c971a57bdf227",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/result.json": "bf7f40e6e0cc808e9825937f7a48dab269ef582187f8cc836add6f1fa0adfb97",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/result.json": "6990f3fedf10cffc03ff153d2f2916f28a3a10aa04d448500820d71ce2e8e40c",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json": "ac8fae0a7db4de5da04d8235589be15055754f60f8c07cde14deba44a87d0ca9",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json": "e0053e8da2c9ebc572e892dae512103dd39d1dc3ebcdf2b1f1daaff3021f1e05",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/result.json": "7546b3bbe27f2643c39fd2932f6ac8dfa61b03c9ca45eb507c81bab9273f846c",
+      "data/em/bb8_glass_h2_p3_final.json": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235"
+    },
+    "basis_file": "results/e6/E6R_2026-11-09_reset-transfer/reachable_data_basis.npz",
+    "basis_sha256": "725c97d01456fcaddace05b9f7837c8410fa9b7ba4efea6385a4f61a69eb0e45",
+    "reference_rank": 25,
+    "model_rank": 20
+  },
+  "jobs": [
+    {
+      "kind": "reset_transfer",
+      "arm": "full",
+      "role": "reference",
+      "levels": 9,
+      "dt": 0.00625,
+      "first_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json"
+    },
+    {
+      "kind": "reset_transfer",
+      "arm": "full",
+      "role": "time",
+      "levels": 9,
+      "dt": 0.0125,
+      "first_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/result.json"
+    },
+    {
+      "kind": "reset_transfer",
+      "arm": "full",
+      "role": "basis",
+      "levels": 11,
+      "dt": 0.0125,
+      "first_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/result.json"
+    },
+    {
+      "kind": "reset_transfer",
+      "arm": "no_parasitic",
+      "role": "reference",
+      "levels": 9,
+      "dt": 0.00625,
+      "first_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json"
+    },
+    {
+      "kind": "reset_transfer",
+      "arm": "no_parasitic",
+      "role": "time",
+      "levels": 9,
+      "dt": 0.0125,
+      "first_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json"
+    },
+    {
+      "kind": "reset_transfer",
+      "arm": "no_parasitic",
+      "role": "basis",
+      "levels": 11,
+      "dt": 0.0125,
+      "first_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/result.json"
+    }
+  ],
+  "source_signature": "7f39c261448a9669d92358804558d8d260eddae27d9ca90bb7479af05a0e7d68",
+  "base_commit": "b34ac4ab6dd3a5a211dceaefe51f99d958ee290a",
+  "scope": "Two motif blocks with an explicit ideal boundary and new full-H propagation from its reachable multilevel input domain. Input compression error is bounded analytically and flagged, not represented as an exact unpropagated full-domain reference. This is not hardware reset calibration, a full BB8 round, decoded QEC, automatic G6, commit or push."
+}

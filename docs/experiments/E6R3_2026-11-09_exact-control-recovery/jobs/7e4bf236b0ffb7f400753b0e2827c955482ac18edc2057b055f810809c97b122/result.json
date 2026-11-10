@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "job": {
+    "kind": "factorized_validation",
+    "arm": "no_parasitic",
+    "role": "validation",
+    "levels": 9,
+    "dt": 0.025,
+    "first_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json"
+  },
+  "source_signature": "65d9f81a81ee6448eaf427962af9f7ce1424e524a7362640dc958217ff3f23ec",
+  "pid": 517109,
+  "history": [],
+  "cache_hits": 0,
+  "best": {
+    "archive": "attempts/0001/transition.npz",
+    "sha256": "22c42644d0c5b1feb27cc3b8742ff95fef547f64dca9a4e92105c2dd06cff498",
+    "isometry_defect": 5.536479357208044e-13,
+    "steps": 1600,
+    "stationary_segments": [
+      {
+        "status": "ACCELERATED",
+        "attempts": [
+          {
+            "prefix": 81,
+            "tail_operator_norm": 3.69716036568033e-14,
+            "eigen_residual_Frobenius_GHz": 2.4710893775617177e-13,
+            "orthogonality_Frobenius": 8.196968724992007e-14,
+            "computed_state_error_estimate": 6.250707183560662e-11,
+            "eigensystem_build_seconds": 0.00632365804631263
+          }
+        ],
+        "prefix": 81,
+        "tail_operator_norm": 3.69716036568033e-14,
+        "eigen_residual_Frobenius_GHz": 2.4710893775617177e-13,
+        "orthogonality_Frobenius": 8.196968724992007e-14,
+        "computed_state_error_estimate": 6.250707183560662e-11,
+        "eigensystem_build_seconds": 0.00632365804631263,
+        "pair": [
+          2,
+          3
+        ],
+        "start_ns": 2571.735662024877,
+        "end_ns": 2611.735662024877
+      }
+    ],
+    "start_ns": 2571.735662024877,
+    "end_ns": 2611.735662024877,
+    "initial_offsets_rad": [
+      3.953069001311734,
+      0.49360437649202005,
+      -1.5984751946544598,
+      0.32427091730778956
+    ],
+    "final_offsets_rad": [
+      3.953069001311734,
+      0.49360437649202005,
+      -1.5984751946544598,
+      0.32427091730778956
+    ],
+    "validation": {
+      "status": "PASS",
+      "same_split_operator_difference": 5.4929300636075346e-14,
+      "Hamiltonian_Frobenius_difference": 1.9131948672901813e-13,
+      "qualifier": "Same-split comparison tests exact factorization at full retained size and carried frames. Constant pair segments in subsequent jobs use complete finite-pair eigensystems, not a truncation."
+    },
+    "metrics": {
+      "duration_ns": 40.0
+    },
+    "method": "Exact H01 tensor I + I tensor H23 factorization of the already defined no-parasitic Hamiltonian; original modes and coefficients copied exactly, all retained pair levels propagated.",
+    "factorized_seconds": 1.0355449949856848
+  },
+  "worker_wall_seconds": 38.59595943801105,
+  "worker_peak_RSS_KiB": 161140
+}

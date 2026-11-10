@@ -1,0 +1,9 @@
+{
+  "run_id": "E6R2_2026-11-09_reset-transfer-8h",
+  "parent": "E6R_2026-11-09_reset-transfer",
+  "base_configuration": "configs/e6_reset_transfer.json",
+  "limits": {"maximum_jobs": 12, "seconds_per_job": 9000, "campaign_wall_seconds": 28800, "disk_MiB": 512},
+  "analysis_reserve_seconds": 900,
+  "authorization": "Owner explicitly authorized the proposed new eight-active-hour campaign after the closed E6R pilot/cost report.",
+  "policy": "Reuse the sealed E6R basis, input-domain selection and driven pilot. Preserve E6R's closed four-hour record. Fix parent src imports and pilot_dt/target_dt forecast scaling in this new controller. Scientific hypotheses, candidate ranks/cutoffs and acceptance tolerances remain those of the base configuration. Run six baseline jobs and at most two predeclared refinement pairs, subject to all resource caps. No automatic further extension, EM, control optimization, QEC Monte Carlo, commit or push."
+}

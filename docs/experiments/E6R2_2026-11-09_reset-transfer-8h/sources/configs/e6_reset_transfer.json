@@ -1,0 +1,18 @@
+{
+  "run_id": "E6R_2026-11-09_reset-transfer",
+  "parent": "E6I_2026-11-09_reset-instruments",
+  "limits": {"maximum_jobs": 12, "seconds_per_job": 5400, "campaign_wall_seconds": 14400, "disk_MiB": 512},
+  "parallel": {"workers": 2, "threads": 1, "aggregate_memory_GiB": 8, "available_memory_fraction": 0.5, "host_memory_reserve_GiB": 4, "memory_safety_factor": 1.5},
+  "boundary": "Instantaneous ideal isolated-level X readout, unbiased leaked-level bit assignment, complete all-level ancilla ground reset, then ideal lab-frame Hadamard on ancilla levels 0/1. No data projection, redressing, frame reset or physical waiting interval. Repeat at the terminal end of a motif, not inside the frozen BB8 syndrome circuit.",
+  "reference_input_ranks": [4, 8, 12, 16, 20, 25],
+  "reference_input_bound": 0.000001,
+  "model_input_ranks": [4, 8, 12, 16, 20, 25],
+  "model_input_bound": 0.00001,
+  "output_data_levels": [2, 3, 4, 5, 7, 9],
+  "numerics": {"charge_cutoff": 22, "configurations": [[9, 0.0125], [9, 0.00625], [11, 0.0125]], "conditional_time": [9, 0.003125], "conditional_basis_time": [11, 0.00625], "isometry_guard": 1e-9, "reference_budget": 0.0002},
+  "acceptance": {"absolute_budget": 0.001, "relative_fraction": 0.2, "resolved_contrast_floor": 0.0004, "guard": 2e-9},
+  "pilot": {"arm": "full", "levels": 9, "dt": 0.025, "duration_ns": 40, "forecast_safety_factor": 2, "eigensystem_reserve_seconds_per_job": 900},
+  "probes": "All 6^4 initial product inputs for joint two-record probabilities; 16 basis and 36 plus-ancilla/data-product inputs for unnormalized quantum-record output; complete omitted-input effects for uniform compression bounds.",
+  "loop": "Build one common data basis from first-boundary states of both arms and all saved numerical references, never from second-block outputs. Run a driven pilot; admit six second-block jobs only if forecast fits the remaining active allowance. If time comparison fails, admit one finer L9 pair. If the same-step L9/L11 comparison fails, admit one fine-step L11 pair; retain all failures. Stop at scoped success, concrete numerical/domain limitation, 12 jobs or four active hours. No physical control optimization or budget extension.",
+  "scope": "Two motif blocks with an explicit ideal boundary and new full-H propagation from its reachable multilevel input domain. Input compression error is bounded analytically and flagged, not represented as an exact unpropagated full-domain reference. This is not hardware reset calibration, a full BB8 round, decoded QEC, automatic G6, commit or push."
+}

@@ -1,0 +1,38 @@
+{
+  "status": "PILOT_COST_LIMITATION",
+  "jobs_completed": 1,
+  "second_block_jobs_admitted": 0,
+  "pilot_result_path": "jobs/0c5a8c6d6277d4e71dd951ef86517910f9d036b45f41bb4d9ba2b4cebba344fc/result.json",
+  "pilot_isometry_defect": 1.4000252046870122e-12,
+  "pilot_worker_seconds": 54.932740324991755,
+  "driven_duration_ns": 640.0,
+  "configuration_waves": [
+    {
+      "levels": 9,
+      "dt": 0.0125,
+      "scaled_pilot_seconds": 1757.8476903997362
+    },
+    {
+      "levels": 9,
+      "dt": 0.00625,
+      "scaled_pilot_seconds": 3515.6953807994723
+    },
+    {
+      "levels": 11,
+      "dt": 0.0125,
+      "scaled_pilot_seconds": 3922.671549328234
+    }
+  ],
+  "corrected_baseline_forecast_seconds": 21092.429241054884,
+  "active_seconds_before_audit": 57.5212800410809,
+  "remaining_active_seconds": 14342.47871995892,
+  "campaign_limit_seconds": 14400,
+  "forecast_status": "NOT_ADMITTED",
+  "reference_rank": 25,
+  "initial_model_rank": 20,
+  "two_block_transfer_status": "NOT TESTED",
+  "G6": "OPEN",
+  "scope": "Two motif blocks with an explicit ideal boundary and new full-H propagation from its reachable multilevel input domain. Input compression error is bounded analytically and flagged, not represented as an exact unpropagated full-domain reference. This is not hardware reset calibration, a full BB8 round, decoded QEC, automatic G6, commit or push.",
+  "stopping_reason": "Corrected conservative baseline forecast exceeds the registered four-active-hour allowance. Retain pilot, controller failure and input-domain analysis; do not launch a partial unconfirmed family or extend the allowance.",
+  "qualification": "A cost forecast is not observed full-family runtime or evidence of physical/model failure. No end-to-end transfer or convergence claim is made."
+}

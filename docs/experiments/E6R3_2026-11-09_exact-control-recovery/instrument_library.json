@@ -1,0 +1,24 @@
+{
+  "no_parasitic": {
+    "file": "instrument_no_parasitic.npz",
+    "sha256": "8451b1ad55a86f17731ce215938675ad5725d702d0f40e6df07154878db3f697",
+    "input_rank": 16,
+    "output_data_levels": 5,
+    "input_domain": "Initial dressed four-qubit domain X0,D4,X1,D5, dimension16",
+    "output_domain": "Coherent D4,D5 data; first/second two-bit records; first-loss flag with absent second record and outcome-resolved second loss",
+    "boundary": "Instantaneous ideal isolated-level X readout, unbiased leaked-level bit assignment, complete all-level ancilla ground reset, then ideal lab-frame Hadamard on ancilla levels 0/1. No data projection, redressing, frame reset or physical waiting interval. Repeat at the terminal end of a motif, not inside the frozen BB8 syndrome circuit.",
+    "scope": "Two motif blocks with an explicit ideal boundary and new full-H propagation from its reachable multilevel input domain. Input compression error is bounded analytically and flagged, not represented as an exact unpropagated full-domain reference. This is not hardware reset calibration, a full BB8 round, decoded QEC, automatic G6, commit or push.",
+    "arbitrary_round_composition_validated": false
+  },
+  "full": {
+    "file": "instrument_full.npz",
+    "sha256": "d450849b8f92a7657e495ca1d28a0361822eb370003eb8ba10a09369c9d34917",
+    "input_rank": 16,
+    "output_data_levels": 5,
+    "input_domain": "Initial dressed four-qubit domain X0,D4,X1,D5, dimension16",
+    "output_domain": "Coherent D4,D5 data; first/second two-bit records; first-loss flag with absent second record and outcome-resolved second loss",
+    "boundary": "Instantaneous ideal isolated-level X readout, unbiased leaked-level bit assignment, complete all-level ancilla ground reset, then ideal lab-frame Hadamard on ancilla levels 0/1. No data projection, redressing, frame reset or physical waiting interval. Repeat at the terminal end of a motif, not inside the frozen BB8 syndrome circuit.",
+    "scope": "Two motif blocks with an explicit ideal boundary and new full-H propagation from its reachable multilevel input domain. Input compression error is bounded analytically and flagged, not represented as an exact unpropagated full-domain reference. This is not hardware reset calibration, a full BB8 round, decoded QEC, automatic G6, commit or push.",
+    "arbitrary_round_composition_validated": false
+  }
+}

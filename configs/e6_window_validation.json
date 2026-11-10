@@ -1,0 +1,20 @@
+{
+  "run_id": "E6W_2026-11-10_scheduled-window",
+  "source_campaign": "E6R_2026-11-09_reset-transfer",
+  "support": [8,4,9,5],
+  "replacement": "Replace only CX 8->4 and 9->5 in the first CX batch by the saved calibrated full four-mode isometry. Leave all other gates, SI1000 noise, measurements, resets and record indices at their frozen positions. No premature ancilla measurement or reset.",
+  "interface": "Canonical sequential rank-one unitary coordinate completion maps the shared dressed computational embedding to bare binary coordinates; apply the frozen computational output-frame convention, identity on its orthogonal complement. This is an explicit dressed logical-interface/readout hypothesis, not a physical undressing pulse or calibrated isolated-level leakage classifier. Local flags refer to this declared coordinate frame.",
+  "continuation": "Outside the physical two-edge motif, use the frozen Clifford/Pauli-noise circuit with explicit leakage extensions. Data flags persist through later ideal gates; an ancilla flag clears only at its actual scheduled all-level reset. This is a hybrid circuit-context benchmark, not full-device Hamiltonian propagation or a physical-duration decoherence model.",
+  "bridges": ["dark","randomize"],
+  "leaked_one_probabilities": [0.0,0.5,1.0],
+  "memory_bases": ["x","z"],
+  "candidates": ["population_only","local_flags_coherent_blocks"],
+  "matched_control": "For each fixed frozen prefix preparation sigma1 tensor sigma2, derive linear CPTP pair channels E1(rho1)=Tr_out2 E(rho1 tensor sigma2), E2(rho2)=Tr_out1 E(sigma1 tensor rho2), then take E1 tensor E2. Check complete output pair-state marginals at the insertion interface, not only bit probabilities. This is preparation-specific operational matching, not universal nonsignalling or equality of final detector singles after subsequent interactions.",
+  "observables": "All 16 detector singles, 120 detector pairs, two raw logical parities and their union, and first two measurement singles/pair in frozen three-round X/Z circuits. Additionally four unnormalized two-data-qutrit density blocks conditioned on the first two ancilla records at the actual next-round reset/H boundary, restricted to the flag-block-diagonal observable algebra.",
+  "stronger_diagnostic": "Record a trace-distance lower bound for removing inter-sector comp/leak coherence at the insertion boundary. A lower bound above 1e-3 rejects a stronger full-state claim; observable-algebra agreement must not relabel it as a general quantum-state model.",
+  "acceptance": {"absolute_event_or_cq":0.001,"reference_variation":0.0002,"numerical_guard":1e-9,"relative_contrast_fraction":0.2,"resolved_contrast_floor":0.0004,"baseline_dem_guard":1e-10},
+  "limits": {"maximum_jobs":24,"seconds_per_job":900,"campaign_wall_seconds":3600,"disk_MiB":256},
+  "parallel": {"workers":2,"threads":1,"aggregate_memory_GiB":8,"host_memory_reserve_GiB":4,"available_memory_fraction":0.5,"memory_safety_factor":1.5},
+  "loop": "Validate exact frozen schedule/DEM recovery and deterministic Pauli ordering. Build six time/basis physical process references from saved first-block states; test population-only then coherent local-flag reduction in all twelve predeclared circuit/readout/bridge contexts. Preserve failures and every hypothesis; do not choose hardware truth by agreement. Stop at completion of this finite family, concrete interface/numerical limitation, or a registered cap. No automatic extension.",
+  "scope": "Conditional scheduled BB8 observable-interface validation, not full-state closure, hardware readout/reset calibration, decoded logical failure, universal round reuse or unconditional full G6/E7. No new propagation, geometry/EM/control changes, Monte Carlo QEC, decoder change, commit or push."
+}

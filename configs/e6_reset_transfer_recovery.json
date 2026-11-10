@@ -1,0 +1,11 @@
+{
+  "run_id": "E6R3_2026-11-09_exact-control-recovery",
+  "predecessor": "E6R2_2026-11-09_reset-transfer-8h",
+  "owner_total_active_seconds": 28800,
+  "seconds_per_job": 12000,
+  "maximum_definitions": 7,
+  "analysis_reserve_seconds": 900,
+  "validation": {"levels": 9, "dt": 0.025, "duration_ns": 40, "same_split_operator_tolerance": 2e-9, "Hamiltonian_Frobenius_tolerance": 1e-10},
+  "policy": "Prospectively registered recovery within the owner's existing eight-active-hour allowance, subtracting every closed E6R2 session. Preserve its 9000-second per-job failure. Reuse exactly the two completed full-arm L9 jobs. Retry full-arm L11 under a new 12000-second per-job ceiling bounded by remaining aggregate time. Control uses exact H01 tensor I + I tensor H23 factorization, with original modes/coefficients and full retained pair Hilbert spaces; never apply this to the full arm. Validate full-size same-split equivalence before launching reference jobs. Scientific hypotheses, rank/cutoff candidates and tolerances remain unchanged. No additional time authorization, physics simplification, old-record rewrite, commit or push.",
+  "refinement_policy": "The predecessor defined six jobs, and five new physical definitions (one validation, one full-arm L11 retry and three exact-factorized controls) bring the conservative cumulative count to eleven of twelve. A two-arm refinement pair is not admitted past that count or the remaining time. Retain numerical failures if the baseline family fails."
+}

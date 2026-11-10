@@ -38,6 +38,66 @@ notes, plot labels and user-facing project text are written in English.
 
 ## 2. Current state: distinguish this project from prior work
 
+**Latest scheduled-window loop:**
+[E6W/E6W2](docs/reviews/NAVNIL_E6_WINDOW_2026-11-10/README.md) complete the frozen
+three-round X/Z circuit-context test with measurements/resets at their actual
+positions. Six saved physical references and twelve leakage/readout contexts
+pass all declared local-flag observable comparisons, numerical variations and
+resolved relative contrasts. Linear CPTP pair controls match complete output
+pair states at insertion within 4.36e-16, independently checked on 296 physical
+pair-input probes. Population-only reduction fails 36/72 cases; stronger
+full-state coherence witnesses fail all twelve source/preparation checks.
+Crucially, external leakage-response hypotheses change detector D2 by up to
+1.978e-3 versus the 1e-3 budget. Status is therefore **conditional window-algebra
+PASS, HYPOTHESIS SENSITIVE**, not calibrated hardware or unconditional full G6.
+The dressed-coordinate completion and ideal external leakage extensions remain
+explicit model assumptions. The loop uses 26.37 active seconds including the
+preserved numerical codec failure and stable retry, within one hour and 24
+cumulative definitions; no new Hamiltonian propagation is performed.
+
+**Completed two-block transfer:** the owner-authorized eight-active-hour loop
+completed via E6R2 and the prospectively registered
+[E6R3 exact-control recovery](docs/reviews/NAVNIL_E6_TRANSFER_2026-11-09/README.md).
+All six reference configurations and time/basis comparisons pass for the
+declared ideal readout/reset/plus-preparation interface. The delivery-recommended
+representation uses **20 shared intermediate data modes and five final levels
+per data node**, with paired finite-reference bound 5.45e-6 and observed-reference
+working bound 3.07e-5 versus 8e-5; zero resolved relative failures. The rank16/L5
+aggregate-budget selection is retained separately; rank20 additionally meets the
+configured initial input-compression target. Cumulative active execution is
+**22281.27 s / 28800 s (6.19 h / 8 h)**, including failed/interrupted work and
+the stricter input-budget audit. E6R2's 9000 s/job failure remains sealed; two
+complete full-arm arrays were reused exactly. Exact pair factorization is used
+only for the already disconnected control, with full-size same-split difference
+5.49e-14 and Hamiltonian residual 1.91e-13. Equivalent, separately tested BLAS
+contractions completed the analysis without changing trajectories or criteria.
+**Full G6 remains open:** this is two motifs under explicit ideal boundary
+hypotheses, not a physical scheduled BB8 window or a universal fault interface.
+
+**Preceding reset/preparation pilot:**
+[E6R](docs/experiments/E6R_2026-11-09_reset-transfer/note.md) constructs the shared
+reachable data interface and completes a new 40 ns full-H driven pilot from the
+reset/prepared domain. Reference rank 25 meets the 1e-6 input-compression bound;
+model rank 20 meets 1e-5. Pilot isometry defect is 1.40e-12. A parent-controller
+import failure after the sealed pilot is retained. A supplemental cost audit
+corrects the time-step scaling in its forecast: 5.86 hours versus the registered
+four-hour allowance. The full six-job family was **not admitted**; two-block
+transfer and its convergence are **NOT TESTED**, not failed physical claims.
+The loop closes with `PILOT_COST_LIMITATION`; full G6/E7 admission remains open.
+
+**Latest E6 boundary/instrument update:** on `research/part-6-channel-validation`,
+[E6B](docs/experiments/E6B_2026-11-09_readout-reset/note.md) preserves the inherited
+surrogate's control-arm post-reset failures (up to 0.03118 trace distance).
+[E6I](docs/experiments/E6I_2026-11-09_reset-instruments/note.md) constructs a
+reference-derived terminal quantum-data/readout/loss instrument. L=4 passes the
+absolute-only budget; L=5 is the smallest cutoff satisfying the existing
+resolved-contrast criterion, with paired finite-reference bound 3.86e-6 and
+observed-reference working margin 7.06e-5 versus 8e-5. Four portable instruments
+retain data coherence and outcome-resolved loss. Reset escape from the original
+input domain reaches 0.008616, blocking automatic round composition. These are
+explicit theoretical boundary hypotheses, not hardware calibration. **Full G6
+remains open.** See the [E6 review](docs/reviews/NAVNIL_E6_2026-11-09/README.md).
+
 **Latest memory-loop update:** the
 [ML loop](docs/experiments/ML_2026-11-09_coherent-memory-loop/note.md) and
 [spectral successor](docs/experiments/SC_2026-11-09_spectral-closure/note.md)
@@ -326,6 +386,31 @@ stronger state tests and wider generic relative tests remain failed, so the
 success is restricted to the declared instrumented BB8 outputs. Unconditional
 leakage readout/reset, other windows/controls, general round reuse and an
 independent matched-marginal fault interface remain open before full G6/E7.
+
+**Terminal boundary/instrument successor:** E6B/E6I above now test explicit
+unconditional readout/reset families and validate a coherent, five-level
+reference-derived terminal instrument for the initial 16D dressed input domain.
+This is the delivered reduced-channel library for that restricted use. The
+inherited generator's post-reset transfer failures, initial-domain nonclosure
+and uncalibrated boundary hypotheses prevent arbitrary round reuse. The next
+physical validation must define the actual preparation/reset interface and an
+enlarged input-domain reference before repeated-round insertion. Context-specific
+product POVMs match operational singles in their fixed product preparations;
+they do not establish a universal process-level matched-marginal QEC control.
+
+**Reset/preparation transfer successor:** E6R2/R3 above now supply the missing
+two-motif comparison through an explicitly enlarged reachable data domain.
+Both arms pass time/basis and coherent quantum-record comparisons, and the
+rank20/L5 delivery additionally respects the configured input target. The old
+E6R cost stop and E6R2 job-limit failure remain historical failures. The next
+G6 target at that point was a correctly positioned representative BB8 scheduled
+window plus an operationally matched independent process control. E6W above now
+passes that conditional interface test. The remaining physical uncertainty is
+the uncalibrated coordinate/readout codec and external leaked-input gate response;
+arbitrary Hamiltonian reuse and hardware reset/calibration remain unestablished.
+An E7 technical pilot must retain the registered leakage-response arms, the
+coherent/flagged process and this exact tested insertion scope rather than
+substituting a rejected Pauli reduction or claiming a unique hardware rate.
 
 6.1. Specify reduction, retained mechanisms and omitted coherent/leakage effects.
 6.2. Predeclare observables, tolerance and parameter range, including detector

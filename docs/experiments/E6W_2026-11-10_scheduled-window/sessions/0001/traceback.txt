@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e6_window_validation.py", line 103, in main
+    rows,performance=pool.batch(registration['process_jobs'],'saved_physical_processes')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/pulse_pool_optimized.py", line 121, in batch
+    raise RuntimeError(f"Job failed at {directory}: {row.get('error')}")
+RuntimeError: Job failed at /mnt/c/Users/aguilw/qldpc-correlated-noise/results/e6/E6W_2026-11-10_scheduled-window/jobs/3b9fb7d8ced5203ebeadc5128592c4a74b1f587dd3b7e8031a13944eab5cff77: AssertionError: 

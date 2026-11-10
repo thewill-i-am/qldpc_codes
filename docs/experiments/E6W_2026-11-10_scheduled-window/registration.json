@@ -1,0 +1,333 @@
+{
+  "at": "2026-11-10T05:16:21.045275+00:00",
+  "plan": {
+    "config": {
+      "run_id": "E6W_2026-11-10_scheduled-window",
+      "source_campaign": "E6R_2026-11-09_reset-transfer",
+      "support": [
+        8,
+        4,
+        9,
+        5
+      ],
+      "replacement": "Replace only CX 8->4 and 9->5 in the first CX batch by the saved calibrated full four-mode isometry. Leave all other gates, SI1000 noise, measurements, resets and record indices at their frozen positions. No premature ancilla measurement or reset.",
+      "interface": "Canonical sequential rank-one unitary coordinate completion maps the shared dressed computational embedding to bare binary coordinates; apply the frozen computational output-frame convention, identity on its orthogonal complement. This is an explicit dressed logical-interface/readout hypothesis, not a physical undressing pulse or calibrated isolated-level leakage classifier. Local flags refer to this declared coordinate frame.",
+      "continuation": "Outside the physical two-edge motif, use the frozen Clifford/Pauli-noise circuit with explicit leakage extensions. Data flags persist through later ideal gates; an ancilla flag clears only at its actual scheduled all-level reset. This is a hybrid circuit-context benchmark, not full-device Hamiltonian propagation or a physical-duration decoherence model.",
+      "bridges": [
+        "dark",
+        "randomize"
+      ],
+      "leaked_one_probabilities": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "memory_bases": [
+        "x",
+        "z"
+      ],
+      "candidates": [
+        "population_only",
+        "local_flags_coherent_blocks"
+      ],
+      "matched_control": "For each fixed frozen prefix preparation sigma1 tensor sigma2, derive linear CPTP pair channels E1(rho1)=Tr_out2 E(rho1 tensor sigma2), E2(rho2)=Tr_out1 E(sigma1 tensor rho2), then take E1 tensor E2. Check complete output pair-state marginals at the insertion interface, not only bit probabilities. This is preparation-specific operational matching, not universal nonsignalling or equality of final detector singles after subsequent interactions.",
+      "observables": "All 16 detector singles, 120 detector pairs, two raw logical parities and their union, and first two measurement singles/pair in frozen three-round X/Z circuits. Additionally four unnormalized two-data-qutrit density blocks conditioned on the first two ancilla records at the actual next-round reset/H boundary, restricted to the flag-block-diagonal observable algebra.",
+      "stronger_diagnostic": "Record a trace-distance lower bound for removing inter-sector comp/leak coherence at the insertion boundary. A lower bound above 1e-3 rejects a stronger full-state claim; observable-algebra agreement must not relabel it as a general quantum-state model.",
+      "acceptance": {
+        "absolute_event_or_cq": 0.001,
+        "reference_variation": 0.0002,
+        "numerical_guard": 1e-09,
+        "relative_contrast_fraction": 0.2,
+        "resolved_contrast_floor": 0.0004,
+        "baseline_dem_guard": 1e-10
+      },
+      "limits": {
+        "maximum_jobs": 24,
+        "seconds_per_job": 900,
+        "campaign_wall_seconds": 3600,
+        "disk_MiB": 256
+      },
+      "parallel": {
+        "workers": 2,
+        "threads": 1,
+        "aggregate_memory_GiB": 8,
+        "host_memory_reserve_GiB": 4,
+        "available_memory_fraction": 0.5,
+        "memory_safety_factor": 1.5
+      },
+      "loop": "Validate exact frozen schedule/DEM recovery and deterministic Pauli ordering. Build six time/basis physical process references from saved first-block states; test population-only then coherent local-flag reduction in all twelve predeclared circuit/readout/bridge contexts. Preserve failures and every hypothesis; do not choose hardware truth by agreement. Stop at completion of this finite family, concrete interface/numerical limitation, or a registered cap. No automatic extension.",
+      "scope": "Conditional scheduled BB8 observable-interface validation, not full-state closure, hardware readout/reset calibration, decoded logical failure, universal round reuse or unconditional full G6/E7. No new propagation, geometry/EM/control changes, Monte Carlo QEC, decoder change, commit or push."
+    },
+    "limits": {
+      "maximum_jobs": 24,
+      "seconds_per_job": 900,
+      "campaign_wall_seconds": 3600,
+      "disk_MiB": 256
+    },
+    "parallel": {
+      "workers": 2,
+      "threads": 1,
+      "aggregate_memory_GiB": 8,
+      "host_memory_reserve_GiB": 4,
+      "available_memory_fraction": 0.5,
+      "memory_safety_factor": 1.5
+    },
+    "sources": {
+      "src/qldpc_study/window_interface.py": "3bbcf487e6f868650ea606a747808ac45f565e483bbbfe90bbd9a48de3d7e5f9",
+      "src/qldpc_study/window_context.py": "ee298a0b847fc80d221df8a2d585f7d2f7e8c83571a578b1c7469c1f4e4a0b3f",
+      "src/qldpc_study/clifford_context.py": "359ce7bdb3fb8a7356f7798cff479b67c6ecc2d6849226324653e286e617d0bc",
+      "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+      "src/qldpc_study/dynamics.py": "b1bbbda744f976aef83e8182db6836d34c0a29260e30b078aaf6b86400163226",
+      "src/qldpc_study/channel_screen.py": "f6b139f6a04c7f952b6777616ee9fa9f4468cc1602a91297196e7e314cefae4c",
+      "scripts/e6_window_worker.py": "6a4da64201444228a18180d734830db52119d329ff0089817a5035474d1a6e30",
+      "scripts/run_e6_window_validation.py": "56d1cf3ccf40608379399a23de0f57f9b51969c76704b84cc36823b67138723e",
+      "scripts/export_e6_window.py": "43acf9590c3affe25e0dff3012d83d8df15df4a6a622870c6483f827e40e1ca0",
+      "scripts/verify_e6_window.py": "84a9cc0174fe3ca6b29ec109624acb7c3cdc3bf3a2cfc4dddd8cdac8db064339",
+      "scripts/validate_memory_contexts.py": "e262a220978fb30b0e549d027c4284623e5ce84f5a23ce26833541a624f7098c",
+      "scripts/pulse_calibration_worker.py": "49b8f21fa483782e5f9378ef99ebe0c5fc8149359264b74a42a5748f9190ff0a",
+      "scripts/pulse_calibration_pool.py": "3bcf5cd64c14cbeccb1506bde72714112bafc583ae54d0630ca0767b396fda38",
+      "scripts/pulse_pool_optimized.py": "8921aa49512b994ec04f05bec6ce4cf15a4f7e59d5400f772b2285ad00c6690e",
+      "tests/test_window_interface.py": "29f2f9d977e90f68eb4e326f80690a42b6b2814dcf7e5c4e9466e92eb728f1f8",
+      "tests/test_window_context.py": "8845ba85f347fce8c679569eeee6b4ad4ea0197a8c4c90c50dc3f5191b8b4f4e",
+      "configs/e6_window_validation.json": "fd325c20b58a4e74b1d9379b1d672c5be3035984f2898c9e466985cf2e506b52",
+      "docs/PART_6_SCHEDULED_WINDOW.md": "65da8eb4c5bf915dfa4fc96fedee9be15a45a5006f89f762f7188a101949b95c"
+    },
+    "inputs": {
+      "results/e6/E6R_2026-11-09_reset-transfer/registration.json": "43c1531f2174ccc4ed72d16ccb291e4d060b103abca98810b88ce593ab2c0f0e",
+      "reference/bb8-baseline/qualification/primary_circuit.stim": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93",
+      "reference/bb8-baseline/qualification/z_basis_circuit.stim": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f",
+      "reference/bb8-baseline/qualification/schedule.json": "0a64d513b881eee5402209c8980a26a06f9e955fa906d6ea3d118cad2d042664",
+      "docs/HARDWARE_CONTRACT.md": "a8129823b830f603402323d5d4f6d18d2595c32e280db495ed27369067e73a43",
+      "data/em/bb8_glass_h2_p3_final.json": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/attempts/0001/cycle_1.npz": "78ac8c3aead5ecd775699676a8a0cf1c379fb8dcca6a5603c3fd29b1b8e9b0f8",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/result.json": "bf7f40e6e0cc808e9825937f7a48dab269ef582187f8cc836add6f1fa0adfb97",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/attempts/0001/cycle_1.npz": "552cd0cdd000f93f62570a2c111bc0f111f3daa734b3e73904640c15d7de3e28",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/result.json": "6990f3fedf10cffc03ff153d2f2916f28a3a10aa04d448500820d71ce2e8e40c",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/attempts/0001/cycle_1.npz": "b9c4c2239c11b33e6cf6b87162d6c768253f1498fdb9f3f3ec3ccb811407947c",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json": "ac8fae0a7db4de5da04d8235589be15055754f60f8c07cde14deba44a87d0ca9",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/attempts/0001/cycle_1.npz": "e47c1a1f391a2a9c2ea55bde71efaac8ddf0eb01bbc05d1c9bcfb1cd85a63161",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json": "e0053e8da2c9ebc572e892dae512103dd39d1dc3ebcdf2b1f1daaff3021f1e05",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/attempts/0001/cycle_1.npz": "57f55bb7c0198e5924f7bbd44ff9b255a4dcbabe0aead1e65cdd3e10c36b1876",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/result.json": "7546b3bbe27f2643c39fd2932f6ac8dfa61b03c9ca45eb507c81bab9273f846c",
+      "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/attempts/0001/cycle_1.npz": "30c66acf09c0bd49eb7608d4c43fb364e97e15fc4d9dc3dfa7b9f7f6a4023304"
+    }
+  },
+  "source_signature": "c1fddd0a04b72f2d0bc92e6fd958133c1f073b1a789ac955f9e3292a1fd45261",
+  "process_jobs": [
+    {
+      "kind": "process",
+      "arm": "full",
+      "role": "reference",
+      "levels": 9,
+      "source_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json"
+    },
+    {
+      "kind": "process",
+      "arm": "full",
+      "role": "time",
+      "levels": 9,
+      "source_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/result.json"
+    },
+    {
+      "kind": "process",
+      "arm": "full",
+      "role": "basis",
+      "levels": 11,
+      "source_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/result.json"
+    },
+    {
+      "kind": "process",
+      "arm": "no_parasitic",
+      "role": "reference",
+      "levels": 9,
+      "source_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json"
+    },
+    {
+      "kind": "process",
+      "arm": "no_parasitic",
+      "role": "time",
+      "levels": 9,
+      "source_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json"
+    },
+    {
+      "kind": "process",
+      "arm": "no_parasitic",
+      "role": "basis",
+      "levels": 11,
+      "source_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/result.json"
+    }
+  ],
+  "window_jobs": [
+    {
+      "kind": "window",
+      "basis": "x",
+      "bridge": "dark",
+      "leaked_one": 0.0,
+      "process_results": [
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/6bd7ff560a930f6c9cda633b9c6e94febcfe188e511b406988f87e208c599e37/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/3b9fb7d8ced5203ebeadc5128592c4a74b1f587dd3b7e8031a13944eab5cff77/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/778e5b148fb5d802e4224306c6652a7e2626205c155ebdd4ebb65319e269e622/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/25fbeb22732f56cb92100854f310fb1c251481512843f23a99aa9df64aafd964/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/8c528ce17b13366ae495c5838ab55927150e70583c87fd1a8b3f683b025a6110/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/cf1a647a27dc8344ed2a410ba35bb3df776bfbfcc90e4af86a834b1554ae5bab/result.json"
+      ]
+    },
+    {
+      "kind": "window",
+      "basis": "x",
+      "bridge": "dark",
+      "leaked_one": 0.5,
+      "process_results": [
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/6bd7ff560a930f6c9cda633b9c6e94febcfe188e511b406988f87e208c599e37/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/3b9fb7d8ced5203ebeadc5128592c4a74b1f587dd3b7e8031a13944eab5cff77/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/778e5b148fb5d802e4224306c6652a7e2626205c155ebdd4ebb65319e269e622/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/25fbeb22732f56cb92100854f310fb1c251481512843f23a99aa9df64aafd964/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/8c528ce17b13366ae495c5838ab55927150e70583c87fd1a8b3f683b025a6110/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/cf1a647a27dc8344ed2a410ba35bb3df776bfbfcc90e4af86a834b1554ae5bab/result.json"
+      ]
+    },
+    {
+      "kind": "window",
+      "basis": "x",
+      "bridge": "dark",
+      "leaked_one": 1.0,
+      "process_results": [
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/6bd7ff560a930f6c9cda633b9c6e94febcfe188e511b406988f87e208c599e37/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/3b9fb7d8ced5203ebeadc5128592c4a74b1f587dd3b7e8031a13944eab5cff77/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/778e5b148fb5d802e4224306c6652a7e2626205c155ebdd4ebb65319e269e622/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/25fbeb22732f56cb92100854f310fb1c251481512843f23a99aa9df64aafd964/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/8c528ce17b13366ae495c5838ab55927150e70583c87fd1a8b3f683b025a6110/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/cf1a647a27dc8344ed2a410ba35bb3df776bfbfcc90e4af86a834b1554ae5bab/result.json"
+      ]
+    },
+    {
+      "kind": "window",
+      "basis": "x",
+      "bridge": "randomize",
+      "leaked_one": 0.0,
+      "process_results": [
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/6bd7ff560a930f6c9cda633b9c6e94febcfe188e511b406988f87e208c599e37/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/3b9fb7d8ced5203ebeadc5128592c4a74b1f587dd3b7e8031a13944eab5cff77/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/778e5b148fb5d802e4224306c6652a7e2626205c155ebdd4ebb65319e269e622/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/25fbeb22732f56cb92100854f310fb1c251481512843f23a99aa9df64aafd964/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/8c528ce17b13366ae495c5838ab55927150e70583c87fd1a8b3f683b025a6110/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/cf1a647a27dc8344ed2a410ba35bb3df776bfbfcc90e4af86a834b1554ae5bab/result.json"
+      ]
+    },
+    {
+      "kind": "window",
+      "basis": "x",
+      "bridge": "randomize",
+      "leaked_one": 0.5,
+      "process_results": [
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/6bd7ff560a930f6c9cda633b9c6e94febcfe188e511b406988f87e208c599e37/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/3b9fb7d8ced5203ebeadc5128592c4a74b1f587dd3b7e8031a13944eab5cff77/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/778e5b148fb5d802e4224306c6652a7e2626205c155ebdd4ebb65319e269e622/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/25fbeb22732f56cb92100854f310fb1c251481512843f23a99aa9df64aafd964/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/8c528ce17b13366ae495c5838ab55927150e70583c87fd1a8b3f683b025a6110/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/cf1a647a27dc8344ed2a410ba35bb3df776bfbfcc90e4af86a834b1554ae5bab/result.json"
+      ]
+    },
+    {
+      "kind": "window",
+      "basis": "x",
+      "bridge": "randomize",
+      "leaked_one": 1.0,
+      "process_results": [
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/6bd7ff560a930f6c9cda633b9c6e94febcfe188e511b406988f87e208c599e37/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/3b9fb7d8ced5203ebeadc5128592c4a74b1f587dd3b7e8031a13944eab5cff77/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/778e5b148fb5d802e4224306c6652a7e2626205c155ebdd4ebb65319e269e622/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/25fbeb22732f56cb92100854f310fb1c251481512843f23a99aa9df64aafd964/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/8c528ce17b13366ae495c5838ab55927150e70583c87fd1a8b3f683b025a6110/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/cf1a647a27dc8344ed2a410ba35bb3df776bfbfcc90e4af86a834b1554ae5bab/result.json"
+      ]
+    },
+    {
+      "kind": "window",
+      "basis": "z",
+      "bridge": "dark",
+      "leaked_one": 0.0,
+      "process_results": [
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/6bd7ff560a930f6c9cda633b9c6e94febcfe188e511b406988f87e208c599e37/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/3b9fb7d8ced5203ebeadc5128592c4a74b1f587dd3b7e8031a13944eab5cff77/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/778e5b148fb5d802e4224306c6652a7e2626205c155ebdd4ebb65319e269e622/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/25fbeb22732f56cb92100854f310fb1c251481512843f23a99aa9df64aafd964/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/8c528ce17b13366ae495c5838ab55927150e70583c87fd1a8b3f683b025a6110/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/cf1a647a27dc8344ed2a410ba35bb3df776bfbfcc90e4af86a834b1554ae5bab/result.json"
+      ]
+    },
+    {
+      "kind": "window",
+      "basis": "z",
+      "bridge": "dark",
+      "leaked_one": 0.5,
+      "process_results": [
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/6bd7ff560a930f6c9cda633b9c6e94febcfe188e511b406988f87e208c599e37/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/3b9fb7d8ced5203ebeadc5128592c4a74b1f587dd3b7e8031a13944eab5cff77/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/778e5b148fb5d802e4224306c6652a7e2626205c155ebdd4ebb65319e269e622/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/25fbeb22732f56cb92100854f310fb1c251481512843f23a99aa9df64aafd964/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/8c528ce17b13366ae495c5838ab55927150e70583c87fd1a8b3f683b025a6110/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/cf1a647a27dc8344ed2a410ba35bb3df776bfbfcc90e4af86a834b1554ae5bab/result.json"
+      ]
+    },
+    {
+      "kind": "window",
+      "basis": "z",
+      "bridge": "dark",
+      "leaked_one": 1.0,
+      "process_results": [
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/6bd7ff560a930f6c9cda633b9c6e94febcfe188e511b406988f87e208c599e37/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/3b9fb7d8ced5203ebeadc5128592c4a74b1f587dd3b7e8031a13944eab5cff77/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/778e5b148fb5d802e4224306c6652a7e2626205c155ebdd4ebb65319e269e622/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/25fbeb22732f56cb92100854f310fb1c251481512843f23a99aa9df64aafd964/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/8c528ce17b13366ae495c5838ab55927150e70583c87fd1a8b3f683b025a6110/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/cf1a647a27dc8344ed2a410ba35bb3df776bfbfcc90e4af86a834b1554ae5bab/result.json"
+      ]
+    },
+    {
+      "kind": "window",
+      "basis": "z",
+      "bridge": "randomize",
+      "leaked_one": 0.0,
+      "process_results": [
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/6bd7ff560a930f6c9cda633b9c6e94febcfe188e511b406988f87e208c599e37/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/3b9fb7d8ced5203ebeadc5128592c4a74b1f587dd3b7e8031a13944eab5cff77/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/778e5b148fb5d802e4224306c6652a7e2626205c155ebdd4ebb65319e269e622/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/25fbeb22732f56cb92100854f310fb1c251481512843f23a99aa9df64aafd964/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/8c528ce17b13366ae495c5838ab55927150e70583c87fd1a8b3f683b025a6110/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/cf1a647a27dc8344ed2a410ba35bb3df776bfbfcc90e4af86a834b1554ae5bab/result.json"
+      ]
+    },
+    {
+      "kind": "window",
+      "basis": "z",
+      "bridge": "randomize",
+      "leaked_one": 0.5,
+      "process_results": [
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/6bd7ff560a930f6c9cda633b9c6e94febcfe188e511b406988f87e208c599e37/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/3b9fb7d8ced5203ebeadc5128592c4a74b1f587dd3b7e8031a13944eab5cff77/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/778e5b148fb5d802e4224306c6652a7e2626205c155ebdd4ebb65319e269e622/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/25fbeb22732f56cb92100854f310fb1c251481512843f23a99aa9df64aafd964/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/8c528ce17b13366ae495c5838ab55927150e70583c87fd1a8b3f683b025a6110/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/cf1a647a27dc8344ed2a410ba35bb3df776bfbfcc90e4af86a834b1554ae5bab/result.json"
+      ]
+    },
+    {
+      "kind": "window",
+      "basis": "z",
+      "bridge": "randomize",
+      "leaked_one": 1.0,
+      "process_results": [
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/6bd7ff560a930f6c9cda633b9c6e94febcfe188e511b406988f87e208c599e37/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/3b9fb7d8ced5203ebeadc5128592c4a74b1f587dd3b7e8031a13944eab5cff77/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/778e5b148fb5d802e4224306c6652a7e2626205c155ebdd4ebb65319e269e622/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/25fbeb22732f56cb92100854f310fb1c251481512843f23a99aa9df64aafd964/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/8c528ce17b13366ae495c5838ab55927150e70583c87fd1a8b3f683b025a6110/result.json",
+        "results/e6/E6W_2026-11-10_scheduled-window/jobs/cf1a647a27dc8344ed2a410ba35bb3df776bfbfcc90e4af86a834b1554ae5bab/result.json"
+      ]
+    }
+  ],
+  "source_commit": "b34ac4ab6dd3a5a211dceaefe51f99d958ee290a",
+  "scope": "Conditional scheduled BB8 observable-interface validation, not full-state closure, hardware readout/reset calibration, decoded logical failure, universal round reuse or unconditional full G6/E7. No new propagation, geometry/EM/control changes, Monte Carlo QEC, decoder change, commit or push."
+}

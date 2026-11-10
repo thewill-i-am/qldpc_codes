@@ -1,0 +1,555 @@
+{
+  "at": "2026-11-09T18:00:17.565242+00:00",
+  "branch": "research/part-6-channel-validation",
+  "base_commit": "b34ac4ab6dd3a5a211dceaefe51f99d958ee290a",
+  "plan": {
+    "config": {
+      "run_id": "E6B_2026-11-09_readout-reset",
+      "parent_commit": "b34ac4ab6dd3a5a211dceaefe51f99d958ee290a",
+      "reference_run": "ML_2026-11-09_coherent-memory-loop",
+      "surrogate_run": "SC_2026-11-09_spectral-closure",
+      "scope": "New E6 branch: unconditional local readout, terminal ancilla reset and reduced-space closure under explicit boundary hypotheses; saved complete-state trajectories only",
+      "limits": {
+        "maximum_jobs": 4,
+        "campaign_wall_seconds": 3600,
+        "seconds_per_job": 1500,
+        "disk_MiB": 256
+      },
+      "parallel": {
+        "workers": 2,
+        "threads": 1,
+        "aggregate_memory_GiB": 8,
+        "available_memory_fraction": 0.5,
+        "host_memory_reserve_GiB": 4,
+        "memory_safety_factor": 1.5
+      },
+      "arms": [
+        "full",
+        "no_parasitic"
+      ],
+      "folds": [
+        1,
+        3
+      ],
+      "inputs": "All 6^4 product states of 0,1,+,-,+i,-i; additionally ancillas X0/X1 fixed to + with all 6^2 data states. No Monte Carlo or confidence intervals for exact matrix probabilities.",
+      "readout": {
+        "bases": [
+          "Z",
+          "X"
+        ],
+        "leaked_bit_assignments": {
+          "zero": 0.0,
+          "one": 1.0,
+          "unbiased": 0.5
+        },
+        "families": [
+          "direct_isolated_levels",
+          "dephased_dressed_comp_and_leak"
+        ],
+        "physical_hypothesis": "Ideal H on isolated levels 0/1 with identity on higher levels for X readout; level >=2 assignment as declared. Nested family measures calibrated dressed computational return versus its complement, then sums both branches without a flag or postselection. These are hypotheses, not measured readout calibration."
+      },
+      "reset": {
+        "ancilla_axes": [
+          0,
+          2
+        ],
+        "data_axes": [
+          1,
+          3
+        ],
+        "families": [
+          "all_levels_to_ground",
+          "reset_01_preserve_leaked_block"
+        ],
+        "physical_hypothesis": "Terminal reset in fixed isolated-idle levels. All-level reset traces out each ancilla and prepares |0>; partial reset uses |0><0|, |0><1| and sum_{n>=2}|n><n| Kraus operators. No state renormalization or implicit erasure absorption."
+      },
+      "independent_control": "Construct genuine product quantum-to-classical channels in the ideal-relative error frame. First use one-bit Choi marginals with other INPUT qubits maximally mixed and test operational matching across the input ensemble. Also construct fixed-context controls using the exact frozen noisy BB8 X/Z pre-window product spectator preparations; check their marginal equality at that fixed context. Each is a linear CP map with fixed preparation convention, not nonlinear input-by-input refitting, and is not yet a validated Pauli/process-level QEC control.",
+      "acceptance": {
+        "absolute_probability_difference": 0.001,
+        "relative_contrast_fraction": 0.2,
+        "resolved_contrast_floor": 0.0004,
+        "numerical_guard": 1e-09,
+        "reference_boundary_tolerance": 0.0002,
+        "reset_trace_distance": 0.001,
+        "reset_projection_escape_probability": 4e-08
+      },
+      "observables": [
+        "All 16 unconditional local readout patterns",
+        "Ancilla/data single and pair readout marginals",
+        "Reset output trace distance on complete 6^4 input ensemble and relevant ancilla-plus subset",
+        "Worst-input reduced-basis escape after each reset",
+        "Input-conditioned marginals of Choi-marginal product control"
+      ],
+      "termination": "Complete fixed hypothesis family, a concrete CP/numerical inconsistency, or registered resource cap. Preserve failures and restrict validity; no selecting a hardware hypothesis by agreement alone, no new propagation or accepted-physics changes, no QEC Monte Carlo, no commit/push. Full G6 is not automatically closed."
+    },
+    "limits": {
+      "maximum_jobs": 4,
+      "campaign_wall_seconds": 3600,
+      "seconds_per_job": 1500,
+      "disk_MiB": 256
+    },
+    "parallel": {
+      "workers": 2,
+      "threads": 1,
+      "aggregate_memory_GiB": 8,
+      "available_memory_fraction": 0.5,
+      "host_memory_reserve_GiB": 4,
+      "memory_safety_factor": 1.5
+    },
+    "source_hashes": {
+      "src/qldpc_study/boundary_channels.py": "a06df3697b074a9521d54d1b87bf9ab7e7e227091b3a988ac12887ca123dcb1c",
+      "scripts/e6_boundary_worker.py": "9684fe4a55af769438435cc0d77f92ac72cccca3e2d1287759186baf76c93c41",
+      "tests/test_boundary_channels.py": "63054d09b1f128b5065d2680214e7cb299d280c775fbb408255c74434b5eb767",
+      "src/qldpc_study/clifford_context.py": "359ce7bdb3fb8a7356f7798cff479b67c6ecc2d6849226324653e286e617d0bc",
+      "src/qldpc_study/reduction_diagnostics.py": "7b9ac4a9f5eb81d17108e71fb828afd0c1756b6b1676f5b7370704ce514eff16",
+      "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+      "scripts/pulse_calibration_worker.py": "49b8f21fa483782e5f9378ef99ebe0c5fc8149359264b74a42a5748f9190ff0a",
+      "scripts/pulse_calibration_pool.py": "3bcf5cd64c14cbeccb1506bde72714112bafc583ae54d0630ca0767b396fda38",
+      "scripts/pulse_pool_optimized.py": "8921aa49512b994ec04f05bec6ce4cf15a4f7e59d5400f772b2285ad00c6690e",
+      "scripts/validate_memory_contexts.py": "e262a220978fb30b0e549d027c4284623e5ce84f5a23ce26833541a624f7098c",
+      "configs/e6_boundary_validation.json": "e7cb7ce19e9dd8bfaa8db709f62b00958b08bab4cf73d68f8a760d8f188ddb0e"
+    },
+    "prefix_preparations": {
+      "x_1_rounds": [
+        {
+          "real": [
+            [
+              0.5,
+              0.49793360000000003
+            ],
+            [
+              0.49793360000000003,
+              0.5
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "real": [
+            [
+              0.5,
+              0.4965395629630578
+            ],
+            [
+              0.4965395629630578,
+              0.5
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "real": [
+            [
+              0.5,
+              0.49793360000000003
+            ],
+            [
+              0.49793360000000003,
+              0.5
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "real": [
+            [
+              0.5,
+              0.4965395629630578
+            ],
+            [
+              0.4965395629630578,
+              0.5
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ],
+      "x_3_rounds": [
+        {
+          "real": [
+            [
+              0.5,
+              0.49793360000000003
+            ],
+            [
+              0.49793360000000003,
+              0.5
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "real": [
+            [
+              0.5,
+              0.4965395629630578
+            ],
+            [
+              0.4965395629630578,
+              0.5
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "real": [
+            [
+              0.5,
+              0.49793360000000003
+            ],
+            [
+              0.49793360000000003,
+              0.5
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "real": [
+            [
+              0.5,
+              0.4965395629630578
+            ],
+            [
+              0.4965395629630578,
+              0.5
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ],
+      "z_1_rounds": [
+        {
+          "real": [
+            [
+              0.5,
+              0.49793360000000003
+            ],
+            [
+              0.49793360000000003,
+              0.5
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "real": [
+            [
+              0.9965395629630578,
+              0.0
+            ],
+            [
+              0.0,
+              0.00346043703694221
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "real": [
+            [
+              0.5,
+              0.49793360000000003
+            ],
+            [
+              0.49793360000000003,
+              0.5
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "real": [
+            [
+              0.9965395629630578,
+              0.0
+            ],
+            [
+              0.0,
+              0.00346043703694221
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ],
+      "z_3_rounds": [
+        {
+          "real": [
+            [
+              0.5,
+              0.49793360000000003
+            ],
+            [
+              0.49793360000000003,
+              0.5
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "real": [
+            [
+              0.9965395629630578,
+              0.0
+            ],
+            [
+              0.0,
+              0.00346043703694221
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "real": [
+            [
+              0.5,
+              0.49793360000000003
+            ],
+            [
+              0.49793360000000003,
+              0.5
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "real": [
+            [
+              0.9965395629630578,
+              0.0
+            ],
+            [
+              0.0,
+              0.00346043703694221
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "input_hashes": {
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/registration.json": "0a375a19c35ba4f7dd7c63e01ecdb273885044c83687011816988aa8faf5ac0c",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/selected_reference.json": "e73f53d5dad4349e875de1c5a595b575290a40791581fdf03d8a577eba4f3fa0",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/repetition_review.json": "16e65b4930a126eb7676c50a3d88932b325bbf96889bb598455f46d625b2ff1a",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/closure.json": "d3881a456e930b2f33f335d2f03b1b3ab7f43227146ebb3711ddd68ff41d29cd",
+    "results/pulse_calibration/SC_2026-11-09_spectral-closure/registration.json": "c5ce6da8188ae9d5a908d5b4604f6a9e883b317f4ee32ed18ca36e65a6c1df15",
+    "results/pulse_calibration/SC_2026-11-09_spectral-closure/review.json": "061782d8898744e2a7c0e0b31de17f92491758fdce49193077ad8df8d0f92bb0",
+    "results/pulse_calibration/SC_2026-11-09_spectral-closure/diagnostic_memory_model_review.json": "c049ccc753b2829c16729be2484638aea8f2403a90efdc6268fe9f17d5d9994a",
+    "results/pulse_calibration/SC_2026-11-09_spectral-closure/diagnostic_bb8_context_review.json": "97952f6d5b3f8f592e225c744a69e3e19b91cc31dbd8ae2fa4308eda1788bbfa",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+    "results/pulse_calibration/SC_2026-11-09_spectral-closure/jobs/a8bcea1f98bb9dc992ef688c881dc2137ba4e759ba668fbcb558e878f865c1b4/result.json": "a888f3852abde192283d3520621694c44d7d0e69ece270088d09dfb0e84d17d2",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/result.json": "bf7f40e6e0cc808e9825937f7a48dab269ef582187f8cc836add6f1fa0adfb97",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/result.json": "6990f3fedf10cffc03ff153d2f2916f28a3a10aa04d448500820d71ce2e8e40c",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json": "ac8fae0a7db4de5da04d8235589be15055754f60f8c07cde14deba44a87d0ca9",
+    "results/pulse_calibration/SC_2026-11-09_spectral-closure/jobs/628119a87f79cd90754a13ee150c0fec93dc5beac1307ecdda12271fde5d62da/result.json": "5c9128bc49a1b306eaff235e824126ed24b6d5a5c977f5e36127a62de692a2f7",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json": "e0053e8da2c9ebc572e892dae512103dd39d1dc3ebcdf2b1f1daaff3021f1e05",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/result.json": "7546b3bbe27f2643c39fd2932f6ac8dfa61b03c9ca45eb507c81bab9273f846c"
+  },
+  "jobs": [
+    {
+      "kind": "readout_reset",
+      "arm": "full",
+      "folds": 1,
+      "reference_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json",
+      "reference_sha256": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+      "candidate_result": "results/pulse_calibration/SC_2026-11-09_spectral-closure/jobs/a8bcea1f98bb9dc992ef688c881dc2137ba4e759ba668fbcb558e878f865c1b4/result.json",
+      "candidate_sha256": "a888f3852abde192283d3520621694c44d7d0e69ece270088d09dfb0e84d17d2",
+      "time_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/result.json",
+      "time_sha256": "bf7f40e6e0cc808e9825937f7a48dab269ef582187f8cc836add6f1fa0adfb97",
+      "basis_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/result.json",
+      "basis_sha256": "6990f3fedf10cffc03ff153d2f2916f28a3a10aa04d448500820d71ce2e8e40c"
+    },
+    {
+      "kind": "readout_reset",
+      "arm": "full",
+      "folds": 3,
+      "reference_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json",
+      "reference_sha256": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+      "candidate_result": "results/pulse_calibration/SC_2026-11-09_spectral-closure/jobs/a8bcea1f98bb9dc992ef688c881dc2137ba4e759ba668fbcb558e878f865c1b4/result.json",
+      "candidate_sha256": "a888f3852abde192283d3520621694c44d7d0e69ece270088d09dfb0e84d17d2",
+      "time_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/result.json",
+      "time_sha256": "bf7f40e6e0cc808e9825937f7a48dab269ef582187f8cc836add6f1fa0adfb97",
+      "basis_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/result.json",
+      "basis_sha256": "6990f3fedf10cffc03ff153d2f2916f28a3a10aa04d448500820d71ce2e8e40c"
+    },
+    {
+      "kind": "readout_reset",
+      "arm": "no_parasitic",
+      "folds": 1,
+      "reference_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json",
+      "reference_sha256": "ac8fae0a7db4de5da04d8235589be15055754f60f8c07cde14deba44a87d0ca9",
+      "candidate_result": "results/pulse_calibration/SC_2026-11-09_spectral-closure/jobs/628119a87f79cd90754a13ee150c0fec93dc5beac1307ecdda12271fde5d62da/result.json",
+      "candidate_sha256": "5c9128bc49a1b306eaff235e824126ed24b6d5a5c977f5e36127a62de692a2f7",
+      "time_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json",
+      "time_sha256": "e0053e8da2c9ebc572e892dae512103dd39d1dc3ebcdf2b1f1daaff3021f1e05",
+      "basis_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/result.json",
+      "basis_sha256": "7546b3bbe27f2643c39fd2932f6ac8dfa61b03c9ca45eb507c81bab9273f846c"
+    },
+    {
+      "kind": "readout_reset",
+      "arm": "no_parasitic",
+      "folds": 3,
+      "reference_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json",
+      "reference_sha256": "ac8fae0a7db4de5da04d8235589be15055754f60f8c07cde14deba44a87d0ca9",
+      "candidate_result": "results/pulse_calibration/SC_2026-11-09_spectral-closure/jobs/628119a87f79cd90754a13ee150c0fec93dc5beac1307ecdda12271fde5d62da/result.json",
+      "candidate_sha256": "5c9128bc49a1b306eaff235e824126ed24b6d5a5c977f5e36127a62de692a2f7",
+      "time_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json",
+      "time_sha256": "e0053e8da2c9ebc572e892dae512103dd39d1dc3ebcdf2b1f1daaff3021f1e05",
+      "basis_result": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/result.json",
+      "basis_sha256": "7546b3bbe27f2643c39fd2932f6ac8dfa61b03c9ca45eb507c81bab9273f846c"
+    }
+  ],
+  "source_signature": "a9d0bcc15da797c00350c435ae9fabf5ff8d1b85919cd2a9af33d17be7649152",
+  "prefix_product_audits": {
+    "x_1_rounds": 2.220446049250313e-16,
+    "x_3_rounds": 2.220446049250313e-16,
+    "z_1_rounds": 2.220446049250313e-16,
+    "z_3_rounds": 2.220446049250313e-16
+  },
+  "surrogate_scope": "Inherited candidates failed full-state tests; this experiment tests new boundary hypotheses, not automatic transfer of endpoint validity"
+}

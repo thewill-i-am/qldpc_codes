@@ -46,7 +46,15 @@ All active documentation, experiment notes and plot labels are in **English**.
 - [Coherent-memory loop: leakage-return witnesses and failed snapshot models](docs/experiments/ML_2026-11-09_coherent-memory-loop/note.md).
 - [Spectral successor: restricted BB8 endpoint agreement with full-state failures preserved](docs/experiments/SC_2026-11-09_spectral-closure/note.md).
 - [Navnil: memory effects, model failures and the endpoint predictor's validity range](docs/reviews/NAVNIL_ML_SC_2026-11-09/README.md).
-- Working branch: **`research/part-5-hamiltonian-dynamics`**.
+- [E6 boundary transfer: readout, reset and matched-marginal limits](docs/experiments/E6B_2026-11-09_readout-reset/note.md).
+- [E6 coherent reset instruments: five-level contrast-qualified terminal library](docs/experiments/E6I_2026-11-09_reset-instruments/note.md).
+- [E6 review: validated terminal scope and the remaining round-input barrier](docs/reviews/NAVNIL_E6_2026-11-09/README.md).
+- [E6R reset/preparation loop: domain construction and completed pilot; full transfer not admitted under the cost cap](docs/experiments/E6R_2026-11-09_reset-transfer/note.md).
+- [E6R2: authorized eight-hour reset/preparation transfer loop](docs/PART_6_RESET_TRANSFER_8H.md).
+- [E6R3: exact-control recovery within the same cumulative eight-hour allowance](docs/PART_6_RESET_TRANSFER_RECOVERY.md).
+- [Completed transfer loop: verified two-motif instruments, rank20/L5 recommended delivery and full stopping report](docs/reviews/NAVNIL_E6_TRANSFER_2026-11-09/README.md).
+- [Scheduled BB8 window: coherent local flags and operational pair-marginal control pass; leakage-response sensitivity remains](docs/reviews/NAVNIL_E6_WINDOW_2026-11-10/README.md).
+- Working branch: **`research/part-6-channel-validation`**, from Part 5 checkpoint `b34ac4a`.
 
 The local starter verifies BB8 matrices and distance, generates a two-transmon
 geometry prototype, and runs a Z-only code-capacity development experiment.

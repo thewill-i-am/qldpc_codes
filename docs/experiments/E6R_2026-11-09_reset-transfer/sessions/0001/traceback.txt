@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/run_e6_reset_transfer.py", line 134, in main
+    context,_=make_local_context(None,plan['inherited'],plan['inherited']['base_variant'])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/cz_local_loop_worker.py", line 26, in make_local_context
+    context, _, events = compile_context(plan['physical_plan'], inputs['singles'],
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/aguilw/qldpc-correlated-noise/scripts/pulse_calibration_worker.py", line 134, in compile_context
+    from qldpc_study.dynamics import logical_cnot
+ModuleNotFoundError: No module named 'qldpc_study'
