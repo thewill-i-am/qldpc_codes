@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "status": "PREFIX_ONLY",
+  "registration_sha256": "026a72447183d036f415501a8ace6820d69be66e52929284dc166c76ee342ca6",
+  "isolated_source_snapshot": true,
+  "execution": {
+    "status": "WORKER_COMPLETED",
+    "returncode": 0,
+    "active_wall_seconds": 221.8967351379997,
+    "at_utc": "2026-11-24T08:00:10.428349+00:00"
+  },
+  "host_admission": {
+    "per_step_batch_seconds": [
+      0.015472517642852577,
+      0.01580148025714152,
+      0.014594629285706364
+    ],
+    "per_step_with_dispatch_seconds": 0.017697657887998503,
+    "full_forecast_seconds": 1596.1698773707635,
+    "prefix_forecast_seconds": 818.0849386853818,
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "admitted_scope": "first_CNOT_prefix",
+    "forecast_scope": "Synthetic tensor/kernel primitives; no conditioned h12 spectral timing or guarantee.",
+    "metadata_seconds_including_registration": 9.242785499000092
+  },
+  "physical_input": {
+    "idle_assignment_weight": 0.997239475699233,
+    "h2_isolated_f01_GHz": [
+      2.4908565826112863,
+      2.1525694929677286,
+      2.542925691879301,
+      2.212488167173259
+    ],
+    "h2_n01": [
+      2.1656291043413742,
+      2.0131931788173434,
+      2.188146137587024,
+      2.0410271721549798
+    ],
+    "h12_n01": [
+      2.1730431572126214,
+      2.0201080400011646,
+      2.195641467807586,
+      2.0480268827281547
+    ],
+    "h12_applied_rotation_unit_scales": [
+      1.008307694547495,
+      1.0212973353550747,
+      1.008307694547495,
+      1.0212973353550747,
+      1.008307642798003,
+      1.0212030781953068,
+      1.008307642798003,
+      1.0212030781953068
+    ],
+    "planned_end_ns": 1473.1307469348549
+  },
+  "gate_guards": {
+    "nominal_h2_original_gate_aspirations": {
+      "average_target_overlap_min": 0.99,
+      "average_leakage_max": 0.001,
+      "worst_leakage_max": 0.001
+    },
+    "working_isometry_defect_max": 1e-09,
+    "idle_assignment_min": 0.5,
+    "g4_mesh_order": "FAIL",
+    "g4_domain": "NOT RUN",
+    "G4": "NOT ESTABLISHED",
+    "h12_time_basis_EM_margins": "UNAVAILABLE",
+    "logical_admission": "NOT ADMITTED"
+  },
+  "original_nominal_full_motif": {
+    "same_dt": {
+      "average_target_overlap": 0.9897753481545614,
+      "entanglement_overlap": 0.9893221402115222,
+      "average_final_leakage": 0.002973324756810891,
+      "worst_final_leakage": 0.012540489380237774,
+      "max_basis_population_transfer": 0.9969480726007096,
+      "computational_trace_preservation_defect": 0.012540489380237723,
+      "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+    },
+    "fine_dt": {
+      "average_target_overlap": 0.9897747842297833,
+      "entanglement_overlap": 0.9893215413699086,
+      "average_final_leakage": 0.002973330012219999,
+      "worst_final_leakage": 0.012540503483256638,
+      "max_basis_population_transfer": 0.9969481221183495,
+      "computational_trace_preservation_defect": 0.012540503483256528,
+      "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+    }
+  },
+  "nominal_frame_reconstruction_error": 0.0,
+  "matched_boundaries": [
+    {
+      "interval": 1,
+      "endpoint_ns": 620,
+      "h12_average_leakage": 4.4028003993945575e-05,
+      "h2_average_leakage": 1.6092171068571304e-05,
+      "h12_worst_leakage": 0.00017197484938558105,
+      "h2_worst_leakage": 3.08479119758287e-05,
+      "h12_isometry_defect": 8.236409293919286e-12,
+      "map_delta_aligned_norm": 1.9512020053318526,
+      "stationary_or_split": "DRIVEN_OR_RAMP_SPLIT",
+      "h12_state": {
+        "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-01.npz",
+        "sha256": "08427d5e781ecde0702a2011dac34bc9b460df22978d9b2169bf60766515814f"
+      }
+    },
+    {
+      "interval": 2,
+      "endpoint_ns": 700,
+      "h12_average_leakage": 0.00017804114362662826,
+      "h2_average_leakage": 0.0001723825632183873,
+      "h12_worst_leakage": 0.0006818846166714021,
+      "h2_worst_leakage": 0.00031098685989550123,
+      "h12_isometry_defect": 1.6461866581293784e-11,
+      "map_delta_aligned_norm": 1.8096763003863896,
+      "stationary_or_split": "DRIVEN_OR_RAMP_SPLIT",
+      "h12_state": {
+        "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-02.npz",
+        "sha256": "e354f24befbe96ed0c041fd8bbbceabddab582915a9ea46dc85e08e1f1e3d142"
+      }
+    },
+    {
+      "interval": 3,
+      "endpoint_ns": 720,
+      "h12_average_leakage": 0.006695845592677219,
+      "h2_average_leakage": 0.006640208925650093,
+      "h12_worst_leakage": 0.01674132745984347,
+      "h2_worst_leakage": 0.0167577546673503,
+      "h12_isometry_defect": 1.741339037361175e-11,
+      "map_delta_aligned_norm": 1.8980826685279515,
+      "stationary_or_split": "DRIVEN_OR_RAMP_SPLIT",
+      "h12_state": {
+        "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-03.npz",
+        "sha256": "81903b958886a4dd77639a884d4074b2d99779130dc35417944c0dce7ed7a69d"
+      }
+    },
+    {
+      "interval": 4,
+      "endpoint_ns": 1293.1307469348549,
+      "h12_average_leakage": 0.015904785833267043,
+      "h2_average_leakage": 0.00573338214433472,
+      "h12_worst_leakage": 0.05506780855529503,
+      "h2_worst_leakage": 0.01461410354888204,
+      "h12_isometry_defect": 1.7405283526805714e-11,
+      "map_delta_aligned_norm": 1.9971175299001587,
+      "stationary_or_split": "ACCELERATED",
+      "h12_state": {
+        "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-04.npz",
+        "sha256": "84e392315f3ab983a2611134523e90876b173623ce5a9b6565e9ace4cc05f24a"
+      }
+    },
+    {
+      "interval": 5,
+      "endpoint_ns": 1313.1307469348549,
+      "h12_average_leakage": 0.016569000547326906,
+      "h2_average_leakage": 0.0008129563029273257,
+      "h12_worst_leakage": 0.06676483813435896,
+      "h2_worst_leakage": 0.002709935281645648,
+      "h12_isometry_defect": 1.8488082891610473e-11,
+      "map_delta_aligned_norm": 1.9959245312389946,
+      "stationary_or_split": "DRIVEN_OR_RAMP_SPLIT",
+      "h12_state": {
+        "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-05.npz",
+        "sha256": "a85d43bd555047434a4d05a58c980706943ab3abbb831ffc700a32851aa35c54"
+      }
+    },
+    {
+      "interval": 6,
+      "endpoint_ns": 1393.1307469348549,
+      "h12_average_leakage": 0.01671977420603077,
+      "h2_average_leakage": 0.0008393072515289202,
+      "h12_worst_leakage": 0.06676647351080267,
+      "h2_worst_leakage": 0.0027567788451474673,
+      "h12_isometry_defect": 2.6649990151883835e-11,
+      "map_delta_aligned_norm": 1.9902902147560217,
+      "stationary_or_split": "DRIVEN_OR_RAMP_SPLIT",
+      "h12_state": {
+        "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-06.npz",
+        "sha256": "8cffbf57ab43fe85bfc5dd4f92f98b077ff0927900f5495b0c00454d3bffa79c"
+      }
+    },
+    {
+      "interval": 7,
+      "endpoint_ns": 1473.1307469348549,
+      "h12_average_leakage": 0.01684386955107975,
+      "h2_average_leakage": 0.0010514140243779169,
+      "h12_worst_leakage": 0.06679259214411537,
+      "h2_worst_leakage": 0.0034417274074159954,
+      "h12_isometry_defect": 3.484333140467636e-11,
+      "map_delta_aligned_norm": 1.9995092369067926,
+      "stationary_or_split": "DRIVEN_OR_RAMP_SPLIT",
+      "h12_state": {
+        "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-07.npz",
+        "sha256": "b3a45186a913f06e4f76cec0a18c018f9201b43325c2d6f5c6b97d1d055fb6f9"
+      }
+    }
+  ],
+  "full_motif_comparison": null,
+  "first_CNOT_prefix": {
+    "start_ns": 540,
+    "stop_ns": 1473.1307469348549,
+    "duration_ns": 933.1307469348549,
+    "h12": {
+      "average_target_overlap": 0.07031718873378981,
+      "entanglement_overlap": 0.01326475487659416,
+      "average_final_leakage": 0.01684386955107975,
+      "worst_final_leakage": 0.06679259214411537,
+      "max_basis_population_transfer": 0.023564230659130554,
+      "computational_trace_preservation_defect": 0.06679259214411577,
+      "average_unpostselected_target_basis_probability": 0.4944935454796011
+    },
+    "archived_h2": {
+      "average_target_overlap": 0.39600018553116995,
+      "entanglement_overlap": 0.3583159105033917,
+      "average_final_leakage": 0.0010514140243779169,
+      "worst_final_leakage": 0.0034417274074159954,
+      "max_basis_population_transfer": 0.9988388043602113,
+      "computational_trace_preservation_defect": 0.0034417274074161784,
+      "average_unpostselected_target_basis_probability": 0.9985027802670134
+    },
+    "h12_minus_h2": {
+      "average_target_overlap": -0.3256829967973801,
+      "entanglement_overlap": -0.3450511556267975,
+      "average_final_leakage": 0.015792455526701832,
+      "worst_final_leakage": 0.06335086473669937,
+      "max_basis_population_transfer": -0.9752745737010807,
+      "computational_trace_preservation_defect": 0.0633508647366996,
+      "average_unpostselected_target_basis_probability": -0.5040092347874123
+    },
+    "map_difference": {
+      "global_phase_aligned_operator_norm": 1.9995092369067926,
+      "max_entry_absolute_difference": 1.9875227200403374,
+      "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned"
+    },
+    "endpoint": {
+      "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-07.npz",
+      "sha256": "b3a45186a913f06e4f76cec0a18c018f9201b43325c2d6f5c6b97d1d055fb6f9"
+    },
+    "target": "CNOT(X0,D4)"
+  },
+  "constant_segment_audit": {
+    "segment-04-stationary.json": {
+      "status": "ACCELERATED",
+      "attempts": [
+        {
+          "prefix": 128,
+          "tail_operator_norm": 0.00022665637252230637,
+          "eigen_residual_Frobenius_GHz": 1.107400303112008e-12,
+          "orthogonality_Frobenius": 4.677065426804682e-14,
+          "computed_state_error_estimate": 0.0004533167330761854,
+          "eigensystem_build_seconds": 4.653583326000444
+        },
+        {
+          "prefix": 256,
+          "tail_operator_norm": 7.073700977237264e-07,
+          "eigen_residual_Frobenius_GHz": 2.2577176842414824e-12,
+          "orthogonality_Frobenius": 9.084249084120446e-14,
+          "computed_state_error_estimate": 1.4228707959159285e-06,
+          "eigensystem_build_seconds": 11.867007093000211
+        }
+      ],
+      "prefix": 256,
+      "tail_operator_norm": 7.073700977237264e-07,
+      "eigen_residual_Frobenius_GHz": 2.2577176842414824e-12,
+      "orthogonality_Frobenius": 9.084249084120446e-14,
+      "computed_state_error_estimate": 1.4228707959159285e-06,
+      "eigensystem_build_seconds": 11.867007093000211
+    }
+  },
+  "raw_outcome": {
+    "status": "PREFIX_ONLY",
+    "endpoint_ns": 1473.1307469348549,
+    "elapsed_seconds": 221.1755589909999,
+    "peak_RSS_KiB": 229444,
+    "maximum_boundary_isometry_defect": 3.484333140467636e-11,
+    "progress": [
+      {
+        "interval": 1,
+        "start_ns": 540,
+        "end_ns": 620,
+        "elapsed_seconds": 47.293255496999336,
+        "method": "DRIVEN_OR_RAMP_SPLIT",
+        "split_steps": 6400,
+        "isometry_defect": 8.236409293919286e-12,
+        "average_leakage": 4.4028003993945575e-05,
+        "worst_leakage": 0.00017197484938558105,
+        "state_checkpoint": {
+          "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-01.npz",
+          "sha256": "08427d5e781ecde0702a2011dac34bc9b460df22978d9b2169bf60766515814f"
+        }
+      },
+      {
+        "interval": 2,
+        "start_ns": 620,
+        "end_ns": 700,
+        "elapsed_seconds": 92.73248418999992,
+        "method": "DRIVEN_OR_RAMP_SPLIT",
+        "split_steps": 6400,
+        "isometry_defect": 1.6461866581293784e-11,
+        "average_leakage": 0.00017804114362662826,
+        "worst_leakage": 0.0006818846166714021,
+        "state_checkpoint": {
+          "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-02.npz",
+          "sha256": "e354f24befbe96ed0c041fd8bbbceabddab582915a9ea46dc85e08e1f1e3d142"
+        }
+      },
+      {
+        "interval": 3,
+        "start_ns": 700,
+        "end_ns": 720,
+        "elapsed_seconds": 104.43044125100005,
+        "method": "DRIVEN_OR_RAMP_SPLIT",
+        "split_steps": 1600,
+        "isometry_defect": 1.741339037361175e-11,
+        "average_leakage": 0.006695845592677219,
+        "worst_leakage": 0.01674132745984347,
+        "state_checkpoint": {
+          "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-03.npz",
+          "sha256": "81903b958886a4dd77639a884d4074b2d99779130dc35417944c0dce7ed7a69d"
+        }
+      },
+      {
+        "interval": 4,
+        "start_ns": 720,
+        "end_ns": 1293.1307469348549,
+        "elapsed_seconds": 121.12725440099985,
+        "method": "ACCELERATED",
+        "split_steps": 0,
+        "isometry_defect": 1.7405283526805714e-11,
+        "average_leakage": 0.015904785833267043,
+        "worst_leakage": 0.05506780855529503,
+        "state_checkpoint": {
+          "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-04.npz",
+          "sha256": "84e392315f3ab983a2611134523e90876b173623ce5a9b6565e9ace4cc05f24a"
+        }
+      },
+      {
+        "interval": 5,
+        "start_ns": 1293.1307469348549,
+        "end_ns": 1313.1307469348549,
+        "elapsed_seconds": 133.03033795200008,
+        "method": "DRIVEN_OR_RAMP_SPLIT",
+        "split_steps": 1600,
+        "isometry_defect": 1.8488082891610473e-11,
+        "average_leakage": 0.016569000547326906,
+        "worst_leakage": 0.06676483813435896,
+        "state_checkpoint": {
+          "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-05.npz",
+          "sha256": "a85d43bd555047434a4d05a58c980706943ab3abbb831ffc700a32851aa35c54"
+        }
+      },
+      {
+        "interval": 6,
+        "start_ns": 1313.1307469348549,
+        "end_ns": 1393.1307469348549,
+        "elapsed_seconds": 177.09675844999947,
+        "method": "DRIVEN_OR_RAMP_SPLIT",
+        "split_steps": 6400,
+        "isometry_defect": 2.6649990151883835e-11,
+        "average_leakage": 0.01671977420603077,
+        "worst_leakage": 0.06676647351080267,
+        "state_checkpoint": {
+          "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-06.npz",
+          "sha256": "8cffbf57ab43fe85bfc5dd4f92f98b077ff0927900f5495b0c00454d3bffa79c"
+        }
+      },
+      {
+        "interval": 7,
+        "start_ns": 1393.1307469348549,
+        "end_ns": 1473.1307469348549,
+        "elapsed_seconds": 221.10334092499943,
+        "method": "DRIVEN_OR_RAMP_SPLIT",
+        "split_steps": 6400,
+        "isometry_defect": 3.484333140467636e-11,
+        "average_leakage": 0.01684386955107975,
+        "worst_leakage": 0.06679259214411537,
+        "first_CNOT_prefix_metrics": {
+          "average_target_overlap": 0.07031718873378981,
+          "entanglement_overlap": 0.01326475487659416,
+          "average_final_leakage": 0.01684386955107975,
+          "worst_final_leakage": 0.06679259214411537,
+          "max_basis_population_transfer": 0.023564230659130554,
+          "computational_trace_preservation_defect": 0.06679259214411577,
+          "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+        },
+        "state_checkpoint": {
+          "path": "results/bb8_archived_em_h12_followup/attempt-01/boundary-07.npz",
+          "sha256": "b3a45186a913f06e4f76cec0a18c018f9201b43325c2d6f5c6b97d1d055fb6f9"
+        }
+      }
+    ],
+    "no_time_basis_EM_margins": true,
+    "logical_risk": "NOT EVALUATED"
+  },
+  "raw_archive_inventory": {
+    "path": "docs/experiments/ML_2026-11-09_coherent-memory-loop/raw_inventory.json",
+    "sha256": "ec1f1f55dabe1c22e77f7d3f2642d54b6113c1a0cae188a21d5c8a0ab17ff69d"
+  },
+  "raw_h2_inputs_sha256": {
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/attempts/0001/cycle_1.npz": "552cd0cdd000f93f62570a2c111bc0f111f3daa734b3e73904640c15d7de3e28",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/attempts/0001/checkpoint_001.npz": "b5f494bc9724710efae8b8d82fa2fe8303f950f45823c99f80e8569eda14f82b",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/attempts/0001/checkpoint_002.npz": "9bacdf3ddd12363e457bac383a1e722f37447891177d4ec21d3d8f5be2c3ae10",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/attempts/0001/checkpoint_003.npz": "6f33f61d59f12685877e52864d4d54fc59e223e69f31452369e1728095803b70",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/attempts/0001/checkpoint_004.npz": "f3e3d2e0c6da9a0513547045f37359b0a48bbb175230a81f436c62168e12bfda",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/attempts/0001/checkpoint_005.npz": "268c8c7430bad313a0f9840c40392f09a8836477e609889fe3614f28387b0f01",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/attempts/0001/checkpoint_006.npz": "11a132bcf4182209054b3345c4cdadfaac5720adffffe5abccf8c29e1a089491",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/attempts/0001/checkpoint_007.npz": "b995786e63cd3a2063227ff502b2ca7ead55b3905655ae512b4fbaed1e1a9c08"
+  },
+  "review_source_sha256": "3a10f60ac3fd7e837c4f09f11f3ed400170de5ef600006240cd577e41d3cc3a2",
+  "scope": "Deterministic single h12 L9/N22/dt0.0125 run, fixed waveform and nominal frame, no refitting, no time/basis/EM margin and no logical rate.",
+  "readback_seconds": 1.6130793519996587
+}

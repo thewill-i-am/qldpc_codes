@@ -1,0 +1,24 @@
+{
+  "status": "REGISTERED_BEFORE_H12_PATH_SCORING",
+  "scope": "Saved full-arm L9/N22 h12/p3 full-motif endpoint versus coordinate-transport conventions. h2/p3 and h12/p3 are the same geometry; interpolations are artificial paths through matrix space, not spatial or dynamical paths. No new propagation, no nominal exact legacy replay, no shots, no additional arm, no new logical-risk admission.",
+  "limits": {"threads": 1, "workers": 1, "address_space_bytes": 4294967296, "internal_deadline_seconds": 225, "outer_wall_seconds_including_final_kill": 240, "attempts": 1},
+  "inputs": {
+    "h12_receipt": {"path": "docs/experiments/BB8_2026-11-24_leakage-transport/em_sensitivity/h12_tail_result.json", "sha256": "bbea876d831b0852fe1046f19bd50790b024e59cc0dc4c6a23b5699417e18bc8"},
+    "h12_endpoint": {"path": "results/bb8_h12_tail/attempt-01/endpoint.npz", "sha256": "46e774890431ae87256987686e916590e54491008996476357f8c8fd5263af43", "absolute_end_ns": 2571.735662024877},
+    "h2_anchor": {"path": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/attempts/0001/cycle_1.npz", "sha256": "552cd0cdd000f93f62570a2c111bc0f111f3daa734b3e73904640c15d7de3e28", "read": "embedding only"},
+    "agent8_certificate": {"path": "results/bb8_leakage_transport/agent8-h12-tail/checkpoint.json", "sha256": "68d610bc26acba0dc6ccd0c83c7010e54a320b61c24d6682575a7a102d40a269"},
+    "exact_context_manifest": {"path": "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/EXPORT_MANIFEST.json", "sha256": "973708481fcf86dd4c996e81a01bcec234fb61d8c6f44c4fbfd5bb75aa385605"},
+    "capacitance_matrices": "Use the digest-pinned h2/h12 inputs of stress/registration.json; keep signed Maxwell entries and order (X0,D4,X1,D5)."
+  },
+  "paths_in_order": [
+    {"label": "direct_1", "vertices": ["C_h2", "C_h12"], "note": "The shared one-step reference for both paths; with no intermediate sample their inputs are identical."},
+    {"label": "straight_2", "vertices": ["C_h2", "(C_h2 + C_h12)/2", "C_h12"]},
+    {"label": "diagonal_first_2", "vertices": ["C_h2", "diag(C_h12) + offdiag(C_h2)", "C_h12"]}
+  ],
+  "alignment_in_order": ["bare_levels", "charge_polar"],
+  "construction": "Use the saved native endpoint embedding and unmodified W and fixed-label framed computational map M across all rows. Take exact saved h2 embedding as the anchor. Rebuild only two midpoint eigenspaces using the registered stress LinearOperator at L9/N22 and positive native bare assignment. Under bare alignment identify retained-level indices. Under charge polar, use the tensor product of unitary polar factors of each nominal-to-point local overlap. Compute endpoint alignment once per convention, no phase fitting or endpoint relabeling. Preserve the same final common frame for all paths within each alignment. Record local truncated-overlap norm loss. Use Agent 2 AnchoredTransport. Bare retained-level identification within this transport is separate from Agent 3's bare occupation instrument, which is not a treatment in this path test.",
+  "exact_scoring": "Use all 12 frozen contexts (X/Z × dark/randomize × leaked-one 0/0.5/1), two sealed decoder effects and the two deterministic raw effects from Agent 8's exact context adapter. For every port use the same context preparation, independently match complete flagged pair marginals for that preparation and retain full, matched, and their signed difference. No nominal endpoint score or replay.",
+  "comparisons": "Within each alignment, evaluate straight_2-direct_1, diagonal_first_2-direct_1 and diagonal_first_2-straight_2. Separately compare charge_polar-bare_levels at each identical path. Retain signed event and contrast deltas, full and matched flagged state distances (trace distance, flag TV, maximum sector trace distance) and global operator diagnostics. Record numerical sign straddles and the registered 4e-4 historical diagnostic floor separately; neither certifies calibration or convergence.",
+  "guards": {"embedding_and_common_gram_operator_error": 1e-10, "flagged_and_CP_error": 1e-9, "bound_absolute_slack": 1e-9},
+  "stop": "One serial attempt. Abort on missing/digest-invalid inputs, failed endpoint or interface guard, or wall/memory timeout; keep an append-only JSONL trace of finished stages and contexts, and publish a partial JSON on catchable failure. No fallback scoring or alternate path."
+}

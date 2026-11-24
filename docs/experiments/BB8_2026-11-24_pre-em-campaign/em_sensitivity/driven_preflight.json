@@ -1,0 +1,225 @@
+{
+  "status": "COMPLETED_DRIVEN_SEGMENT_PREFLIGHT_ONLY",
+  "duration_ns": 80,
+  "archive_scope": "First microwave rotation of VC finalist; full four-mode retained H for each saved C; no CZ/CNOT/window/decoder",
+  "control_source": "docs/experiments/VC_2026-11-08_frozen-controls/finalist_confirmation_review.json",
+  "control_source_sha256": "83361f14a046f2a5d7ddf343f1072d7882d8e0bc57d2c68becba1aab383d22ac",
+  "pulse": {
+    "node": 1,
+    "start_ns": 540,
+    "duration_ns": 80,
+    "angle": 1.5707963267948966,
+    "phase": -1.5707963267948966,
+    "carrier_GHz": 2.1525694929677286,
+    "scale": 1.0048562416547226,
+    "envelope": "sin2",
+    "drag_ns": 2.092359551592657,
+    "detuning_MHz": 0.14533216070750643,
+    "phase_offset": -0.00015429696535545166,
+    "origin_ns": 540
+  },
+  "physical_charge_drive_normalizer_n01": 2.0131931788173434,
+  "common_output_frame_frequency_GHz": [
+    2.4908565826112863,
+    2.1525694929677286,
+    2.542925691879301,
+    2.212488167173259
+  ],
+  "embedding": "Each arm's native idle dressed basis, phased and ordered by the same bare-bit labels",
+  "input_sha256": {
+    "docs/experiments/GC_2026-11-07_workstation-02/cases/h12_p3/result.json": "9c08a573445f2355bbf7d79bcb682a2694f4db8595b7b83b5d16863972e30792",
+    "docs/experiments/GF_2026-11-07_h2-p3-rs02/raw_result.json": "f897f89a70b5c16f05754a85fdcaf1f5554cc52a7945f6a415b27df5300a7248",
+    "scripts/bb8_archived_em_sensitivity.py": "781ad3a2ac20c61df3c6581d7488f2d2b8cd0a70758d8c993602d69d4f0ed203",
+    "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+    "src/qldpc_study/dynamics.py": "b1bbbda744f976aef83e8182db6836d34c0a29260e30b078aaf6b86400163226",
+    "src/qldpc_study/pulse_calibration.py": "f473b97bb913db51b920bd8c0a83196ef696995ad920a549d93b2d8408cf2f9f",
+    "src/qldpc_study/validated_propagation.py": "5a0eb2b9304cbb2ca70581cf26d8100cd83a911035e75373dce35ddade762c48",
+    "src/qldpc_study/fused_charge_propagation.py": "bd27859b94ce2b499dc27406d4305fd627fd96cae3125449a4baba7b7cd4e131"
+  },
+  "arms": {
+    "h2_p3_L5_dt0.025": {
+      "case": "h2_p3",
+      "levels": 5,
+      "charge_cutoff": 22,
+      "dt_ns": 0.025,
+      "steps": 3200,
+      "seconds": 11.954563575999828,
+      "minimum_idle_assignment": 0.9972789912369917,
+      "isometry_defect": 2.4024273690680144e-12,
+      "metrics": {
+        "average_target_overlap": 0.999920590425459,
+        "entanglement_overlap": 0.9999166330424859,
+        "average_final_leakage": 1.6091446970567524e-05,
+        "worst_final_leakage": 3.084670087993846e-05,
+        "max_basis_population_transfer": 0.49975537654913244,
+        "computational_trace_preservation_defect": 3.0846700879155964e-05,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      }
+    },
+    "h12_p3_L5_dt0.025": {
+      "case": "h12_p3",
+      "levels": 5,
+      "charge_cutoff": 22,
+      "dt_ns": 0.025,
+      "steps": 3200,
+      "seconds": 9.770514233000085,
+      "minimum_idle_assignment": 0.9972394760663627,
+      "isometry_defect": 3.607165691883912e-12,
+      "metrics": {
+        "average_target_overlap": 0.06609360304838706,
+        "entanglement_overlap": 0.0077272047344629224,
+        "average_final_leakage": 4.402392882674189e-05,
+        "worst_final_leakage": 0.00017195826332361275,
+        "max_basis_population_transfer": 0.04997098426017989,
+        "computational_trace_preservation_defect": 0.0001719582633235422,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      }
+    },
+    "h2_p3_L5_dt0.0125": {
+      "case": "h2_p3",
+      "levels": 5,
+      "charge_cutoff": 22,
+      "dt_ns": 0.0125,
+      "steps": 6400,
+      "seconds": 12.520374557999958,
+      "minimum_idle_assignment": 0.9972789912369917,
+      "isometry_defect": 2.0823997959100446e-12,
+      "metrics": {
+        "average_target_overlap": 0.9999206264781013,
+        "entanglement_overlap": 0.999916671391787,
+        "average_final_leakage": 1.6092140868950722e-05,
+        "worst_final_leakage": 3.084783688811488e-05,
+        "max_basis_population_transfer": 0.49978168628755204,
+        "computational_trace_preservation_defect": 3.084783688835904e-05,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      }
+    },
+    "h12_p3_L5_dt0.0125": {
+      "case": "h12_p3",
+      "levels": 5,
+      "charge_cutoff": 22,
+      "dt_ns": 0.0125,
+      "steps": 6400,
+      "seconds": 10.934236720999934,
+      "minimum_idle_assignment": 0.9972394760663627,
+      "isometry_defect": 5.009419514847352e-12,
+      "metrics": {
+        "average_target_overlap": 0.06609341030261497,
+        "entanglement_overlap": 0.0077270001952745885,
+        "average_final_leakage": 4.4027979938965345e-05,
+        "worst_final_leakage": 0.00017197475122343597,
+        "max_basis_population_transfer": 0.04997358594222773,
+        "computational_trace_preservation_defect": 0.00017197475122433445,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      }
+    },
+    "h2_p3_L7_dt0.025": {
+      "case": "h2_p3",
+      "levels": 7,
+      "charge_cutoff": 22,
+      "dt_ns": 0.025,
+      "steps": 3200,
+      "seconds": 17.619114386999854,
+      "minimum_idle_assignment": 0.997278990885549,
+      "isometry_defect": 1.7400109685026188e-12,
+      "metrics": {
+        "average_target_overlap": 0.9999205903142683,
+        "entanglement_overlap": 0.9999166329261253,
+        "average_final_leakage": 1.6091475445234593e-05,
+        "worst_final_leakage": 3.0846772421599944e-05,
+        "max_basis_population_transfer": 0.49975537695388866,
+        "computational_trace_preservation_defect": 3.0846772419368534e-05,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      }
+    },
+    "h12_p3_L7_dt0.025": {
+      "case": "h12_p3",
+      "levels": 7,
+      "charge_cutoff": 22,
+      "dt_ns": 0.025,
+      "steps": 3200,
+      "seconds": 18.718108846000177,
+      "minimum_idle_assignment": 0.9972394756993775,
+      "isometry_defect": 3.262513318885624e-12,
+      "metrics": {
+        "average_target_overlap": 0.06609360299776848,
+        "entanglement_overlap": 0.00772720468170386,
+        "average_final_leakage": 4.40239451975355e-05,
+        "worst_final_leakage": 0.0001719583592351137,
+        "max_basis_population_transfer": 0.04997098387181444,
+        "computational_trace_preservation_defect": 0.00017195835923599904,
+        "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+      }
+    }
+  },
+  "observed_matrix_contrast": {
+    "L5_dt0.025": {
+      "global_phase_aligned_operator_norm": 1.9511953864628235,
+      "max_entry_absolute_difference": 1.6816730430169726,
+      "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+      "delta_h2_minus_h12": {
+        "average_target_overlap": 0.9338269873770719,
+        "entanglement_overlap": 0.992189428308023,
+        "average_final_leakage": -2.7932481856174363e-05,
+        "worst_final_leakage": -0.0001411115624436743,
+        "max_basis_population_transfer": 0.44978439228895256,
+        "computational_trace_preservation_defect": -0.00014111156244438623
+      }
+    },
+    "L5_dt0.0125": {
+      "global_phase_aligned_operator_norm": 1.9512020055712949,
+      "max_entry_absolute_difference": 1.6816529880587292,
+      "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+      "delta_h2_minus_h12": {
+        "average_target_overlap": 0.9338272161754864,
+        "entanglement_overlap": 0.9921896711965124,
+        "average_final_leakage": -2.7935839070014623e-05,
+        "worst_final_leakage": -0.0001411269143353211,
+        "max_basis_population_transfer": 0.4498081003453243,
+        "computational_trace_preservation_defect": -0.0001411269143359754
+      }
+    },
+    "L7_dt0.025": {
+      "global_phase_aligned_operator_norm": 1.9511953862287665,
+      "max_entry_absolute_difference": 1.6816730432066476,
+      "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned",
+      "delta_h2_minus_h12": {
+        "average_target_overlap": 0.9338269873164998,
+        "entanglement_overlap": 0.9921894282444215,
+        "average_final_leakage": -2.7932469752300904e-05,
+        "worst_final_leakage": -0.00014111158681351377,
+        "max_basis_population_transfer": 0.44978439308207424,
+        "computational_trace_preservation_defect": -0.00014111158681663052
+      }
+    }
+  },
+  "numerical_spot_checks": {
+    "h2_p3": {
+      "time_step": {
+        "global_phase_aligned_operator_norm": 2.9353901930815436e-05,
+        "max_entry_absolute_difference": 1.8785140615217038e-05,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned"
+      },
+      "retained_levels": {
+        "global_phase_aligned_operator_norm": 1.221497141173549e-08,
+        "max_entry_absolute_difference": 1.121288954359537e-08,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned"
+      }
+    },
+    "h12_p3": {
+      "time_step": {
+        "global_phase_aligned_operator_norm": 1.2025062040003566e-05,
+        "max_entry_absolute_difference": 9.737970598468026e-06,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned"
+      },
+      "retained_levels": {
+        "global_phase_aligned_operator_norm": 7.607766640484222e-09,
+        "max_entry_absolute_difference": 7.317339085143832e-09,
+        "scope": "Endpoint computational maps in the same isolated local rotating frame; one global phase aligned"
+      }
+    }
+  },
+  "process_seconds": 84.34261534799998,
+  "peak_RSS_KiB": 112400,
+  "interpretation": "Screening estimate for this one local rotation only. No joint finest L/time check, complete gate schedule, channel or decoded sensitivity."
+}

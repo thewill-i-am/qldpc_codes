@@ -38,6 +38,23 @@ notes, plot labels and user-facing project text are written in English.
 
 ## 2. Current state: distinguish this project from prior work
 
+**Campaign II:** [leakage-transport and spacing readiness](docs/experiments/BB8_2026-11-24_leakage-transport/README.md).
+Nominal anchored transport reproduces all six archived endpoints. The complete
+fixed h12 motif fails all three gate goals; exact off-anchor risk is diagnostic
+and sensitive to the declared live phases. Local microwave retuning passes the
+held-out checks but CZ1 fails, so recalibrated motif execution was withheld.
+Actual spacing remains open pending EM data and pointwise admission.
+
+**November 24 pre-EM campaign:** [consolidated results and execution order](docs/experiments/BB8_2026-11-24_pre-em-campaign/README.md).
+The two frozen decoders preserve the signed correlation contrast at all 60
+reference-grid points. Nominal pipeline replay checks all six saved physical
+endpoints and 288 rates. Archived same-geometry EM variations produce strong
+fixed-control segment and first-CNOT sensitivity, without measuring the
+alternative full-motif decoded rate. The new physical points still require
+Dan's audited returns, target-host admission, downstream EM variation and
+off-anchor leakage-coordinate validation. The literature comparison uses
+[Di Bella v1](https://arxiv.org/pdf/2604.01040v1).
+
 **Physical-spacing study registered, S0 executed:** the owner's instruction to
 develop geometry→C(distance)→logical-risk transfer is implemented as
 [E9S](docs/PART_9_PHYSICAL_SPACING_STUDY.md) on `research/part-9-spacing-study`.

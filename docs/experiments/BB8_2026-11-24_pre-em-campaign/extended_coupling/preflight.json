@@ -1,0 +1,628 @@
+{
+  "schema_version": 1,
+  "evaluated_at_utc": "2026-11-24T06:58:42.587604+00:00",
+  "registration_sha256": "1f82647609aa4303108617b4ceb1695a3e1e6da835ce23cab6c4ebf2c7293730",
+  "status": "PASS_STATIC_PREFLIGHT_ONLY",
+  "environment": {
+    "python": "3.11.16",
+    "executable": "/home/aguilw/quantum-metal/.venv/bin/python",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "baseline_anchor_check": {
+    "e8a_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "max_relative_inverse_C_entry_defect": 0.0,
+    "max_charge_coefficient_entry_defect_GHz": 0.0
+  },
+  "charging": [
+    {
+      "scale": 0.0,
+      "charging_positive_definite": true,
+      "cholesky_pass": true,
+      "inverse_eigenvalues_per_F": [
+        1710598496508.7617,
+        1710600881561.8208,
+        1716652449154.8335,
+        1716654911022.8462
+      ],
+      "condition_number_2": 1.003540523697668,
+      "inverse_F_inverse": [
+        [
+          1713623831137.775,
+          3027012000.8449736,
+          0.0,
+          0.0
+        ],
+        [
+          3027012000.8449736,
+          1713631961446.8918,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1713627349536.964,
+          3026975741.2633643
+        ],
+        [
+          0.0,
+          0.0,
+          3026975741.2633643,
+          1713623596126.631
+        ]
+      ],
+      "couplings_GHz": [
+        [
+          0.0,
+          0.0004690713329988991,
+          0.0,
+          0.0
+        ],
+        [
+          0.0004690713329988991,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0004690657141476113
+        ],
+        [
+          0.0,
+          0.0,
+          0.0004690657141476113,
+          0.0
+        ]
+      ],
+      "cross_coefficients_MHz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "derived_C_max_offdiag_F": 0.0,
+      "derived_C_min_row_sum_F": 5.825268775490817e-13
+    },
+    {
+      "scale": 1.0,
+      "charging_positive_definite": true,
+      "cholesky_pass": true,
+      "inverse_eigenvalues_per_F": [
+        1710092990895.9675,
+        1711106387004.0098,
+        1715740906799.425,
+        1717566453548.8591
+      ],
+      "condition_number_2": 1.0043702083411126,
+      "inverse_F_inverse": [
+        [
+          1713623831137.775,
+          3027012000.8449736,
+          709731775.0857793,
+          203036577.2197255
+        ],
+        [
+          3027012000.8449736,
+          1713631961446.8918,
+          203039341.12425,
+          709738140.9820063
+        ],
+        [
+          709731775.0857794,
+          203039341.12424996,
+          1713627349536.964,
+          3026975741.2633643
+        ],
+        [
+          203036577.21972552,
+          709738140.9820064,
+          3026975741.2633643,
+          1713623596126.631
+        ]
+      ],
+      "couplings_GHz": [
+        [
+          0.0,
+          0.0004690713329988991,
+          0.00010998133793927147,
+          3.1462920496319546e-05
+        ],
+        [
+          0.0004690713329988991,
+          0.0,
+          3.1463348796035315e-05,
+          0.00010998232441022968
+        ],
+        [
+          0.00010998133793927151,
+          3.146334879603531e-05,
+          0.0,
+          0.0004690657141476113
+        ],
+        [
+          3.146292049631955e-05,
+          0.0001099823244102297,
+          0.0004690657141476113,
+          0.0
+        ]
+      ],
+      "cross_coefficients_MHz": [
+        0.10998133793927148,
+        0.031462920496319546,
+        0.031463348796035316,
+        0.10998232441022968
+      ],
+      "derived_C_max_offdiag_F": -6.828903775147999e-17,
+      "derived_C_min_row_sum_F": 5.822173010948179e-13
+    },
+    {
+      "scale": 1.25,
+      "charging_positive_definite": true,
+      "cholesky_pass": true,
+      "inverse_eigenvalues_per_F": [
+        1709966316976.7034,
+        1711233060818.3706,
+        1715512713896.9731,
+        1717794646556.2158
+      ],
+      "condition_number_2": 1.0045780606914838,
+      "inverse_F_inverse": [
+        [
+          1713623831137.775,
+          3027012000.8449736,
+          887164718.8572241,
+          253795721.52465686
+        ],
+        [
+          3027012000.8449736,
+          1713631961446.8918,
+          253799176.40531248,
+          887172676.2275078
+        ],
+        [
+          887164718.8572242,
+          253799176.40531245,
+          1713627349536.964,
+          3026975741.2633643
+        ],
+        [
+          253795721.5246569,
+          887172676.2275081,
+          3026975741.2633643,
+          1713623596126.631
+        ]
+      ],
+      "couplings_GHz": [
+        [
+          0.0,
+          0.0004690713329988991,
+          0.00013747667242408935,
+          3.9328650620399435e-05
+        ],
+        [
+          0.0004690713329988991,
+          0.0,
+          3.9329185995044144e-05,
+          0.0001374779055127871
+        ],
+        [
+          0.0001374766724240894,
+          3.932918599504414e-05,
+          0.0,
+          0.0004690657141476113
+        ],
+        [
+          3.932865062039944e-05,
+          0.00013747790551278712,
+          0.0004690657141476113,
+          0.0
+        ]
+      ],
+      "cross_coefficients_MHz": [
+        0.13747667242408934,
+        0.03932865062039943,
+        0.03932918599504415,
+        0.1374779055127871
+      ],
+      "derived_C_max_offdiag_F": -8.536132263445581e-17,
+      "derived_C_min_row_sum_F": 5.821399583867166e-13
+    },
+    {
+      "scale": 1.5,
+      "charging_positive_definite": true,
+      "cholesky_pass": true,
+      "inverse_eigenvalues_per_F": [
+        1709839642959.127,
+        1711359734697.7595,
+        1715284520967.766,
+        1718022839623.6108
+      ],
+      "condition_number_2": 1.0047859439323337,
+      "inverse_F_inverse": [
+        [
+          1713623831137.775,
+          3027012000.8449736,
+          1064597662.628669,
+          304554865.82958823
+        ],
+        [
+          3027012000.8449736,
+          1713631961446.8918,
+          304559011.686375,
+          1064607211.4730095
+        ],
+        [
+          1064597662.6286691,
+          304559011.68637496,
+          1713627349536.964,
+          3026975741.2633643
+        ],
+        [
+          304554865.8295883,
+          1064607211.4730096,
+          3026975741.2633643,
+          1713623596126.631
+        ]
+      ],
+      "couplings_GHz": [
+        [
+          0.0,
+          0.0004690713329988991,
+          0.0001649720069089072,
+          4.7194380744479316e-05
+        ],
+        [
+          0.0004690713329988991,
+          0.0,
+          4.719502319405297e-05,
+          0.00016497348661534452
+        ],
+        [
+          0.00016497200690890728,
+          4.719502319405296e-05,
+          0.0,
+          0.0004690657141476113
+        ],
+        [
+          4.719438074447933e-05,
+          0.00016497348661534454,
+          0.0004690657141476113,
+          0.0
+        ]
+      ],
+      "cross_coefficients_MHz": [
+        0.1649720069089072,
+        0.04719438074447932,
+        0.04719502319405297,
+        0.16497348661534453
+      ],
+      "derived_C_max_offdiag_F": -1.0243362448085062e-16,
+      "derived_C_min_row_sum_F": 5.820626362244147e-13
+    },
+    {
+      "scale": 2.0,
+      "charging_positive_definite": true,
+      "cholesky_pass": true,
+      "inverse_eigenvalues_per_F": [
+        1709586294771.5532,
+        1711613082473.626,
+        1714828135149.796,
+        1718479225853.286
+      ],
+      "condition_number_2": 1.0052018029794285,
+      "inverse_F_inverse": [
+        [
+          1713623831137.775,
+          3027012000.8449736,
+          1419463550.1715586,
+          406073154.439451
+        ],
+        [
+          3027012000.8449736,
+          1713631961446.8918,
+          406078682.2485,
+          1419476281.9640126
+        ],
+        [
+          1419463550.1715589,
+          406078682.24849993,
+          1713627349536.964,
+          3026975741.2633643
+        ],
+        [
+          406073154.43945104,
+          1419476281.9640129,
+          3026975741.2633643,
+          1713623596126.631
+        ]
+      ],
+      "couplings_GHz": [
+        [
+          0.0,
+          0.0004690713329988991,
+          0.00021996267587854294,
+          6.292584099263909e-05
+        ],
+        [
+          0.0004690713329988991,
+          0.0,
+          6.292669759207063e-05,
+          0.00021996464882045936
+        ],
+        [
+          0.00021996267587854303,
+          6.292669759207062e-05,
+          0.0,
+          0.0004690657141476113
+        ],
+        [
+          6.29258409926391e-05,
+          0.0002199646488204594,
+          0.0004690657141476113,
+          0.0
+        ]
+      ],
+      "cross_coefficients_MHz": [
+        0.21996267587854296,
+        0.06292584099263909,
+        0.06292669759207063,
+        0.21996464882045935
+      ],
+      "derived_C_max_offdiag_F": -1.3657829263470099e-16,
+      "derived_C_min_row_sum_F": 5.819080535044692e-13
+    }
+  ],
+  "embedding": [
+    {
+      "levels": 9,
+      "archive": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/attempts/0001/cycle_1.npz",
+      "shape": [
+        6561,
+        16
+      ],
+      "isometry_defect_2": 7.476011235600952e-15,
+      "isometry_guard": 1e-09,
+      "minimum_nominal_assignment_weight": 0.997278990885463,
+      "static_input_check_pass": true,
+      "idle_outside_subspace_norm_GHz": [
+        {
+          "scale": 0.0,
+          "value": 0.002045846976963945
+        },
+        {
+          "scale": 1.0,
+          "value": 8.886272179278772e-14
+        },
+        {
+          "scale": 1.25,
+          "value": 0.0005114617442531559
+        },
+        {
+          "scale": 1.5,
+          "value": 0.001022923488496591
+        },
+        {
+          "scale": 2.0,
+          "value": 0.002045846976983426
+        }
+      ],
+      "interpretation": "Same sealed V at all scales. ||(I - VV\u2020) H(a, idle) V||_2 is a static mixing diagnostic, not a propagated leakage estimate or admission criterion."
+    },
+    {
+      "levels": 11,
+      "archive": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/attempts/0001/cycle_1.npz",
+      "shape": [
+        14641,
+        16
+      ],
+      "isometry_defect_2": 7.479560980470885e-15,
+      "isometry_guard": 1e-09,
+      "minimum_nominal_assignment_weight": 0.9972789908852778,
+      "static_input_check_pass": true,
+      "idle_outside_subspace_norm_GHz": [
+        {
+          "scale": 0.0,
+          "value": 0.002045846976987236
+        },
+        {
+          "scale": 1.0,
+          "value": 1.001208897360728e-13
+        },
+        {
+          "scale": 1.25,
+          "value": 0.0005114617442300398
+        },
+        {
+          "scale": 1.5,
+          "value": 0.001022923488473476
+        },
+        {
+          "scale": 2.0,
+          "value": 0.0020458469769603694
+        }
+      ],
+      "interpretation": "Same sealed V at all scales. ||(I - VV\u2020) H(a, idle) V||_2 is a static mixing diagnostic, not a propagated leakage estimate or admission criterion."
+    }
+  ],
+  "gate_admission": {
+    "criteria": {
+      "minimum_average_target_overlap": 0.99,
+      "maximum_average_final_leakage": 0.001,
+      "maximum_worst_final_leakage": 0.001
+    },
+    "inherited_anchors": {
+      "full": {
+        "status": "FAIL_INHERITED_ASPIRATIONS",
+        "metrics": {
+          "average_target_overlap": 0.9897747842297833,
+          "average_final_leakage": 0.002973330012219999,
+          "worst_final_leakage": 0.012540503483256638
+        },
+        "checks": {
+          "overlap": false,
+          "average_leakage": false,
+          "worst_leakage": false
+        },
+        "duration_ns": 2031.735662024877
+      },
+      "no_parasitic": {
+        "status": "FAIL_INHERITED_ASPIRATIONS",
+        "metrics": {
+          "average_target_overlap": 0.9898531024219309,
+          "average_final_leakage": 0.002058701271752228,
+          "worst_final_leakage": 0.008604660191315117
+        },
+        "checks": {
+          "overlap": false,
+          "average_leakage": false,
+          "worst_leakage": false
+        },
+        "duration_ns": 2031.735662024877
+      }
+    },
+    "new_scales": [
+      {
+        "scale": 1.25,
+        "status": "NOT_MEASURED",
+        "admitted": false
+      },
+      {
+        "scale": 1.5,
+        "status": "NOT_MEASURED",
+        "admitted": false
+      },
+      {
+        "scale": 2.0,
+        "status": "NOT_MEASURED",
+        "admitted": false
+      }
+    ],
+    "engineering_admitted": false,
+    "logical_risk_admitted": false
+  },
+  "resources": {
+    "e8a_observed": {
+      "scales": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "new_jobs": 9,
+      "reused_endpoint_configurations": 6,
+      "batch_wall_seconds": 8912.877257240005,
+      "active_seconds": 8919.179257989046,
+      "worker_elapsed_sum_seconds": 16747.070658925106,
+      "sampled_parent_plus_workers_RSS_GiB": 2.3196258544921875,
+      "raw_output_MiB": 59.90609359741211,
+      "by_role": {
+        "time": {
+          "levels": 9,
+          "dt_ns": 0.0125,
+          "hilbert_dimension": 6561,
+          "one_complex128_16_column_block_bytes": 1679616,
+          "E8A_observed_seconds": [
+            998.3819972940255,
+            1146.9870830869768,
+            1206.9931919670198
+          ],
+          "E8A_min_seconds": 998.3819972940255,
+          "E8A_max_seconds": 1206.9931919670198,
+          "E8A_max_worker_RSS_GiB": 0.6896705627441406
+        },
+        "reference": {
+          "levels": 9,
+          "dt_ns": 0.00625,
+          "hilbert_dimension": 6561,
+          "one_complex128_16_column_block_bytes": 1679616,
+          "E8A_observed_seconds": [
+            1853.0628530950053,
+            1880.2765008460265,
+            1753.2325891240034
+          ],
+          "E8A_min_seconds": 1753.2325891240034,
+          "E8A_max_seconds": 1880.2765008460265,
+          "E8A_max_worker_RSS_GiB": 0.6898841857910156
+        },
+        "basis": {
+          "levels": 11,
+          "dt_ns": 0.0125,
+          "hilbert_dimension": 14641,
+          "one_complex128_16_column_block_bytes": 3748096,
+          "E8A_observed_seconds": [
+            2747.9708933290094,
+            3098.2156305740355,
+            2061.9499196090037
+          ],
+          "E8A_min_seconds": 2061.9499196090037,
+          "E8A_max_seconds": 3098.2156305740355,
+          "E8A_max_worker_RSS_GiB": 1.6625595092773438
+        }
+      }
+    },
+    "extension_cost_comparison": {
+      "same_shape_new_jobs": 9,
+      "possible_additional_finer_checks_if_authorized": 3,
+      "E8A_proxy_one_scale_serial_seconds_min_to_max": [
+        4813.564506027033,
+        6185.485323387082
+      ],
+      "E8A_proxy_same_shape_active_seconds": 8919.179257989046,
+      "E8A_proxy_same_shape_raw_output_MiB": 59.90609359741211,
+      "proxy_only": "Same dimensions, time steps and schedule, not measured extended-scale costs. Stationary eigensolver/convergence, caches, compression and host contention can change cost. Refinements are extra.",
+      "any_e8a_full_motif_job_under_60s": false
+    },
+    "e8a_caps_for_comparison_only": {
+      "limits": {
+        "maximum_jobs": 12,
+        "seconds_per_job": 7200,
+        "campaign_wall_seconds": 14400,
+        "disk_MiB": 256
+      },
+      "parallel": {
+        "workers": 2,
+        "threads": 1,
+        "aggregate_memory_GiB": 8,
+        "host_memory_reserve_GiB": 4,
+        "available_memory_fraction": 0.5,
+        "memory_safety_factor": 1.5
+      },
+      "analysis_reserve_seconds": 180
+    },
+    "local_snapshot_not_tier1_clearance": {
+      "available_CPU_affinity_count": 12,
+      "linux_MemAvailable_GiB": 25.28509521484375,
+      "workspace_free_MiB": 273262.828125,
+      "e8a_style_memory_budget_GiB": 8,
+      "historical_per_worker_max_times_workers_times_safety_GiB": 4.987678527832031,
+      "arithmetic_cpu_check": true,
+      "arithmetic_memory_check": true,
+      "arithmetic_disk_check": true
+    }
+  },
+  "execution": {
+    "decision": "DEFER_NO_OPTIONAL_DYNAMICS",
+    "new_dynamics_jobs": 0,
+    "new_EM_jobs": 0,
+    "new_sampling_shots": 0,
+    "tier_1_priority": true,
+    "reason": "No full-motif configuration has a sub-60-second E8A precedent; extended runtime is unmeasured and nominal gate aspirations fail. Coordinator approval is required for any diagnostic propagation.",
+    "script_elapsed_seconds": 7.954024100999959,
+    "script_peak_RSS_KiB": 125372
+  }
+}

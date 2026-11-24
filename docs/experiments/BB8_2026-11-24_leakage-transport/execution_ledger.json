@@ -1,0 +1,35 @@
+{
+  "campaign": "BB8_2026-11-24_leakage-transport",
+  "base_commit": "d8136edbe9ed12d6c701e55ec09693433e2df3fb",
+  "previous_campaign": "BB8_2026-11-24_pre-em-campaign",
+  "tested_suite": {"passed": 254, "wall_seconds": 90.31},
+  "new_Palace_extractions": 0,
+  "new_Monte_Carlo_shots": 0,
+  "large_driven_allocations": {
+    "fixed_h12_tail": {"maximum_seconds": 5400, "actual_seconds": 643.70, "attempts": 1, "peak_RSS_KiB": 345376, "disposition": "COMPLETE_DIAGNOSTIC_GATE_FAIL"},
+    "separate_recalibration": {"maximum_seconds": 1500, "actual_seconds": 562.08, "propagations": 42, "peak_RSS_KiB": 232652, "disposition": "MICROWAVES_PASS_CZ1_FAIL_STOP"}
+  },
+  "workstreams": [
+    {"agent": 0, "status": "PASS", "artifact": "README.md"},
+    {"agent": 1, "status": "PASS", "artifact": "diagnosis/README.md", "scope": "Reproduced legacy failure and directional limit"},
+    {"agent": 2, "status": "CONDITIONAL PASS", "artifact": "transport/README.md", "scope": "Anchored convention; no unique calibrated readout"},
+    {"agent": 3, "status": "CONDITIONAL PASS", "artifact": "observables/nominal_reference_rates.csv", "scope": "Separate framed isolated-occupation hypothesis"},
+    {"agent": 4, "status": "CONDITIONAL PASS", "artifact": "stress/h12_path_result.json", "scope": "Stored L9 h12 endpoint and finite test paths; terminal trace write failed after all 12 contexts"},
+    {"agent": 5, "status": "CONDITIONAL PASS", "artifact": "calibration/result.json", "scope": "Held-out microwave feasibility only; CZ1 failed, motif NOT RUN"},
+    {"agent": 6, "status": "CONDITIONAL PASS", "artifact": "em_sensitivity/h12_tail_readback.json", "scope": "Full fixed motif at one role, all gate criteria failed; qualified EM/time/basis unavailable"},
+    {"agent": 7, "status": "CONDITIONAL PASS", "artifact": "uncertainty/nominal_ledger.json", "scope": "Operational finite-state bound; missing margins remain null"},
+    {"agent": 8, "status": "CONDITIONAL PASS", "artifact": "replay_certificate.json", "scope": "Nominal and same-geometry alternative replay, genuine off-spacing run BLOCKED"},
+    {"agent": 9, "status": "PASS", "artifact": "performance/exact.json", "scope": "Guarded exact contraction and limited full-H probes; not whole-run acceleration"},
+    {"agent": 10, "status": "CONDITIONAL PASS", "artifact": "audit/followup.md", "scope": "Independent recontraction and phase-scope correction; spacing BLOCKED"}
+  ],
+  "unresolved": [
+    "Audited 80, 120, and 160 um EM returns and matched numerical comparisons",
+    "Pointwise transport path, local identification and leakage/readout validation for actual new geometries",
+    "Qualified full-motif gate functionality, particularly CZ leakage and retained-level/time variation",
+    "h12 finer-time and larger-basis references or same-matrix no-parasitic physical control for broader inferences",
+    "Full recalibrated-versus-fixed downstream comparison"
+  ],
+  "admitted_tested_spacings_um": [],
+  "safe_spacing_um": null,
+  "distance_factor_two_threshold_um": null
+}

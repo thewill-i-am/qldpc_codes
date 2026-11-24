@@ -1,0 +1,29 @@
+{
+  "status": "REGISTERED_BEFORE_REFERENCE_EXECUTION",
+  "campaign_base_commit": "d8136edbe9ed12d6c701e55ec09693433e2df3fb",
+  "reference_command": "PYTHONPATH=src /home/aguilw/quantum-metal/.venv/bin/python scripts/audit_bb8_transport_stress.py",
+  "limits": {"threads": 1, "address_space_bytes": 3221225472, "full_dense_physical_dimension_max": 8, "palace_runs": 0, "shots": 0},
+  "inputs": {
+    "h2": {"path": "data/em/bb8_glass_h2_p3_final.json", "sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235"},
+    "h12": {"path": "docs/experiments/GC_2026-11-07_workstation-02/cases/h12_p3/result.json", "sha256": "9c08a573445f2355bbf7d79bcb682a2694f4db8595b7b83b5d16863972e30792"},
+    "exact_effects_optional": {"path": "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/127bf82c17b6760230a86fcab58b283d3c9aebfb86f8d0fb587594c986b3d75a/attempts/0001/context_0/decoder_effects.npz", "sha256": "156f5142f957993b013568ee243f939a6a126a4aabdfe5ded4d01bc288df3a07", "context": "z/dark/leaked_one=0", "decoders": ["BP_OSD", "BP_LSD"]}
+  },
+  "fixtures": {
+    "tiny": {"status": "NONPHYSICAL_SYNTHETIC", "seed": 43173, "angle": 0.64, "rank": 2, "dimension": 5, "steps": [8, 16, 32, 64], "angle_cut_cosines": [0.00001, 0.0]},
+    "static": {"status": "ARCHIVED_STATIC_INPUTS_SYNTHETIC_STATES", "levels": 9, "charge_cutoff": 22, "eigsh_count": 96, "EJ_GHz": [24, 18, 25, 19], "terminal_order": ["X0", "D4", "X1", "D5"]},
+    "capacitance_loop": {"status": "NONPHYSICAL_SYNTHETIC", "levels": 5, "steps": [2, 4, 8], "law": "C(t) = C_h2 + (1-cos(2*pi*t))/2*(C_h12-C_h2) + sin(2*pi*t)*D; endpoints closed exactly", "D_fF": [[2.0, -0.1, 0.02, 0.0], [-0.1, -1.5, 0.0, 0.02], [0.02, 0.0, 1.0, 0.08], [0.0, 0.02, 0.08, -0.8]]},
+    "interface": {"input_density": "Product of two mixed two-qubit states with complex coherences; one deterministic 16-column isometry probes coherent survival and correlated nonuniform leakage", "matching": "Product of complete flagged intended-pair marginals (X0,D4)|(X1,D5)", "exact_effects": "Compare trace in sector coordinates to an independent Kraus pullback and joint elementary flag weighting of the fixed effects; diagnostic on synthetic states only"}
+  },
+  "primary_method": "Dense SVD polar of QP+(I-Q)(I-P) for dimension <=8. Larger fixtures: thin-frame projector actions plus fixed 16-term binomial inverse-square-root series; admitted only when smallest overlap singular value >=sqrt(3)/2. Static eigensolve uses a matrix-free Hamiltonian action. Moving isolated truncations use the polar of each local charge overlap into h2 coordinates; report lost norm of the original overlap rather than equating this finite carrier with exact full-charge identification.",
+  "checks": {
+    "operator_abs": 1e-10,
+    "probability_and_cp_abs": 1e-9,
+    "eigensolver_residual_GHz_max": 1e-8,
+    "bare_weight_min": 0.5,
+    "dense_cut_minimum_overlap": 1e-12,
+    "nonidentity_holonomy_min": 0.1,
+    "analytic_step_error_ratio": [3.5, 4.5],
+    "expectations": "Independent phase, permutation and degenerate U(2) basis rotations preserve projector transport; exact angular cut rejected; one near-cut branch admitted by dense oracle. Reverse must undo the path, but a closed rotating projector family need not give identity. Compare both final survival and convention-dependent noncomputational effects. BB8 step/path distances are reported rather than assigned a physical tolerance. Required errors fail the run; digest mismatches fail closed; unavailable optional dependency/artifact is an explicit NOT RUN."
+  },
+  "production_integration": "Run a separate second pass once leakage_transport.py and leakage_observables.py are visible. Check only shared mathematical contracts; retain counterexamples, rejected inputs and unavailable comparisons explicitly."
+}

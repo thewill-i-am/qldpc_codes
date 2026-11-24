@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "NOT_RUN",
+  "spacing_um": 120,
+  "terminal_order": [
+    "X0",
+    "D4",
+    "X1",
+    "D5"
+  ],
+  "units": {
+    "spacing_um": "um",
+    "C_F": "F",
+    "C_inverse_per_F": "1/F",
+    "near_edge_mesh_length_um": "um",
+    "mesh_coordinates": "mm"
+  },
+  "C_F": null,
+  "C_inverse_per_F": null,
+  "geometry": {
+    "family": "E9S_FIXED_CHIP_GLASS_TOP_GROUND_V1",
+    "chip_size_um": [
+      2920,
+      3000
+    ],
+    "chip_center_um": [
+      0,
+      0
+    ],
+    "row_y_offsets_um": [
+      -10,
+      10
+    ],
+    "intended_tip_gap_um": 20,
+    "intended_tip_overlap_um": 30,
+    "signal_ground_clearance_um": 30,
+    "interrow_ground_strip_um": 60,
+    "clearance_to_chip_edge_um": [
+      1000.0,
+      1000.0,
+      990.0,
+      990.0
+    ],
+    "stim_order": [
+      8,
+      4,
+      9,
+      5
+    ],
+    "polygons": {
+      "path": "docs/experiments/E9S_2026-11-10_spacing-preflight/preflight.json",
+      "sha256": "fe155fde6cada375de9c92c7dcc6faaa98b348baf249af8d4502af10ba958bb2",
+      "json_pointer": "/candidates/2",
+      "units": "mm"
+    },
+    "physics_contract": {
+      "path": "configs/hardware_glass_top_ground_v1.yaml",
+      "sha256": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68"
+    },
+    "static_circuit_contract": {
+      "path": "configs/hardware.yaml",
+      "sha256": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6"
+    }
+  },
+  "boundaries": {
+    "physical_ground_z_um": [
+      0,
+      2.2
+    ],
+    "ground_potential_V": 0,
+    "exterior_medium": "vacuum",
+    "exterior_relative_permittivity": 1,
+    "exterior_padding_um": {
+      "lateral": 1000,
+      "below_substrate": 1000,
+      "above_top_ground": 1000
+    },
+    "far_faces": "six Dirichlet V=0 computational faces",
+    "bare_interfaces": "silicon underside/sides and glass sides dielectric-vacuum; no backside metal",
+    "excitation": "one terminal at a time; other signals and both physical grounds at zero; normalize by actual applied voltages"
+  },
+  "mesh": null,
+  "solver": null,
+  "provenance": null,
+  "risk": null
+}

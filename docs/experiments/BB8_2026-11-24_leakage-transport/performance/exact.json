@@ -1,0 +1,278 @@
+{
+  "address_space_cap_bytes": 2147483648,
+  "code_sha256": {
+    "scripts/benchmark_bb8_transport_performance.py": "e2b4d0bc8067599acfaca95f328d89827a44cddc4a5b0dd1e84189b92912e27c",
+    "src/qldpc_study/bb8_transport_performance_exact.py": "8e7f53109eecfadb12fcb7befb0a0a8495fa890538e6f840fabed0fdb6dab758",
+    "src/qldpc_study/fused_charge_propagation.py": "bd27859b94ce2b499dc27406d4305fd627fd96cae3125449a4baba7b7cd4e131",
+    "src/qldpc_study/geometry_risk_archive.py": "04ca88eb006c8a31b5e3fc426dcc4b9a4e333e70bacf61d8ef3e61eaaad58483",
+    "src/qldpc_study/geometry_risk_exact.py": "ccf338d04080d86d4ae2e65b0e86ac26e15fd249bfb41ece55810ce2dd588bdc",
+    "src/qldpc_study/geometry_risk_physics.py": "69455e09ca8a32727d1ebfda63c5827fd595daff2f21be7f3bb66548be0c35c0",
+    "src/qldpc_study/geometry_risk_pipeline.py": "fe0ec157959e625a641290a7b010b0922360c23b3f7d82e794e8bb6a90a2da11",
+    "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+    "src/qldpc_study/pulse_calibration.py": "f473b97bb913db51b920bd8c0a83196ef696995ad920a549d93b2d8408cf2f9f",
+    "src/qldpc_study/stationary_propagation.py": "973b53018dea24b259c149bb9d86894c3f34c3c84240b02c1c70269887b664ae",
+    "src/qldpc_study/validated_propagation.py": "5a0eb2b9304cbb2ca70581cf26d8100cd83a911035e75373dce35ddade762c48",
+    "src/qldpc_study/window_codec_stable.py": "896523315123593056028e3d18bd24000f25f95052af9a31e8df77c4f282a50e",
+    "src/qldpc_study/window_interface.py": "3bbcf487e6f868650ea606a747808ac45f565e483bbbfe90bbd9a48de3d7e5f9"
+  },
+  "command": [
+    "scripts/benchmark_bb8_transport_performance.py",
+    "--output",
+    "docs/experiments/BB8_2026-11-24_leakage-transport/performance/exact.json",
+    "exact"
+  ],
+  "contexts": [
+    {
+      "archived_joint_maximum_error": 3.0531133177191805e-16,
+      "baseline_maximum_error": 3.191891195797325e-16,
+      "baseline_median_seconds": 0.0024199282499997327,
+      "baseline_over_comparison": 5.3504495432372075,
+      "baseline_seconds": [
+        0.0021575192000000245,
+        0.002701219233335905,
+        0.002702819366663789,
+        0.0025171066333314228,
+        0.002812393933330289,
+        0.002154963333335521,
+        0.0020943090000021887,
+        0.0021748094000031415,
+        0.0023227498666680427,
+        0.002604608266665309
+      ],
+      "comparison_median_seconds": 0.0004522850333311605,
+      "comparison_seconds": [
+        0.00042038270000072466,
+        0.0006359744999978527,
+        0.0005836817333374711,
+        0.00045664896666342735,
+        0.00040570080000179587,
+        0.0004480656666676926,
+        0.0006405819333319111,
+        0.00045650439999462834,
+        0.0004255508999979914,
+        0.0004470089666635128
+      ],
+      "context": [
+        "x",
+        "dark",
+        0.0
+      ],
+      "context_validation_seconds": 1.7764518720000524,
+      "preparation_seconds": 0.00045710899985351716,
+      "rates": {
+        "full": {
+          "BP_LSD": 0.08172817504246313,
+          "BP_OSD": 0.0817489462564085
+        },
+        "ideal": {
+          "BP_LSD": 0.07736745529623461,
+          "BP_OSD": 0.07737503955948823
+        },
+        "independent_full": {
+          "BP_LSD": 0.0809982038425531,
+          "BP_OSD": 0.08100448196211366
+        },
+        "independent_no_parasitic": {
+          "BP_LSD": 0.0817012560888038,
+          "BP_OSD": 0.08170818326231132
+        },
+        "no_parasitic": {
+          "BP_LSD": 0.08228810197409321,
+          "BP_OSD": 0.08229144104350165
+        }
+      },
+      "source_paths": [
+        "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/attempts/0001/compiled_model.npz",
+        "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/8ba876c1b3f08954e7f7b38f0a0803a4ba2b8c6870f367570a9d75a3b42c1e8f/decoder_effects.npz",
+        "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/attempts/0001/exact_joint.npz"
+      ]
+    },
+    {
+      "archived_joint_maximum_error": 2.498001805406602e-16,
+      "baseline_maximum_error": 5.551115123125783e-17,
+      "baseline_median_seconds": 0.0028162570999976802,
+      "baseline_over_comparison": 6.175166868863217,
+      "baseline_seconds": [
+        0.0028610230666648324,
+        0.002303687999998753,
+        0.0021869491666696677,
+        0.002771491133330528,
+        0.0023071312333361976,
+        0.002598447600000024,
+        0.0029805855666684995,
+        0.002876506800006003,
+        0.003127911266665251,
+        0.003265761966667924
+      ],
+      "comparison_median_seconds": 0.0004560617000000396,
+      "comparison_seconds": [
+        0.0004690187666710699,
+        0.0004617617000045963,
+        0.00041929996667325515,
+        0.00045036169999548294,
+        0.0004311594666660312,
+        0.0005523813000005855,
+        0.0004974137666598229,
+        0.0005516596000006757,
+        0.00040336166666747885,
+        0.00038907189999311714
+      ],
+      "context": [
+        "z",
+        "randomize",
+        0.5
+      ],
+      "context_validation_seconds": 1.5926385959999152,
+      "preparation_seconds": 0.0007053809999888472,
+      "rates": {
+        "full": {
+          "BP_LSD": 0.08055959175076259,
+          "BP_OSD": 0.08056199442275919
+        },
+        "ideal": {
+          "BP_LSD": 0.07747870680536575,
+          "BP_OSD": 0.07748304780178203
+        },
+        "independent_full": {
+          "BP_LSD": 0.08164364085175416,
+          "BP_OSD": 0.0816582296383361
+        },
+        "independent_no_parasitic": {
+          "BP_LSD": 0.08010520466410143,
+          "BP_OSD": 0.08012003644934448
+        },
+        "no_parasitic": {
+          "BP_LSD": 0.07979056624457197,
+          "BP_OSD": 0.07980365482777908
+        }
+      },
+      "source_paths": [
+        "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/attempts/0001/compiled_model.npz",
+        "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/1d255c7c8d8d1e359363bc9b5f334105eaaf6ad7961dae77f74ad8b877d2b873/decoder_effects.npz",
+        "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/attempts/0001/exact_joint.npz"
+      ]
+    }
+  ],
+  "cpu_seconds": 7.192711920000001,
+  "deadline_seconds": 90,
+  "executable": "/home/aguilw/quantum-metal/.venv/bin/python",
+  "hostname": "BASUK-LAB02",
+  "new_EM_jobs": 0,
+  "new_full_motifs": 0,
+  "new_shots": 0,
+  "numpy": "1.26.4",
+  "observed_threads_at_readout": 1,
+  "peak_RSS_KiB": 130724,
+  "probe": "exact",
+  "python": "3.11.16 (main, Sep  1 2026, 14:18:37) [Clang 22.1.3 ]",
+  "python_sha256": "1e761eb19d6f2594ab8dc64bd99ad4e1753589f3bf1ec199e4eef3aaa21e3930",
+  "recorded_at_utc": "2026-11-24T13:16:03.467071+00:00",
+  "schema_version": 1,
+  "scipy": "1.17.1",
+  "scope": "BOUNDED_MICROBENCHMARK",
+  "source_resolution_seconds": 5.69822079000005,
+  "sources": {
+    "configs/e5_stationary_acceleration.json": "c2f8b14e9ac7b958ca405056d79516e8be6143920dd0c8464f291b50dde12428",
+    "configs/e6_memory_loop.json": "b7d905471934076a965fdccc6113bfc11557581e9f21bb05f30237ee5f542a11",
+    "configs/hardware.yaml": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6",
+    "configs/hardware_glass_top_ground_v1.yaml": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68",
+    "data/em/bb8_glass_h2_p3_final.json": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235",
+    "docs/experiments/E6W2_2026-11-10_stable-window/EXPORT_MANIFEST.json": "008e80c27585715214b4442d28649c11b7c314dec6536245d2371337f6c52841",
+    "docs/experiments/E6W2_2026-11-10_stable-window/review.json": "9679a1f5f648a18fd69171bf2b095d010a1fd0e5aaba95cc8799971172158e0b",
+    "docs/experiments/E6W2_2026-11-10_stable-window/window_process_full.npz": "aa6ee90841c9e913b75bd9b233af0baa5982ceac173b705d5d6593a6b231dc4d",
+    "docs/experiments/E6W2_2026-11-10_stable-window/window_process_no_parasitic.npz": "3cb44d2e40b07e2d734a71d9f49b71ae93c9b7ec3763b6e95be3ce687599d94b",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/EXPORT_MANIFEST.json": "973708481fcf86dd4c996e81a01bcec234fb61d8c6f44c4fbfd5bb75aa385605",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/decisions_x.npz": "93e83ed02055201ed496f5434c686b52b96375d2825d88a6a16808f85ba8e24c",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/decisions_z.npz": "cc8aa228365b95a212d02bdf320d0a958f669ad46c3c8b983316dcf93daa5e3f",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/jobs/1cea958833a11ea1be2f909e330a8d5451d25454b71cc5f4b51edef1ead5cc79/result.json": "d60c8d23abc989899139c31a8985c7745ce38b2c2d0dafad9ecf062d1201df3e",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/jobs/1d255c7c8d8d1e359363bc9b5f334105eaaf6ad7961dae77f74ad8b877d2b873/result.json": "7c11a13c227dfa0791fa8ae0fa0e094a57a991298dd314f600010697859f8bb8",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/jobs/252a995d7b350c8bbd3113080728fcc88281f2d19f2b0ebe06681d2faa232a5b/result.json": "ab1b760a4905c0ae69bf7409dbbd4fbd0629fbf9d46dd6987eccfed1aaa1599b",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/jobs/2c6172ceaa8e5dfa8e9034fabcbcaad0a0d67008f5460c29922d61877d35fdfa/result.json": "3ea028ae95b4483d4480acc3274b21a0d4b115aa260f4f98c84c6f70a2b574f9",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/jobs/62afa1a2d1d58596250ce8f41a4088f1790189411c005e9a5c0249f38e1566d8/result.json": "6b32783782abe7eb5fc012dce12e4ba8ea235044151fdff150fd63ba003fb760",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/jobs/7cf85abc2be931ac52888f079885d90cf30f17a301292b5e4a76810a9b2a35a7/result.json": "3e45b0d46606bf55f2d0ac150b7fb0dcc82315813abc36dd009abce972db4ef6",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/jobs/822441c328972adb323015c64be387319ad8228f9dc2f0a8ba28c978f320e4a4/result.json": "84028681e81d59cad7ba66ae32c992c7be950339c94f0c206857845524ed8138",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/jobs/8ba876c1b3f08954e7f7b38f0a0803a4ba2b8c6870f367570a9d75a3b42c1e8f/result.json": "6b4b6b3b3e3734a6a0c9334d510293ae720b4199528d0c8dbf0c00899d1ad2af",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/jobs/aa946d20c338a2b5efc76e2114e750b9d1c1c28574ec0572e9bdad371c9666ff/result.json": "d6205d2bec221164f2e93a1431603049a5df5057565dbc3049d872be3690af6d",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/jobs/f0fcf0e6403802aefa180f08d06199a3e9ea5b9c9f9d83ebbaee1ee7e195565f/result.json": "ca70a815d2e75b81adfc84a9535a5334e1ca050fbb5f67834e3b4730b3417016",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/jobs/f4fcdbc7a9d6ac27be63def2234da102694b749728dda1f9a2eefe38a6c3beb1/result.json": "a96455dde09bf498f27291fd7971741ca02188a9de2668d9592e325badcdea3d",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/jobs/ff79b63b47ce340a32cffc76ea094a9f72f9833eca589916b4839bc2feac3d9c/result.json": "0d15fba8ea260824a91fd9f12e4835923c55765644c6215b513058c5f1388180",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/raw_inventory.json": "65172e2fc9102bd306036dbb55c2e934df54fb468a2c98c3c044c99d0e5cb147",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/registration.json": "2c0c7179adcc3cf3a5d39d0b28ca326d3801b96b79cdbff89538e220ad3a7414",
+    "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/review.json": "0c883717e0d6446463d34f64cc45c93f8e830c2427710948ce6bad559e58539a",
+    "docs/experiments/GF_2026-11-07_h2-p3-rs02/owner_acceptance.json": "7957f647107030a028865023bd91c03cc03e20214f80ab401d177ec8a76a6333",
+    "docs/experiments/GF_2026-11-07_h2-p3-rs02/raw_result.json": "f897f89a70b5c16f05754a85fdcaf1f5554cc52a7945f6a415b27df5300a7248",
+    "docs/experiments/ML_2026-11-09_coherent-memory-loop/EXPORT_MANIFEST.json": "5167d5a76ce6b1fda47a4e66cd8e8ef6e8831a1b25690fa6a5fffc891fc24cac",
+    "docs/experiments/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+    "docs/experiments/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json": "ac8fae0a7db4de5da04d8235589be15055754f60f8c07cde14deba44a87d0ca9",
+    "docs/experiments/ML_2026-11-09_coherent-memory-loop/raw_inventory.json": "ec1f1f55dabe1c22e77f7d3f2642d54b6113c1a0cae188a21d5c8a0ab17ff69d",
+    "docs/experiments/ML_2026-11-09_coherent-memory-loop/registration.json": "0a375a19c35ba4f7dd7c63e01ecdb273885044c83687011816988aa8faf5ac0c",
+    "docs/experiments/ML_2026-11-09_coherent-memory-loop/selected_reference.json": "e73f53d5dad4349e875de1c5a595b575290a40791581fdf03d8a577eba4f3fa0",
+    "reference/bb8-baseline/qualification/decoders.json": "0e3a829413adaec7bb98560dd47090700565b067d0624774a3f7c50799c752b6",
+    "reference/bb8-baseline/qualification/noise.json": "dcb32c8fc29aa3b684c97065f40b8b91873ba3c4f41c0ee10aa5a0a6f89d8c85",
+    "reference/bb8-baseline/qualification/primary_circuit.stim": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93",
+    "reference/bb8-baseline/qualification/schedule.json": "0a64d513b881eee5402209c8980a26a06f9e955fa906d6ea3d118cad2d042664",
+    "reference/bb8-baseline/qualification/z_basis_circuit.stim": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f",
+    "results/e6/E6W2_2026-11-10_stable-window/jobs/7602364a3876bb1b3f16bc46d0e4df972271602002b7bbd723dd1cef4723b864/attempts/0001/process.npz": "493451f0d3b471c6e8944de01a2285cc316f8eb7ff3d6a2ff91ae4a14164d472",
+    "results/e6/E6W2_2026-11-10_stable-window/jobs/bb91e30592693770dda2653d8168351ce4fbcd348c136a785b69ac820fe2a77c/attempts/0001/process.npz": "de0fbdb97acfb7ea3b86a8b783b31c55e9e4bc03434d6b009064a647c8658d2f",
+    "results/e6/E6W2_2026-11-10_stable-window/jobs/c16dcb77a2b20dbeda18355e2ad5e5369e333eb327b11cc676200367ff3f79ae/attempts/0001/process.npz": "ca63c402cd06adaebff8a523f3c5f21f3838ff2b6219fde652af214b974311bc",
+    "results/e6/E6W2_2026-11-10_stable-window/jobs/cdce3d871fbcff2a52ae1a595bee2e2577dc31e1cd4391f706f38a418a82db7d/attempts/0001/process.npz": "e9b5348bede782a26ff2a0f1af92d087b7912fdd90b54943a25b2e7ac55cb00f",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/attempts/0001/compiled_model.npz": "6504358c298decf55113c0f59a943bac0a8083f6d89520205a4b2792d6417d71",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/attempts/0001/exact_joint.npz": "b50c639b123f3373eed2b24049d6f19c1e677bcd6213eb89b719fb123c32320d",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/109cb6cabc8a3cddeaa3889d458601be49117147ba75d999d6312eb1a597f5dd/attempts/0001/compiled_model.npz": "f7e36ffa635870dda9e23d478881a83594761ceab990190a81bc4ee592c52e37",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/109cb6cabc8a3cddeaa3889d458601be49117147ba75d999d6312eb1a597f5dd/attempts/0001/exact_joint.npz": "3e5dcf827b089158056097128e4233c8c8e8fb04272f55f20d122ec0e07d8c5e",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1467d00c1644373cc8bc8991faba98c142bd5f243cfd88a217654f944105378f/attempts/0001/compiled_model.npz": "492075294a0f441780182fcb8a981fc8b8420f36796fcbd7312ebb2b81e5a06e",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1467d00c1644373cc8bc8991faba98c142bd5f243cfd88a217654f944105378f/attempts/0001/exact_joint.npz": "a6a90fe2b3ef56d5249fab073af8b3f704d79e9245e0446b1914a023623320dc",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1667f34020a86a94d096467cff7abc04f2bc34ccadd5f7aa97ee5272e4efef71/attempts/0001/compiled_model.npz": "3bed8709d2ce5c18c410f312fb8b074a2ad35ba57770acb460fe68fe246e46d7",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1667f34020a86a94d096467cff7abc04f2bc34ccadd5f7aa97ee5272e4efef71/attempts/0001/exact_joint.npz": "c909763be04f19f6682f2ab1a9bfcd7ba1cee3dd67b1917759f72645febb6283",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3335d7ed48240fc75126f6e466349823821b117aba9b8908c89a6ca7c7934252/attempts/0001/compiled_model.npz": "360e27122ee04be600b1c4fef0e95c805aa8003787bc96c3c686f239177f4788",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3335d7ed48240fc75126f6e466349823821b117aba9b8908c89a6ca7c7934252/attempts/0001/exact_joint.npz": "a6a90fe2b3ef56d5249fab073af8b3f704d79e9245e0446b1914a023623320dc",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/attempts/0001/compiled_model.npz": "2f90e3795adbbf072c883adcfe94e7dd4cb186340e716fa3ffd9e3d96438efb3",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/attempts/0001/exact_joint.npz": "2e7d36557cdc40392538faeb8cb00dc7bab45bf1f584ac6d2578439d36b37441",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/attempts/0001/compiled_model.npz": "16f7b65db028a8f7492662c829929e70ff9e3c477bdbe968d5a2e07d0797bb64",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/attempts/0001/exact_joint.npz": "df860d45a1f889ac5928f762fc3c5606962491b5d608090318a295a08bd66290",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/attempts/0001/compiled_model.npz": "6efc5ebf2bde53e8ace566d034733bd7a3e72ae7a7c60aafb005decf89e97056",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/attempts/0001/exact_joint.npz": "c640c68a13fcffdae2b99e74962054453ecf54d348d05e57eabf645448beb814",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/attempts/0001/compiled_model.npz": "664f7d5d5d8e675f592fdf302eef8745ce6b5092a3254a66f5cc44cbfe930613",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/attempts/0001/exact_joint.npz": "2ed1cfc7de5c4d81f807b3ff9f5c777516d9cf5c91f9afb4fb77383dbab0a09b",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/af1cd1d65e5fbe346a479ac24b96e71bca1ec0b8293b7736d279abf69c95a5c4/attempts/0001/compiled_model.npz": "016e80f259aa58bdbe41ce543330cc5036f5c2e78ac1688823345c6592029a58",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/af1cd1d65e5fbe346a479ac24b96e71bca1ec0b8293b7736d279abf69c95a5c4/attempts/0001/exact_joint.npz": "e1cf0c7c91ae0abad8e0563e9ea8f225359674301044706cd3e2f2b7e75fdef6",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b867dd3deca64ec993ef9dc33c41055c6c524c3616ab1d994dc21ba7d92af7c1/attempts/0001/compiled_model.npz": "d4319d3000fd32e116828ce5ff1d2c6161ad0539d5debf2446edb493d6ce77cc",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b867dd3deca64ec993ef9dc33c41055c6c524c3616ab1d994dc21ba7d92af7c1/attempts/0001/exact_joint.npz": "8a64e179d9c3e7b78a1e03141027ee8cca56596a75de4e5d9cfa25906d33c53f",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d9ec4d7556086ee508884aeda5c7a8f1a0e329f603ab31b380802304569a09a5/attempts/0001/compiled_model.npz": "d89e5c236553355ef45f01a428e88418e86b0e07fcabddc14627f8629c897797",
+    "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d9ec4d7556086ee508884aeda5c7a8f1a0e329f603ab31b380802304569a09a5/attempts/0001/exact_joint.npz": "548699c872ad5e71b9cd8e28edbf827cdd8ea95c86b636f9478a6cacabd2a31b",
+    "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/1cea958833a11ea1be2f909e330a8d5451d25454b71cc5f4b51edef1ead5cc79/decoder_effects.npz": "3b842d02e126dc03073b41a6fdd44c76726b151e3820a4ce1f475d3b02113f39",
+    "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/1d255c7c8d8d1e359363bc9b5f334105eaaf6ad7961dae77f74ad8b877d2b873/decoder_effects.npz": "d0fe569e2208b1b79fe9ed4efb9d115de77d7c574a0c564f661ef167aec45705",
+    "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/252a995d7b350c8bbd3113080728fcc88281f2d19f2b0ebe06681d2faa232a5b/decoder_effects.npz": "6698c45bd10c3332f2927ce4cebfd4cccd084dca683f55a50fdc622829644392",
+    "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/2c6172ceaa8e5dfa8e9034fabcbcaad0a0d67008f5460c29922d61877d35fdfa/decoder_effects.npz": "3b842d02e126dc03073b41a6fdd44c76726b151e3820a4ce1f475d3b02113f39",
+    "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/62afa1a2d1d58596250ce8f41a4088f1790189411c005e9a5c0249f38e1566d8/decoder_effects.npz": "b35f651aa01d013181e9bbe57f6276f4caa9fca374fdc25dbecc1fd095fc510a",
+    "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/7cf85abc2be931ac52888f079885d90cf30f17a301292b5e4a76810a9b2a35a7/decoder_effects.npz": "156f5142f957993b013568ee243f939a6a126a4aabdfe5ded4d01bc288df3a07",
+    "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/822441c328972adb323015c64be387319ad8228f9dc2f0a8ba28c978f320e4a4/decoder_effects.npz": "da3eecc1b8ab610d3f83cb47ff858dae2723dbc4c2cd2cc1c9eac908645e40f4",
+    "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/8ba876c1b3f08954e7f7b38f0a0803a4ba2b8c6870f367570a9d75a3b42c1e8f/decoder_effects.npz": "ed5fd5824a974b31f411584d2e432e7a85137f7d9e94cc47cd58ab14d5cadae0",
+    "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/aa946d20c338a2b5efc76e2114e750b9d1c1c28574ec0572e9bdad371c9666ff/decoder_effects.npz": "7635799be2ab43f4d35941c10a03859da85e2f63e9182f70001b68d6272d997d",
+    "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/f0fcf0e6403802aefa180f08d06199a3e9ea5b9c9f9d83ebbaee1ee7e195565f/decoder_effects.npz": "ea6c5c8cb0bdaab5b17bc7b4124847ba29713fc71e6c3047d7e6942605c545aa",
+    "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/f4fcdbc7a9d6ac27be63def2234da102694b749728dda1f9a2eefe38a6c3beb1/decoder_effects.npz": "6ed4d5040b9e252b9a100c2588a8e9c0639608aaa27c48aeaf5407dfce6589bf",
+    "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/ff79b63b47ce340a32cffc76ea094a9f72f9833eca589916b4839bc2feac3d9c/decoder_effects.npz": "da72a7ed80dc6a6ea08b2440eb422bf50c9648708ed9842e8f764470eff75aca",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/attempts/0001/cycle_1.npz": "552cd0cdd000f93f62570a2c111bc0f111f3daa734b3e73904640c15d7de3e28",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/result.json": "bf7f40e6e0cc808e9825937f7a48dab269ef582187f8cc836add6f1fa0adfb97",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/attempts/0001/cycle_1.npz": "30c66acf09c0bd49eb7608d4c43fb364e97e15fc4d9dc3dfa7b9f7f6a4023304",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/a0e143bd15d7be3700c7ab2ff9e0297906ed71c8c1abc99d6df0f2620dad55e9/result.json": "7546b3bbe27f2643c39fd2932f6ac8dfa61b03c9ca45eb507c81bab9273f846c",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/attempts/0001/cycle_1.npz": "b9c4c2239c11b33e6cf6b87162d6c768253f1498fdb9f3f3ec3ccb811407947c",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/result.json": "6990f3fedf10cffc03ff153d2f2916f28a3a10aa04d448500820d71ce2e8e40c",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/attempts/0001/cycle_1.npz": "78ac8c3aead5ecd775699676a8a0cf1c379fb8dcca6a5603c3fd29b1b8e9b0f8",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/attempts/0001/cycle_1.npz": "e47c1a1f391a2a9c2ea55bde71efaac8ddf0eb01bbc05d1c9bcfb1cd85a63161",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json": "ac8fae0a7db4de5da04d8235589be15055754f60f8c07cde14deba44a87d0ca9",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/attempts/0001/cycle_1.npz": "57f55bb7c0198e5924f7bbd44ff9b255a4dcbabe0aead1e65cdd3e10c36b1876",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e9e3408274fce4b3b27dedc654a04e67c03ee657c568180fe7ea9cacf3ee1aab/result.json": "e0053e8da2c9ebc572e892dae512103dd39d1dc3ebcdf2b1f1daaff3021f1e05"
+  },
+  "status": "PASS",
+  "thread_environment": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "wall_seconds": 13.195303905999936
+}

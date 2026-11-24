@@ -1,0 +1,24 @@
+{
+  "scope": "Read-only replay of all six saved ML/E6W2 h2 anchors and reduced-basis static full-H projector transport from accepted h2/p3 to the historical h12/p3 extraction at the same geometry",
+  "source_seal": "docs/experiments/BB8_2026-11-24_pre-em-campaign/em_sensitivity/h12_full_h_followup/registration.json",
+  "nominal_C": "data/em/bb8_glass_h2_p3_final.json",
+  "nominal_C_sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235",
+  "h12_C": "docs/experiments/GC_2026-11-07_workstation-02/cases/h12_p3/result.json",
+  "h12_C_sha256": "9c08a573445f2355bbf7d79bcb682a2694f4db8595b7b83b5d16863972e30792",
+  "anchor_selection": "geometry_risk_archive.History.nominal_sources() verifies the saved L9/L11 endpoints and processes against the existing inventories. The separate L5 physical path uses its rebuilt h2 embedding as an auxiliary anchor.",
+  "retained_levels": [5],
+  "charge_cutoff": 22,
+  "path": "C(t) = (1-t)*C_h2 + t*C_h12 at t=k/n for n=1,2,4; five unique matrices per level count",
+  "identification_conventions": ["bare", "charge_polar"],
+  "label_phases": "legacy",
+  "screens": {
+    "archived_anchor": "array_equal to the historical port function; archived saved Choi errors <= 1e-10 and compare saved port arrays when present (otherwise record null)",
+    "unitary_and_projector_assignment": "1e-9 operator norm",
+    "minimum_neighbor_projector_overlap": 1e-6,
+    "charge_polar_minimum_local_singular_value": 0.5,
+    "path_step_differences": "descriptive operator norms on the full anchor complement, with the common endpoint identification canceled within each convention; no scientific acceptance threshold"
+  },
+  "resource_cap": {"attempts": 1, "threads": 1, "wall_seconds": 60, "address_space_GiB": 2},
+  "stop": "Stop on a failed guard, missing or changed archive, or resource cap; no extension, new EM, propagation, or sampling",
+  "preflight": "Initial invocation stopped in archive readback before any eigensystem: process inventories contain Choi blocks without saved port arrays. Report that optional field as null. A subsequent capped L9/L11 full-H path invocation did not return a completed report (no per-case evidence retained). Do not repeat the campaign-size eigensolves during the two driven workers' allocation; this bounded L5 diagnostic uses a separate, much smaller matrix basis and cannot stand in for the missing L9/L11 static comparisons."
+}

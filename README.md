@@ -21,6 +21,9 @@ Personal study guide requested in Spanish:
 
 ## Plan and current milestone
 
+- [Campaign II: leakage transport, fixed-control h12 continuation, recalibration, and spacing readiness](docs/experiments/BB8_2026-11-24_leakage-transport/README.md).
+- [November 24 pre-EM campaign: exact replay, nominal pipeline, archived sensitivity, and Dan's spacing handoff](docs/experiments/BB8_2026-11-24_pre-em-campaign/README.md).
+- [Di Bella v1 literature comparison and professor response](docs/experiments/BB8_2026-11-24_pre-em-campaign/literature/README.md).
 - [Hierarchical project plan and dependencies](PROJECT_PLAN.md).
 - [Part 1: corrected BB8 baseline reuse and acceptance plan](docs/PART_1_BB8_BASELINE.md).
 - [Completed local baseline reproduction](docs/experiments/P1_2026-11-06_bb8-baseline-reproduction/note.md).
@@ -70,7 +73,7 @@ Personal study guide requested in Spanish:
 - Part 6 checkpoint: **`1d7565b`** on `research/part-6-channel-validation`.
 - Part 7 checkpoint: **`db32b19`** on `research/part-7-circuit-fault-integration`.
 - E8 coupling-grid checkpoint: **`a546bc7`** on `research/part-8-coupling-risk`.
-- Working branch: **`research/part-9-spacing-study`**.
+- Pre-EM campaign branch: **`research/bb8-pre-em-campaign`**.
 
 **Physical-spacing planning is now underway.** The E9S S0 registration and
 analytic preflight pass for 80/100/120/160 µm at fixed chip/stack/boundaries,

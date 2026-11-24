@@ -1,0 +1,321 @@
+{
+  "status": "PASS_E8V_RECONTRACTION_AND_REPLAY",
+  "registered_scales": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "role": "reference",
+  "source": {
+    "repository": "qldpc-correlated-noise",
+    "run_id": "E8V_2026-11-10_reachable-decoder-comparison",
+    "registered_source_commit": "a546bc721ddb1532d4a3f0d8b77f499c13f21450",
+    "registered_plan_sha256": "c9dcdcde03c4bb0ecb4e521c255309c10b75d4cbc4a32857336cef71b216ebb8",
+    "export_manifest_sha256": "973708481fcf86dd4c996e81a01bcec234fb61d8c6f44c4fbfd5bb75aa385605",
+    "domain_manifest_sha256": "200b7a52a70a4e17d45e0d622f487257f836b0e6310c0ed6cc08d10e5e73135b",
+    "registered_inputs_verified": 122,
+    "registered_source_files_verified": 28,
+    "e8a_registration": "results/e8/E8A_2026-11-10_fixed-control-coupling/registration.json",
+    "archived_grid_sha256": "76be235008a284dea95dfb172e0f127262e79cf280ad9c4dafb759ba4ae19a19",
+    "archived_paired_counts_sha256": "1393d7881ff650a5f66cb45c2dc8b2bad01131c932121b88d358d8afd64b3402",
+    "analyzer_sha256": "68be889139d742ea764f7e87343086daac632d3efa4d8786cc9879e50cc9c823"
+  },
+  "versions": {
+    "python": "3.11.16",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "stim": "1.16.0",
+    "matplotlib": "3.11.2"
+  },
+  "generated_files_sha256": {
+    "decoder_curves_x.svg": "3734b5af375a63efdccb7183a0169c8989b9501f18deb9e6f570677ba070ce7f",
+    "decoder_curves_z.svg": "3c68a18c9227804be15a7e3751817985bac7691b64725cc114646988bf1e57bb",
+    "decoder_grid.csv": "1f413b16bfb40c21d36b9f5a66f72bdd85b08b3518c94fca436ee78d2ee9eebe",
+    "decoder_differences.csv": "fc1cec2c1f9238e62f48822fb2cdf17f85d634a9f0a8d0f8fab55dece4531059",
+    "nominal_endpoints.csv": "d73fff03da463f31e4202a1f9b2e10996f7e0341f899498b7fbf65ebb155495f",
+    "baselines.csv": "241c3257069b998e7c05dfdeaa79388de25d55378ac3f3b3e920357ae706686f",
+    "numerical_checks.csv": "cfe2075f11602349903baaacd3d5a2ec6e12b9ffdaf6b4979ac9271462cd6cf0",
+    "paired_counts.csv": "e2a6720acd6764d797a8ef37cefdc11953467461b9891645f75488ddb1ba7323"
+  },
+  "native_domain": {
+    "x": {
+      "rank": 15,
+      "reachable_count": 32768,
+      "binary_pattern_count": 65536,
+      "converter_basis": [
+        17,
+        34,
+        68,
+        136,
+        272,
+        544,
+        1088,
+        2176,
+        4352,
+        8704,
+        17408,
+        34816,
+        5,
+        10,
+        3
+      ],
+      "measurement_error_vectors": [
+        17,
+        34,
+        68,
+        136,
+        0,
+        0,
+        0,
+        0,
+        272,
+        544,
+        1088,
+        2176,
+        0,
+        0,
+        0,
+        0,
+        4352,
+        8704,
+        17408,
+        34816,
+        0,
+        0,
+        0,
+        0,
+        20480,
+        40960,
+        20480,
+        40960,
+        12288,
+        12288,
+        49152,
+        49152
+      ],
+      "baseline_DEM_rank": 15,
+      "converter_and_DEM_support_equal": true,
+      "detectors_retained": 16,
+      "measurements_retained": 32,
+      "decision_table_sha256": "93e83ed02055201ed496f5434c686b52b96375d2825d88a6a16808f85ba8e24c",
+      "reachable_decision_disagreements": 5998,
+      "undefined_native_sentinel": 255
+    },
+    "z": {
+      "rank": 15,
+      "reachable_count": 32768,
+      "binary_pattern_count": 65536,
+      "converter_basis": [
+        17,
+        34,
+        68,
+        136,
+        272,
+        544,
+        1088,
+        2176,
+        4352,
+        8704,
+        17408,
+        34816,
+        3,
+        12,
+        5
+      ],
+      "measurement_error_vectors": [
+        0,
+        0,
+        0,
+        0,
+        17,
+        34,
+        68,
+        136,
+        0,
+        0,
+        0,
+        0,
+        272,
+        544,
+        1088,
+        2176,
+        0,
+        0,
+        0,
+        0,
+        4352,
+        8704,
+        17408,
+        34816,
+        12288,
+        12288,
+        49152,
+        49152,
+        20480,
+        40960,
+        20480,
+        40960
+      ],
+      "baseline_DEM_rank": 15,
+      "converter_and_DEM_support_equal": true,
+      "detectors_retained": 16,
+      "measurements_retained": 32,
+      "decision_table_sha256": "cc8aa228365b95a212d02bdf320d0a958f669ad46c3c8b983316dcf93daa5e3f",
+      "reachable_decision_disagreements": 6025,
+      "undefined_native_sentinel": 255
+    }
+  },
+  "replay_audit": {
+    "recomputed_role_arm_points": 360,
+    "joint_endpoint_rate_checks": 96,
+    "ideal_joint_rate_checks": 4,
+    "maximum_grid_error": 7.979727989493313e-15,
+    "maximum_primary_error": 7.979727989493313e-15,
+    "maximum_endpoint_error": 8.396061623727746e-15,
+    "maximum_baseline_error": 8.174017018802715e-15,
+    "maximum_joint_off_support_l1": 0.0,
+    "maximum_noise_off_support_l1": 0.0,
+    "kernel_sector_support_checks": 192
+  },
+  "exact_rate_replay_guard": 1e-10,
+  "reference_variation_guard": 0.0002,
+  "max_reference_variation": 3.2223338804204804e-07,
+  "resolution": {
+    "absolute_rate_floor": 0.0004,
+    "margin_fraction": 0.2
+  },
+  "factor_two_definition": "Pointwise p_L(a)/p_L(0) >= 2 for the same decoder, basis, bridge, leaked-one and process arm.",
+  "scope": "Fixed-control BB8 conditional finite model and original paired cohort; no interpolation or spacing or hardware inference.",
+  "by_decoder": {
+    "BP_OSD": {
+      "own_zero_ratio_range": [
+        0.9909921047791493,
+        1.021549067125942
+      ],
+      "tested_ratio_count": 120,
+      "factor_two_point_count": 0,
+      "working_numerically_resolved_scale_zero_count": 29,
+      "by_basis": {
+        "x": {
+          "nominal_full_minus_matched_range": [
+            7.028282885196413e-05,
+            0.0007444642942948942
+          ],
+          "no_parasitic_minus_matched_range": [
+            3.2402713048579335e-05,
+            0.0005832577811902412
+          ],
+          "nominal_correlated_ratio_range": [
+            0.9923124842803743,
+            0.9958421075431358
+          ],
+          "nominal_matched_ratio_range": [
+            0.9909921047791493,
+            0.9954563409049946
+          ]
+        },
+        "z": {
+          "nominal_full_minus_matched_range": [
+            -0.0011318777457622747,
+            -0.0010962071752593089
+          ],
+          "no_parasitic_minus_matched_range": [
+            -0.00035263974525542863,
+            -0.00031636629732981203
+          ],
+          "nominal_correlated_ratio_range": [
+            1.009502521514537,
+            1.011854731351062
+          ],
+          "nominal_matched_ratio_range": [
+            1.0191984090149175,
+            1.021549067125942
+          ]
+        }
+      }
+    },
+    "BP_LSD": {
+      "own_zero_ratio_range": [
+        0.9909958335999398,
+        1.021553014649401
+      ],
+      "tested_ratio_count": 120,
+      "factor_two_point_count": 0,
+      "working_numerically_resolved_scale_zero_count": 29,
+      "by_basis": {
+        "x": {
+          "nominal_full_minus_matched_range": [
+            7.531698710934454e-05,
+            0.0007299711999102787
+          ],
+          "no_parasitic_minus_matched_range": [
+            3.5010978393132386e-05,
+            0.0005868458852889835
+          ],
+          "nominal_correlated_ratio_range": [
+            0.9923046191673697,
+            0.9958625955517787
+          ],
+          "nominal_matched_ratio_range": [
+            0.9909958335999398,
+            0.9954414597352734
+          ]
+        },
+        "z": {
+          "nominal_full_minus_matched_range": [
+            -0.0011316315051503323,
+            -0.0010840195768680588
+          ],
+          "no_parasitic_minus_matched_range": [
+            -0.0003525856770509178,
+            -0.0003146222845767793
+          ],
+          "nominal_correlated_ratio_range": [
+            1.009638002375921,
+            1.0118605856103944
+          ],
+          "nominal_matched_ratio_range": [
+            1.019204986629122,
+            1.021553014649401
+          ]
+        }
+      }
+    }
+  },
+  "exact_baselines": [
+    {
+      "basis": "x",
+      "arm": "ideal_SI1000",
+      "BP_OSD": 0.07737503955948812,
+      "BP_LSD": 0.07736745529623464,
+      "lsd_minus_osd": -7.584263253479495e-06
+    },
+    {
+      "basis": "z",
+      "arm": "ideal_SI1000",
+      "BP_OSD": 0.07748304780178233,
+      "BP_LSD": 0.077478706805366,
+      "lsd_minus_osd": -4.340996416329901e-06
+    }
+  ],
+  "exact_lsd_minus_osd_rate_range": [
+    -2.0771213946502165e-05,
+    -2.4026719942088492e-06
+  ],
+  "exact_lsd_minus_osd_signed_contrast_range": [
+    -1.4493094384615546e-05,
+    1.2187598391250054e-05
+  ],
+  "full_minus_matched_sign_disagreements": 0,
+  "factor_two_classification_disagreements": 0,
+  "paired_arms": 52,
+  "paired_replayed_records": 2600000,
+  "discarded_records": 0,
+  "paired_unresolved_arms": 52,
+  "paired_holm_rejections": 0,
+  "new_shots": 0,
+  "new_hamiltonian_propagations": 0,
+  "native_decoder_calls": 0
+}

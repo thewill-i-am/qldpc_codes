@@ -1,0 +1,15 @@
+{
+  "workstream": "3: isolated-level occupation observable",
+  "scope": "Read-only cycle-one 100 um endpoint reuse; no new EM, propagation, calibration, literature or shots",
+  "inputs": {
+    "source_resolver": "qldpc_study.geometry_risk_archive.History",
+    "matrix_sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235",
+    "endpoints": "ML full and no_parasitic, all three archived numerical roles (L9/0.00625 ns, L9/0.0125 ns, L11/0.0125 ns), cutoff 22",
+    "estimator": "E7R frozen suffix/record kernels and E8V effects and decision tables; x and z, BP_OSD and BP_LSD, dark and randomize, leaked_one = 0, 0.5, 1",
+    "primary_comparison": "Bare occupation with declared fixed nominal live phase vs archived dressed codec, comparing both correlated and separately matched rates",
+    "convention_probe": "Bare occupation with identity live phase, holding frozen suffix effects fixed"
+  },
+  "caps": {"numerical_threads": 1, "address_space_GiB": 3, "wall_seconds": 180},
+  "stop": "One read-only traversal over the finite inputs. Stop on missing/unsealed required files, any invariant failure, or the wall cap; no fallback invoking dynamics or shots.",
+  "success": "Dressed reference map and rates replay to 1e-10, flagged Choi and matched pair checks pass 1e-9; report all contexts and numerical roles, phase sensitivity, and projector/effect gaps as diagnostic quantities. No hardware or spacing admission."
+}

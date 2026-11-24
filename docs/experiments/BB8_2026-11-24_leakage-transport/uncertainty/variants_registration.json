@@ -1,0 +1,7 @@
+{
+  "scope": "Supplement the nominal ledger with the compact Agent 3 framed-bare reference rates; no new fits, propagation, decoder tables, or samples",
+  "inputs": {"uncertainty/nominal_ledger.json": "23990a68b6335852711eb778a85fde0b904d9207188e7dbef5e0f9932d14133e", "observables/nominal_reference_rates.csv": "b0e833f38bb3672f8503740be41e847dc41d220d6b2cadffa3d8ee0f303a8bf8"},
+  "required_representations": ["anchored_completion", "independent_local_observables"],
+  "success": "Reproduce all 96 paired archive baseline rates within a 1e-12 compact-table rounding guard; retain the numerical roles in the parent ledger and give the observed signed hulls, leaving uncovered alternatives and CQ bounds missing",
+  "stopping": "10 seconds, one thread, fail on source hash, schema or coverage mismatch"
+}

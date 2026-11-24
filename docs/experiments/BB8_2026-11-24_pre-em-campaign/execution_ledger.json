@@ -1,0 +1,48 @@
+{
+  "campaign_id": "BB8_2026-11-24_pre-em-campaign",
+  "kind": "coordinator_execution_readback_and_dashboard",
+  "branch": "research/bb8-pre-em-campaign",
+  "base_commit": "d8136edbe9ed12d6c701e55ec09693433e2df3fb",
+  "submission_date": "2026-12-08",
+  "baseline_contract": "docs/STUDY_CONTRACT.md",
+  "physical_contract": "docs/HARDWARE_CONTRACT.md",
+  "authority": {
+    "nominal": "data/em/bb8_glass_h2_p3_final.json",
+    "semantic_records": "docs/experiments/E7R_2026-11-10_record-aligned-pilot/corrected_window_review.json",
+    "coupling_grid": "docs/experiments/E8A_2026-11-10_fixed-control-coupling/review.json",
+    "decoder_domain": "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/DOMAIN_RECOVERY_CLOSURE.json",
+    "spacing_registration": "configs/e9_spacing_study.json",
+    "literature_primary": "https://arxiv.org/pdf/2604.01040v1"
+  },
+  "compute": {
+    "python": "/home/aguilw/quantum-metal/.venv/bin/python",
+    "numerical_threads_per_job": 1,
+    "new_palace_jobs": 0,
+    "new_monte_carlo_shots": 0,
+    "new_full_motif_jobs": 0,
+    "new_h12_first_CNOT_attempts": 1,
+    "new_h12_first_CNOT_active_seconds": 221.8967351379997,
+    "h12_limit_active_seconds": 1200,
+    "h12_peak_RSS_KiB": 229444,
+    "full_future_geometry_jobs_granted": 0
+  },
+  "workstreams": [
+    {"agent": 0, "name": "coordination", "depends_on": [], "status": "PASS_PACKAGING", "artifact": "README.md"},
+    {"agent": 1, "name": "decoder_robustness", "depends_on": ["E7R", "E8A", "E8V"], "status": "PASS_ARCHIVE_REPLAY", "artifact": "decoder/decoder_robustness.json", "active_seconds": 35.79},
+    {"agent": 2, "name": "geometry_pipeline", "depends_on": ["nominal_EM", "ML", "E7R", "E7C", "E8V", "handoff_schema"], "status": "CONDITIONAL_PASS_NOMINAL_REPLAY", "artifact": "pipeline/nominal_frame_certificate.json", "active_seconds": 46.7},
+    {"agent": 3, "name": "archived_EM_sensitivity", "depends_on": ["nominal_EM", "h12_workstation_p3", "ML"], "status": "PASS_STATIC_AND_PREFIX_ONLY", "artifact": "em_sensitivity/h12_full_h_followup/review.json", "full_motif_or_logical_comparison": "NOT_RUN"},
+    {"agent": 4, "name": "extended_coupling", "depends_on": ["E8A"], "status": "DEFERRED_AFTER_STATIC_SCREEN", "artifact": "extended_coupling/preflight.json", "new_grid_rates": 0},
+    {"agent": 5, "name": "independent_validation", "depends_on": ["E7R", "E7C", "E8A", "E8V", "VC", "ML"], "status": "CONDITIONAL_PASS_WITH_PRESERVED_FAILURES", "artifact": "audit/results.json", "active_seconds": 73},
+    {"agent": 6, "name": "literature", "depends_on": ["Di_Bella_v1"], "status": "PASS_VERSIONED_SOURCE_COMPARISON", "artifact": "literature/README.md"},
+    {"agent": 7, "name": "spacing_readiness", "depends_on": ["nominal_EM", "E9S", "pipeline"], "status": "PASS_HANDOFF_ONLY", "artifact": "spacing/spacing_results.json"}
+  ],
+  "outstanding": [
+    "Dan's audited primary EM returns at 80, 120 and 160 um and comparable precision variants",
+    "Target-host full-job forecasts and immutable downstream compute registration",
+    "Real off-nominal fixed-control endpoints, time/basis and gate checks",
+    "Geometry-dependent complement/flag-transport validation and downstream EM margins"
+  ],
+  "admitted_tested_spacings_um": [],
+  "safe_spacing_um": null,
+  "distance_factor_two_threshold_um": null
+}

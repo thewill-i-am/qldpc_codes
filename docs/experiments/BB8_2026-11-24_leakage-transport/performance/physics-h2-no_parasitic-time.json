@@ -1,0 +1,138 @@
+{
+  "D": 6561,
+  "address_space_cap_bytes": 2147483648,
+  "arm": "no_parasitic",
+  "code_sha256": {
+    "scripts/benchmark_bb8_transport_performance.py": "e2b4d0bc8067599acfaca95f328d89827a44cddc4a5b0dd1e84189b92912e27c",
+    "src/qldpc_study/bb8_transport_performance_exact.py": "8e7f53109eecfadb12fcb7befb0a0a8495fa890538e6f840fabed0fdb6dab758",
+    "src/qldpc_study/fused_charge_propagation.py": "bd27859b94ce2b499dc27406d4305fd627fd96cae3125449a4baba7b7cd4e131",
+    "src/qldpc_study/geometry_risk_archive.py": "04ca88eb006c8a31b5e3fc426dcc4b9a4e333e70bacf61d8ef3e61eaaad58483",
+    "src/qldpc_study/geometry_risk_exact.py": "ccf338d04080d86d4ae2e65b0e86ac26e15fd249bfb41ece55810ce2dd588bdc",
+    "src/qldpc_study/geometry_risk_physics.py": "69455e09ca8a32727d1ebfda63c5827fd595daff2f21be7f3bb66548be0c35c0",
+    "src/qldpc_study/geometry_risk_pipeline.py": "fe0ec157959e625a641290a7b010b0922360c23b3f7d82e794e8bb6a90a2da11",
+    "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+    "src/qldpc_study/pulse_calibration.py": "f473b97bb913db51b920bd8c0a83196ef696995ad920a549d93b2d8408cf2f9f",
+    "src/qldpc_study/stationary_propagation.py": "973b53018dea24b259c149bb9d86894c3f34c3c84240b02c1c70269887b664ae",
+    "src/qldpc_study/validated_propagation.py": "5a0eb2b9304cbb2ca70581cf26d8100cd83a911035e75373dce35ddade762c48",
+    "src/qldpc_study/window_codec_stable.py": "896523315123593056028e3d18bd24000f25f95052af9a31e8df77c4f282a50e",
+    "src/qldpc_study/window_interface.py": "3bbcf487e6f868650ea606a747808ac45f565e483bbbfe90bbd9a48de3d7e5f9"
+  },
+  "command": [
+    "scripts/benchmark_bb8_transport_performance.py",
+    "--output",
+    "docs/experiments/BB8_2026-11-24_leakage-transport/performance/physics-h2-no_parasitic-time.json",
+    "physics",
+    "--matrix",
+    "h2",
+    "--arm",
+    "no_parasitic",
+    "--role",
+    "time"
+  ],
+  "constant_prefix_probe": {
+    "cache_hit_mean_seconds": 1.8798800010699778e-06,
+    "cached_arrays_bytes": 6719488,
+    "cold_seconds": 3.3524709390001135,
+    "duration_ns": 573.1307469348549,
+    "eigensolver_residual_Frobenius_GHz": 1.0961578507696548e-12,
+    "orthogonality_Frobenius": 4.9538425141598755e-14,
+    "prefix": 128,
+    "start_ns": 720
+  },
+  "cpu_seconds": 10.079804922000001,
+  "deadline_seconds": 90,
+  "dense_real_H_bytes": 344373768,
+  "dt_ns": 0.0125,
+  "embedding_eigensolver_residual_GHz": 9.053336418618515e-14,
+  "executable": "/home/aguilw/quantum-metal/.venv/bin/python",
+  "horizon": {
+    "constant_fallback_steps": 104940,
+    "constant_intervals": 5,
+    "microwave_steps": 51200,
+    "possible_cached_real_spectra_bytes": 201584640,
+    "ramp_steps": 6400,
+    "split_only_component_seconds": 491.20748351968365,
+    "unique_constant_flux_keys": 3
+  },
+  "hostname": "BASUK-LAB02",
+  "levels": 9,
+  "matrix": "h2",
+  "microwave": {
+    "duration_ns": 0.125,
+    "maximum_input_gram_change": 8.591667798490903e-15,
+    "median_seconds_per_step": 0.008540264399994158,
+    "samples_seconds": [
+      0.077971289000061,
+      0.09454140499997266,
+      0.08540264399994157
+    ],
+    "start_ns": 579.9375,
+    "steps": 10
+  },
+  "minimum_bare_assignment_weight": 0.997278990885463,
+  "model_seconds": 0.0035957749998942745,
+  "new_EM_jobs": 0,
+  "new_full_motifs": 0,
+  "new_shots": 0,
+  "numpy": "1.26.4",
+  "observed_threads_at_readout": 1,
+  "one_state_bundle_bytes": 1679616,
+  "peak_RSS_KiB": 233168,
+  "plateau_H_csr_bytes": 12702100,
+  "plateau_H_nnz": 1056321,
+  "probe": "physics",
+  "python": "3.11.16 (main, Sep  1 2026, 14:18:37) [Clang 22.1.3 ]",
+  "python_sha256": "1e761eb19d6f2594ab8dc64bd99ad4e1753589f3bf1ec199e4eef3aaa21e3930",
+  "ramp": {
+    "duration_ns": 0.125,
+    "maximum_input_gram_change": 1.2954386292831124e-14,
+    "median_seconds_per_step": 0.008429054099997302,
+    "samples_seconds": [
+      0.08115027099984218,
+      0.08429054099997302,
+      0.09295115100007934
+    ],
+    "start_ns": 709.9375,
+    "steps": 10
+  },
+  "recorded_at_utc": "2026-11-24T13:16:19.304668+00:00",
+  "role": "time",
+  "same_window_batch": {
+    "baseline_median_seconds": 0.17343302500012214,
+    "baseline_over_comparison": 0.860758345697963,
+    "baseline_seconds": [
+      0.2409625440000127,
+      0.17343302500012214,
+      0.16868154900021182
+    ],
+    "combined_input_gram_change_2": 1.760464532237396e-14,
+    "comparison_median_seconds": 0.2014886359997945,
+    "comparison_seconds": [
+      0.214584608999985,
+      0.2014886359997945,
+      0.19133053099994868
+    ],
+    "maximum_per_input_isometry_defect_2": 1.777333113225334e-14,
+    "maximum_state_error_2": 0.0
+  },
+  "schema_version": 1,
+  "scipy": "1.17.1",
+  "scope": "BOUNDED_MICROBENCHMARK",
+  "shared_dressed_embedding_seconds": 4.584000318000108,
+  "sources": {
+    "configs/e5_stationary_acceleration.json": "c2f8b14e9ac7b958ca405056d79516e8be6143920dd0c8464f291b50dde12428",
+    "data/em/bb8_glass_h2_p3_final.json": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235",
+    "docs/experiments/BB8_2026-11-24_pre-em-campaign/em_sensitivity/h12_full_h_followup/registration.json": "026a72447183d036f415501a8ace6820d69be66e52929284dc166c76ee342ca6"
+  },
+  "status": "PASS",
+  "thread_environment": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "two_bundles_bytes": 3359232,
+  "wall_seconds": 10.335269136999841
+}

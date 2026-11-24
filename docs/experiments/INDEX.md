@@ -44,6 +44,14 @@ Software-baseline completion does not advance physical-model or channel-validati
 
 ## Historical saved-evidence reviews
 
+November 24 [Campaign II](BB8_2026-11-24_leakage-transport/README.md): anchored
+leakage transport and independent readout hypotheses, full archived h12 tail,
+bounded recalibration, and prospective pipeline diagnostics.
+
+November 24 [pre-EM campaign](BB8_2026-11-24_pre-em-campaign/README.md): archive
+replay, nominal pipeline and handoff, bounded same-geometry driven sensitivity,
+independent audit and Di Bella v1 comparison. No new spatial EM matrices.
+
 Final synthesis: [Part 9 report/presentation package](../final/BB8_FINAL_2026-11-10/README.md)
 and [delivery verification](../PART_9_FINAL_REPORT.md). This is a report-only
 artifact build, not another physical/sampling experiment. Source/output seals,

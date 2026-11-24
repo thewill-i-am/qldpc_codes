@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BB8 fixed-chip spacing handoff v1: one primary geometry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "spacing_um", "terminal_order", "units", "C_F", "C_inverse_per_F", "geometry", "boundaries", "mesh", "solver", "provenance", "risk"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "status": {"enum": ["NOT_RUN", "EXTRACTED", "OWNER_ACCEPTED_FINAL"]},
+    "spacing_um": {"enum": [80, 100, 120, 160]},
+    "terminal_order": {"const": ["X0", "D4", "X1", "D5"]},
+    "units": {"const": {"spacing_um": "um", "C_F": "F", "C_inverse_per_F": "1/F", "near_edge_mesh_length_um": "um", "mesh_coordinates": "mm"}},
+    "C_F": {"description": "Energy-derived signed Maxwell matrix q=C V in terminal_order", "type": ["array", "null"]},
+    "C_inverse_per_F": {"description": "Inverse of the complete C_F in the same terminal_order", "type": ["array", "null"]},
+    "geometry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["family", "chip_size_um", "chip_center_um", "row_y_offsets_um", "intended_tip_gap_um", "intended_tip_overlap_um", "signal_ground_clearance_um", "interrow_ground_strip_um", "clearance_to_chip_edge_um", "stim_order", "polygons", "physics_contract", "static_circuit_contract"],
+      "properties": {
+        "family": {"const": "E9S_FIXED_CHIP_GLASS_TOP_GROUND_V1"},
+        "chip_size_um": {"const": [2920, 3000]},
+        "chip_center_um": {"const": [0, 0]},
+        "row_y_offsets_um": {"$ref": "#/$defs/pair"},
+        "intended_tip_gap_um": {"const": 20},
+        "intended_tip_overlap_um": {"const": 30},
+        "signal_ground_clearance_um": {"const": 30},
+        "interrow_ground_strip_um": {"enum": [20, 40, 60, 100]},
+        "clearance_to_chip_edge_um": {"$ref": "#/$defs/fourNumbers"},
+        "stim_order": {"const": [8, 4, 9, 5]},
+        "polygons": {
+          "type": "object", "additionalProperties": false,
+          "required": ["path", "sha256", "json_pointer", "units"],
+          "properties": {"path": {"$ref": "#/$defs/text"}, "sha256": {"$ref": "#/$defs/sha256"}, "json_pointer": {"enum": ["/candidates/0", "/candidates/1", "/candidates/2", "/candidates/3"]}, "units": {"const": "mm"}}
+        },
+        "physics_contract": {"$ref": "#/$defs/artifact"},
+        "static_circuit_contract": {"$ref": "#/$defs/artifact"}
+      }
+    },
+    "boundaries": {"const": {
+      "physical_ground_z_um": [0, 2.2], "ground_potential_V": 0,
+      "exterior_medium": "vacuum", "exterior_relative_permittivity": 1,
+      "exterior_padding_um": {"lateral": 1000, "below_substrate": 1000, "above_top_ground": 1000},
+      "far_faces": "six Dirichlet V=0 computational faces",
+      "bare_interfaces": "silicon underside/sides and glass sides dielectric-vacuum; no backside metal",
+      "excitation": "one terminal at a time; other signals and both physical grounds at zero; normalize by actual applied voltages"
+    }},
+    "mesh": {"type": ["object", "null"]},
+    "solver": {"type": ["object", "null"]},
+    "provenance": {"type": ["object", "null"]},
+    "risk": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/risk"}]}
+  },
+  "allOf": [
+    {"if": {"properties": {"spacing_um": {"const": 100}}}, "then": {"properties": {"status": {"const": "OWNER_ACCEPTED_FINAL"}, "risk": {"type": "null"}, "provenance": {"properties": {"acceptance_record": {"$ref": "#/$defs/artifact"}}}}},
+     "else": {"properties": {"status": {"enum": ["NOT_RUN", "EXTRACTED"]}, "provenance": {"properties": {"acceptance_record": {"type": "null"}}}}}},
+    {"if": {"properties": {"status": {"const": "NOT_RUN"}}},
+     "then": {"properties": {"C_F": {"type": "null"}, "C_inverse_per_F": {"type": "null"}, "mesh": {"type": "null"}, "solver": {"type": "null"}, "provenance": {"type": "null"}, "risk": {"type": "null"}}},
+     "else": {"properties": {"C_F": {"$ref": "#/$defs/matrix"}, "C_inverse_per_F": {"$ref": "#/$defs/matrix"}, "mesh": {"$ref": "#/$defs/mesh"}, "solver": {"$ref": "#/$defs/solver"}, "provenance": {"$ref": "#/$defs/provenance"}}}}
+  ],
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "posInt": {"type": "integer", "minimum": 1},
+    "posNumber": {"type": "number", "exclusiveMinimum": 0},
+    "probability": {"type": "number", "minimum": 0, "maximum": 1},
+    "observedVariation": {"type": "number", "minimum": 0},
+    "pair": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+    "fourNumbers": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+    "matrix": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/fourNumbers"}},
+    "artifact": {
+      "description": "Accessible repo-relative file, SHA-256 of raw bytes",
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"$ref": "#/$defs/text"}, "sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "bulkArtifact": {
+      "description": "Mesh or binary digest with either an accessible repo-relative path or an archival locator",
+      "type": "object", "additionalProperties": false, "required": ["locator", "sha256", "availability"],
+      "properties": {"locator": {"$ref": "#/$defs/text"}, "sha256": {"$ref": "#/$defs/sha256"}, "availability": {"enum": ["LOCAL", "ARCHIVAL_DIGEST_ONLY"]}}
+    },
+    "mesh": {
+      "type": "object", "additionalProperties": false,
+      "required": ["method", "near_edge_mesh_length_um", "far_mesh_length_um", "geometry_order", "nodes", "tetrahedra", "H1_degrees_of_freedom", "artifact", "geometry_plan", "geometry_audit"],
+      "properties": {
+        "method": {"$ref": "#/$defs/text"}, "near_edge_mesh_length_um": {"const": 2}, "far_mesh_length_um": {"const": 250}, "geometry_order": {"const": 1},
+        "nodes": {"$ref": "#/$defs/posInt"}, "tetrahedra": {"$ref": "#/$defs/posInt"}, "H1_degrees_of_freedom": {"$ref": "#/$defs/posInt"},
+        "artifact": {"$ref": "#/$defs/bulkArtifact"}, "geometry_plan": {"$ref": "#/$defs/artifact"}, "geometry_audit": {"$ref": "#/$defs/artifact"}
+      }
+    },
+    "solver": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "version", "changeset", "binary", "configuration", "field_order", "linear_method", "linear_relative_tolerance", "linear_max_iterations", "mesh_length_scale_m", "adaptivity", "mpi_ranks", "threads_per_rank"],
+      "properties": {
+        "name": {"$ref": "#/$defs/text"}, "version": {"$ref": "#/$defs/text"}, "changeset": {"$ref": "#/$defs/text"},
+        "binary": {"$ref": "#/$defs/bulkArtifact"}, "configuration": {"$ref": "#/$defs/artifact"},
+        "field_order": {"const": 3}, "linear_method": {"$ref": "#/$defs/text"}, "linear_relative_tolerance": {"const": 1e-10}, "linear_max_iterations": {"$ref": "#/$defs/posInt"},
+        "mesh_length_scale_m": {"const": 0.001}, "adaptivity": {"const": false}, "mpi_ranks": {"$ref": "#/$defs/posInt"}, "threads_per_rank": {"$ref": "#/$defs/posInt"}
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["run_id", "hostname", "source_repository", "source_commit", "source_modifications", "registration", "raw_result", "acceptance_record"],
+      "properties": {
+        "run_id": {"$ref": "#/$defs/text"}, "hostname": {"$ref": "#/$defs/text"}, "source_repository": {"$ref": "#/$defs/text"},
+        "source_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "source_modifications": {"type": "string"},
+        "registration": {"$ref": "#/$defs/artifact"}, "raw_result": {"$ref": "#/$defs/artifact"},
+        "acceptance_record": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/artifact"}]}
+      }
+    },
+    "arms": {
+      "type": "object", "additionalProperties": false, "required": ["full", "independent_full", "no_parasitic", "independent_no_parasitic"],
+      "properties": {"full": {"$ref": "#/$defs/probability"}, "independent_full": {"$ref": "#/$defs/probability"}, "no_parasitic": {"$ref": "#/$defs/probability"}, "independent_no_parasitic": {"$ref": "#/$defs/probability"}}
+    },
+    "armMargins": {
+      "type": "object", "additionalProperties": false, "required": ["full", "independent_full", "no_parasitic", "independent_no_parasitic"],
+      "properties": {"full": {"$ref": "#/$defs/observedVariation"}, "independent_full": {"$ref": "#/$defs/observedVariation"}, "no_parasitic": {"$ref": "#/$defs/observedVariation"}, "independent_no_parasitic": {"$ref": "#/$defs/observedVariation"}}
+    },
+    "gate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["average_target_overlap", "average_final_leakage", "worst_final_leakage", "duration_ns"],
+      "properties": {"average_target_overlap": {"$ref": "#/$defs/probability"}, "average_final_leakage": {"$ref": "#/$defs/probability"}, "worst_final_leakage": {"$ref": "#/$defs/probability"}, "duration_ns": {"$ref": "#/$defs/posNumber"}}
+    },
+    "context": {
+      "type": "object", "additionalProperties": false, "required": ["rates", "rate_margins", "delta_margins"],
+      "properties": {
+        "rates": {"$ref": "#/$defs/arms"},
+        "rate_margins": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/armMargins"}]},
+        "delta_margins": {"type": "object", "additionalProperties": false, "required": ["EM", "dynamics"], "properties": {"EM": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/observedVariation"}]}, "dynamics": {"$ref": "#/$defs/observedVariation"}}}
+      }
+    },
+    "risk": {
+      "description": "BP+OSD projection of a committed both-decoder pipeline evaluation, not filled by Dan's EM-only handoff",
+      "type": "object", "additionalProperties": false,
+      "required": ["control_policy", "estimator", "checks", "evidence", "gates", "contexts"],
+      "properties": {
+        "control_policy": {"const": "FIXED_NOMINAL_PHYSICAL_WAVEFORMS"},
+        "estimator": {"const": "EXACT_FINITE_MODEL"},
+        "checks": {
+          "type": "object", "additionalProperties": false,
+          "required": ["waveforms_and_baseline", "geometry_coupling", "interface_and_marginals", "absolute_rate_numerics", "both_decoders_admitted"],
+          "properties": {"waveforms_and_baseline": {"type": "boolean"}, "geometry_coupling": {"type": "boolean"}, "interface_and_marginals": {"type": "boolean"}, "absolute_rate_numerics": {"type": "boolean"}, "both_decoders_admitted": {"type": "boolean"}}
+        },
+        "evidence": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"$ref": "#/$defs/artifact"}},
+        "gates": {"type": "object", "additionalProperties": false, "required": ["full", "no_parasitic"], "properties": {"full": {"$ref": "#/$defs/gate"}, "no_parasitic": {"$ref": "#/$defs/gate"}}},
+        "contexts": {"type": "object", "additionalProperties": false, "required": ["x/dark/0", "x/dark/0.5", "x/dark/1", "x/randomize/0", "x/randomize/0.5", "x/randomize/1", "z/dark/0", "z/dark/0.5", "z/dark/1", "z/randomize/0", "z/randomize/0.5", "z/randomize/1"], "patternProperties": {"^[xz]/(dark|randomize)/(0|0\\.5|1)$": {"$ref": "#/$defs/context"}}}
+      }
+    }
+  }
+}

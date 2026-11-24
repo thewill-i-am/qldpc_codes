@@ -1,0 +1,13 @@
+{
+  "status": "REGISTERED_BEFORE_PRODUCTION_COMPARISON",
+  "command": "PYTHONPATH=src /home/aguilw/quantum-metal/.venv/bin/python scripts/audit_bb8_transport_stress.py --integration-only",
+  "limits_and_tolerances": "Inherit registration.json without changing reference targets or thresholds",
+  "optional_archived_anchor": {"path": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/3922d7f934aa2fb54483e1e330cb203ca4f8d87ffb41fabdf370de20db6f30d5/attempts/0001/cycle_1.npz", "sha256": "552cd0cdd000f93f62570a2c111bc0f111f3daa734b3e73904640c15d7de3e28"},
+  "comparisons": {
+    "DirectRotation": "Full action and adjoint vs analytic tiny cyclic/reversed/gauged paths, exact cut rejection and a midpoint bridge; test production below-floor rejection independently of mathematical singularity.",
+    "AnchoredTransport": "Check fixed labels, exact nominal codec, real-dimensional static endpoints including tensor alignment and phase dressing, and cyclic raw and label-corrected paths. Compare against thin projector series and historical codec; a frame coordinate relabel must carry its labeling adapter.",
+    "bare_instrument": "Independently enumerate Kraus operators, flag effects, complete matched marginals; compare local-phase and orthogonal leaked-environment relabel invariance, and compare survival operators only against their corresponding projectors.",
+    "exact_archive": "Identity-anchor replay of saved W,V,M if digest-verified bytes available. Compare fixed-decoder contractions for alternative and transported synthetic states using the same sealed z/dark effects as in registration.json."
+  },
+  "scope": "These endpoints and coordinate conventions are tested numerically. No new drives, physical leakage calibration, all-context exact decoder comparisons, or robustness thresholds."
+}

@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "registered_at_utc": "2026-11-24T06:58:35.269263+00:00",
+  "campaign": "BB8_2026-11-24_pre-em-campaign/extended_coupling",
+  "worktree_head": "d8136edbe9ed12d6c701e55ec09693433e2df3fb",
+  "e8a_source_commit": "db32b197c47ad54ee6054b7aad87507dbaa1fd05",
+  "e8a_source_signature": "7664cf8bc6230e21c14667956794aaf0cfcbe520c2ac95be50232855eefdb132",
+  "e8a_registration": "docs/experiments/E8A_2026-11-10_fixed-control-coupling/registration.json",
+  "scales": [
+    1.25,
+    1.5,
+    2.0
+  ],
+  "anchors": {
+    "physical_no_parasitic": 0.0,
+    "nominal_full": 1.0
+  },
+  "formula": "H(a) = H_no_parasitic + a * (H_full - H_no_parasitic); apply a only to the four cross-pair inverse-C/charge terms",
+  "cross_pairs": [
+    {
+      "indices": [
+        0,
+        2
+      ],
+      "nodes": [
+        "X0",
+        "X1"
+      ]
+    },
+    {
+      "indices": [
+        0,
+        3
+      ],
+      "nodes": [
+        "X0",
+        "D5"
+      ]
+    },
+    {
+      "indices": [
+        1,
+        2
+      ],
+      "nodes": [
+        "D4",
+        "X1"
+      ]
+    },
+    {
+      "indices": [
+        1,
+        3
+      ],
+      "nodes": [
+        "D4",
+        "D5"
+      ]
+    }
+  ],
+  "fixed": [
+    "diagonal charging energies",
+    "intended pairs",
+    "EJ",
+    "CJ_total=0",
+    "isolated modes",
+    "N22 charge cutoff",
+    "selected waveforms and absolute carrier/frame convention",
+    "same nominal full-arm dressed embedding at each retained-level setting",
+    "BB [[8,2,2]] X/Z three-round schedule",
+    "SI1000 p=0.001",
+    "frozen baseline BP+OSD"
+  ],
+  "nominal_setup": {
+    "em_artifact": "data/em/bb8_glass_h2_p3_final.json",
+    "node_order": [
+      "X0",
+      "D4",
+      "X1",
+      "D5"
+    ],
+    "intended_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "EJ_GHz": [
+      24,
+      18,
+      25,
+      19
+    ],
+    "charge_cutoff": 22,
+    "source_embeddings": {
+      "9": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/attempts/0001/cycle_1.npz",
+      "11": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/attempts/0001/cycle_1.npz"
+    },
+    "gate_references": {
+      "full": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json",
+      "no_parasitic": "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json"
+    },
+    "frozen_carriers_GHz": [
+      0.0,
+      2.1525694929677286,
+      0.0,
+      2.212488167173259
+    ],
+    "base_variant": {
+      "hold_delta_ns": 1.0
+    },
+    "common_output_angles_rad": [
+      0.05885990900304309,
+      0.1642453547392018,
+      -0.03311943104941142,
+      -0.02473123245653973
+    ],
+    "base_extra_angles": [
+      1.8484275912360233,
+      0.00832848619453439,
+      0.004491289637112715,
+      0.00540567304305636
+    ]
+  },
+  "prospective_e8a_comparable_configurations": [
+    {
+      "role": "time",
+      "levels": 9,
+      "dt": 0.0125
+    },
+    {
+      "role": "reference",
+      "levels": 9,
+      "dt": 0.00625
+    },
+    {
+      "role": "basis",
+      "levels": 11,
+      "dt": 0.0125
+    }
+  ],
+  "future_validation": "If separately authorized: pointwise E8A time/basis and CPTP/isometry/marginal guards, fresh operational matched-marginal controls and frozen decoded-failure contexts. The nominal physical 0 and 1 anchors are distinct from ideal SI1000.",
+  "preflight_only": {
+    "wall_limit_seconds": 60,
+    "threads": 1,
+    "new_dynamics_jobs": 0,
+    "new_EM_jobs": 0,
+    "new_sampling_shots": 0,
+    "expensive_jobs_authorized": false
+  },
+  "scope": "Fixed-control mathematical counterfactual; no hardware or spacing inference. Tier 1 has priority and the coordinator decides any future dynamics.",
+  "inputs_sha256": {
+    "docs/experiments/E8A_2026-11-10_fixed-control-coupling/registration.json": "aa13feb17a0c8c153f998171961e9cc5a584706aabcefc845d9a9d73c4d81df7",
+    "docs/experiments/E8A_2026-11-10_fixed-control-coupling/baseline_performance.json": "6d9e58daa85039874575136b093cbd57e88e6a2d115dfdc760ff11dc1d5c9450",
+    "docs/experiments/E8A_2026-11-10_fixed-control-coupling/closure.json": "f0ad7e22866a60057f4e95bf94af440752a82abf916dfd38b268fb6138f27c35",
+    "docs/experiments/E8A_2026-11-10_fixed-control-coupling/jobs/514fda449881c1f3a37d24137551029444c3468c11d814c6c467a43355952947/result.json": "966d006e97b1fbbee0c84c0f1a380f48e6510e387a6e5261e2985fa011bdf3d2",
+    "docs/experiments/E8A_2026-11-10_fixed-control-coupling/jobs/5eee7d07f2275382e303c8569394933f8d7899f355032c736610573bc2108c55/result.json": "940cb8409c169cd09f6d4856772986444797d370a65d7f563cd212d93873cc31",
+    "docs/experiments/E8A_2026-11-10_fixed-control-coupling/jobs/34c99dd671b0e4361c4a777d07daef15254f4f251625a85bd0af351837e7bd02/result.json": "c51387c3c3fed5d9fe4347ec28a774c16b57fc47a901182856ea6b6c78bc0ae0",
+    "docs/experiments/E8A_2026-11-10_fixed-control-coupling/jobs/dfe41a8813c33d51d2b800140c321b61f7ee126395a1bb7eed9922cb7ca3fe34/result.json": "30b96b9d43b42e095338a51c6b1566222275f370c94e5362478637224d2c9fae",
+    "docs/experiments/E8A_2026-11-10_fixed-control-coupling/jobs/c2592477bcc17972a4466701327d7ccb465818d02d1e43dcd2e0836a1a38b6da/result.json": "14814098431a5fa6271706b86fdbfc8562388f79d90ef4b1c4b650b82f3873d8",
+    "docs/experiments/E8A_2026-11-10_fixed-control-coupling/jobs/92d1b596051d806f6ac06a939a97dcfb1d6d9152357406cc22e951052d418477/result.json": "02b76bc35410e4f162bd9d3ba29164327bb97b42738c7db61450d75034b27e0f",
+    "docs/experiments/E8A_2026-11-10_fixed-control-coupling/jobs/aa0d911332af34b931138e4f75b362afa334fd8c5912bf9d49a0b642868ab1f3/result.json": "b27003ce13c97013284fea9ecf6e2be85a28de58c569c44453e3da58e8a5401a",
+    "docs/experiments/E8A_2026-11-10_fixed-control-coupling/jobs/44fd8a895daed9d5b2ef00542299906c0aa8249185f545b03527109c6e576790/result.json": "b85024fc6a75133bcd33e81db786d16466d906b9bccde1b7cf47a5cdd5b3d4d3",
+    "docs/experiments/E8A_2026-11-10_fixed-control-coupling/jobs/aca6051a0a0edd7eb1e7b354a479e38866bb16df20107c03e3af56a65aad6028/result.json": "a4c1ca37eb514fda921e68e63889ab932272b2e001253616f39021598feeabb7",
+    "data/em/bb8_glass_h2_p3_final.json": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/attempts/0001/cycle_1.npz": "78ac8c3aead5ecd775699676a8a0cf1c379fb8dcca6a5603c3fd29b1b8e9b0f8",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/cd6bc34df472bdc06a6c10844d45d587cd69d3054b4047c5479cbd0e28feef6e/attempts/0001/cycle_1.npz": "b9c4c2239c11b33e6cf6b87162d6c768253f1498fdb9f3f3ec3ccb811407947c",
+    "docs/experiments/E8A_2026-11-10_fixed-control-coupling/sources/results/e6/E6R_2026-11-09_reset-transfer/registration.json": "43c1531f2174ccc4ed72d16ccb291e4d060b103abca98810b88ce593ab2c0f0e",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+    "results/pulse_calibration/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json": "ac8fae0a7db4de5da04d8235589be15055754f60f8c07cde14deba44a87d0ca9",
+    "docs/experiments/E9S_2026-11-10_spacing-preflight/registration.json": "aac91078ca38536193c4d996d8eabb5fa076b1632d84ee0495eb5c6fa8f61c16",
+    "reference/bb8-baseline/qualification/manifest.json": "f34a29a245f0443d6e660e12a584384cde728925900ad7f43f7be857305847ec",
+    "reference/bb8-baseline/qualification/code.json": "c4072968433a283969953271f3aad755eed28eb5fc49d829c1e557e000c7f77c",
+    "reference/bb8-baseline/qualification/schedule.json": "0a64d513b881eee5402209c8980a26a06f9e955fa906d6ea3d118cad2d042664",
+    "reference/bb8-baseline/qualification/noise.json": "dcb32c8fc29aa3b684c97065f40b8b91873ba3c4f41c0ee10aa5a0a6f89d8c85",
+    "reference/bb8-baseline/qualification/decoders.json": "0e3a829413adaec7bb98560dd47090700565b067d0624774a3f7c50799c752b6",
+    "reference/bb8-baseline/qualification/primary_circuit.stim": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93",
+    "reference/bb8-baseline/qualification/z_basis_circuit.stim": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f",
+    "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+    "src/qldpc_study/coupling_sweep.py": "087a3572ea4180cf33d10c899721319afc0d26697d701816d04e7d68bf3aaacc",
+    "scripts/bb8_extended_coupling_preflight.py": "8202e5d8b3c97bdcf5c0705707e89c80cf216d446e6aeff3af5488abf639d460"
+  }
+}
