@@ -16,6 +16,9 @@ Literature citations do not imply reproduction of those benchmarks.
 
 All active documentation, experiment notes and plot labels are in **English**.
 
+Personal study guide requested in Spanish:
+[all nine stages, results, open problems and glossary](docs/GUIA_EN_ESPANOL_DE_LOS_9_PASOS.md).
+
 ## Plan and current milestone
 
 - [Hierarchical project plan and dependencies](PROJECT_PLAN.md).
@@ -59,9 +62,35 @@ All active documentation, experiment notes and plot labels are in **English**.
 - [E7 closure: exhaustive flag-sector stress, internal-wire invariance and convex-channel linearity](docs/experiments/E7C_2026-11-10_closure-audit/note.md).
 - [Registered Part 8 fixed-control coupling-coefficient sweep](docs/PART_8_FIXED_CONTROL_COUPLING.md).
 - [Completed first E8 grid: fixed-control full-H references, conditional logical-risk curves and absent factor-two points](docs/reviews/NAVNIL_E8_2026-11-10/README.md).
+- [Frozen BP+OSD/BP+LSD comparison on identical records: paired statistics and certified native input domain](docs/reviews/NAVNIL_E8_DECODERS_2026-11-10/README.md).
+- [Part 9 final report, twelve-slide presentation and reproducibility package](docs/final/BB8_FINAL_2026-11-10/README.md).
+- [Part 9 delivery checks and interpretation boundary](docs/PART_9_FINAL_REPORT.md).
+- [Prospective physical-spacing study: comparable geometry, precision, gate and control criteria](docs/PART_9_PHYSICAL_SPACING_STUDY.md).
+- [Executed spacing preflight and next-stage readiness](docs/reviews/E9S_2026-11-10_spacing-readiness/README.md).
 - Part 6 checkpoint: **`1d7565b`** on `research/part-6-channel-validation`.
 - Part 7 checkpoint: **`db32b19`** on `research/part-7-circuit-fault-integration`.
-- Working branch: **`research/part-8-coupling-risk`**.
+- E8 coupling-grid checkpoint: **`a546bc7`** on `research/part-8-coupling-risk`.
+- Working branch: **`research/part-9-spacing-study`**.
+
+**Physical-spacing planning is now underway.** The E9S S0 registration and
+analytic preflight pass for 80/100/120/160 µm at fixed chip/stack/boundaries,
+with unchanged intended gaps/overlap. The current suite has **137 passing tests**.
+Complete C(d), pointwise intended-gate validity and downstream numerical precision
+remain unestablished. The nominal full and no-parasitic arms both miss the gate
+aspirations. Next are the spacing-aware layered mesh adapter, nominal control
+feasibility review and measured host/resource registration; no new PDE or
+physical propagation was launched by this preflight.
+
+**Part 9 report delivery is complete for the declared conditional BB8 study.**
+The package contains the English report (Markdown/HTML), twelve slides
+(Markdown/HTML/PDF), five figures, canonical tables, claim ledger and source/output
+hash inventories. At that report cutoff, 133 software tests passed; verification reconciles
+the same 2.6M records, paired confidence calculations, twelve slide pages and
+75 local links. A separate-directory rebuild reproduces all seven canonical
+data/ledger products exactly. This is report traceability, not hardware or
+geometry-transfer certification: `safe_spacing_um=null`, with no factor-two
+point in the tested coefficient grid and no statistically resolved decoder
+advantage in the 52 paired arms.
 
 The local starter verifies BB8 matrices and distance, generates a two-transmon
 geometry prototype, and runs a Z-only code-capacity development experiment.

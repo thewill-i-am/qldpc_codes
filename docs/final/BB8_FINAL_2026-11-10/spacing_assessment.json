@@ -1,0 +1,29 @@
+{
+  "status": "GEOMETRY_COUPLING_TRANSFER_NOT_ESTABLISHED",
+  "audited_geometry_spacings_um": [
+    80.0,
+    100.0,
+    120.0,
+    160.0
+  ],
+  "audited_geometry_scope": "Historical deterministic polygon/mesh cases, not matched-stack accepted EM spacing samples",
+  "nominal_spacing_um": 100.0,
+  "accepted_current_stack_matrices": [
+    {
+      "path": "data/em/bb8_glass_h2_p3_final.json",
+      "run_id": "GF_2026-11-07_h2-p3-rs02",
+      "nominal_spacing_um": 100.0
+    }
+  ],
+  "nominal_near_edge_mesh_um": 2,
+  "geometry_coupling_map_validated": false,
+  "coefficient_grid_is_distance_grid": false,
+  "safe_spacing_um": null,
+  "distance_factor_two_threshold_um": null,
+  "reasons": [
+    "One accepted current-stack nominal C, not a matched-stack C(distance) series",
+    "Numerical mesh/order and exterior variations are not spacing points",
+    "Hamiltonian inverse-coefficient interpolation has no validated distance assignment",
+    "Risk nonmonotonicity blocks an unsupported unique inversion"
+  ]
+}

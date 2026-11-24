@@ -38,6 +38,53 @@ notes, plot labels and user-facing project text are written in English.
 
 ## 2. Current state: distinguish this project from prior work
 
+**Physical-spacing study registered, S0 executed:** the owner's instruction to
+develop geometry→C(distance)→logical-risk transfer is implemented as
+[E9S](docs/PART_9_PHYSICAL_SPACING_STUDY.md) on `research/part-9-spacing-study`.
+The [readiness review](docs/reviews/E9S_2026-11-10_spacing-readiness/README.md)
+records four analytic 80/100/120/160 µm candidates at fixed 2920×3000 µm chip,
+unchanged stack/intended gap/overlap and fixed primary numerical exterior.
+Independent rectangle-construction and inverse-C finite-difference tests pass;
+the full suite is 137 PASS. S0 performs no mesh/PDE/dynamics/sampling work and
+does not establish C(distance). Its source/output hashes are sealed. Full C(d)
+must change local/intended terms as actually extracted, unlike the old E8
+coefficient interpolation. Fixed controls are primary; recalibration is deferred.
+An explicit working contrast budget and tested-point admission rule are recorded,
+but capacitance precision and hardware safe distance remain null. S1 needs a
+spacing-aware layered mesh adapter, complete waveform-dependency reproduction,
+control-functionality review and a measured host/time/RSS/disk registration.
+Both nominal full and no-parasitic gate aspirations currently fail. The final
+E9 report remains a frozen earlier evidence cutoff, not a report of this campaign.
+
+**Part 9 evidence synthesis delivered:** on `research/part-9-final-report`,
+the [final package](docs/final/BB8_FINAL_2026-11-10/README.md) provides the report,
+twelve-slide presentation, five figures, canonical data/claim tables and sealed
+source inventory. [Delivery checks](docs/PART_9_FINAL_REPORT.md) include 133
+passing tests, independent count/paired-statistic reconciliation, 75 local
+links and an identical seven-product canonical rebuild in another directory.
+The reporting/traceability scope is complete. Items 9.1–9.2 remain physically
+unestablished: only one current-stack nominal matrix is accepted, no validated
+C(distance) relation exists, and safe spacing/distance threshold are null.
+No new physical or Monte Carlo campaign was run for this synthesis. E8V and
+Part 9 are pending commit; the build records that worktree state explicitly.
+
+**Frozen secondary-decoder comparison complete:** E8A is checkpointed as
+`a546bc7`. On `research/part-8-decoder-comparison`,
+[E8D/E8V](docs/reviews/NAVNIL_E8_DECODERS_2026-11-10/README.md) applies frozen
+BP+OSD/BP+LSD to the exact same 2.6M records in 52 paired arms and evaluates both
+over the existing coefficient grid. There are zero paired simultaneous-band
+advantages and zero Holm-adjusted McNemar rejections. Exact finite-model
+LSD-minus-OSD differences are tiny (-2.08e-5 to -2.40e-6 at reference grid
+points), not an empirically resolved hardware improvement. Primary results,
+physics, records, seeds, priors and flag-unaware decoder inputs are unchanged.
+The native converter and DEM certify rank15 support (32768 valid sixteen-bit
+words); all sixteen detectors are retained and no shot is removed. An initial
+invalid-input native-LSD probe is preserved. Recovery certifies that off-support
+Fourier completion cannot change any failure operator. Cumulative execution is
+719.76 s/3600 s, ten/fourteen worker definitions, 130 tests passing; no new shots
+or Hamiltonian propagation. This completes plan item 8.5 for the conditional
+BB8 setup, without claiming an oracle/noise-aware or universal decoder ranking.
+
 **First E8 coefficient grid complete:** E7 is checkpointed as `db32b19` on
 `research/part-7-circuit-fault-integration`. On the new
 `research/part-8-coupling-risk` branch,
@@ -507,6 +554,14 @@ recovery and absence of double-counted noise.
 
 **Owners:** Dan and joint analysis. **Dependency:** G7.
 
+**Separate decoder comparison executed:** E8V now supplies the frozen BP+LSD
+secondary analysis on the identical primary cohorts and physical grid. Paired
+confidence statements and multiplicity correction retain the unresolved/null
+comparison. Both methods use the same baseline priors, so this is algorithm
+choice under a common noise-model mismatch, not a measurement of the benefit of
+an optimized physical-model-aware decoder. Native input support and spectral
+off-support noninterference are explicitly certified; no detector is dropped.
+
 **Exploratory nominal points available:** E7R provides exact finite-model
 decoded rates and 50000-shot/arm estimates across 52 registered arms, preserving
 all leakage-response hypotheses. Monte Carlo correlation differences remain
@@ -537,6 +592,19 @@ effects from decoder-model mismatch.
 ### Part 9 / E9 — Spacing interpretation and final report
 
 **Owners:** both. **Dependencies:** E4–E6 and E8.
+
+**New prospective work:** [E9S physical-spacing protocol](docs/PART_9_PHYSICAL_SPACING_STUDY.md)
+now implements registration and analytic preflight toward 9.1–9.2. Four
+comparable polygon candidates pass S0 only; no matched-stack EM distance series,
+downstream EM-precision certificate or engineering gate-function pass is implied.
+
+**Executed status (November 10):** 9.3 delivered as an evidence-bounded report;
+9.1 geometry–coupling transfer NOT ESTABLISHED, so the spatial translation in
+9.2 is withheld. The machine-readable assessment keeps `safe_spacing_um=null`
+and `distance_factor_two_threshold_um=null`. G9 report traceability passes for
+the explicitly conditional claims; this does not close the outstanding physical
+gates. See [package](docs/final/BB8_FINAL_2026-11-10/README.md) and
+[verification scope](docs/PART_9_FINAL_REPORT.md).
 
 9.1. Validate the geometry–coupling relation and intended-function constraints.
 9.2. Translate to pL(s, overlap) only where justified, propagating numerical/model

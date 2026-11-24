@@ -1,0 +1,2604 @@
+{
+  "at": "2026-11-10T22:30:40.044962+00:00",
+  "source_commit": "a546bc721ddb1532d4a3f0d8b77f499c13f21450",
+  "plan": {
+    "config": {
+      "run_id": "E8D_2026-11-10_frozen-decoder-comparison",
+      "source_e8": "E8A_2026-11-10_fixed-control-coupling",
+      "source_e7": "E7R_2026-11-10_record-aligned-pilot",
+      "decoder_contract": "reference/bb8-baseline/qualification/decoders.json",
+      "policy": "Compare primary BP+OSD and secondary BP+LSD using their exact frozen G1 constructor settings and the same baseline DEM/priors. Do not modify physical channels, input preparation, leakage hypotheses, flags, raw records, seeds, original cohort sizes or primary intervals. Flags remain diagnostic, not decoder side information. This isolates algorithm choice under the shared baseline model; it is not an oracle/noise-aware decoder experiment.",
+      "statistics": "Reuse all 2.6M E7R raw measurements as paired observations. Count n00 (both correct), n01 (OSD correct/LSD wrong), n10 (OSD wrong/LSD correct), n11 (both wrong). Report LSD-minus-OSD difference, per-decoder Wilson95, and conservative simultaneous95 paired differences from Clopper-Pearson bounds on the two discordant categories with alpha=.05/(2*52). Report exact two-sided McNemar with Holm adjustment across the 52 fixed arms. No extra shots, optional stopping or hypothesis pooling.",
+      "exact_grid": "Build exhaustive 65536-entry LSD tables and directly audit reordered probes. Compute positive decoded-failure POVMs using the unchanged E7 kernels, and compare full 2^18 saved joint distributions at both endpoint processes. Evaluate all 15 E8 numerical processes, twelve contexts and both correlated/matched controls under both decoders. Reproduce all primary rates within 1e-10 and require decoded time/basis variations <=2e-4 for admitted secondary conclusions.",
+      "guards": {
+        "exact_rate": 1e-10,
+        "reference_variation": 0.0002,
+        "numerical": 1e-09
+      },
+      "master_seed": 2026111085,
+      "limits": {
+        "maximum_jobs": 14,
+        "seconds_per_job": 1800,
+        "campaign_wall_seconds": 3600,
+        "disk_MiB": 256
+      },
+      "parallel": {
+        "workers": 2,
+        "threads": 1,
+        "aggregate_memory_GiB": 8,
+        "host_memory_reserve_GiB": 4,
+        "available_memory_fraction": 0.5,
+        "memory_safety_factor": 1.5
+      },
+      "stop": "Complete two frozen decoder jobs and twelve context jobs, or stop at a decoder/settings/record/numerical/resource failure. Retain null/negative differences and identical tables if observed; never tune settings to obtain an improvement. No automatic extension.",
+      "scope": "Separate conditional BB8 decoder comparison and exact finite-model grid. No new physics, Monte Carlo cohort, hardware calibration, geometry-to-spacing mapping, other code, push or extra commit."
+    },
+    "limits": {
+      "maximum_jobs": 14,
+      "seconds_per_job": 1800,
+      "campaign_wall_seconds": 3600,
+      "disk_MiB": 256
+    },
+    "parallel": {
+      "workers": 2,
+      "threads": 1,
+      "aggregate_memory_GiB": 8,
+      "host_memory_reserve_GiB": 4,
+      "available_memory_fraction": 0.5,
+      "memory_safety_factor": 1.5
+    },
+    "sources": {
+      "configs/e8_decoder_comparison.json": "1918264d0909dad5886a626b8cb101f6413c09c732f5c4798daa893a22d7de49",
+      "docs/PART_8_DECODER_COMPARISON.md": "79ae1814bafe5919487fb165940bb8eb3de2a723f44b6081df1bd13292bef531",
+      "src/qldpc_study/decoder_comparison.py": "860743dc1517f95118446d13a23776dcc84cc5199751426f09f4621f1686902c",
+      "src/qldpc_study/e7_sampler.py": "1bc4d3159966a0c2866ecc7119f0b3598f8004fe59f3f69f1a9f46f7012d44c5",
+      "src/qldpc_study/e7_support.py": "670b48244d6fae3fb58900f975014f9d921bc96e039e4c21d081386335c2040b",
+      "src/qldpc_study/window_interface.py": "3bbcf487e6f868650ea606a747808ac45f565e483bbbfe90bbd9a48de3d7e5f9",
+      "src/qldpc_study/window_context.py": "ee298a0b847fc80d221df8a2d585f7d2f7e8c83571a578b1c7469c1f4e4a0b3f",
+      "src/qldpc_study/clifford_context.py": "359ce7bdb3fb8a7356f7798cff479b67c6ecc2d6849226324653e286e617d0bc",
+      "src/qldpc_study/channel_screen.py": "f6b139f6a04c7f952b6777616ee9fa9f4468cc1602a91297196e7e314cefae4c",
+      "src/qldpc_study/dynamics.py": "b1bbbda744f976aef83e8182db6836d34c0a29260e30b078aaf6b86400163226",
+      "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+      "scripts/e8_decoder_worker.py": "0939fe7f4bfaa350ccaa0bef83e2e5cb7df2da3e9a847eca0762ffc5b6549b7c",
+      "scripts/run_e8_decoder_comparison.py": "92eff9511a322d8deb79b996aef979918bee705d6a91f435cf0b7dc144b6ac1d",
+      "scripts/export_e8_decoder_comparison.py": "4e17f357a48ebec2bd464559ec2b6dbab418ee205d4ce02492b4479c4b38f108",
+      "scripts/verify_e8_decoder_comparison.py": "30d82439fe36e0d8d1e2bd66a895d7078675e41fda69afef52faf383c83771d9",
+      "scripts/pulse_calibration_worker.py": "49b8f21fa483782e5f9378ef99ebe0c5fc8149359264b74a42a5748f9190ff0a",
+      "scripts/pulse_calibration_pool.py": "3bcf5cd64c14cbeccb1506bde72714112bafc583ae54d0630ca0767b396fda38",
+      "scripts/pulse_pool_optimized.py": "8921aa49512b994ec04f05bec6ce4cf15a4f7e59d5400f772b2285ad00c6690e",
+      "tests/test_decoder_comparison.py": "3ef847884c7a0a9d9e92e60896ddd33f2ae7f77e945e606f2e8c2888009794bf"
+    },
+    "inputs": {
+      "results/e8/E8A_2026-11-10_fixed-control-coupling/registration.json": "aa13feb17a0c8c153f998171961e9cc5a584706aabcefc845d9a9d73c4d81df7",
+      "results/e8/E8A_2026-11-10_fixed-control-coupling/review.json": "f5cade8cdfa4c52b2865d7c3a63dab30529711ec4303afa8cde73af2c6c7bf37",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/registration.json": "866c07e090a1e827a125c459913b6fab28077032d649d5ac2a8b42e0792b7747",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/review.json": "a6e58cfce159527cfa896a06d63d52f1e3642fc216892bcd6cc2201627a8812a",
+      "reference/bb8-baseline/qualification/decoders.json": "0e3a829413adaec7bb98560dd47090700565b067d0624774a3f7c50799c752b6",
+      "reference/bb8-baseline/qualification/primary_circuit.stim": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93",
+      "reference/bb8-baseline/qualification/z_basis_circuit.stim": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f",
+      "docs/experiments/E6W2_2026-11-10_stable-window/window_process_full.npz": "aa6ee90841c9e913b75bd9b233af0baa5982ceac173b705d5d6593a6b231dc4d",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/bb91e30592693770dda2653d8168351ce4fbcd348c136a785b69ac820fe2a77c/attempts/0001/process.npz": "de0fbdb97acfb7ea3b86a8b783b31c55e9e4bc03434d6b009064a647c8658d2f",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/7602364a3876bb1b3f16bc46d0e4df972271602002b7bbd723dd1cef4723b864/attempts/0001/process.npz": "493451f0d3b471c6e8944de01a2285cc316f8eb7ff3d6a2ff91ae4a14164d472",
+      "docs/experiments/E6W2_2026-11-10_stable-window/window_process_no_parasitic.npz": "3cb44d2e40b07e2d734a71d9f49b71ae93c9b7ec3763b6e95be3ce687599d94b",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/c16dcb77a2b20dbeda18355e2ad5e5369e333eb327b11cc676200367ff3f79ae/attempts/0001/process.npz": "ca63c402cd06adaebff8a523f3c5f21f3838ff2b6219fde652af214b974311bc",
+      "results/e6/E6W2_2026-11-10_stable-window/jobs/cdce3d871fbcff2a52ae1a595bee2e2577dc31e1cd4391f706f38a418a82db7d/attempts/0001/process.npz": "e9b5348bede782a26ff2a0f1af92d087b7912fdd90b54943a25b2e7ac55cb00f",
+      "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/514fda449881c1f3a37d24137551029444c3468c11d814c6c467a43355952947/channel_baseline.npz": "9961da412efc1d2e47b6fbbf94c52abf109995a3313a00e0f9f9194b48caf7c0",
+      "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/5eee7d07f2275382e303c8569394933f8d7899f355032c736610573bc2108c55/channel_baseline.npz": "42fe899ec04c747b31a44f4e569ce9479020f7d174c1fad5e157e02088fb4827",
+      "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/34c99dd671b0e4361c4a777d07daef15254f4f251625a85bd0af351837e7bd02/channel_baseline.npz": "73fe389fd2bf56d2160a47c1e0b6fe8ca69d405c535606fb4c8b1f931077fe96",
+      "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/dfe41a8813c33d51d2b800140c321b61f7ee126395a1bb7eed9922cb7ca3fe34/channel_baseline.npz": "ecb5903629c196dc8a28be2139641ab4d13505043fd70e0bc097062369a49f55",
+      "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/c2592477bcc17972a4466701327d7ccb465818d02d1e43dcd2e0836a1a38b6da/channel_baseline.npz": "87e51ff8fadc8a74151c18597c8d8a8b684dd5f3c44e64e77e2aab963f90819b",
+      "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/92d1b596051d806f6ac06a939a97dcfb1d6d9152357406cc22e951052d418477/channel_baseline.npz": "1fd08f3b295693b3869065364b9f8cf7421bd75adb2599968558b5b113034dfe",
+      "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/aa0d911332af34b931138e4f75b362afa334fd8c5912bf9d49a0b642868ab1f3/channel_baseline.npz": "faea3bb8bd7bfc93d2339ddb139e033851bb36627373b225d7f90a64e967131d",
+      "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/44fd8a895daed9d5b2ef00542299906c0aa8249185f545b03527109c6e576790/channel_baseline.npz": "da63a2acbafdb655da5082e6252d3c40d9f325ddfbb6a0030f2ec8ad00660226",
+      "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/aca6051a0a0edd7eb1e7b354a479e38866bb16df20107c03e3af56a65aad6028/channel_baseline.npz": "8aecfa22893d6b8079796e426696f7977670979af7d02062f59cc2a4e6abb722",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ff04ebd1a93ad8ba2e306fd960b0337a150e2089559527562a13e4189c7e799c/result.json": "4abc694ace649cd4a5d21dad9dccae78c83deae38d3566d93a8e2874cb9d65d7",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ff04ebd1a93ad8ba2e306fd960b0337a150e2089559527562a13e4189c7e799c/imported_decoder.npz": "c568170b0879b7e327c35afcb37cf926484f49f90b909fd2fa54a62e9d9be360",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/result.json": "677043856fbaab0b6749b144c9044510d766a2677c974ec97fdbfb9a10eefd81",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/imported_decoder.npz": "424afcc61d719d4fc557785c9f4b06f3a11ada45eb643264080dcb6a2a82b45b",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/result.json": "101d91809c31fe3e3c174bba2e3e5ad7a8e1349b21d1c225f063d1ce8ab520cd",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/attempts/0001/compiled_model.npz": "2f90e3795adbbf072c883adcfe94e7dd4cb186340e716fa3ffd9e3d96438efb3",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/attempts/0001/exact_joint.npz": "2e7d36557cdc40392538faeb8cb00dc7bab45bf1f584ac6d2578439d36b37441",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d9ec4d7556086ee508884aeda5c7a8f1a0e329f603ab31b380802304569a09a5/result.json": "f8f34b1b25606c8236a8f5bb72a39072a291afe63a5077b65495953ca24527e8",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d9ec4d7556086ee508884aeda5c7a8f1a0e329f603ab31b380802304569a09a5/attempts/0001/compiled_model.npz": "d89e5c236553355ef45f01a428e88418e86b0e07fcabddc14627f8629c897797",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d9ec4d7556086ee508884aeda5c7a8f1a0e329f603ab31b380802304569a09a5/attempts/0001/exact_joint.npz": "548699c872ad5e71b9cd8e28edbf827cdd8ea95c86b636f9478a6cacabd2a31b",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1667f34020a86a94d096467cff7abc04f2bc34ccadd5f7aa97ee5272e4efef71/result.json": "ad5397412e5af857389872ecc63d721475502a529063540760c30d02eac49222",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1667f34020a86a94d096467cff7abc04f2bc34ccadd5f7aa97ee5272e4efef71/attempts/0001/compiled_model.npz": "3bed8709d2ce5c18c410f312fb8b074a2ad35ba57770acb460fe68fe246e46d7",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1667f34020a86a94d096467cff7abc04f2bc34ccadd5f7aa97ee5272e4efef71/attempts/0001/exact_joint.npz": "c909763be04f19f6682f2ab1a9bfcd7ba1cee3dd67b1917759f72645febb6283",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/109cb6cabc8a3cddeaa3889d458601be49117147ba75d999d6312eb1a597f5dd/result.json": "bf4b9441904cfbc72567d5233967b302ca2ab25fa2dd8cdc4d14d313acab6020",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/109cb6cabc8a3cddeaa3889d458601be49117147ba75d999d6312eb1a597f5dd/attempts/0001/compiled_model.npz": "f7e36ffa635870dda9e23d478881a83594761ceab990190a81bc4ee592c52e37",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/109cb6cabc8a3cddeaa3889d458601be49117147ba75d999d6312eb1a597f5dd/attempts/0001/exact_joint.npz": "3e5dcf827b089158056097128e4233c8c8e8fb04272f55f20d122ec0e07d8c5e",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/result.json": "7419be3846bf5fa6c158ffd228bbf87d81727c9245cf77de70eda7725cfbcf22",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/attempts/0001/compiled_model.npz": "6efc5ebf2bde53e8ace566d034733bd7a3e72ae7a7c60aafb005decf89e97056",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/attempts/0001/exact_joint.npz": "c640c68a13fcffdae2b99e74962054453ecf54d348d05e57eabf645448beb814",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/af1cd1d65e5fbe346a479ac24b96e71bca1ec0b8293b7736d279abf69c95a5c4/result.json": "f00883c1964d0cdec76c17320d299d2839d7d8dfd82c239635b657eef4972f29",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/af1cd1d65e5fbe346a479ac24b96e71bca1ec0b8293b7736d279abf69c95a5c4/attempts/0001/compiled_model.npz": "016e80f259aa58bdbe41ce543330cc5036f5c2e78ac1688823345c6592029a58",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/af1cd1d65e5fbe346a479ac24b96e71bca1ec0b8293b7736d279abf69c95a5c4/attempts/0001/exact_joint.npz": "e1cf0c7c91ae0abad8e0563e9ea8f225359674301044706cd3e2f2b7e75fdef6",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b867dd3deca64ec993ef9dc33c41055c6c524c3616ab1d994dc21ba7d92af7c1/result.json": "0653492fa070797bbe041f35269f99b9a1166fecaf0dcc6c777fa5ffd76e5251",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b867dd3deca64ec993ef9dc33c41055c6c524c3616ab1d994dc21ba7d92af7c1/attempts/0001/compiled_model.npz": "d4319d3000fd32e116828ce5ff1d2c6161ad0539d5debf2446edb493d6ce77cc",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b867dd3deca64ec993ef9dc33c41055c6c524c3616ab1d994dc21ba7d92af7c1/attempts/0001/exact_joint.npz": "8a64e179d9c3e7b78a1e03141027ee8cca56596a75de4e5d9cfa25906d33c53f",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/result.json": "ab8fbd899794fc93323cff80969d187eb30f1d83d5108e76882a804eaa4206c5",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/attempts/0001/compiled_model.npz": "6504358c298decf55113c0f59a943bac0a8083f6d89520205a4b2792d6417d71",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/attempts/0001/exact_joint.npz": "b50c639b123f3373eed2b24049d6f19c1e677bcd6213eb89b719fb123c32320d",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/result.json": "3a98fecc1bcb52e08f90bb9930e0fa677b22ef7c16cb02f36be664ef024041d2",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/attempts/0001/compiled_model.npz": "16f7b65db028a8f7492662c829929e70ff9e3c477bdbe968d5a2e07d0797bb64",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/attempts/0001/exact_joint.npz": "df860d45a1f889ac5928f762fc3c5606962491b5d608090318a295a08bd66290",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3335d7ed48240fc75126f6e466349823821b117aba9b8908c89a6ca7c7934252/result.json": "fd3b625fcd7f191bf5cf5fc050bf220b592b0a6789b1c0261364acd8dea6dbb5",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3335d7ed48240fc75126f6e466349823821b117aba9b8908c89a6ca7c7934252/attempts/0001/compiled_model.npz": "360e27122ee04be600b1c4fef0e95c805aa8003787bc96c3c686f239177f4788",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3335d7ed48240fc75126f6e466349823821b117aba9b8908c89a6ca7c7934252/attempts/0001/exact_joint.npz": "a6a90fe2b3ef56d5249fab073af8b3f704d79e9245e0446b1914a023623320dc",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/result.json": "0028f0019260d6cbac5d749c8cd90d41b9da9052471ae534e2880ca8de3b6c8e",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/attempts/0001/compiled_model.npz": "664f7d5d5d8e675f592fdf302eef8745ce6b5092a3254a66f5cc44cbfe930613",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/attempts/0001/exact_joint.npz": "2ed1cfc7de5c4d81f807b3ff9f5c777516d9cf5c91f9afb4fb77383dbab0a09b",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1467d00c1644373cc8bc8991faba98c142bd5f243cfd88a217654f944105378f/result.json": "f89897a83815090f71c9766fb93d70ea145be39b4324afb4b0a27c6cfdd5f544",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1467d00c1644373cc8bc8991faba98c142bd5f243cfd88a217654f944105378f/attempts/0001/compiled_model.npz": "492075294a0f441780182fcb8a981fc8b8420f36796fcbd7312ebb2b81e5a06e",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1467d00c1644373cc8bc8991faba98c142bd5f243cfd88a217654f944105378f/attempts/0001/exact_joint.npz": "a6a90fe2b3ef56d5249fab073af8b3f704d79e9245e0446b1914a023623320dc",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f8de09a71f98b46eb8aadb3a2572374024cbb6fd4aa499ea046a915c62ff121/result.json": "e3e0a503bdc70155ffc5eec62f181ebe0d5ce9481f9b7ed77fda8e81eb6bf716",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f8de09a71f98b46eb8aadb3a2572374024cbb6fd4aa499ea046a915c62ff121/stage_samples.npz": "553cad042eb576cd94f3121cd2e76b008c858f1ce54829fceaa484b899bb5563",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/51781baceeab01563e8430d201792e36aa049277145e17c6989fceb16fcda4ba/result.json": "1c330dc7a851bf7844f60c4d052846467e0953415349748e102c0b0fe38eea3c",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/51781baceeab01563e8430d201792e36aa049277145e17c6989fceb16fcda4ba/stage_samples.npz": "9dc4049dad3c8bb6c67ebc34fefdcc5409f94cd4255e7804887dbbe19d7ddacc",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1f0f7a32565e467f1c38dd0963775c7abe0612aadd26c3738e0d8e8d8d5083cd/result.json": "28ec04426ca3cdd9587ac689dc841b1eb2e5ff6f206d2b0b12e15687e7065801",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1f0f7a32565e467f1c38dd0963775c7abe0612aadd26c3738e0d8e8d8d5083cd/stage_samples.npz": "1b192f71c4722fce02b8c347587ad2ad463395f2f69793419068d1269b4b1b2b",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/214d4c511ca5ecd6028d7a93cc35e5eca1b043107ddcaaaa2c2bc5c13994e5fa/result.json": "84b3bf9658916de7fa0bfd5f93607751e905b6a54d3f1270d2acccec84743e0c",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/214d4c511ca5ecd6028d7a93cc35e5eca1b043107ddcaaaa2c2bc5c13994e5fa/stage_samples.npz": "71450a136006b41be6a617a66d70dac902c3b9c86edd8de64f5f7f402a192a4c",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d571171147b5630795452eab30211045c990fc4abf8bd7f06d0f0d889891b26b/result.json": "5c7d937894280c3c96763b3b661021ac5ddc82292e90796cab03acf8dfd71a06",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d571171147b5630795452eab30211045c990fc4abf8bd7f06d0f0d889891b26b/stage_samples.npz": "bf5128d154c382bed57dc4b0a34d234208e3a3c24d0b87904bc8feba103c57b2",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/5fae5c68a6ed165b9cee473486c4e8283aadb61763bb076cafc7a6960523b031/result.json": "426d12eea2a31e167c5dbed249643b0f85dda7063db253c756b8268f2f6eb74b",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/5fae5c68a6ed165b9cee473486c4e8283aadb61763bb076cafc7a6960523b031/stage_samples.npz": "d2a8e247616708be6da62c15d1d22f73831019a43a9547b2e8dc82382eec9fad",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/6bba331f4a6007d62321bd83fd52456aa9dd1644658d6eeb5f0b1a1cc0035384/result.json": "ddb7fd7abb81bc4794d16a29f69ead67c267d9271b0d4d8707aef2fa9f756356",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/6bba331f4a6007d62321bd83fd52456aa9dd1644658d6eeb5f0b1a1cc0035384/stage_samples.npz": "d9c03743b272a8da96ce8aad6e08944b1a0a170db56dacdab6dd7de804752cff",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/e209540da2c0475a3bc58e4112e0e40efce552cb3eb5a12026ddcaffe4671abc/result.json": "43f561b13b49fd71a59111ed7efbb03c7c08871cb8cc7d63716b397f2d5e7195",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/e209540da2c0475a3bc58e4112e0e40efce552cb3eb5a12026ddcaffe4671abc/stage_samples.npz": "bfb8fbdad7baad20d77b673fbc314b0a5286f5c319c032f43685df84400cc68c",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/cffb32357f41714ff7a2db8a136826cbd1b66b99c902fade0e7f4efba6458943/result.json": "be60a383ed05ff1f9a91e8c051cf72394aba3a7d3c1fb64f8428fb76ed04c3fe",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/cffb32357f41714ff7a2db8a136826cbd1b66b99c902fade0e7f4efba6458943/stage_samples.npz": "6696831d448bda7bd167396ceb98afaeb7cd823cf31454dc1de2fbc35bb9a480",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ea2daa3593d83842fed92eeaccaa45c84cff464d13e9b8548e920ab0c3d52799/result.json": "78569fc5a230b7f28508fc13d64f7d263e9bd4b1a1cf7ca1aeb88fc17826d9d7",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ea2daa3593d83842fed92eeaccaa45c84cff464d13e9b8548e920ab0c3d52799/stage_samples.npz": "69e4d1c7b6b54c70723c2cb2c796d1efe2e90efe1b6066a0c3442ba3f3154ec9",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/62431b15de837e45291878bd483d68c0f303c25758b3d7e27ffcc3799f3e2087/result.json": "cb938e69cb5fe5f2adf2dc137cbdd5ef31b35326c8fb68e43f166041534f7006",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/62431b15de837e45291878bd483d68c0f303c25758b3d7e27ffcc3799f3e2087/stage_samples.npz": "697b37ff110dccb813b1391ea03ae30ce9431c8f26e4ad489d8772e62a8ade5d",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/4f173dbeac4cf83bbe6fa152b81e4afe8aa41e906cd394ab19da6fe1c625c0c2/result.json": "7927507abc3a3fcf3dc992db6b4f274383175a896226821fac19b09f0e51fbd5",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/4f173dbeac4cf83bbe6fa152b81e4afe8aa41e906cd394ab19da6fe1c625c0c2/stage_samples.npz": "51a2a1355653d25bbb3b6c506113107c515798cc30435b1c3bebe74e08a794da",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/8c89a86299ed31ef927577cd4ebabe6cb2441a64fb720e7b7b04ff9961bb3b51/result.json": "a3ffd13baa3735a3bdfd09e6615724deb1adc13585c77e8362d693fd67451245",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/8c89a86299ed31ef927577cd4ebabe6cb2441a64fb720e7b7b04ff9961bb3b51/stage_samples.npz": "e0b36cf5086a9a7c0ce0e2cd50c1e09d7a68d47c3f3cb1be31d3a7b6f7153f95",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b6ecd1b1da0ff345c1634dfcdd6ef98d9bc18e00d65f5d5d8d8f51303fa8c9ac/result.json": "0d03390c69a9e85f31ee83c01a1539c12bd1fc1c378fb2309d912fdd2b3493f8",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b6ecd1b1da0ff345c1634dfcdd6ef98d9bc18e00d65f5d5d8d8f51303fa8c9ac/stage_samples.npz": "36e16f4626db2931d41551b69ce788439cc65fe06b9453bc010e94959dc47abd",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/69f428f8da444683c444fefadc0d046d658d5c4784a7a4fc79d2cee2767a5492/result.json": "ce6ae791a0cdaaa6e439600d7b63df38fc53347e2e01cae7fd3c08fe5bfeb367",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/69f428f8da444683c444fefadc0d046d658d5c4784a7a4fc79d2cee2767a5492/stage_samples.npz": "e87911df66feb66719df8c1aea313ef7f9194f14ee352432c0525f6510b44f5a",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/e8e334c5a8aeacaf6d667791dccd619e394cb189dda5e298713086411a3d5100/result.json": "87e8eaba5c59604c2fa4fd113e8764cf279a215bf228508c51baea82f9cbc7c9",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/e8e334c5a8aeacaf6d667791dccd619e394cb189dda5e298713086411a3d5100/stage_samples.npz": "48afc14600efa5e97167df12a9f9511fe92b78d1a5fd386e63ffdeadef9b7769",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/cc262bf30002cd653767fbfc1e74b74b72b4ad4e58894e1defeee01a74e7caed/result.json": "738602a42b484ef8fca40ccbf5e5876956ea5a91a83f5295efc378bb0063e9be",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/cc262bf30002cd653767fbfc1e74b74b72b4ad4e58894e1defeee01a74e7caed/stage_samples.npz": "c314d038403aca079f6793a4fecb05791be3b08d3775fc7c0575935d64e788fa",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0ca5bbd79102f8942643315ba2f0be91e60b7fbb54c6e649114b7cfcad665fd4/result.json": "ea2cb2008e0337101e7aea4eff43e8d63bc4ac22e4bbd1e284c1ef6ceafb44a4",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0ca5bbd79102f8942643315ba2f0be91e60b7fbb54c6e649114b7cfcad665fd4/stage_samples.npz": "dba7c72076564088aded83420a21f8cad827345330ab1870c5134a3e5aade8ae",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/4768710d061f9696df7c2abd1c8105dc7826907ff7a981268d178ace76bfb43a/result.json": "74e543d1f359d7eb2ae5b4cd602fd55e7ad27ca35f5ef1881e66474546304b5b",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/4768710d061f9696df7c2abd1c8105dc7826907ff7a981268d178ace76bfb43a/stage_samples.npz": "b74a7b186b699e9d15f2e8a6c3946e0c7317ad7fb593d888766fa6d3466c651f",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/6ce836b4e72c5ed39b175cdc6bcf73aee2de128c28b04c57d0abc2c942f9741a/result.json": "970fb1f43e1604dab83be3c4dc3bc6e1a0daa22c215ccaf8d91a4e866155dcd5",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/6ce836b4e72c5ed39b175cdc6bcf73aee2de128c28b04c57d0abc2c942f9741a/stage_samples.npz": "c5444340a0099548aed64126be05207a24c89f1c73dd489311c3601866d17afb",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/97e8eda5cd2928af8cbc16d77e492ddf91a26dbe58c606e6eb390613dcf46b8e/result.json": "553b440a344064e9f2ecdbd013910496aca5c9c466c943cbc90c42e6e9d76638",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/97e8eda5cd2928af8cbc16d77e492ddf91a26dbe58c606e6eb390613dcf46b8e/stage_samples.npz": "13890bb03f8c87ccf6dfc28091ee8b466d6b504522a8c7d6c1db06320b8ca3be",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/7cda656b3129caa6f98aadb3aba42aac150f7eefec49e9e67c41f59bd2e63a85/result.json": "175f7fe72e3a514f2398b78dfba77a3106d3ad10853ba072d2cadbcca3b59915",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/7cda656b3129caa6f98aadb3aba42aac150f7eefec49e9e67c41f59bd2e63a85/stage_samples.npz": "60b00e536bd3475afa8d48e35963e6e60fd27dbb730bf1e5d0322f2a5b72cb5c",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/cfb7fb497b23c9a9f4aaa3491fce9cdc67438f022cacc4de038a8a88497e34f4/result.json": "1124e9fb1e7695f268a5beb424a86551351f8ec9cdc69f50c3908972d59e7861",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/cfb7fb497b23c9a9f4aaa3491fce9cdc67438f022cacc4de038a8a88497e34f4/stage_samples.npz": "08fad3de5501373bb775aa61ce9ed10ac6881543557b3c6f6149bcf062b0525f",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3864699a93fd17097f64552df7b47794ea022f73f05af9c881c7e0058ef10813/result.json": "01c4bfe5df5ce005c93246a8b914b390ee4274cdaea0836f430529116a9792df",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3864699a93fd17097f64552df7b47794ea022f73f05af9c881c7e0058ef10813/stage_samples.npz": "db8db0648775ece974c2b3b2e677107f3ac09c9f79a2e6c44022612d307902a7",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/f65f19f01dd23ba55edbcaf155d8d824ada1323914a504891f60ce8b67a5a276/result.json": "d9d503ba0e7c5d2c3d5a00b1811ade2a95d9d1eab7137025c6f580a1982ea422",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/f65f19f01dd23ba55edbcaf155d8d824ada1323914a504891f60ce8b67a5a276/stage_samples.npz": "e2a2b39458d28ee22e599198b41dd062f3c37bef86a7803853417d848e5cc24e",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/4fbeaa0f807af5360101f2597d9529faa18bdc20b892b591c0ab5c88ee952c24/result.json": "c0c8fac5af8f8e8145abbfe9bc3a2a3260df7b293a668c3d55e1e6f3296691ed",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/4fbeaa0f807af5360101f2597d9529faa18bdc20b892b591c0ab5c88ee952c24/stage_samples.npz": "9c6899bac4c8ede7a57857cef01813c7f7787fce9eae81b9ce2c0b99986e792c",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/7373102d7a4e19416b2619affb29db3e77e0605da9fa2fedc09e08b7a800d69a/result.json": "24cdcbb9303e28039b1b686a76cd244950e4d6b468893f260d716c3d8327d3ac",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/7373102d7a4e19416b2619affb29db3e77e0605da9fa2fedc09e08b7a800d69a/stage_samples.npz": "f9d7a0bb88afc942a4594e836d175332489acdc52de5a34a50346002a2f1483e",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ef02edd72d86255aeba00d5bb6e4f4859730b8c19c8b04ff842d23883df4fc50/result.json": "cd95544f036e5713c6a3abf165d7f45c0c51cae24f8aa11affea65ba20244b72",
+      "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ef02edd72d86255aeba00d5bb6e4f4859730b8c19c8b04ff842d23883df4fc50/stage_samples.npz": "d604e40d21f4e4a695456ad91235d9d75c3ddac5b154c4b9a406e86acc246d2f"
+    },
+    "contexts": [
+      {
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/67739f810bb06d6212f411df62da2c1ca2cad3a6bd80f1db1c233ebbcfbad3b5/attempts/0001/exact_joint.npz"
+      },
+      {
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d9ec4d7556086ee508884aeda5c7a8f1a0e329f603ab31b380802304569a09a5/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d9ec4d7556086ee508884aeda5c7a8f1a0e329f603ab31b380802304569a09a5/attempts/0001/exact_joint.npz"
+      },
+      {
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1667f34020a86a94d096467cff7abc04f2bc34ccadd5f7aa97ee5272e4efef71/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1667f34020a86a94d096467cff7abc04f2bc34ccadd5f7aa97ee5272e4efef71/attempts/0001/exact_joint.npz"
+      },
+      {
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/109cb6cabc8a3cddeaa3889d458601be49117147ba75d999d6312eb1a597f5dd/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/109cb6cabc8a3cddeaa3889d458601be49117147ba75d999d6312eb1a597f5dd/attempts/0001/exact_joint.npz"
+      },
+      {
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/a6b22d1bda217173b33d5082a450b155962004c0405f6ab6323969ce2a268f0c/attempts/0001/exact_joint.npz"
+      },
+      {
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/af1cd1d65e5fbe346a479ac24b96e71bca1ec0b8293b7736d279abf69c95a5c4/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/af1cd1d65e5fbe346a479ac24b96e71bca1ec0b8293b7736d279abf69c95a5c4/attempts/0001/exact_joint.npz"
+      },
+      {
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b867dd3deca64ec993ef9dc33c41055c6c524c3616ab1d994dc21ba7d92af7c1/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b867dd3deca64ec993ef9dc33c41055c6c524c3616ab1d994dc21ba7d92af7c1/attempts/0001/exact_joint.npz"
+      },
+      {
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f6f3cf681672ce7e66e3fb43aabf01796e53fb621fefbd895c0017110ce944e/attempts/0001/exact_joint.npz"
+      },
+      {
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/719de6301f474730e5fb3876e06169f843c4ba9457b06aec588d1622d3b4002e/attempts/0001/exact_joint.npz"
+      },
+      {
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3335d7ed48240fc75126f6e466349823821b117aba9b8908c89a6ca7c7934252/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3335d7ed48240fc75126f6e466349823821b117aba9b8908c89a6ca7c7934252/attempts/0001/exact_joint.npz"
+      },
+      {
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ad0f14761278afed6e9b0c730b30df806ca6b3aded50bc8890af0b47b8292012/attempts/0001/exact_joint.npz"
+      },
+      {
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1467d00c1644373cc8bc8991faba98c142bd5f243cfd88a217654f944105378f/attempts/0001/compiled_model.npz",
+        "joint_archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1467d00c1644373cc8bc8991faba98c142bd5f243cfd88a217654f944105378f/attempts/0001/exact_joint.npz"
+      }
+    ],
+    "decoder_sources": [
+      {
+        "basis": "x",
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ff04ebd1a93ad8ba2e306fd960b0337a150e2089559527562a13e4189c7e799c/imported_decoder.npz"
+      },
+      {
+        "basis": "z",
+        "archive": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/eb23359d835212d1164a8e2c7572973934a5c949299e81ece33059ca1960f438/imported_decoder.npz"
+      }
+    ],
+    "sampling_views": [
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0f8de09a71f98b46eb8aadb3a2572374024cbb6fd4aa499ea046a915c62ff121/result.json",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/51781baceeab01563e8430d201792e36aa049277145e17c6989fceb16fcda4ba/result.json",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/1f0f7a32565e467f1c38dd0963775c7abe0612aadd26c3738e0d8e8d8d5083cd/result.json",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/214d4c511ca5ecd6028d7a93cc35e5eca1b043107ddcaaaa2c2bc5c13994e5fa/result.json",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/d571171147b5630795452eab30211045c990fc4abf8bd7f06d0f0d889891b26b/result.json",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/5fae5c68a6ed165b9cee473486c4e8283aadb61763bb076cafc7a6960523b031/result.json",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/6bba331f4a6007d62321bd83fd52456aa9dd1644658d6eeb5f0b1a1cc0035384/result.json",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/e209540da2c0475a3bc58e4112e0e40efce552cb3eb5a12026ddcaffe4671abc/result.json",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/cffb32357f41714ff7a2db8a136826cbd1b66b99c902fade0e7f4efba6458943/result.json",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ea2daa3593d83842fed92eeaccaa45c84cff464d13e9b8548e920ab0c3d52799/result.json",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/62431b15de837e45291878bd483d68c0f303c25758b3d7e27ffcc3799f3e2087/result.json",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/4f173dbeac4cf83bbe6fa152b81e4afe8aa41e906cd394ab19da6fe1c625c0c2/result.json",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/8c89a86299ed31ef927577cd4ebabe6cb2441a64fb720e7b7b04ff9961bb3b51/result.json",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "baseline": true
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/b6ecd1b1da0ff345c1634dfcdd6ef98d9bc18e00d65f5d5d8d8f51303fa8c9ac/result.json",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "baseline": true
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/69f428f8da444683c444fefadc0d046d658d5c4784a7a4fc79d2cee2767a5492/result.json",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/e8e334c5a8aeacaf6d667791dccd619e394cb189dda5e298713086411a3d5100/result.json",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/cc262bf30002cd653767fbfc1e74b74b72b4ad4e58894e1defeee01a74e7caed/result.json",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/0ca5bbd79102f8942643315ba2f0be91e60b7fbb54c6e649114b7cfcad665fd4/result.json",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/4768710d061f9696df7c2abd1c8105dc7826907ff7a981268d178ace76bfb43a/result.json",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/6ce836b4e72c5ed39b175cdc6bcf73aee2de128c28b04c57d0abc2c942f9741a/result.json",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/97e8eda5cd2928af8cbc16d77e492ddf91a26dbe58c606e6eb390613dcf46b8e/result.json",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/7cda656b3129caa6f98aadb3aba42aac150f7eefec49e9e67c41f59bd2e63a85/result.json",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/cfb7fb497b23c9a9f4aaa3491fce9cdc67438f022cacc4de038a8a88497e34f4/result.json",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/3864699a93fd17097f64552df7b47794ea022f73f05af9c881c7e0058ef10813/result.json",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/f65f19f01dd23ba55edbcaf155d8d824ada1323914a504891f60ce8b67a5a276/result.json",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/4fbeaa0f807af5360101f2597d9529faa18bdc20b892b591c0ab5c88ee952c24/result.json",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "baseline": false
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/7373102d7a4e19416b2619affb29db3e77e0605da9fa2fedc09e08b7a800d69a/result.json",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "baseline": true
+      },
+      {
+        "result": "results/e7/E7R_2026-11-10_record-aligned-pilot/jobs/ef02edd72d86255aeba00d5bb6e4f4859730b8c19c8b04ff842d23883df4fc50/result.json",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "baseline": true
+      }
+    ],
+    "processes": [
+      {
+        "scale": 1.0,
+        "role": "reference",
+        "archive": "docs/experiments/E6W2_2026-11-10_stable-window/window_process_full.npz",
+        "source": "REUSED_ENDPOINT",
+        "sha256": "aa6ee90841c9e913b75bd9b233af0baa5982ceac173b705d5d6593a6b231dc4d"
+      },
+      {
+        "scale": 1.0,
+        "role": "time",
+        "archive": "results/e6/E6W2_2026-11-10_stable-window/jobs/bb91e30592693770dda2653d8168351ce4fbcd348c136a785b69ac820fe2a77c/attempts/0001/process.npz",
+        "source": "REUSED_ENDPOINT",
+        "sha256": "de0fbdb97acfb7ea3b86a8b783b31c55e9e4bc03434d6b009064a647c8658d2f"
+      },
+      {
+        "scale": 1.0,
+        "role": "basis",
+        "archive": "results/e6/E6W2_2026-11-10_stable-window/jobs/7602364a3876bb1b3f16bc46d0e4df972271602002b7bbd723dd1cef4723b864/attempts/0001/process.npz",
+        "source": "REUSED_ENDPOINT",
+        "sha256": "493451f0d3b471c6e8944de01a2285cc316f8eb7ff3d6a2ff91ae4a14164d472"
+      },
+      {
+        "scale": 0.0,
+        "role": "reference",
+        "archive": "docs/experiments/E6W2_2026-11-10_stable-window/window_process_no_parasitic.npz",
+        "source": "REUSED_ENDPOINT",
+        "sha256": "3cb44d2e40b07e2d734a71d9f49b71ae93c9b7ec3763b6e95be3ce687599d94b"
+      },
+      {
+        "scale": 0.0,
+        "role": "time",
+        "archive": "results/e6/E6W2_2026-11-10_stable-window/jobs/c16dcb77a2b20dbeda18355e2ad5e5369e333eb327b11cc676200367ff3f79ae/attempts/0001/process.npz",
+        "source": "REUSED_ENDPOINT",
+        "sha256": "ca63c402cd06adaebff8a523f3c5f21f3838ff2b6219fde652af214b974311bc"
+      },
+      {
+        "scale": 0.0,
+        "role": "basis",
+        "archive": "results/e6/E6W2_2026-11-10_stable-window/jobs/cdce3d871fbcff2a52ae1a595bee2e2577dc31e1cd4391f706f38a418a82db7d/attempts/0001/process.npz",
+        "source": "REUSED_ENDPOINT",
+        "sha256": "e9b5348bede782a26ff2a0f1af92d087b7912fdd90b54943a25b2e7ac55cb00f"
+      },
+      {
+        "scale": 0.25,
+        "role": "time",
+        "archive": "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/514fda449881c1f3a37d24137551029444c3468c11d814c6c467a43355952947/channel_baseline.npz",
+        "source": "NEW_FULL_H",
+        "codec": {
+          "codec_assignment_defect": 5.018005021425675e-13,
+          "port_map_defect": 2.0814879689993834e-13,
+          "isometry_defect": 4.548104636293038e-11
+        },
+        "channel": {
+          "trace_preservation_defect": 4.548071511574917e-11,
+          "minimum_Choi_eigenvalue": -1.532619846566499e-14
+        },
+        "isometry_defect": 4.549553236523006e-11,
+        "sha256": "9961da412efc1d2e47b6fbbf94c52abf109995a3313a00e0f9f9194b48caf7c0"
+      },
+      {
+        "scale": 0.25,
+        "role": "reference",
+        "archive": "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/5eee7d07f2275382e303c8569394933f8d7899f355032c736610573bc2108c55/channel_baseline.npz",
+        "source": "NEW_FULL_H",
+        "codec": {
+          "codec_assignment_defect": 5.018005021425675e-13,
+          "port_map_defect": 2.0822739899350166e-13,
+          "isometry_defect": 9.591677771484374e-11
+        },
+        "channel": {
+          "trace_preservation_defect": 9.591655756906536e-11,
+          "minimum_Choi_eigenvalue": -1.18112427957468e-14
+        },
+        "isometry_defect": 9.592486876664922e-11,
+        "sha256": "42fe899ec04c747b31a44f4e569ce9479020f7d174c1fad5e157e02088fb4827"
+      },
+      {
+        "scale": 0.25,
+        "role": "basis",
+        "archive": "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/34c99dd671b0e4361c4a777d07daef15254f4f251625a85bd0af351837e7bd02/channel_baseline.npz",
+        "source": "NEW_FULL_H",
+        "codec": {
+          "codec_assignment_defect": 6.868162757973481e-13,
+          "port_map_defect": 3.6209671828159506e-13,
+          "isometry_defect": 4.292949632077063e-11
+        },
+        "channel": {
+          "trace_preservation_defect": 4.29299366840729e-11,
+          "minimum_Choi_eigenvalue": -1.2394392860209066e-14
+        },
+        "isometry_defect": 4.292953473025964e-11,
+        "sha256": "73fe389fd2bf56d2160a47c1e0b6fe8ca69d405c535606fb4c8b1f931077fe96"
+      },
+      {
+        "scale": 0.5,
+        "role": "time",
+        "archive": "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/dfe41a8813c33d51d2b800140c321b61f7ee126395a1bb7eed9922cb7ca3fe34/channel_baseline.npz",
+        "source": "NEW_FULL_H",
+        "codec": {
+          "codec_assignment_defect": 5.018005021425675e-13,
+          "port_map_defect": 2.082295396655225e-13,
+          "isometry_defect": 4.5263082180903026e-11
+        },
+        "channel": {
+          "trace_preservation_defect": 4.526275139726815e-11,
+          "minimum_Choi_eigenvalue": -1.1148296094513893e-14
+        },
+        "isometry_defect": 4.527501810697867e-11,
+        "sha256": "ecb5903629c196dc8a28be2139641ab4d13505043fd70e0bc097062369a49f55"
+      },
+      {
+        "scale": 0.5,
+        "role": "reference",
+        "archive": "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/c2592477bcc17972a4466701327d7ccb465818d02d1e43dcd2e0836a1a38b6da/channel_baseline.npz",
+        "source": "NEW_FULL_H",
+        "codec": {
+          "codec_assignment_defect": 5.018005021425675e-13,
+          "port_map_defect": 2.0817523313199458e-13,
+          "isometry_defect": 9.742944618400206e-11
+        },
+        "channel": {
+          "trace_preservation_defect": 9.742923009694589e-11,
+          "minimum_Choi_eigenvalue": -1.3008478977813993e-14
+        },
+        "isometry_defect": 9.743751560598398e-11,
+        "sha256": "87e51ff8fadc8a74151c18597c8d8a8b684dd5f3c44e64e77e2aab963f90819b"
+      },
+      {
+        "scale": 0.5,
+        "role": "basis",
+        "archive": "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/92d1b596051d806f6ac06a939a97dcfb1d6d9152357406cc22e951052d418477/channel_baseline.npz",
+        "source": "NEW_FULL_H",
+        "codec": {
+          "codec_assignment_defect": 6.868162757973481e-13,
+          "port_map_defect": 3.622136610166996e-13,
+          "isometry_defect": 4.4178265912056604e-11
+        },
+        "channel": {
+          "trace_preservation_defect": 4.417815547198579e-11,
+          "minimum_Choi_eigenvalue": -1.2241344231345484e-14
+        },
+        "isometry_defect": 4.4178298050217116e-11,
+        "sha256": "1fd08f3b295693b3869065364b9f8cf7421bd75adb2599968558b5b113034dfe"
+      },
+      {
+        "scale": 0.75,
+        "role": "time",
+        "archive": "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/aa0d911332af34b931138e4f75b362afa334fd8c5912bf9d49a0b642868ab1f3/channel_baseline.npz",
+        "source": "NEW_FULL_H",
+        "codec": {
+          "codec_assignment_defect": 5.018005021425675e-13,
+          "port_map_defect": 2.0813843714997494e-13,
+          "isometry_defect": 4.529361115787493e-11
+        },
+        "channel": {
+          "trace_preservation_defect": 4.529316833101969e-11,
+          "minimum_Choi_eigenvalue": -1.0008815662126474e-14
+        },
+        "isometry_defect": 4.531173984753763e-11,
+        "sha256": "faea3bb8bd7bfc93d2339ddb139e033851bb36627373b225d7f90a64e967131d"
+      },
+      {
+        "scale": 0.75,
+        "role": "reference",
+        "archive": "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/44fd8a895daed9d5b2ef00542299906c0aa8249185f545b03527109c6e576790/channel_baseline.npz",
+        "source": "NEW_FULL_H",
+        "codec": {
+          "codec_assignment_defect": 5.018005021425675e-13,
+          "port_map_defect": 2.0812877844753043e-13,
+          "isometry_defect": 9.555380297622868e-11
+        },
+        "channel": {
+          "trace_preservation_defect": 9.555358560990693e-11,
+          "minimum_Choi_eigenvalue": -1.6196599948714736e-14
+        },
+        "isometry_defect": 9.556213961853403e-11,
+        "sha256": "da63a2acbafdb655da5082e6252d3c40d9f325ddfbb6a0030f2ec8ad00660226"
+      },
+      {
+        "scale": 0.75,
+        "role": "basis",
+        "archive": "results/e8/E8A_2026-11-10_fixed-control-coupling/jobs/aca6051a0a0edd7eb1e7b354a479e38866bb16df20107c03e3af56a65aad6028/channel_baseline.npz",
+        "source": "NEW_FULL_H",
+        "codec": {
+          "codec_assignment_defect": 6.868162757973481e-13,
+          "port_map_defect": 3.620458634290746e-13,
+          "isometry_defect": 4.223213343269532e-11
+        },
+        "channel": {
+          "trace_preservation_defect": 4.223235347709557e-11,
+          "minimum_Choi_eigenvalue": -1.495945476351273e-14
+        },
+        "isometry_defect": 4.223205490461172e-11,
+        "sha256": "8aecfa22893d6b8079796e426696f7977670979af7d02062f59cc2a4e6abb722"
+      }
+    ],
+    "primary_rates": [
+      {
+        "scale": 1.0,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.08174894625640855,
+        "matched_independent": 0.08100448196211363,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08182179999038126,
+        "matched_independent": 0.08132314987000326,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08189462334811153,
+        "matched_independent": 0.0816416133225842,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08240258876926355,
+        "matched_independent": 0.08219722398497674,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08245806180810578,
+        "matched_independent": 0.08232023048368543,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08251354157362478,
+        "matched_independent": 0.08244325874477278,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.08054115182248361,
+        "matched_independent": 0.08167302956824592,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08054115866462197,
+        "matched_independent": 0.08167303258400545,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.0805411325541255,
+        "matched_independent": 0.08167296615320042,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08056197922043148,
+        "matched_independent": 0.08165818639569083,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.0805619944227592,
+        "matched_independent": 0.08165822963833605,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08056197922043148,
+        "matched_independent": 0.08165818639569083,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.081748649347024,
+        "matched_independent": 0.0810041868357398,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08182150243201902,
+        "matched_independent": 0.08132285434962229,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08189432513956335,
+        "matched_independent": 0.08164131741135605,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08240228875393187,
+        "matched_independent": 0.08219692494889175,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08245776147290425,
+        "matched_independent": 0.08231993094599657,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08251324091861878,
+        "matched_independent": 0.08244295870543973,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.0805410419448957,
+        "matched_independent": 0.08167291583932434,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08054104878699823,
+        "matched_independent": 0.08167291885506804,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08054102267690944,
+        "matched_independent": 0.0816728524252448,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08056186574276775,
+        "matched_independent": 0.08165807331677656,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08056188094490342,
+        "matched_independent": 0.08165811655885187,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08056186574276775,
+        "matched_independent": 0.08165807331677656,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.08174864065599297,
+        "matched_independent": 0.08100417930674257,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08182149281613438,
+        "matched_independent": 0.08132284577904134,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08189431464226718,
+        "matched_independent": 0.0816413076929019,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.0824022806172282,
+        "matched_independent": 0.08219691751263314,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08245775363938686,
+        "matched_independent": 0.08231992279227807,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08251323338683937,
+        "matched_independent": 0.08244294983426408,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.0805410842623451,
+        "matched_independent": 0.0816730718827846,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08054109110628609,
+        "matched_independent": 0.08167307490098479,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08054106499494797,
+        "matched_independent": 0.08167300846626953,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08056192932235037,
+        "matched_independent": 0.08165819315726872,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08056194452597576,
+        "matched_independent": 0.08165823640475345,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 1.0,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08056192932235037,
+        "matched_independent": 0.08165819315726872,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.08229144104350168,
+        "matched_independent": 0.08170818326231137,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08241025536855978,
+        "matched_independent": 0.08204595167777885,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08252906684682257,
+        "matched_independent": 0.0823837172151626,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08274803751848306,
+        "matched_independent": 0.08257240484323923,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08280304445426931,
+        "matched_independent": 0.08269902506661815,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08285805646157685,
+        "matched_independent": 0.08282565374852822,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.07959755796055028,
+        "matched_independent": 0.07995019770580573,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.07959755361208484,
+        "matched_independent": 0.07995018401507185,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.07959752527577184,
+        "matched_independent": 0.07995011574234188,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.0798036433822532,
+        "matched_independent": 0.080120009679583,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.07980365482777911,
+        "matched_independent": 0.08012003644934447,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.0798036433822532,
+        "matched_independent": 0.080120009679583,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.08229112516717153,
+        "matched_independent": 0.08170786551811869,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.0824099397072549,
+        "matched_independent": 0.08204563553294925,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.0825287513988696,
+        "matched_independent": 0.08238340266982584,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.0827477189231436,
+        "matched_independent": 0.0825720862263824,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08280272605506561,
+        "matched_independent": 0.08269870698594455,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08285773825851386,
+        "matched_independent": 0.08282533620405913,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.0795975317139786,
+        "matched_independent": 0.07995017196723386,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.07959752736564665,
+        "matched_independent": 0.07995015827663393,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.07959749902973891,
+        "matched_independent": 0.07995009000458654,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.07980361682383076,
+        "matched_independent": 0.08011998316049698,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.07980362826922827,
+        "matched_independent": 0.08012000992999001,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.07980361682383076,
+        "matched_independent": 0.08011998316049698,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.08229111762437617,
+        "matched_independent": 0.08170786134267423,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.0824099287894481,
+        "matched_independent": 0.08204562661096267,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.0825287370980189,
+        "matched_independent": 0.08238338902007135,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08274771138056203,
+        "matched_independent": 0.08257207793811168,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08280271813486191,
+        "matched_independent": 0.08269869699474669,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08285772996067688,
+        "matched_independent": 0.08282532450964769,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.07959755036574473,
+        "matched_independent": 0.07995019024856137,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.07959754601739687,
+        "matched_independent": 0.07995017655882236,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.079597517679955,
+        "matched_independent": 0.07995010829019976,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.07980361470651823,
+        "matched_independent": 0.08011998361982069,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.07980362615288557,
+        "matched_independent": 0.08012001038816528,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.0,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.07980361470651823,
+        "matched_independent": 0.08011998361982069,
+        "source": "REUSED_ENDPOINT"
+      },
+      {
+        "scale": 0.25,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.08220269153504774,
+        "matched_independent": 0.08162174071391179,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08230468935217393,
+        "matched_independent": 0.0819359312075848,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08240669530132123,
+        "matched_independent": 0.08225011299748962,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08267508432011555,
+        "matched_independent": 0.0824993021666022,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08272585325934746,
+        "matched_independent": 0.08261687083223415,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08277662696990412,
+        "matched_independent": 0.08273444839418041,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.07940605569357807,
+        "matched_independent": 0.07963320274619945,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.07940605295830354,
+        "matched_independent": 0.0796331915268241,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.07940602494790508,
+        "matched_independent": 0.07963312929413288,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.07960639129326112,
+        "matched_independent": 0.07980385535612378,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.07960640340258747,
+        "matched_independent": 0.07980388118141639,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.07960639129326112,
+        "matched_independent": 0.07980385535612378,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.08220301085389861,
+        "matched_independent": 0.08162206121004649,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08230500870917236,
+        "matched_independent": 0.0819362506661187,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08240701469834243,
+        "matched_independent": 0.0822504314181947,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08267540652545673,
+        "matched_independent": 0.08249962431324148,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08272617538500766,
+        "matched_independent": 0.0826171927010787,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08277694901587986,
+        "matched_independent": 0.08273476998520703,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.07940609377423163,
+        "matched_independent": 0.0796332413853212,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.07940609103887224,
+        "matched_independent": 0.0796332301658156,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.07940606302807611,
+        "matched_independent": 0.07963316793240438,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.07960642998676,
+        "matched_independent": 0.07980389445250534,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.07960644209622977,
+        "matched_independent": 0.07980392027809177,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.07960642998676,
+        "matched_independent": 0.07980389445250534,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.08220268370777419,
+        "matched_independent": 0.0816217353803872,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08230467864087078,
+        "matched_independent": 0.08193592210534897,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08240668171581744,
+        "matched_independent": 0.0822501001323199,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08267507659727413,
+        "matched_independent": 0.08249929383985855,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08272584532792475,
+        "matched_independent": 0.08261686105944234,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.0827766188300603,
+        "matched_independent": 0.08273443717510312,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.07940607995941851,
+        "matched_independent": 0.07963324365533603,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.07940607722449815,
+        "matched_independent": 0.07963323243675112,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.07940604921260802,
+        "matched_independent": 0.07963317020575855,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.07960640218690797,
+        "matched_independent": 0.07980387300608431,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.07960641429730853,
+        "matched_independent": 0.07980389883117742,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.25,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.07960640218690797,
+        "matched_independent": 0.07980387300608431,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.08207135584348256,
+        "matched_independent": 0.08145848302958132,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08216118801011851,
+        "matched_independent": 0.08176480652899866,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08225103484148778,
+        "matched_independent": 0.08207109511794569,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.0825825929193678,
+        "matched_independent": 0.08240019638979408,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08263262537132587,
+        "matched_independent": 0.08251536531469451,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08268266278866297,
+        "matched_independent": 0.08263054546438942,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.07949325935484809,
+        "matched_independent": 0.07981302061138781,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.07949325911699223,
+        "matched_independent": 0.07981301282258965,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.07949323168441383,
+        "matched_independent": 0.07981295330040063,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.07965557882956595,
+        "matched_independent": 0.07995293953586459,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.0796555917649446,
+        "matched_independent": 0.07995296727504825,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.07965557882956595,
+        "matched_independent": 0.07995293953586459,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.08207167320585262,
+        "matched_independent": 0.08145880082938708,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08216150565374018,
+        "matched_independent": 0.08176512382066216,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08225135276833617,
+        "matched_independent": 0.08207141190075574,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08258291328079764,
+        "matched_independent": 0.08240051658568752,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08263294578074777,
+        "matched_independent": 0.08251568549680598,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08268298324606388,
+        "matched_independent": 0.08263086563270323,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.07949331556082517,
+        "matched_independent": 0.0798130784919758,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.07949331532292984,
+        "matched_independent": 0.07981307070307164,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.07949328788995602,
+        "matched_independent": 0.07981301118010571,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.07965563633051156,
+        "matched_independent": 0.07995299748497449,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.07965564926604975,
+        "matched_independent": 0.07995302522450612,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.07965563633051156,
+        "matched_independent": 0.07995299748497449,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.08207134762348954,
+        "matched_independent": 0.08145847677721244,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08216117752025799,
+        "matched_independent": 0.08176479740076366,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08225102210867219,
+        "matched_independent": 0.08207108309548686,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08258258501049293,
+        "matched_independent": 0.08240018821500814,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08263261742624708,
+        "matched_independent": 0.08251535592671902,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08268265480749462,
+        "matched_independent": 0.08263053486304839,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.0794932898117365,
+        "matched_independent": 0.07981309426430636,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.07949328957469422,
+        "matched_independent": 0.07981308647647398,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.07949326214069267,
+        "matched_independent": 0.07981302695407977,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.0796556057358276,
+        "matched_independent": 0.07995298408544341,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.07965561867240842,
+        "matched_independent": 0.0799530118257479,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.5,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.0796556057358276,
+        "matched_independent": 0.07995298408544341,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.0819105834985316,
+        "matched_independent": 0.08123991929676416,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.0819912556311178,
+        "matched_independent": 0.08154924467877386,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "time",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.0820719322606623,
+        "matched_independent": 0.08185847632879655,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.0824826036185126,
+        "matched_independent": 0.08228915196553836,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08253450163102119,
+        "matched_independent": 0.08240670853434238,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "time",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.0825864052877142,
+        "matched_independent": 0.08252428058538604,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.07986745214939081,
+        "matched_independent": 0.08049145261028358,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.07986745515225983,
+        "matched_independent": 0.0804914494325192,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "time",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.07986742839871615,
+        "matched_independent": 0.08049138885569619,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.07996657916898901,
+        "matched_independent": 0.0805695411339216,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.07996659312448945,
+        "matched_independent": 0.08056957430078446,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "time",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.07996657916898901,
+        "matched_independent": 0.0805695411339216,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.08191089342624347,
+        "matched_independent": 0.08124022872123164,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08199156605117436,
+        "matched_independent": 0.08154955407919359,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08207224317484957,
+        "matched_independent": 0.08185878570351708,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08248291660951965,
+        "matched_independent": 0.08228946452555037,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.082534814804923,
+        "matched_independent": 0.08240702134382141,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "reference",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.0825867186444769,
+        "matched_independent": 0.08252459364433627,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.0798675324101053,
+        "matched_independent": 0.08049153566543397,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.07986753541297564,
+        "matched_independent": 0.0804915324876112,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.07986750865903307,
+        "matched_independent": 0.08049147190992711,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.07996666174382319,
+        "matched_independent": 0.08056962386079734,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.07996667569949975,
+        "matched_independent": 0.0805696570280977,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "reference",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.07996666174382319,
+        "matched_independent": 0.08056962386079734,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.0819105749384853,
+        "matched_independent": 0.08123991233886071,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.08199124547711927,
+        "matched_independent": 0.08154923572329935,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.08207192055141226,
+        "matched_independent": 0.08185846532137461,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.08248259556764943,
+        "matched_independent": 0.08228914411244866,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.08253449371446918,
+        "matched_independent": 0.08240669970088588,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "basis",
+        "basis": "x",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.08258639750511644,
+        "matched_independent": 0.08252427077146537,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.0,
+        "correlated": 0.07986748888016258,
+        "matched_independent": 0.0804915661134508,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 0.5,
+        "correlated": 0.07986749188435573,
+        "matched_independent": 0.08049156293716715,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "dark",
+        "leaked_one": 1.0,
+        "correlated": 0.07986746512947364,
+        "matched_independent": 0.08049150235795953,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.0,
+        "correlated": 0.07996662411429063,
+        "matched_independent": 0.08056962068676395,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 0.5,
+        "correlated": 0.07996663807113621,
+        "matched_independent": 0.08056965385658213,
+        "source": "NEW_FULL_H"
+      },
+      {
+        "scale": 0.75,
+        "role": "basis",
+        "basis": "z",
+        "bridge": "randomize",
+        "leaked_one": 1.0,
+        "correlated": 0.07996662411429063,
+        "matched_independent": 0.08056962068676395,
+        "source": "NEW_FULL_H"
+      }
+    ],
+    "scales": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "source_primary_review": "results/e7/E7R_2026-11-10_record-aligned-pilot/review.json"
+  },
+  "source_signature": "c5acfb48b3a706cf6c6d09fe39e52a93b8b68a532eba5f8e2b97b7a7bbbdf9c7",
+  "decoder_jobs": [
+    {
+      "kind": "decoder",
+      "basis": "x"
+    },
+    {
+      "kind": "decoder",
+      "basis": "z"
+    }
+  ],
+  "context_jobs": [
+    {
+      "kind": "context",
+      "context_index": 0,
+      "basis": "x",
+      "bridge": "dark",
+      "leaked_one": 0.0,
+      "decoder_result": "results/e8/E8D_2026-11-10_frozen-decoder-comparison/jobs/1f67d147191fef6da07146962d957e9dd7c43085149d31e57283de56fc4928a8/result.json"
+    },
+    {
+      "kind": "context",
+      "context_index": 1,
+      "basis": "x",
+      "bridge": "dark",
+      "leaked_one": 0.5,
+      "decoder_result": "results/e8/E8D_2026-11-10_frozen-decoder-comparison/jobs/1f67d147191fef6da07146962d957e9dd7c43085149d31e57283de56fc4928a8/result.json"
+    },
+    {
+      "kind": "context",
+      "context_index": 2,
+      "basis": "x",
+      "bridge": "dark",
+      "leaked_one": 1.0,
+      "decoder_result": "results/e8/E8D_2026-11-10_frozen-decoder-comparison/jobs/1f67d147191fef6da07146962d957e9dd7c43085149d31e57283de56fc4928a8/result.json"
+    },
+    {
+      "kind": "context",
+      "context_index": 3,
+      "basis": "x",
+      "bridge": "randomize",
+      "leaked_one": 0.0,
+      "decoder_result": "results/e8/E8D_2026-11-10_frozen-decoder-comparison/jobs/1f67d147191fef6da07146962d957e9dd7c43085149d31e57283de56fc4928a8/result.json"
+    },
+    {
+      "kind": "context",
+      "context_index": 4,
+      "basis": "x",
+      "bridge": "randomize",
+      "leaked_one": 0.5,
+      "decoder_result": "results/e8/E8D_2026-11-10_frozen-decoder-comparison/jobs/1f67d147191fef6da07146962d957e9dd7c43085149d31e57283de56fc4928a8/result.json"
+    },
+    {
+      "kind": "context",
+      "context_index": 5,
+      "basis": "x",
+      "bridge": "randomize",
+      "leaked_one": 1.0,
+      "decoder_result": "results/e8/E8D_2026-11-10_frozen-decoder-comparison/jobs/1f67d147191fef6da07146962d957e9dd7c43085149d31e57283de56fc4928a8/result.json"
+    },
+    {
+      "kind": "context",
+      "context_index": 6,
+      "basis": "z",
+      "bridge": "dark",
+      "leaked_one": 0.0,
+      "decoder_result": "results/e8/E8D_2026-11-10_frozen-decoder-comparison/jobs/81ea4760b837d0f7f1bb3f758a413057e949977695f40163ece0d603d5a097ae/result.json"
+    },
+    {
+      "kind": "context",
+      "context_index": 7,
+      "basis": "z",
+      "bridge": "dark",
+      "leaked_one": 0.5,
+      "decoder_result": "results/e8/E8D_2026-11-10_frozen-decoder-comparison/jobs/81ea4760b837d0f7f1bb3f758a413057e949977695f40163ece0d603d5a097ae/result.json"
+    },
+    {
+      "kind": "context",
+      "context_index": 8,
+      "basis": "z",
+      "bridge": "dark",
+      "leaked_one": 1.0,
+      "decoder_result": "results/e8/E8D_2026-11-10_frozen-decoder-comparison/jobs/81ea4760b837d0f7f1bb3f758a413057e949977695f40163ece0d603d5a097ae/result.json"
+    },
+    {
+      "kind": "context",
+      "context_index": 9,
+      "basis": "z",
+      "bridge": "randomize",
+      "leaked_one": 0.0,
+      "decoder_result": "results/e8/E8D_2026-11-10_frozen-decoder-comparison/jobs/81ea4760b837d0f7f1bb3f758a413057e949977695f40163ece0d603d5a097ae/result.json"
+    },
+    {
+      "kind": "context",
+      "context_index": 10,
+      "basis": "z",
+      "bridge": "randomize",
+      "leaked_one": 0.5,
+      "decoder_result": "results/e8/E8D_2026-11-10_frozen-decoder-comparison/jobs/81ea4760b837d0f7f1bb3f758a413057e949977695f40163ece0d603d5a097ae/result.json"
+    },
+    {
+      "kind": "context",
+      "context_index": 11,
+      "basis": "z",
+      "bridge": "randomize",
+      "leaked_one": 1.0,
+      "decoder_result": "results/e8/E8D_2026-11-10_frozen-decoder-comparison/jobs/81ea4760b837d0f7f1bb3f758a413057e949977695f40163ece0d603d5a097ae/result.json"
+    }
+  ],
+  "scope": "Separate conditional BB8 decoder comparison and exact finite-model grid. No new physics, Monte Carlo cohort, hardware calibration, geometry-to-spacing mapping, other code, push or extra commit.",
+  "registered_before_secondary_outcomes": true
+}

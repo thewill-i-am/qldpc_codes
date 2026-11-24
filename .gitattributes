@@ -8,6 +8,9 @@
 *.sh text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
+# Report input hashes must also survive Windows checkout.
+environment/requirements-report.txt text eol=lf
+configs/hardware_glass_top_ground_v1.yaml text eol=lf
 
 *.png binary
 *.pdf binary
@@ -54,6 +57,14 @@ docs/experiments/E7P_2026-11-10_coherent-flag-pilot/** -text whitespace=trailing
 docs/experiments/E7R_2026-11-10_record-aligned-pilot/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/experiments/E7C_2026-11-10_closure-audit/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/experiments/E8A_2026-11-10_fixed-control-coupling/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/experiments/E8D_2026-11-10_frozen-decoder-comparison/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/experiments/E9S_2026-11-10_spacing-preflight/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/final/BB8_FINAL_2026-11-10/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# Keep the authored Markdown hard break and its sealed HTML rendering intact.
+docs/final/BB8_FINAL_2026-11-10/REPORT.md whitespace=-blank-at-eol
+docs/final/BB8_FINAL_2026-11-10/REPORT.html whitespace=-blank-at-eol
+docs/final/BB8_FINAL_2026-11-10/templates/REPORT.md whitespace=-blank-at-eol
 # Preserve the sealed empty AssertionError suffix in the failed-run traceback.
 docs/experiments/E6W_2026-11-10_scheduled-window/sessions/0001/traceback.txt whitespace=-blank-at-eol
 docs/reviews/NAVNIL_E5_2026-11-08/tables/** -text whitespace=trailing-space,space-before-tab,cr-at-eol

@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "job": {
+    "kind": "context",
+    "context_index": 7,
+    "basis": "z",
+    "bridge": "dark",
+    "leaked_one": 0.5,
+    "decoder_result": "results/e8/E8V_2026-11-10_reachable-decoder-comparison/jobs/1c4d4eaf463b52406901e90f41bbe2e6b55dadd72454300893d3b26772c0e24c/result.json"
+  },
+  "best": {
+    "archive": "decoder_effects.npz",
+    "sha256": "6698c45bd10c3332f2927ce4cebfd4cccd084dca683f55a50fdc622829644392",
+    "review": "comparison_review.json",
+    "review_sha256": "a9174446b0417e11146e83e04bc8fe1349cae5361b52a39f0236b8637d0d761a",
+    "paired_rows": [
+      {
+        "arm": "full",
+        "counts": [
+          45559,
+          334,
+          302,
+          3805
+        ],
+        "prediction_disagreements": 655,
+        "leaked_shots": 129,
+        "lsd_failures_with_leakage": 62,
+        "osd_failures_with_leakage": 62,
+        "seeds": [
+          1920075084386456901,
+          16392206023504709453,
+          4530337244595817188,
+          15464527817699039068
+        ]
+      },
+      {
+        "arm": "independent_full",
+        "counts": [
+          45666,
+          279,
+          303,
+          3752
+        ],
+        "prediction_disagreements": 606,
+        "leaked_shots": 123,
+        "lsd_failures_with_leakage": 55,
+        "osd_failures_with_leakage": 55,
+        "seeds": [
+          15736668328739593178,
+          10196642214793977211,
+          11930963881544427005,
+          16501962940780177779
+        ]
+      },
+      {
+        "arm": "no_parasitic",
+        "counts": [
+          45690,
+          312,
+          288,
+          3710
+        ],
+        "prediction_disagreements": 627,
+        "leaked_shots": 87,
+        "lsd_failures_with_leakage": 31,
+        "osd_failures_with_leakage": 32,
+        "seeds": [
+          1409501624572111798,
+          17098260532025902377,
+          258047834996585733,
+          11784129987094040377
+        ]
+      },
+      {
+        "arm": "independent_no_parasitic",
+        "counts": [
+          45721,
+          294,
+          270,
+          3715
+        ],
+        "prediction_disagreements": 596,
+        "leaked_shots": 74,
+        "lsd_failures_with_leakage": 33,
+        "osd_failures_with_leakage": 33,
+        "seeds": [
+          13079683876977814774,
+          10796847842089411238,
+          17586505758377161952,
+          2522440916249701462
+        ]
+      }
+    ],
+    "paired_raw_records": 200000,
+    "numerical_failures": 0,
+    "off_support_operator_guard": "PASS"
+  },
+  "source_signature": "c9dcdcde03c4bb0ecb4e521c255309c10b75d4cbc4a32857336cef71b216ebb8",
+  "pid": 579123,
+  "history": [],
+  "cache_hits": 0,
+  "worker_wall_seconds": 0.0,
+  "context_view": true,
+  "bundle_definition": "127bf82c17b6760230a86fcab58b283d3c9aebfb86f8d0fb587594c986b3d75a"
+}

@@ -5,6 +5,12 @@ Esta guía explica los resultados documentados de las campañas de dinámica,
 calibración y modelos reducidos hasta `SC_2026-11-09_spectral-closure`.
 Los informes técnicos enlazados al final contienen las precisiones y evidencias.
 
+> **Lectura actualizada:** la [guía de los nueve pasos](GUIA_EN_ESPANOL_DE_LOS_9_PASOS.md)
+> incluye los resultados posteriores de integración, decodificación, informe
+> final y preparación del estudio de distancias. Esta guía conserva su alcance
+> histórico hasta ML/SC; las tareas pendientes que menciona corresponden a ese
+> momento del proyecto.
+
 ## 1. ¿Vamos bien?
 
 **Sí, vamos bien como investigación: hemos aprendido cosas concretas, comprobado

@@ -1,0 +1,15 @@
+{
+  "run_id":"E8D_2026-11-10_frozen-decoder-comparison",
+  "source_e8":"E8A_2026-11-10_fixed-control-coupling",
+  "source_e7":"E7R_2026-11-10_record-aligned-pilot",
+  "decoder_contract":"reference/bb8-baseline/qualification/decoders.json",
+  "policy":"Compare primary BP+OSD and secondary BP+LSD using their exact frozen G1 constructor settings and the same baseline DEM/priors. Do not modify physical channels, input preparation, leakage hypotheses, flags, raw records, seeds, original cohort sizes or primary intervals. Flags remain diagnostic, not decoder side information. This isolates algorithm choice under the shared baseline model; it is not an oracle/noise-aware decoder experiment.",
+  "statistics":"Reuse all 2.6M E7R raw measurements as paired observations. Count n00 (both correct), n01 (OSD correct/LSD wrong), n10 (OSD wrong/LSD correct), n11 (both wrong). Report LSD-minus-OSD difference, per-decoder Wilson95, and conservative simultaneous95 paired differences from Clopper-Pearson bounds on the two discordant categories with alpha=.05/(2*52). Report exact two-sided McNemar with Holm adjustment across the 52 fixed arms. No extra shots, optional stopping or hypothesis pooling.",
+  "exact_grid":"Build exhaustive 65536-entry LSD tables and directly audit reordered probes. Compute positive decoded-failure POVMs using the unchanged E7 kernels, and compare full 2^18 saved joint distributions at both endpoint processes. Evaluate all 15 E8 numerical processes, twelve contexts and both correlated/matched controls under both decoders. Reproduce all primary rates within 1e-10 and require decoded time/basis variations <=2e-4 for admitted secondary conclusions.",
+  "guards":{"exact_rate":1e-10,"reference_variation":0.0002,"numerical":1e-9},
+  "master_seed":2026111085,
+  "limits":{"maximum_jobs":14,"seconds_per_job":1800,"campaign_wall_seconds":3600,"disk_MiB":256},
+  "parallel":{"workers":2,"threads":1,"aggregate_memory_GiB":8,"host_memory_reserve_GiB":4,"available_memory_fraction":0.5,"memory_safety_factor":1.5},
+  "stop":"Complete two frozen decoder jobs and twelve context jobs, or stop at a decoder/settings/record/numerical/resource failure. Retain null/negative differences and identical tables if observed; never tune settings to obtain an improvement. No automatic extension.",
+  "scope":"Separate conditional BB8 decoder comparison and exact finite-model grid. No new physics, Monte Carlo cohort, hardware calibration, geometry-to-spacing mapping, other code, push or extra commit."
+}

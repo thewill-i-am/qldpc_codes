@@ -1,0 +1,218 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>BB8 conditional evidence</title><style>body{font:17px/1.5 system-ui;max-width:1100px;margin:2em auto;padding:0 1em;color:#172536}img{display:block;max-width:100%;max-height:550px;margin:1em auto}pre{white-space:pre-wrap;background:#eee;padding:1em}.bullet{margin:.5em 0}h1,h2{color:#163e65}</style><body><section><h1>Geometry-informed coherent noise and conditional logical risk in BB [[8,2,2]]</h1><br><strong>William Aguilar Calvo and Dan Fiumara · ECSE 6969</strong>  
+<strong>Part 9 evidence synthesis · evidence cutoff: E8V_2026-11-10</strong>
+<br><h2>Abstract</h2><br>We construct a traceable conditional chain from an owner-accepted nominal
+four-island electrostatic matrix to multilevel charge-Hamiltonian dynamics,
+coherence/leakage-aware circuit integration and decoded BB8 logical risk. The
+software reference is the reduced <strong>BB [[8,2,2]]</strong>, exactly equivalent to a
+2×2 toric realization, with eight data carriers, eight check ancillas, three
+syndrome rounds, SI1000 p=0.001 and frozen baseline BP+OSD. A local physical
+motif covers X0--D4 and X1--D5, not an entire fabricated processor.
+<br>All 2,600,000 main records across 52 arms are retained, including
+leakage. Conditional finite-reference baseline risk is 7.7375%
+in X memory and 7.7483% in Z memory. At nominal cross-pair strength,
+the full process ranges over 8.1749–8.2514% and
+8.0541–8.0562%, respectively, across six declared leakage-response
+hypotheses. The five-point fixed-control coefficient grid has per-curve
+zero-coupling ratios [0.990992, 1.021549] and no admitted factor-two
+point. BP+LSD has no paired simultaneous-interval advantage in any of
+52 arms. These are conditional model results: neither a calibrated
+device risk nor a unique safe spacing is inferred.
+<br><h2>1. Research question and study boundary</h2><br>How do geometry-informed cross-pair interactions affect a BB8 memory under a
+fixed code, schedule and decoder, relative to a matched-independent process?
+The desired engineering endpoint is a spacing interpretation, but the current
+evidence supports a local conditional model and a coefficient-risk study.
+<br>The owner&#x27;s scope amendment removes larger-code reproduction as a requirement.
+No generalization beyond BB8 is asserted. The complete circuit has sixteen
+qubits; only four transmons receive detailed multilevel physical propagation.
+All other slots remain an explicitly specified ideal-circuit/noise interface.
+The primary result is X memory; Z memory is a separate validation context.
+<br><h2>2. Nominal geometry and accepted electrostatic input</h2><br>The selected architecture is a grounded, unloaded flux-tunable transmon motif
+with direct capacitive intended interactions. Its geometry is a new hypothesis
+derived from a reviewed cross template, not a measured device copied from a
+database. The final nominal stack uses silicon, a 2.2 µm generic-glass cover
+and a physical top ground. Readout/control capacitive loading and total
+junction capacitance are explicitly zero in this approximation.
+<br>The accepted matrix has node order <code>[X0,D4,X1,D5]</code>, corresponding to Stim
+<code>[8,4,9,5]</code>. It is an energy-derived signed Maxwell matrix in farads. The
+off-diagonal circuit mutual capacitance is <strong>-Cij</strong>, and the complete matrix is
+retained. Its accepted numerical mesh is h=2 µm, field order
+3, at nominal geometric pair spacing
+100 µm. <strong>Mesh length is not device spacing.</strong>
+<br><img alt="Nominal off-diagonal capacitances" src="figures/nominal_capacitances.png">
+<br>The owner selected this solution as the final nominal input. That decision
+does not retrospectively pass historical G4 mesh/order/domain convergence
+checks. It also does not establish hardware calibration, distributed-mode
+closure, readout loading or a physical full-chip Hamiltonian.
+<br>Sources: <a href="../../../data/em/bb8_glass_h2_p3_final.json">accepted matrix</a>,
+<a href="../../../docs/experiments/GF_2026-11-07_h2-p3-rs02/owner_acceptance.json">owner acceptance</a>,
+<a href="../../../docs/HARDWARE_CONTRACT.md">hardware contract</a>.
+<br><h2>3. Physical Hamiltonian, controls and numerical evidence</h2><br>The retained model is
+<br><pre>H(t) = (2e)^2/2 n^T C_node^-1 n - sum_i EJ_i(Phi_i) cos(phi_i) + H_drive(t)
+EJ_i(Phi_i) = EJmax_i cos(pi Phi_i/Phi0),   C_node=C_EM+diag(CJ_total).
+</pre><br>EJmax/h is fixed at <code>[24,18,25,19]</code> GHz and CJ_total=0. Charge cutoff22 and
+retained local levels9/11 define the downstream references. Flux-dependent
+projected cosine operators, full carriers and all six charge interactions are
+retained. No Duffing, rotating-wave or ZZ-only replacement is made. Native CZ
+and target rotations implement the intended two-CNOT motif approximately.
+Virtual output-frame conventions are frozen; computational return is never
+postselected and renormalized to hide leakage.
+<br>The selected one-block average target overlap is 98.97748%, with
+average final leakage 0.29733% and worst-input leakage
+1.25405%, over 2031.735662 ns. The original aspirations
+of overlap &gt;=99% and average/worst leakage &lt;=0.1% remain unmet. Numerical
+parameter fitting is not measured hardware calibration.
+<br>Repeated full-state evolution shows population return and rejects absorbing
+computational-only and stationary one-pass reductions. The same physical state,
+absolute carrier origin and accumulated frames are carried between repeated
+motifs. These are motifs, not complete physical syndrome rounds. Finite step/
+retained-level comparisons pass their working tolerances; they are comparative
+evidence, not interval-certified continuum or hardware error bars.
+<br>Source: <a href="../../../docs/experiments/ML_2026-11-09_coherent-memory-loop/note.md">coherent-memory study</a>.
+<br><h2>4. Reduction and correctly positioned circuit integration</h2><br>Only the first-layer local CX edges <strong>8-&gt;4 and 9-&gt;5</strong> are replaced by the
+physical process. The other three interaction layers precede the real ancilla
+measurement. Resets and preparation remain at the actual next-round boundary;
+all SI1000 channels and record indices remain fixed, exactly once.
+<br>A canonical unitary coordinate completion maps the shared dressed input
+embedding into logical binary coordinates, with the frozen output-frame
+convention. This is a logical-interface/readout hypothesis, <strong>not</strong> a physical
+undressing pulse or calibrated isolated-level leakage classifier. Local flags
+refer to that completed coordinate frame.
+<br>Outside the four-mode block, two predeclared ideal CNOT extensions are retained:
+<code>dark</code> skips an interaction involving a leaked participant; <code>randomize</code> fully
+depolarizes its live partner if exactly one is leaked. Leaked measurements
+assign one with probability 0/.5/1 before the original measurement-bit noise.
+Neither hypothesis is selected as hardware truth. Data flags persist, and an
+ancilla flag clears only at its actual reset.
+<br>The local-flag process preserves computational coherence within each sector.
+Its validity is the block-diagonal continuation/readout algebra. Population-only
+and stronger full-state claims remain rejected: removing inter-sector
+coherence has a trace-distance lower-bound witness up to
+0.03917. A passing endpoint algebra does not authorize later
+Hamiltonian reuse that could turn omitted coherence into a signal.
+<br><h3>Corrections that remain part of the evidence chain</h3><br>An independent E7 gate caught cross-sector record queries using internal wire
+IDs from the no-leak sector. Leaked measurements allocate extra wires. Semantic
+measurement-index mapping corrects detector/CQ predictions; original E6W2
+quantitative record tables are superseded, not rewritten. Physical Choi and
+pair-marginal artifacts are unchanged. All sixteen sectors are subsequently
+stress-tested at unit weight, including arbitrary coherent states and wire
+renaming, so rare probabilities cannot hide that regression.
+<br>Source: <a href="../../../docs/E7_RECORD_ALIGNMENT_RECOVERY.md">semantic correction</a>,
+<a href="../../../docs/experiments/E7C_2026-11-10_closure-audit/note.md">closure audit</a>.
+<br><h2>5. Controls and exact decoded-risk evaluation</h2><br>For the actual product prefix sigma1 tensor sigma2, derive linear CPTP pair
+channels by fixing the other pair&#x27;s input and tracing its output. Their product
+matches complete flagged pair output states at insertion. This is not a state
+replacement channel, universal nonsignalling assumption or equality of final
+detector singles after subsequent interactions. The no-parasitic Hamiltonian
+arm is separate and can retain correlations from shared preparation/coordinates.
+<br>The coherent sampler reduces commuting deferred raw-record observables to
+uniform environment bits and joint Born probabilities on at most four live
+core qubits. Only the declared Pauli noise is sampled as Pauli errors; the
+physical process is <strong>not Pauli-twirled</strong>. All 32 records enter the original
+measurement-to-detector/logical converter.
+<br>An independent XOR-noise/Walsh transform over all 2^18 detector/logical cells
+and the exhaustive fixed decoder decision function produces a positive
+decoded-failure POVM for each sector. Expectations are exact **conditional on
+the propagated finite process and declared continuation**; physical integration
+and modeling uncertainty remain. Every leakage sector is included.
+<br><h2>6. Primary decoded-risk and uncertainty results</h2><br>The primary event is any of the two decoded logical observables wrong. The
+frozen baseline BP+OSD is flag-unaware and uses the original SI1000 DEM/priors,
+product-sum BP, 80 iterations and OSD_0. The original 2,600,000-record
+cohort has 52 arms x 50,000 shots, two repeat streams and
+zero discarded shots. Pilot and later diagnostic shots are separate.
+<br><img alt="Representative exact rates and per-arm Monte Carlo intervals" src="figures/nominal_risk.png">
+<br>Per-arm Wilson95 and conservative simultaneous exact-binomial component
+bands are reported separately. Shared-baseline ratios use those simultaneous
+bands. Monte Carlo correlation differences remain unresolved at this fixed
+cohort size; sampling signs are not substituted for exact model expectations.
+The point values in the generated tables do not remove physical-model
+uncertainty or supply a measured device prediction.
+<br>Sources: <a href="../../../docs/experiments/E7R_2026-11-10_record-aligned-pilot/logical_rates.csv">E7 counts</a>,
+<a href="../../../docs/experiments/E7R_2026-11-10_record-aligned-pilot/comparisons.csv">comparisons</a>.
+<br><h2>7. Fixed-control coefficient grid</h2><br>For a=0/.25/.5/.75/1, scale only four cross-pair charge coefficients:
+<br><pre>H_a(t)=H_no_parasitic(t)+a[H_full(t)-H_no_parasitic(t)].
+</pre><br>Local modes, diagonal charging energies, intended couplings, EJ, input
+embedding, waveforms, carriers, frames, SI1000 schedule and decoder stay fixed.
+Nine new full-H references at three interior scales and three numerical
+settings supplement six reused endpoint configurations. Operational matched
+controls are rederived at every process/preparation.
+<br><img alt="Conditional coefficient-risk grid" src="figures/coupling_risk.png">
+<br>All 120 numerical checks pass. Largest time and retained-
+level decoded-risk variations are 3.222e-07 and
+1.56e-07, versus 2e-4. Per-curve ratios to their respective
+physical zero-coefficient counterparts span [0.990992, 1.021549].
+There is <strong>no factor-two point among the registered scales</strong>. No crossing
+between points or outside [0,1] is inferred. 29/120 contrasts
+meet the declared floor/working relative rule; 91 remain
+sub-floor, including zero contrasts.
+<br>The physical zero endpoint is not the ideal SI1000 baseline, and the matched
+curve has its own matched zero counterpart. Rates are not generally monotonic
+or affine in a Hamiltonian coefficient. The software convex-channel mixture
+law verified during E7 closure is a different statement and must not be used
+to replace propagation at new coupling strengths.
+<br>Source: <a href="../../../docs/experiments/E8A_2026-11-10_fixed-control-coupling/logical_risk_grid.csv">E8 grid</a>.
+<br><h2>8. Frozen BP+LSD secondary comparison</h2><br>The secondary decoder uses the original LSD_0 constructor with the same
+baseline priors and flag-unaware information. Both algorithms classify the
+same 2,600,000 records; this is paired data, not two independent samples.
+Simultaneous95 paired differences use exact discordant-category bounds;
+McNemar tests are Holm-adjusted over 52 arms.
+<br><img alt="Representative paired differences with simultaneous intervals" src="figures/paired_decoders.png">
+<br>All 52 paired intervals include zero and 0 tests
+reject after Holm adjustment. Exact reference-grid LSD-minus-OSD differences
+range over [-2.077e-05, -2.403e-06], below the declared contrast
+floor. Decisions are not identical: 5998 X-memory and
+6025 Z-memory supported detector words differ. There is
+no demonstrated statistical superiority or universal decoder ordering. Both
+methods share a baseline-model mismatch; no oracle physical prior is supplied.
+<br>The converter and DEM have rank15 support: 32,768 valid
+sixteen-bit words. Native LSD is called only there, without removing any of the
+sixteen detectors or filtering any record. An initial invalid-input attempt is
+retained. Undefined off-support native predictions are sentinel-marked and a
+separate Fourier completion is certified unobservable. This is input-domain
+validation, not an improvement obtained by changing the decoder.
+<br>Source: <a href="../../../docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/paired_counts.csv">paired counts</a>,
+<a href="../../../docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/decoder_domain_note.md">domain certificate</a>.
+<br><h2>9. Spacing assessment</h2><br>The audited geometry set has separations 80/100/120/160 µm, but these
+polygon/mesh checks do not provide corresponding accepted EM matrices for the
+current glass stack. The current data/em registry contains
+1 accepted nominal matrix at 100 µm.
+Historical mesh/order/boundary variations are not spacing samples.
+<br>Therefore **no validated C(distance) relation, pL(distance), unique safe
+spacing or spatial factor-two threshold is reported**. The coefficient a is
+dimensionless and is not assigned a distance; a=0 is not asserted to represent
+an infinite physical separation. Nonmonotonic risk also blocks an unsupported
+inverse map. The machine-readable spacing assessment has safe_spacing_um=null.
+<br>A future spacing study would need matched-stack geometry-dependent extraction,
+downstream-relevant numerical accuracy, intended-function validation and the
+same explicit preparation/readout/decoder comparison policy. These are missing
+inputs, not simulations executed by this report. The owner&#x27;s accepted final
+nominal matrix remains unchanged; no additional EM campaign is launched.
+<br>See <a href="SPACING_ASSESSMENT.md">spacing evidence and decision</a>.
+<br><h2>10. Conclusions and limitations</h2><br>The demonstrated contribution is a reproducible conditional local-model chain
+with coherent leakage-aware record integration, operational matched controls,
+exact finite-reference decoded-risk expectations and independently audited
+Monte Carlo/paired statistics. Numerical convergence evidence, statistical
+intervals and model-hypothesis envelopes are different quantities.
+<br>The major limits are the unloaded four-mode geometry, CJ=0 and EJ hypotheses,
+unvalidated hardware readout/codec and leaked-input gate response, absence of
+a physical-duration T1/Tphi model, one tested insertion rather than all edges/
+rounds, known full-state/repeated-input failures and missing geometry-coupling
+transfer. Scoped software/numerical gates pass; historical failures and open
+physical gates are preserved. No unique unconditional chip risk, universal safe
+spacing or larger-code result is claimed.
+<br>The <a href="claim_ledger.csv">claim ledger</a>, <a href="SOURCE_INVENTORY.json">source inventory</a>
+and <a href="REPRODUCIBILITY.md">reproducibility guide</a> connect each result to its
+authoritative evidence, including the semantic-record and native-domain
+corrections. Report-only reconstruction uses compact versioned evidence;
+full raw replay is a separately identified tier.
+<br><h2>Selected sources</h2><br>1. Barends et al., *Nature* <strong>508</strong>, 500 (2014),
+   https://doi.org/10.1038/nature13171 — native direct-capacitive CZ mechanism;
+   its measured device/fidelities are not transplanted to this model.
+2. Tomita and Svore, *Phys. Rev. A* <strong>90</strong>, 062320 (2014),
+   https://doi.org/10.1103/PhysRevA.90.062320 — schedule background, transferred
+   through the frozen exact toric relabeling.
+3. <a href="../../../reference/bb8-baseline/PROVENANCE.json">Corrected BB8 baseline provenance</a>
+   and <a href="../../../reference/bb8-baseline/qualification/decoders.json">frozen decoder contract</a>.
+4. <a href="../../../data/reference_revisions.json">Reviewed public-source revisions</a>
+   and <a href="../../../docs/E2_RESEARCH_NOTES.md">physical research notes</a>.
+5. <a href="../../../PROJECT_PLAN.md">Current project plan and authority policy</a>.
+</section></body></html>
