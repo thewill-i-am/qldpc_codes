@@ -1,0 +1,68 @@
+{
+  "kind": "bb8-joint-spacing-readiness-v1",
+  "schema": {
+    "path": "configs/bb8_spacing_handoff.schema.json",
+    "sha256": "d2002762fe81e0872845fbcd7a82cc06e2fd91099f1741e85834a0eae2cfc69b"
+  },
+  "points": [
+    {
+      "spacing_um": 80,
+      "record": {
+        "path": "docs/experiments/BB8_2026-11-24_pre-em-campaign/spacing/examples/dan_80.template.json",
+        "sha256": "f7e5b007ec1b703ea6ab4e1fea95350d97b5311f4b0f7fa39c6e131c5e18804f"
+      },
+      "em_status": "NOT_RUN",
+      "static_status": null,
+      "missing_em_comparisons": ["h4_p3", "h2_p2", "lateral_padding", "below_substrate_padding", "above_top_ground_padding"],
+      "family_A": {"status": "BLOCKED_MISSING_EXTRACTION", "archived_gate_pass": null, "margins": {"EM": null, "dynamics": null, "rate": null}},
+      "family_B": {"status": "BLOCKED_MISSING_EXTRACTION", "selected_candidate": null, "margins": {"EM": null, "dynamics": null, "rate": null}}
+    },
+    {
+      "spacing_um": 100,
+      "record": {
+        "path": "docs/experiments/BB8_2026-11-24_pre-em-campaign/spacing/examples/nominal_100.json",
+        "sha256": "2ea698465df370e3909328c1cc75000e2f943fa04021e4ad1073d232ef509936"
+      },
+      "em_status": "OWNER_ACCEPTED_FINAL",
+      "static_status": "STATIC_DIAGNOSTIC_ONLY",
+      "missing_em_comparisons": ["h4_p3", "h2_p2", "tight_linear"],
+      "family_A": {"status": "ARCHIVED_NOMINAL_GATE_VETO", "archived_gate_pass": {"full": false, "no_parasitic": false}, "margins": {"EM": null, "dynamics": null, "rate": null}},
+      "family_B": {"status": "MATRIX_READY_FOR_OPTIMIZER_INTAKE", "selected_candidate": null, "margins": {"EM": null, "dynamics": null, "rate": null}}
+    },
+    {
+      "spacing_um": 120,
+      "record": {
+        "path": "docs/experiments/BB8_2026-11-24_pre-em-campaign/spacing/examples/dan_120.template.json",
+        "sha256": "431a1b7ee41c187053627967578259552f286f7b26889abf9dd442674f98f17d"
+      },
+      "em_status": "NOT_RUN",
+      "static_status": null,
+      "missing_em_comparisons": ["h4_p3", "h2_p2"],
+      "family_A": {"status": "BLOCKED_MISSING_EXTRACTION", "archived_gate_pass": null, "margins": {"EM": null, "dynamics": null, "rate": null}},
+      "family_B": {"status": "BLOCKED_MISSING_EXTRACTION", "selected_candidate": null, "margins": {"EM": null, "dynamics": null, "rate": null}}
+    },
+    {
+      "spacing_um": 160,
+      "record": {
+        "path": "docs/experiments/BB8_2026-11-24_pre-em-campaign/spacing/examples/dan_160.template.json",
+        "sha256": "ccfd498dbfb74fa921809daa54bd6f68bf5ea2b972388238dad0b01ad646f7e5"
+      },
+      "em_status": "NOT_RUN",
+      "static_status": null,
+      "missing_em_comparisons": ["h4_p3", "h2_p2", "lateral_padding", "below_substrate_padding", "above_top_ground_padding"],
+      "family_A": {"status": "BLOCKED_MISSING_EXTRACTION", "archived_gate_pass": null, "margins": {"EM": null, "dynamics": null, "rate": null}},
+      "family_B": {"status": "BLOCKED_MISSING_EXTRACTION", "selected_candidate": null, "margins": {"EM": null, "dynamics": null, "rate": null}}
+    }
+  ],
+  "physical_execution_authorized": false,
+  "logical_risk_admitted": false,
+  "admitted_tested_spacings_um": [],
+  "smallest_admissible_tested_spacing_um": null,
+  "safe_spacing_um": null,
+  "distance_factor_two_threshold_um": null,
+  "capacitance_entry_tolerance_F": null,
+  "interpolation": "NONE",
+  "new_EM_jobs": 0,
+  "new_dynamics_jobs": 0,
+  "new_sampling_shots": 0
+}
