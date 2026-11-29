@@ -48,13 +48,14 @@ def expected_material(points, chip_size, thickness, glass):
     return result
 
 
-def audit(directory, plan_path, checks):
+def audit(directory, plan_path, checks, spacing_um=None):
     plan = load(plan_path)
     spec = yaml.safe_load((ROOT / plan["stack_specification"]).read_text())
     parent = yaml.safe_load((ROOT / spec["base_contract"]).read_text())
     contract = deepcopy(parent)
     contract["geometry"]["chip_size"]["value"] = spec["geometry"]["chip_size"]["value"]
-    signals, _, _, _, ground = expected_shapes(contract, spec["geometry"]["nominal_pair_spacing"]["value"])
+    spacing = spec["geometry"]["nominal_pair_spacing"]["value"] if spacing_um is None else spacing_um
+    signals, _, _, _, ground = expected_shapes(contract, spacing)
     config = load(directory / "palace.json")
     tags, coords, tet_ids, tets, surfaces, volumes = read_mesh(directory / "layered.msh")
     limit, tol = plan["limits"], plan["tolerances"]
