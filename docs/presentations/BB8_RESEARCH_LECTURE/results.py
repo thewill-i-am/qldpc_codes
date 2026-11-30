@@ -61,24 +61,25 @@ def _band(s, text, y=438):
 
 def _coupling(grid):
     s = Scene()
-    s.text(24, 16, "Exact BP+OSD block failure (%)", 24, bold=True)
+    s.text(24, 16, "BP+OSD failure per shot (%)", 23, bold=True)
     styles = (
-        (ARMS[0], "Full (correlated)", BLUE, "#DBEBF6", "#7BA9C5", False),
-        (ARMS[1], "Own matched (independent)", ORANGE, "#F6E6D7", "#CA916A", True),
+        (ARMS[0], "Full four-transmon process", BLUE, "#DBEBF6", "#7BA9C5", False),
+        (ARMS[1], "Matched-independent control", ORANGE, "#F6E6D7", "#CA916A", True),
     )
     overlap_fill = "#DDE2E5"
 
-    def marker(x, y, color, diamond):
-        if diamond:
-            s.poly([(x, y - 6), (x + 6, y), (x, y + 6), (x - 6, y)], fill=WHITE, stroke=color)
+    def marker(x, y, color, square):
+        if square:
+            s.rect(x-5, y-5, 10, 10, fill=WHITE, stroke=color, width=2)
         else:
             s.circle(x, y, 5.5, fill=color, stroke=WHITE)
 
-    for px, (_, label, color, fill, _, dashed) in zip((490, 765), styles):
+    s.rect(449, 9, 729, 41, fill=WHITE, stroke=LINE, width=1.5)
+    for px, (_, label, color, fill, _, dashed) in zip((460, 811), styles):
         s.rect(px, 21, 45, 20, fill=fill)
         s.line(px, 31, px + 45, 31, color, 3, dashed)
         marker(px + 22.5, 31, color, dashed)
-        s.text(px + 56, 17, label, 21, color, bold=True)
+        s.text(px + 53, 18, label, 18, color, bold=True)
     marker(503, 62, BLUE, False)
     marker(523, 62, ORANGE, True)
     s.text(546, 50, "Markers: dark / fair leaked bit", 18, GRAY)
@@ -550,7 +551,7 @@ def _spacing():
 
 
 def slides() -> list[Slide]:
-    """Return the eight results slides in presentation order."""
+    """Return the archived results and contribution slides before the Q2 update."""
     grid = _csv(GRID)
     decoder_grid = _csv(DECODER_GRID)
     return [
@@ -561,5 +562,4 @@ def slides() -> list[Slide]:
         _bb72(),
         _di_bella(),
         _contribution(grid),
-        _spacing(),
     ]

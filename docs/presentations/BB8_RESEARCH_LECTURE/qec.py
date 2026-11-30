@@ -14,6 +14,7 @@ from pathlib import Path
 from textwrap import dedent
 
 from visual import Slide, Scene, ROOT, NAVY, BLUE, GREEN, PURPLE, ORANGE, RED, GRAY, LIGHT, LINE, WHITE
+from q2_update import EVIDENCE_DATE, GAPS as Q2_AVAILABLE, INTAKE as Q2_INTAKE
 
 
 QUAL = "reference/bb8-baseline/qualification/"
@@ -258,7 +259,7 @@ def _cover(candidate, frame):
     _text(s, 600, 413, "Logical failure rate pL = P(either decoded bit is wrong in a complete shot)", 24, BLUE, True)
     _text(s, 34, 467, "William Aguilar Calvo  ·  Dan Fiumara", 19, NAVY, True, "left")
     _text(s, 600, 469, "RPI  /  ECSE 6969", 16, GRAY, True)
-    _text(s, 1166, 469, "December 8, 2026  ·  Evidence through November 24", 16, GRAY, align="right")
+    _text(s, 1166, 469, f"December 8, 2026  ·  Evidence through {EVIDENCE_DATE.split(',')[0]}", 16, GRAY, align="right")
     return _slide("From Physical Layout to Logical Errors", s,
         "Mixed — nominal preflight polygons and a two-slot excerpt of the corrected BB8 schedule.",
         """
@@ -358,16 +359,16 @@ def _two_tests(scales, spacing):
     s.line(666, 139, 1118, 139, color=GREEN, width=2, dash=True)
     for d in gaps:
         x = x_at(d)
-        s.circle(x, 139, 9, fill=GREEN if d == reference else WHITE, stroke=GREEN, width=2)
+        s.circle(x, 139, 9, fill=GREEN if d in Q2_AVAILABLE else WHITE, stroke=GREEN, width=2)
         _text(s, x, 154, str(d), 20, GREEN, d == reference)
-    _text(s, 892, 189, f"µm · filled = accepted nominal matrix at {reference} µm", 18, GRAY)
+    _text(s, 892, 189, f"µm · filled = matrix available; {reference} µm is nominal", 18, GRAY)
 
     s.rect(40, 225, 536, 153, fill=Z_WASH)
     s.rect(624, 225, 536, 153, fill=X_WASH)
     _text(s, 308, 234, "Normalize each arm to its own α = 0", 21, PURPLE, True)
     _text(s, 308, 279, "pL(physical at α) / pL(physical at 0)", 21, NAVY, True)
     _text(s, 308, 324, "pL(matched at α) / pL(matched at 0)", 21, NAVY, True)
-    _text(s, 892, 234, "Future test: compare arms at the same gap d", 20, GREEN, True)
+    _text(s, 892, 234, "Compare arms at the same gap d", 20, GREEN, True)
     _text(s, 892, 279, "pL(full at d)", 23, NAVY, True)
     _rule(s, 721, 313, 1063, GREEN, 2)
     _text(s, 892, 324, "pL(cross-pair terms off at d)", 22, NAVY, True)
@@ -388,12 +389,12 @@ def _two_tests(scales, spacing):
          decoder fixed. No tested coefficient doubled either curve's rate. Moving metal can also
          change intended couplings and local modes. A future spatial doubling test compares full
          with cross-pair terms off at the same qualified gap and control policy, with a positive
-         reference and uncertainty on both rates. The filled mark is only the accepted nominal
-         matrix input; the open marks have analytic geometry but no extracted matrices.
+          reference and uncertainty on both rates. Filled marks now indicate the available primary
+          matrices at 80, 100 and 120 micrometers. The open 160 micrometer mark is still pending.
         """,
         "Is α = 0 a physical distance?", "No. It switches off four Hamiltonian coefficients.",
           PROPOSAL, "AGENTS.md", SWEEP, GRID, PART8, SPACING, PREFLIGHT, MATRIX,
-         PART9, SPATIAL_TEST, COMPLIANCE)
+          PART9, SPATIAL_TEST, COMPLIANCE, Q2_INTAKE)
 
 
 def _q1_strength(scales, reference):
@@ -448,7 +449,9 @@ def _q2_spacing(candidates, spacing):
         x = 172 + i*285
         s.rect(x-134, 7, 268, 320, fill=LIGHT, stroke=GREEN if nominal else LINE, width=2 if nominal else 1)
         _text(s, x, 14, f"{d} µm", 40, GREEN if nominal else NAVY, True)
-        _text(s, x, 66, "Accepted nominal matrix" if nominal else "Extraction pending", 17, GREEN if nominal else GRAY, True)
+        status = ("Accepted nominal matrix" if nominal else "Primary matrix available"
+                  if d in Q2_AVAILABLE else "Extraction pending")
+        _text(s, x, 66, status, 17, GREEN if nominal else BLUE if d in Q2_AVAILABLE else GRAY, True)
 
         def xy(u, v):
             return x+scale*u, 207-scale*v
@@ -494,10 +497,10 @@ def _q2_spacing(candidates, spacing):
     _text(s, 600, 466, "Same scale across scenarios. A spacing-to-risk curve remains unvalidated.", 18, GRAY)
     return _slide("Q2: Move the rows to change the physical gap", s,
         "Reconstructed — registered metal polygons at a common scale, with equally magnified views of the D4–D5 edge gap.",
-        "Now look at the shapes rather than at the coupling lines. The two intact rows move apart symmetrically, and the within-row shapes and intended twenty micrometer gap stay fixed. Compare all four layouts at the same scale. The close-ups below magnify only the facing tips, by the same factor in each panel. The bracket touches the signal metal edges, so its length represents eighty, one hundred, one hundred twenty, or one hundred sixty micrometers. It does not measure the distance between row centers. For each geometry the planned test starts by extracting the entire capacitance matrix again; changing spacing can change more than the four unwanted terms. Only the archived one hundred micrometer input has an accepted nominal matrix. The other three are analytic geometry candidates awaiting extraction. We do not map these four gaps to the five Q1 coefficients or infer a safe spacing.",
+        "Now look at the shapes rather than at the coupling lines. The two intact rows move apart symmetrically, and the within-row shapes and intended twenty micrometer gap stay fixed. Compare all four layouts at the same scale. The close-ups below magnify only the facing tips, by the same factor in each panel. The bracket touches the signal metal edges, so its length represents eighty, one hundred, one hundred twenty, or one hundred sixty micrometers. It does not measure the distance between row centers. A physical geometry changes the entire capacitance matrix and can change more than the four unwanted terms. The archived one hundred micrometer matrix is the nominal input, and audited primary extractions are available at eighty and one hundred twenty. The one hundred sixty micrometer return is still pending. We do not map these four gaps to the five Q1 coefficients or infer a safe spacing.",
         "Does the 160 µm layout correspond to a particular value of a?",
         "No. It is a registered physical geometry. Its new capacitance matrix is needed before determining couplings or decoded risk.",
-        SPACING, PREFLIGHT, MATRIX, PART9, SPACING_STATUS)
+        SPACING, PREFLIGHT, MATRIX, PART9, Q2_INTAKE)
 
 
 def _factor_two():

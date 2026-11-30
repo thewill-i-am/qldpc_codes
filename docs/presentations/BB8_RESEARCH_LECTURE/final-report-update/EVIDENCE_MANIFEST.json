@@ -1,0 +1,1659 @@
+{
+  "evidence_cutoff": "2026-11-29",
+  "renderer": "Microsoft PowerPoint 16.0",
+  "slides": [
+    {
+      "slide": 1,
+      "title": "From Physical Layout to Logical Errors",
+      "provenance": "Mixed — nominal preflight polygons and a two-slot excerpt of the corrected BB8 schedule.",
+      "editable_figure": "figures/01-from-physical-layout-to-logical-errors.svg",
+      "figure_sha256": "dc5ed7ac779d6b1c057a44c4d611d8e54d69933c7cbfa75e0f615864c675727b",
+      "sources": [
+        {
+          "reference": "docs/experiments/E9S_2026-11-10_spacing-preflight/preflight.json",
+          "sha256": "fe155fde6cada375de9c92c7dcc6faaa98b348baf249af8d4502af10ba958bb2"
+        },
+        {
+          "reference": "configs/e9_spacing_study.json",
+          "sha256": "4a7c74fe2d699f6abbb6fadd0149f861119d20f7fb6460427b6e44451daee016"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/schedule.json",
+          "sha256": "0a64d513b881eee5402209c8980a26a06f9e955fa906d6ea3d118cad2d042664"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/primary_circuit.stim",
+          "sha256": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93"
+        },
+        {
+          "reference": "src/qldpc_study/window_context.py",
+          "sha256": "ee298a0b847fc80d221df8a2d585f7d2f7e8c83571a578b1c7469c1f4e4a0b3f"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_bravyi_benchmark_reproduction/proposal/README.md#source-register",
+          "sha256": "605100852b73560d1ee31c318a5b94169bb6bb71d1fbdd86d2dcdd75b8abb9e2"
+        },
+        {
+          "reference": "AGENTS.md",
+          "sha256": "a01f0665c2ca7c72a7bd5ce8ae43c9b626d36fcf324d824028eb5f647f5d9b38"
+        },
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/REPORT.md",
+          "sha256": "8a9dd8cde614c2ad91416c7778f21272a795d61753a25a152c38af0cdc187509"
+        },
+        {
+          "reference": "docs/presentations/BB8_RESEARCH_WALKTHROUGH/SPEAKER_NOTES.md",
+          "sha256": "fa53239d0b687778135f6acc6a1a625638347da2a7a522c162dd353b655b35c8"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "title": "Why chip geometry matters for error correction",
+      "provenance": "Conceptual — intended circuit directions and the cross-pair interactions retained in the local model.",
+      "editable_figure": "figures/02-why-chip-geometry-matters-for-error-correction.svg",
+      "figure_sha256": "8a40a27d9ffaa486d8c3a8c96b9def4fbf6a198991a1dbda532a299e41eeabcc",
+      "sources": [
+        {
+          "reference": "docs/HARDWARE_CONTRACT.md",
+          "sha256": "a8129823b830f603402323d5d4f6d18d2595c32e280db495ed27369067e73a43"
+        },
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/REPORT.md",
+          "sha256": "8a9dd8cde614c2ad91416c7778f21272a795d61753a25a152c38af0cdc187509"
+        },
+        {
+          "reference": "docs/reviews/NAVNIL_E7_2026-11-10/README.md",
+          "sha256": "0d4257e230d152c8cade841f374c94252631b8f42549e206ff389421fd8058d0"
+        },
+        {
+          "reference": "configs/e8_coupling_sweep.json",
+          "sha256": "9956efbd95c72d2a1f2c84a482f36c7e68ea639d49c3326f7bc735f0db919495"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "title": "Coupling and spacing are different tests",
+      "provenance": "Reconstructed — registered coefficient settings and geometry gaps; no interpolated data or risk curves.",
+      "editable_figure": "figures/03-coupling-and-spacing-are-different-tests.svg",
+      "figure_sha256": "7e6f03011021f8e30b85ce71e52e26501705aecffbf5e5524554db0647ddb984",
+      "sources": [
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_bravyi_benchmark_reproduction/proposal/README.md",
+          "sha256": "605100852b73560d1ee31c318a5b94169bb6bb71d1fbdd86d2dcdd75b8abb9e2"
+        },
+        {
+          "reference": "AGENTS.md",
+          "sha256": "a01f0665c2ca7c72a7bd5ce8ae43c9b626d36fcf324d824028eb5f647f5d9b38"
+        },
+        {
+          "reference": "configs/e8_coupling_sweep.json",
+          "sha256": "9956efbd95c72d2a1f2c84a482f36c7e68ea639d49c3326f7bc735f0db919495"
+        },
+        {
+          "reference": "docs/experiments/E8A_2026-11-10_fixed-control-coupling/logical_risk_grid.csv",
+          "sha256": "8f6aed294bd776bfd79d203078a2cd7da8698de7efecc1e44c97b034e5b07707"
+        },
+        {
+          "reference": "docs/PART_8_FIXED_CONTROL_COUPLING.md",
+          "sha256": "3aa0f7c3068803876047422bfed92bb6911e2ce4d641d238deb28a78ae1d20cb"
+        },
+        {
+          "reference": "configs/e9_spacing_study.json",
+          "sha256": "4a7c74fe2d699f6abbb6fadd0149f861119d20f7fb6460427b6e44451daee016"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-10_spacing-preflight/preflight.json",
+          "sha256": "fe155fde6cada375de9c92c7dcc6faaa98b348baf249af8d4502af10ba958bb2"
+        },
+        {
+          "reference": "data/em/bb8_glass_h2_p3_final.json",
+          "sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235"
+        },
+        {
+          "reference": "docs/PART_9_PHYSICAL_SPACING_STUDY.md",
+          "sha256": "3b16f971993fb051a9ef9a467275eced13f9044459665f009a1e92315208d5fe"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/contribution/README.md#what-a-future-spacing-result-would-require",
+          "sha256": "a2e6db677ac4fd53f398c0f201c4367cfc8a913b25e8f3856e451a9d9f321a95"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/compliance/README.md",
+          "sha256": "ae96ba98c7bb48cfec578cfcfdc24bc978968fd53816e562e525f1b044408216"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/README.md",
+          "sha256": "55ba8d13c2dce3bcb38aeecd7fb79d3b6dc2bdb1407bc2fd50d65c21d6a0de1f"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "title": "Q1: Turn up the parasitic coupling without moving the transmons",
+      "provenance": "Conceptual — line weight encodes the verified multiplier shared by four terms; it does not show their individual strengths.",
+      "editable_figure": "figures/04-q1-turn-up-the-parasitic-coupling-without-moving-the-transmons.svg",
+      "figure_sha256": "4fcd38ec8e0a1aa8902a7bceaf347cf6108a0ce4026fd37237244574716d05f5",
+      "sources": [
+        {
+          "reference": "configs/e8_coupling_sweep.json",
+          "sha256": "9956efbd95c72d2a1f2c84a482f36c7e68ea639d49c3326f7bc735f0db919495"
+        },
+        {
+          "reference": "docs/PART_8_FIXED_CONTROL_COUPLING.md",
+          "sha256": "3aa0f7c3068803876047422bfed92bb6911e2ce4d641d238deb28a78ae1d20cb"
+        },
+        {
+          "reference": "data/em/bb8_glass_h2_p3_final.json",
+          "sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235"
+        },
+        {
+          "reference": "docs/HARDWARE_CONTRACT.md",
+          "sha256": "a8129823b830f603402323d5d4f6d18d2595c32e280db495ed27369067e73a43"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "title": "Q2: Move the rows to change the physical gap",
+      "provenance": "Reconstructed — registered metal polygons at a common scale, with equally magnified views of the D4–D5 edge gap.",
+      "editable_figure": "figures/05-q2-move-the-rows-to-change-the-physical-gap.svg",
+      "figure_sha256": "abf3cbbeec289d2ffdb57cb88ae0c3ad649a51a5cb9130a866999782df1336fb",
+      "sources": [
+        {
+          "reference": "configs/e9_spacing_study.json",
+          "sha256": "4a7c74fe2d699f6abbb6fadd0149f861119d20f7fb6460427b6e44451daee016"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-10_spacing-preflight/preflight.json",
+          "sha256": "fe155fde6cada375de9c92c7dcc6faaa98b348baf249af8d4502af10ba958bb2"
+        },
+        {
+          "reference": "data/em/bb8_glass_h2_p3_final.json",
+          "sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235"
+        },
+        {
+          "reference": "docs/PART_9_PHYSICAL_SPACING_STUDY.md",
+          "sha256": "3b16f971993fb051a9ef9a467275eced13f9044459665f009a1e92315208d5fe"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/README.md",
+          "sha256": "55ba8d13c2dce3bcb38aeecd7fb79d3b6dc2bdb1407bc2fd50d65c21d6a0de1f"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "title": "What would doubling logical failure look like?",
+      "provenance": "Pedagogical — invented counts on a shared rate scale; neither bar is a BB8 result.",
+      "editable_figure": "figures/06-what-would-doubling-logical-failure-look-like.svg",
+      "figure_sha256": "51b3b829891e6dad004546604f6665f1c5f2c2f891dc642cefd4557301f41728",
+      "sources": [
+        {
+          "reference": "docs/STUDY_CONTRACT.md",
+          "sha256": "468efca21ebd02128a04f7d04f2038fb77beec3ac121c8db93b8c55321fa2a74"
+        },
+        {
+          "reference": "docs/PART_8_FIXED_CONTROL_COUPLING.md",
+          "sha256": "3aa0f7c3068803876047422bfed92bb6911e2ce4d641d238deb28a78ae1d20cb"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/contribution/README.md#what-a-future-spacing-result-would-require",
+          "sha256": "a2e6db677ac4fd53f398c0f201c4367cfc8a913b25e8f3856e451a9d9f321a95"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "title": "qLDPC means sparsity that survives growth",
+      "provenance": "Pedagogical — toy support patterns illustrate family scaling; they are not proposed quantum codes.",
+      "editable_figure": "figures/07-qldpc-means-sparsity-that-survives-growth.svg",
+      "figure_sha256": "e13861d96eb0d17e1716f714bf2d516962af9a880f503009f39a2bf7711ea771",
+      "sources": [
+        {
+          "reference": "https://doi.org/10.1038/s41586-024-07107-7",
+          "status": "external citation"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/code.json",
+          "sha256": "c4072968433a283969953271f3aad755eed28eb5fc49d829c1e557e000c7f77c"
+        },
+        {
+          "reference": "docs/PART_1_BB8_BASELINE.md",
+          "sha256": "d44e00a5866af48d4e7d25d3f3bde2eeeb9aee1ca347af6a2e4eb9f3ccf84446"
+        },
+        {
+          "reference": "AGENTS.md",
+          "sha256": "a01f0665c2ca7c72a7bd5ce8ae43c9b626d36fcf324d824028eb5f647f5d9b38"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "title": "BB8 encodes two qubits in eight data qubits",
+      "provenance": "Reconstructed — all 32 BB8 Tanner incidences on the exact 2 × 2 periodic toric relabeling.",
+      "editable_figure": "figures/08-bb8-encodes-two-qubits-in-eight-data-qubits.svg",
+      "figure_sha256": "3050f33dd2d5800de640570772c5106cc2c6ae5f321c52bb78cc9eb374ddceb9",
+      "sources": [
+        {
+          "reference": "reference/bb8-baseline/qualification/code.json",
+          "sha256": "c4072968433a283969953271f3aad755eed28eb5fc49d829c1e557e000c7f77c"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/toric-certificate.json",
+          "sha256": "c05877d89ddee95edbee8c16d0c137bb6a2668b38c94a9a3e387ede010e60c86"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/schedule.json",
+          "sha256": "0a64d513b881eee5402209c8980a26a06f9e955fa906d6ea3d118cad2d042664"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/primary_circuit.stim",
+          "sha256": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93"
+        },
+        {
+          "reference": "docs/PART_1_BB8_BASELINE.md",
+          "sha256": "d44e00a5866af48d4e7d25d3f3bde2eeeb9aee1ca347af6a2e4eb9f3ccf84446"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "title": "A Tanner graph maps checks to data",
+      "provenance": "Pedagogical — a toy binary graph and matrix, not the BB8 check matrices.",
+      "editable_figure": "figures/09-a-tanner-graph-maps-checks-to-data.svg",
+      "figure_sha256": "ffad32e82b6c93045f664e8a09d3e2aca427fbe75c6846b91aab1b250df301be",
+      "sources": [
+        {
+          "reference": "src/qldpc_study/codes.py",
+          "sha256": "72ad237dda9e1c81e69f1909ba0caa8f2abe261402552207e21bfa0d2e54f333"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/code.json",
+          "sha256": "c4072968433a283969953271f3aad755eed28eb5fc49d829c1e557e000c7f77c"
+        },
+        {
+          "reference": "docs/STUDY_CONTRACT.md",
+          "sha256": "468efca21ebd02128a04f7d04f2038fb77beec3ac121c8db93b8c55321fa2a74"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "title": "The two check matrices explain the redundancy",
+      "provenance": "Reconstructed — exact binary check matrices in the corrected data-column order; ranks computed over GF(2).",
+      "editable_figure": "figures/10-the-two-check-matrices-explain-the-redundancy.svg",
+      "figure_sha256": "99a27e3454ea71877caad52dada9a92ca7b331af7d50fb591b2a23d62c17a8e6",
+      "sources": [
+        {
+          "reference": "reference/bb8-baseline/qualification/code.json",
+          "sha256": "c4072968433a283969953271f3aad755eed28eb5fc49d829c1e557e000c7f77c"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/toric-certificate.json",
+          "sha256": "c05877d89ddee95edbee8c16d0c137bb6a2668b38c94a9a3e387ede010e60c86"
+        },
+        {
+          "reference": "src/qldpc_study/codes.py",
+          "sha256": "72ad237dda9e1c81e69f1909ba0caa8f2abe261402552207e21bfa0d2e54f333"
+        },
+        {
+          "reference": "docs/PART_1_BB8_BASELINE.md",
+          "sha256": "d44e00a5866af48d4e7d25d3f3bde2eeeb9aee1ca347af6a2e4eb9f3ccf84446"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "title": "A Z check reads parity without reading the data",
+      "provenance": "Pedagogical — ideal weight-two check; BB8 uses four data interactions per check.",
+      "editable_figure": "figures/11-a-z-check-reads-parity-without-reading-the-data.svg",
+      "figure_sha256": "46ae1c788cee00cbba474a2811614f8781ed354bba083abb2967d2988fa5115c",
+      "sources": [
+        {
+          "reference": "reference/bb8-baseline/qualification/primary_circuit.stim",
+          "sha256": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/z_basis_circuit.stim",
+          "sha256": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/schedule.json",
+          "sha256": "0a64d513b881eee5402209c8980a26a06f9e955fa906d6ea3d118cad2d042664"
+        },
+        {
+          "reference": "docs/PART_1_BB8_BASELINE.md",
+          "sha256": "d44e00a5866af48d4e7d25d3f3bde2eeeb9aee1ca347af6a2e4eb9f3ccf84446"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "title": "X and Z checks use opposite CNOT directions",
+      "provenance": "Pedagogical — ideal weight-two circuits show the same direction and ancilla basis choices as BB8.",
+      "editable_figure": "figures/12-x-and-z-checks-use-opposite-cnot-directions.svg",
+      "figure_sha256": "be999fb048b9cf6ba0992d416ca5eeb96dd640781f07d058def41ac4a7d4cf03",
+      "sources": [
+        {
+          "reference": "reference/bb8-baseline/qualification/primary_circuit.stim",
+          "sha256": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/z_basis_circuit.stim",
+          "sha256": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/schedule.json",
+          "sha256": "0a64d513b881eee5402209c8980a26a06f9e955fa906d6ea3d118cad2d042664"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/schedule-timing.json",
+          "sha256": "2d4facc5aed6151af1308861b0a5186f27c906a79d4adabd101aef5c1f189d31"
+        },
+        {
+          "reference": "docs/STUDY_CONTRACT.md",
+          "sha256": "468efca21ebd02128a04f7d04f2038fb77beec3ac121c8db93b8c55321fa2a74"
+        },
+        {
+          "reference": "docs/PART_1_BB8_BASELINE.md",
+          "sha256": "d44e00a5866af48d4e7d25d3f3bde2eeeb9aee1ca347af6a2e4eb9f3ccf84446"
+        },
+        {
+          "reference": "docs/experiments/P1_2026-11-06_bb8-baseline-reproduction/observable-map.json",
+          "sha256": "9eae31a536762a661990ac48b405efe1d9969005771e398da13cb807b4a92375"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "title": "The readout basis determines which error flips the bit",
+      "provenance": "Mixed — the two paths summarize the frozen BB8 circuits; the branches show single-qubit Pauli examples.",
+      "editable_figure": "figures/13-the-readout-basis-determines-which-error-flips-the-bit.svg",
+      "figure_sha256": "a3ddfb36616bf30eb489f29fd39c3e7bd89ff58883e7b88b0d8e61d59aca71bb",
+      "sources": [
+        {
+          "reference": "reference/bb8-baseline/qualification/primary_circuit.stim",
+          "sha256": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/z_basis_circuit.stim",
+          "sha256": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/code.json",
+          "sha256": "c4072968433a283969953271f3aad755eed28eb5fc49d829c1e557e000c7f77c"
+        },
+        {
+          "reference": "docs/STUDY_CONTRACT.md",
+          "sha256": "468efca21ebd02128a04f7d04f2038fb77beec3ac121c8db93b8c55321fa2a74"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "title": "Four CNOT layers cover all BB8 interactions",
+      "provenance": "Reconstructed — four exact eight-gate frames from the schedule, verified against both frozen Stim circuits.",
+      "editable_figure": "figures/14-four-cnot-layers-cover-all-bb8-interactions.svg",
+      "figure_sha256": "786416d78c6502802ef0f6abb6a7975e32cacd7748821cb6b5d318d81f49cd4f",
+      "sources": [
+        {
+          "reference": "reference/bb8-baseline/qualification/schedule.json",
+          "sha256": "0a64d513b881eee5402209c8980a26a06f9e955fa906d6ea3d118cad2d042664"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/code.json",
+          "sha256": "c4072968433a283969953271f3aad755eed28eb5fc49d829c1e557e000c7f77c"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/primary_circuit.stim",
+          "sha256": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/z_basis_circuit.stim",
+          "sha256": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f"
+        },
+        {
+          "reference": "docs/HARDWARE_CONTRACT.md",
+          "sha256": "a8129823b830f603402323d5d4f6d18d2595c32e280db495ed27369067e73a43"
+        },
+        {
+          "reference": "src/qldpc_study/window_context.py",
+          "sha256": "ee298a0b847fc80d221df8a2d585f7d2f7e8c83571a578b1c7469c1f4e4a0b3f"
+        },
+        {
+          "reference": "https://arxiv.org/html/1404.3747v3#S3.SS2",
+          "status": "external citation"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "title": "Logical failure is scored once per memory shot",
+      "provenance": "Mixed — counts and X/Z readout parities come from the frozen circuits; arrows show the scoring logic.",
+      "editable_figure": "figures/15-logical-failure-is-scored-once-per-memory-shot.svg",
+      "figure_sha256": "bc422a690d5dab0bcd0333ab46e438c929c1d6d050879851b6a99b1b3e90581f",
+      "sources": [
+        {
+          "reference": "reference/bb8-baseline/qualification/primary_circuit.stim",
+          "sha256": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/z_basis_circuit.stim",
+          "sha256": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/code.json",
+          "sha256": "c4072968433a283969953271f3aad755eed28eb5fc49d829c1e557e000c7f77c"
+        },
+        {
+          "reference": "docs/experiments/P1_2026-11-06_bb8-baseline-reproduction/observable-map.json",
+          "sha256": "9eae31a536762a661990ac48b405efe1d9969005771e398da13cb807b4a92375"
+        },
+        {
+          "reference": "docs/STUDY_CONTRACT.md",
+          "sha256": "468efca21ebd02128a04f7d04f2038fb77beec3ac121c8db93b8c55321fa2a74"
+        },
+        {
+          "reference": "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/decoder_domain_note.md",
+          "sha256": "10b2b192f285c995e7e1c73d8fbc834d79d7bd27af0037999c84edd1e9f28bcf"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "title": "BP+OSD infers faults, then predicts logical flips",
+      "provenance": "Pedagogical — invented fault graph and detector bits; the real decoder uses the frozen BB8 error model.",
+      "editable_figure": "figures/16-bp-osd-infers-faults-then-predicts-logical-flips.svg",
+      "figure_sha256": "11ec628006dacfe507b199a1ad53a14f246262aab44ab994335ac7199494864e",
+      "sources": [
+        {
+          "reference": "reference/bb8-baseline/qualification/decoders.json",
+          "sha256": "0e3a829413adaec7bb98560dd47090700565b067d0624774a3f7c50799c752b6"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/primary_dem.stim",
+          "sha256": "ceffe679bc8825c8969acb5fa22be778dc6721dfe8fc6880300453e66333f233"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/z_basis_dem.stim",
+          "sha256": "eba6f1f8d33c02a984c2e3fb47b706ac15ed53d4ffa620b818e4cc6f7cfb4868"
+        },
+        {
+          "reference": "docs/PART_1_BB8_BASELINE.md",
+          "sha256": "d44e00a5866af48d4e7d25d3f3bde2eeeb9aee1ca347af6a2e4eb9f3ccf84446"
+        },
+        {
+          "reference": "docs/STUDY_CONTRACT.md",
+          "sha256": "468efca21ebd02128a04f7d04f2038fb77beec3ac121c8db93b8c55321fa2a74"
+        },
+        {
+          "reference": "scripts/e7_pilot_worker.py",
+          "sha256": "a3f1c01357d4dc6a8932b72a6195733ea3add730acf4fdd8a90e84f6387bddd6"
+        },
+        {
+          "reference": "https://arxiv.org/abs/2005.07016",
+          "status": "external citation"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "title": "Three rounds give 96 CNOT slots per shot",
+      "provenance": "Reconstructed — all 96 scheduled CX slots; reset, Hadamard and readout layers are outside this grid.",
+      "editable_figure": "figures/17-three-rounds-give-96-cnot-slots-per-shot.svg",
+      "figure_sha256": "b3bc5381d359ad0bce43f73acc62b2d538b23ecf5a0c4f92a1445073fb711d42",
+      "sources": [
+        {
+          "reference": "reference/bb8-baseline/qualification/schedule.json",
+          "sha256": "0a64d513b881eee5402209c8980a26a06f9e955fa906d6ea3d118cad2d042664"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/schedule-timing.json",
+          "sha256": "2d4facc5aed6151af1308861b0a5186f27c906a79d4adabd101aef5c1f189d31"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/primary_circuit.stim",
+          "sha256": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/z_basis_circuit.stim",
+          "sha256": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f"
+        },
+        {
+          "reference": "src/qldpc_study/window_context.py",
+          "sha256": "ee298a0b847fc80d221df8a2d585f7d2f7e8c83571a578b1c7469c1f4e4a0b3f"
+        },
+        {
+          "reference": "docs/reviews/NAVNIL_E7_2026-11-10/README.md",
+          "sha256": "0d4257e230d152c8cade841f374c94252631b8f42549e206ff389421fd8058d0"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "title": "A fixed protocol makes the baseline reproducible",
+      "provenance": "Reconstructed — local P1 seed counts and pointwise 95% Wilson intervals; same-seed historical counts agree.",
+      "editable_figure": "figures/18-a-fixed-protocol-makes-the-baseline-reproducible.svg",
+      "figure_sha256": "71ddf54a8f70fcfe749a6514149a3dfa30b3be1a657d094989200ad33f34d1e2",
+      "sources": [
+        {
+          "reference": "docs/experiments/P1_2026-11-06_bb8-baseline-reproduction/metrics.csv",
+          "sha256": "8cedc50b932261b305a81a749379bf95eee100635606fd826ccb03894aa93f2b"
+        },
+        {
+          "reference": "docs/experiments/P1_2026-11-06_bb8-baseline-reproduction/note.md",
+          "sha256": "6598a530dc207112a02e47fb642d3e36bd5c79353d2d2cf6285ba92a9f9c43f9"
+        },
+        {
+          "reference": "reference/bb8-baseline/record/sampling-metrics.csv",
+          "sha256": "efd4abea307e4decb1022127a1bcc19482596cf1e9d787fb39772372880979d8"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/decoders.json",
+          "sha256": "0e3a829413adaec7bb98560dd47090700565b067d0624774a3f7c50799c752b6"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/noise.json",
+          "sha256": "dcb32c8fc29aa3b684c97065f40b8b91873ba3c4f41c0ee10aa5a0a6f89d8c85"
+        },
+        {
+          "reference": "configs/bb8_baseline.json",
+          "sha256": "d1bceb8c1dfddf688307a53862ce427862cea7cb7da2db215aa256badff8c0cc"
+        },
+        {
+          "reference": "docs/STUDY_CONTRACT.md",
+          "sha256": "468efca21ebd02128a04f7d04f2038fb77beec3ac121c8db93b8c55321fa2a74"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "title": "Four Xmon islands model two BB8 links",
+      "provenance": "Mixed — SQuADDS cross: 210 µm center to tip, 30 µm arm width, 30 µm ground clearance. Pair graph is schematic.",
+      "editable_figure": "figures/19-four-xmon-islands-model-two-bb8-links.svg",
+      "figure_sha256": "5dd3d680d41c500b0f7a8a7d3ebfc76e55d5f162a76cbcf030b93c9000a8c186",
+      "sources": [
+        {
+          "reference": "docs/experiments/E9S_2026-11-10_spacing-preflight/preflight.json",
+          "sha256": "fe155fde6cada375de9c92c7dcc6faaa98b348baf249af8d4502af10ba958bb2"
+        },
+        {
+          "reference": "docs/experiments/E3_2026-11-06_deterministic-motif/s100/geometry.json",
+          "sha256": "1c9cde6b124eeffc9107a044f046225bce029655e043ae86e01b92ea76e82a71"
+        },
+        {
+          "reference": "docs/HARDWARE_CONTRACT.md",
+          "sha256": "a8129823b830f603402323d5d4f6d18d2595c32e280db495ed27369067e73a43"
+        },
+        {
+          "reference": "docs/models/GLASS_TOP_GROUND_V1.md",
+          "sha256": "95f2286e0a2813622041dc7994b78db07c9c660a2b065b6ebdaa76fa151986b8"
+        },
+        {
+          "reference": "configs/hardware.yaml",
+          "sha256": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6"
+        },
+        {
+          "reference": "data/reference_devices.json",
+          "sha256": "125999895982e291f31fbdf93335ba5259e8b1cb1dfa466499f70b9dc98d89ad"
+        },
+        {
+          "reference": "https://doi.org/10.22331/q-2024-09-09-1465",
+          "status": "external citation"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "title": "The glass cover carries a separate ground plane",
+      "provenance": "Conceptual — section of the archived glass-stack model; heights and clearances are not to scale.",
+      "editable_figure": "figures/20-the-glass-cover-carries-a-separate-ground-plane.svg",
+      "figure_sha256": "4e8d3d30b7e48b0a38919486e2925f39ec0e2248712d3a8fe0068206aef64b1c",
+      "sources": [
+        {
+          "reference": "docs/models/GLASS_TOP_GROUND_V1.md",
+          "sha256": "95f2286e0a2813622041dc7994b78db07c9c660a2b065b6ebdaa76fa151986b8"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/geometry_plan.json",
+          "sha256": "1ee3523628ad223dce3ccad0774ab4ac36c8358b02bbf878f2f3dd19cb2f1bb6"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/config.json",
+          "sha256": "46ed06300c851bafb40e975625296e1c95b08bbf3c729cb74f8de0d757524c78"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "title": "Palace extracts capacitance from four voltage solves",
+      "provenance": "Mixed — schematic conductors show the four verified excitations; voltages and the X0 diagonal come from the archive.",
+      "editable_figure": "figures/21-palace-extracts-capacitance-from-four-voltage-solves.svg",
+      "figure_sha256": "35eae87909c0d7069def494c275cc2208c659b9c9e8873b706d2960e6ff5c90b",
+      "sources": [
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/postpro/terminal-V.csv",
+          "sha256": "409af5326dc65f0276df7f739c07e3bf3d368164d08bb5f353ee4c8799374241"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/postpro/domain-E.csv",
+          "sha256": "924561da1e38b80e5d33ac466f1387b5381968e76099a527c6c13cb96fb9ad6f"
+        },
+        {
+          "reference": "data/em/bb8_glass_h2_p3_final.json",
+          "sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/config.json",
+          "sha256": "46ed06300c851bafb40e975625296e1c95b08bbf3c729cb74f8de0d757524c78"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/raw_result.json",
+          "sha256": "f897f89a70b5c16f05754a85fdcaf1f5554cc52a7945f6a415b27df5300a7248"
+        },
+        {
+          "reference": "docs/PART_4_EM_CONVERGENCE.md",
+          "sha256": "d769c73ba1b4c5164b4d6402ffcd7d758c92bbfd670d6ada70b9febee8a0c8ab"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "title": "Mesh refinement changes resolution, not spacing",
+      "provenance": "Mixed — editable h/p sketches and the archived h12/p2 tetrahedral section and recovery indicator.",
+      "editable_figure": "figures/22-mesh-refinement-changes-resolution-not-spacing.svg",
+      "figure_sha256": "530d39f891859bca0c5b2ce18e3aa6561074504c2ab8209c040a65c9df4dc03b",
+      "sources": [
+        {
+          "reference": "docs/visualizations/glass_h12_p2/gap_indicator.png",
+          "sha256": "bc6e617a72a91d8d19f6cb278cc6f7e51fdca36b506c7f87d386f4011a0cf99c"
+        },
+        {
+          "reference": "docs/visualizations/glass_h12_p2/README.md",
+          "sha256": "0710018649e03ee4bffe4834389b3a225e815209c05beb3650d4dae335a75684"
+        },
+        {
+          "reference": "docs/visualizations/glass_h12_p2/provenance.json",
+          "sha256": "24049a6a3f26eeda92397f5003822c7e113db55861438b0b6492d15cf45ee840"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/geometry_plan.json",
+          "sha256": "1ee3523628ad223dce3ccad0774ab4ac36c8358b02bbf878f2f3dd19cb2f1bb6"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/config.json",
+          "sha256": "46ed06300c851bafb40e975625296e1c95b08bbf3c729cb74f8de0d757524c78"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "title": "Linear solves passed; mesh accuracy is unresolved",
+      "provenance": "Reconstructed — archived p3 finite differences at 100 µm and separate rs02 launcher, monitor and Palace records.",
+      "editable_figure": "figures/23-linear-solves-passed-mesh-accuracy-is-unresolved.svg",
+      "figure_sha256": "84bc91fecaa4bb74cf4097f6c402d7dce4f099a8bf3177e1234eb6307716bcc9",
+      "sources": [
+        {
+          "reference": "docs/experiments/GC_2026-11-07_workstation-02/comparisons.csv",
+          "sha256": "2cc33f4b0b76fb84a839bb58c3229f661908a869b7ace0e5f2c3d0826630c7fd"
+        },
+        {
+          "reference": "docs/experiments/GC_2026-11-07_workstation-02/note.md",
+          "sha256": "d984a5660976dbcd53d18d4e9528e1641b8caa0556535ecaa47abdf1db92eb53"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/convergence_review.json",
+          "sha256": "58d83f49b806252b4e2cd2fcb4eeca22b91041f6384523f38ffbcfd0efd4c540"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/audit.json",
+          "sha256": "7cf2a14ad5f9df5a396a054198f1ce31f8677632fe70d11a173485eb33f5c897"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/note.md",
+          "sha256": "620f5248c74807d4dbe18d9e9b438eb9fae31b311ba9bec5c96685b2a7027cb6"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/monitor_handover.json",
+          "sha256": "7598009338ba6779c7ec5877363eba3a70972224050b2d9f708821cafc0d7fa0"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/solve.stdout.log",
+          "sha256": "ee68f9bd1270c5bfebe28f3f94af76464e436da407855a708215918447a8250e"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/owner_acceptance.json",
+          "sha256": "7957f647107030a028865023bd91c03cc03e20214f80ab401d177ec8a76a6333"
+        },
+        {
+          "reference": "data/em/bb8_glass_h2_p3_final.json",
+          "sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "title": "The signed Maxwell matrix retains every pair",
+      "provenance": "Reconstructed — all 16 archived entries converted to fF; colors encode classes, not magnitude.",
+      "editable_figure": "figures/24-the-signed-maxwell-matrix-retains-every-pair.svg",
+      "figure_sha256": "5a4a37ded2294767fd2443154db1a80cc597e118b1498909ca8299bd4dd8a927",
+      "sources": [
+        {
+          "reference": "data/em/bb8_glass_h2_p3_final.json",
+          "sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/postpro/terminal-C.csv",
+          "sha256": "2ac6e0679b4a23c87af1fef50c77b37b0e56d75ffd1f3041b7932e935241ae1a"
+        },
+        {
+          "reference": "docs/experiments/GF_2026-11-07_h2-p3-rs02/raw_result.json",
+          "sha256": "f897f89a70b5c16f05754a85fdcaf1f5554cc52a7945f6a415b27df5300a7248"
+        },
+        {
+          "reference": "docs/HARDWARE_CONTRACT.md",
+          "sha256": "a8129823b830f603402323d5d4f6d18d2595c32e280db495ed27369067e73a43"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "title": "The inverse capacitance sets the charge interactions",
+      "provenance": "Mixed — the six links are verified model terms; line widths do not encode strength. The annotated coefficient uses the archived inverse.",
+      "editable_figure": "figures/25-the-inverse-capacitance-sets-the-charge-interactions.svg",
+      "figure_sha256": "39b10732df495015cdf7c2303d53600712445782e771a2c74df3e606f36a7e20",
+      "sources": [
+        {
+          "reference": "data/em/bb8_glass_h2_p3_final.json",
+          "sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235"
+        },
+        {
+          "reference": "docs/PART_5_HAMILTONIAN_DYNAMICS.md",
+          "sha256": "901ce252a2c7f7ff1da00718682e2cb5b78cfb79fc5b5369d2ccb3eb40983cd8"
+        },
+        {
+          "reference": "docs/experiments/E5_2026-11-08_nominal-dynamics-02/note.md",
+          "sha256": "98c9966b7f070b6320fd9483786178c6ca12a302f4487530a0a92a4f5a046b2b"
+        },
+        {
+          "reference": "docs/HARDWARE_CONTRACT.md",
+          "sha256": "a8129823b830f603402323d5d4f6d18d2595c32e280db495ed27369067e73a43"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "title": "The transmon Hamiltonian drives a two-CNOT replacement",
+      "provenance": "Mixed — the diagram compresses the circuit to the four selected wires; the gate locations and five coefficients are verified.",
+      "editable_figure": "figures/26-the-transmon-hamiltonian-drives-a-two-cnot-replacement.svg",
+      "figure_sha256": "d1345a7f13dabc72856ce60461065f978d4fe09e0e052f8576bcbbe1381345d7",
+      "sources": [
+        {
+          "reference": "configs/e8_coupling_sweep.json",
+          "sha256": "9956efbd95c72d2a1f2c84a482f36c7e68ea639d49c3326f7bc735f0db919495"
+        },
+        {
+          "reference": "docs/PART_8_FIXED_CONTROL_COUPLING.md",
+          "sha256": "3aa0f7c3068803876047422bfed92bb6911e2ce4d641d238deb28a78ae1d20cb"
+        },
+        {
+          "reference": "data/em/bb8_glass_h2_p3_final.json",
+          "sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/schedule.json",
+          "sha256": "0a64d513b881eee5402209c8980a26a06f9e955fa906d6ea3d118cad2d042664"
+        },
+        {
+          "reference": "docs/PART_6_SCHEDULED_WINDOW.md",
+          "sha256": "65da8eb4c5bf915dfa4fc96fedee9be15a45a5006f89f762f7188a101949b95c"
+        },
+        {
+          "reference": "docs/PART_7_COHERENT_FLAG_PILOT.md",
+          "sha256": "6847700346ba644d613e1616eb6fcbb1fbf52940cf2cf80ee469c67a987fbbe9"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "title": "Only two of 96 CNOT slots change in BB8",
+      "provenance": "Reconstructed — one tile per verified CNOT slot; non-CNOT operations are summarized around the grid.",
+      "editable_figure": "figures/27-only-two-of-96-cnot-slots-change-in-bb8.svg",
+      "figure_sha256": "6cb58b9318247e27ad97b7bdaa675c9c13b681b45f20ed1cb7378e1b78806ce0",
+      "sources": [
+        {
+          "reference": "reference/bb8-baseline/qualification/schedule.json",
+          "sha256": "0a64d513b881eee5402209c8980a26a06f9e955fa906d6ea3d118cad2d042664"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/code.json",
+          "sha256": "c4072968433a283969953271f3aad755eed28eb5fc49d829c1e557e000c7f77c"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/primary_circuit.stim",
+          "sha256": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/z_basis_circuit.stim",
+          "sha256": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f"
+        },
+        {
+          "reference": "src/qldpc_study/window_context.py",
+          "sha256": "ee298a0b847fc80d221df8a2d585f7d2f7e8c83571a578b1c7469c1f4e4a0b3f"
+        },
+        {
+          "reference": "docs/PART_8_FIXED_CONTROL_COUPLING.md",
+          "sha256": "3aa0f7c3068803876047422bfed92bb6911e2ce4d641d238deb28a78ae1d20cb"
+        },
+        {
+          "reference": "docs/PART_6_SCHEDULED_WINDOW.md",
+          "sha256": "65da8eb4c5bf915dfa4fc96fedee9be15a45a5006f89f762f7188a101949b95c"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "title": "Anharmonicity separates the transmon transitions",
+      "provenance": "Mixed — conceptual harmonic reference with unit spacing; isolated idle X0 model levels on the same normalized scale.",
+      "editable_figure": "figures/28-anharmonicity-separates-the-transmon-transitions.svg",
+      "figure_sha256": "92d18ede3a03e8f1ce01a92d8bc7fae022a90af6ae997b4cec3f2f8fd5908ec7",
+      "sources": [
+        {
+          "reference": "docs/experiments/E5_2026-11-08_nominal-dynamics-02/static.json",
+          "sha256": "137aa25f4ada642f0e8ae166b20f5bd1671b226e9f533fdab5cd694d2c5477f3"
+        },
+        {
+          "reference": "docs/experiments/E5_2026-11-08_nominal-dynamics-02/note.md",
+          "sha256": "98c9966b7f070b6320fd9483786178c6ca12a302f4487530a0a92a4f5a046b2b"
+        },
+        {
+          "reference": "docs/experiments/E5_2026-11-08_nominal-dynamics-02/sources/src/qldpc_study/hamiltonian.py",
+          "sha256": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b"
+        },
+        {
+          "reference": "data/em/bb8_glass_h2_p3_final.json",
+          "sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235"
+        },
+        {
+          "reference": "docs/PART_5_HAMILTONIAN_DYNAMICS.md",
+          "sha256": "901ce252a2c7f7ff1da00718682e2cb5b78cfb79fc5b5369d2ccb3eb40983cd8"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "title": "CZ uses the avoided crossing with a higher level",
+      "provenance": "Reconstructed — E5 pointwise gap samples and uncoupled detuning from the two-mode restriction.",
+      "editable_figure": "figures/29-cz-uses-the-avoided-crossing-with-a-higher-level.svg",
+      "figure_sha256": "9f67b91a2f2ddbb937873c2cf807815c68dd97b57ab12131ccffdbff204b6df7",
+      "sources": [
+        {
+          "reference": "docs/experiments/E5_2026-11-08_nominal-dynamics-02/static.json",
+          "sha256": "137aa25f4ada642f0e8ae166b20f5bd1671b226e9f533fdab5cd694d2c5477f3"
+        },
+        {
+          "reference": "docs/experiments/E5_2026-11-08_nominal-dynamics-02/note.md",
+          "sha256": "98c9966b7f070b6320fd9483786178c6ca12a302f4487530a0a92a4f5a046b2b"
+        },
+        {
+          "reference": "docs/experiments/E5_2026-11-08_nominal-dynamics-02/sources/src/qldpc_study/controls.py",
+          "sha256": "c2b6ff15cb3ceec0cd8d84c25a49b45e40e5449c5a31b0aac76661067b0d25ef"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_cz-optimal-control/spectrum/README.md",
+          "sha256": "413eafb35b229475d24d65656b34cb20482129ad13e86721cafb6dca5a2f16ec"
+        },
+        {
+          "reference": "docs/PART_5_HAMILTONIAN_DYNAMICS.md",
+          "sha256": "901ce252a2c7f7ff1da00718682e2cb5b78cfb79fc5b5369d2ccb3eb40983cd8"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "title": "Target Hadamards turn a flux-driven CZ into CNOT",
+      "provenance": "Mixed — conceptual ideal circuit; reconstructed Campaign V finalist CZ2 waveform with local-time zooms.",
+      "editable_figure": "figures/30-target-hadamards-turn-a-flux-driven-cz-into-cnot.svg",
+      "figure_sha256": "79c27733b3d1d4e2741ed0afb5954945cd34af465e21e971c6fa3885792ccc0d",
+      "sources": [
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_joint-chronology/search/agent6-handoff.json",
+          "sha256": "040bb168dd897b518d9fabf81540c906f67d565afe420602cd473bc8383a01b4"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/motif/finalist-result.json",
+          "sha256": "e7485a4408aff32589d926a3feb6158e94ec208d50cb5da9fa1e63cc85af35ba"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/motif/README.md",
+          "sha256": "0792d9674f1a1db54eaaa56284185062aca8602dbf2d71bd1b6213f49ba78d0f"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/audit/final-closeout.md",
+          "sha256": "55f283e741efcc50af1573fc282b030c67954c3d557c7f6e223f6f59bd481e0b"
+        },
+        {
+          "reference": "docs/HARDWARE_CONTRACT.md",
+          "sha256": "a8129823b830f603402323d5d4f6d18d2595c32e280db495ed27369067e73a43"
+        },
+        {
+          "reference": "docs/PART_5_HAMILTONIAN_DYNAMICS.md",
+          "sha256": "901ce252a2c7f7ff1da00718682e2cb5b78cfb79fc5b5369d2ccb3eb40983cd8"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "title": "The frozen h2 controls did not transfer to h12",
+      "provenance": "Reconstructed — full-arm endpoints; only the bottom two rows are the matched fixed-control replay.",
+      "editable_figure": "figures/31-the-frozen-h2-controls-did-not-transfer-to-h12.svg",
+      "figure_sha256": "4ef78b3dc01c8e4d6e6fdc49904c1d8c4ec37126016084959a7179e9e013286e",
+      "sources": [
+        {
+          "reference": "docs/experiments/E5_2026-11-08_nominal-dynamics-02/cases.csv",
+          "sha256": "f6d7d94a3a43cca9515612d1d8cc3cc4ee2e3d952296d7cb10a873d7156dc81b"
+        },
+        {
+          "reference": "docs/experiments/E5_2026-11-08_nominal-dynamics-02/note.md",
+          "sha256": "98c9966b7f070b6320fd9483786178c6ca12a302f4487530a0a92a4f5a046b2b"
+        },
+        {
+          "reference": "docs/experiments/E5_2026-11-08_nominal-dynamics-02/sources/src/qldpc_study/dynamics.py",
+          "sha256": "b1bbbda744f976aef83e8182db6836d34c0a29260e30b078aaf6b86400163226"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_leakage-transport/em_sensitivity/h12_tail_result.json",
+          "sha256": "bbea876d831b0852fe1046f19bd50790b024e59cc0dc4c6a23b5699417e18bc8"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_leakage-transport/em_sensitivity/README.md",
+          "sha256": "059b2a98fa017880b24505449555bd5ce928236ea7e6be44eea0e97550a6058a"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/motif/README.md",
+          "sha256": "0792d9674f1a1db54eaaa56284185062aca8602dbf2d71bd1b6213f49ba78d0f"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "title": "A superposition can leak more than any basis state",
+      "provenance": "Mixed — saved Campaign V loss spectrum at left; illustrative weighted amplitude arrows at right.",
+      "editable_figure": "figures/32-a-superposition-can-leak-more-than-any-basis-state.svg",
+      "figure_sha256": "038d1e1d3d2208eec1581b692b6daca8c6a27277cc661c0116976e5733e8776c",
+      "sources": [
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/motif/finalist-result.json",
+          "sha256": "e7485a4408aff32589d926a3feb6158e94ec208d50cb5da9fa1e63cc85af35ba"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/audit/final-closeout.md",
+          "sha256": "55f283e741efcc50af1573fc282b030c67954c3d557c7f6e223f6f59bd481e0b"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/motif/README.md",
+          "sha256": "0792d9674f1a1db54eaaa56284185062aca8602dbf2d71bd1b6213f49ba78d0f"
+        },
+        {
+          "reference": "docs/PART_5_HAMILTONIAN_DYNAMICS.md",
+          "sha256": "901ce252a2c7f7ff1da00718682e2cb5b78cfb79fc5b5369d2ccb3eb40983cd8"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "title": "The h12 finalist still fails both leakage limits",
+      "provenance": "Reconstructed — IV checkpoints on one fixed input and the separate, final V L9 endpoint.",
+      "editable_figure": "figures/33-the-h12-finalist-still-fails-both-leakage-limits.svg",
+      "figure_sha256": "50c1e8220de24785dc7659738d3467601127ab8152995b5082606b822e147c38",
+      "sources": [
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/diagnosis/iv_primary.json",
+          "sha256": "637e22df7e5a76e9a8f244ff283f51ac5fac0141d096c1e4d98f13b4b2409fe4"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/endpoint_summary.csv",
+          "sha256": "897eb333feba32f7950b3ae560888349830be7a4e8601e66d37ceb2ec79412c2"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/motif/finalist-result.json",
+          "sha256": "e7485a4408aff32589d926a3feb6158e94ec208d50cb5da9fa1e63cc85af35ba"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/motif/README.md",
+          "sha256": "0792d9674f1a1db54eaaa56284185062aca8602dbf2d71bd1b6213f49ba78d0f"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/validation/agent4-8069-diagnostic.md",
+          "sha256": "163646ff336476fa03173abc0c50dcfb19b672aecfdd8bfd9a079cb61e909fab"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/audit/final-closeout.md",
+          "sha256": "55f283e741efcc50af1573fc282b030c67954c3d557c7f6e223f6f59bd481e0b"
+        },
+        {
+          "reference": "docs/PART_6_SCHEDULED_WINDOW.md",
+          "sha256": "65da8eb4c5bf915dfa4fc96fedee9be15a45a5006f89f762f7188a101949b95c"
+        },
+        {
+          "reference": "docs/experiments/E6W_2026-11-10_scheduled-window/registration.json",
+          "sha256": "26e8cb3db42aae95e20b041fb08343f16874dc843f62b786dca92fd7def7d5a8"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "title": "Undo the ideal gate to isolate the residual",
+      "provenance": "Mixed — single-axis rotation is pedagogical; the lower diagram uses the archived map and loss convention.",
+      "editable_figure": "figures/34-undo-the-ideal-gate-to-isolate-the-residual.svg",
+      "figure_sha256": "35b9a2547ae63d71a92ac690d10f0cfceb863bb563c1fa31f933ea604444e677",
+      "sources": [
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/compliance/METHODS.md",
+          "sha256": "51c7d16590db927bc6487951203e254e19fca9e9313a85dfa1287f657805c816"
+        },
+        {
+          "reference": "docs/PART_6_SCHEDULED_WINDOW.md",
+          "sha256": "65da8eb4c5bf915dfa4fc96fedee9be15a45a5006f89f762f7188a101949b95c"
+        },
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/REPORT.md",
+          "sha256": "8a9dd8cde614c2ad91416c7778f21272a795d61753a25a152c38af0cdc187509"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_production-closure/audit/final-closeout.md",
+          "sha256": "55f283e741efcc50af1573fc282b030c67954c3d557c7f6e223f6f59bd481e0b"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "title": "Pauli twirling changes how errors build up",
+      "provenance": "Mixed — toy repeated X error above; numerical discrepancies from the archived VC and ML screens below.",
+      "editable_figure": "figures/35-pauli-twirling-changes-how-errors-build-up.svg",
+      "figure_sha256": "55df5c0937725c1572c49f2dde72a4d22f6b308a5c7229592959a1c8b215b9df",
+      "sources": [
+        {
+          "reference": "docs/experiments/VC_2026-11-08_frozen-controls/candidate_e6_review.json",
+          "sha256": "2005faeecd3adb1febf7da03617371130e0c76953c60e0a30f8d5469b0b3d7f4"
+        },
+        {
+          "reference": "docs/experiments/VC_2026-11-08_frozen-controls/note.md",
+          "sha256": "e628824b9f3e69c29d30283f488912f943bd1322b6cc818149db6f2233c862a6"
+        },
+        {
+          "reference": "docs/experiments/ML_2026-11-09_coherent-memory-loop/bb8_context_review.json",
+          "sha256": "1385115d978d1fdc73f648ed51f72a9fdcb481a986f1820581ea50897559cb87"
+        },
+        {
+          "reference": "docs/experiments/ML_2026-11-09_coherent-memory-loop/note.md",
+          "sha256": "79ac7f4cb4eccdd92c9289e990e035b333b96c0a8cabcc1627962a629bb21945"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/compliance/METHODS.md",
+          "sha256": "51c7d16590db927bc6487951203e254e19fca9e9313a85dfa1287f657805c816"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "title": "Leaked population can return coherently",
+      "provenance": "Mixed — arrows are schematic, not transition probabilities; the return witness is from archived ML dynamics.",
+      "editable_figure": "figures/36-leaked-population-can-return-coherently.svg",
+      "figure_sha256": "985bd60f11966cb3463f8c61825128b956132c089fe663a12dcb9d7bfa9c0ad8",
+      "sources": [
+        {
+          "reference": "docs/experiments/ML_2026-11-09_coherent-memory-loop/temporal_memory_review.json",
+          "sha256": "5ce8af1d764e7ef557981cf3fc6f6f852e8266bfd6d6def0117cce410ef718fc"
+        },
+        {
+          "reference": "docs/experiments/ML_2026-11-09_coherent-memory-loop/note.md",
+          "sha256": "79ac7f4cb4eccdd92c9289e990e035b333b96c0a8cabcc1627962a629bb21945"
+        },
+        {
+          "reference": "docs/PART_6_SCHEDULED_WINDOW.md",
+          "sha256": "65da8eb4c5bf915dfa4fc96fedee9be15a45a5006f89f762f7188a101949b95c"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/compliance/METHODS.md",
+          "sha256": "51c7d16590db927bc6487951203e254e19fca9e9313a85dfa1287f657805c816"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "title": "A flag instrument keeps coherence within each sector",
+      "provenance": "Mixed — verified flag order and live dimensions; the displayed three-qubit state is pedagogical.",
+      "editable_figure": "figures/37-a-flag-instrument-keeps-coherence-within-each-sector.svg",
+      "figure_sha256": "7c2aed9173cd36d90fa05e35ae3ef5905901aa9eb4bfe568dbff00310fcd9d4a",
+      "sources": [
+        {
+          "reference": "docs/PART_6_SCHEDULED_WINDOW.md",
+          "sha256": "65da8eb4c5bf915dfa4fc96fedee9be15a45a5006f89f762f7188a101949b95c"
+        },
+        {
+          "reference": "docs/experiments/E7R_2026-11-10_record-aligned-pilot/sources/results/e6/E6W2_2026-11-10_stable-window/registration.json",
+          "sha256": "6cc74f1c95b5ce85c42f03f58ee95bbc4e12991df650f204b70a1c75108ebd78"
+        },
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/REPORT.md",
+          "sha256": "8a9dd8cde614c2ad91416c7778f21272a795d61753a25a152c38af0cdc187509"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/compliance/METHODS.md",
+          "sha256": "51c7d16590db927bc6487951203e254e19fca9e9313a85dfa1287f657805c816"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "title": "One circuit isolates four replacement choices",
+      "provenance": "Reconstructed — The ideal circuit shows only the selected wires; shared prefix and suffix are compressed.",
+      "editable_figure": "figures/38-one-circuit-isolates-four-replacement-choices.svg",
+      "figure_sha256": "574f26b892c17bf3a9f3e90e4118c816569b72b5294b1274ae5e552cd1696341",
+      "sources": [
+        {
+          "reference": "reference/bb8-baseline/qualification/primary_circuit.stim",
+          "sha256": "4126e391cd5bfa0339fd9ca73b41dbbfdf7c0b9f59523b3011e84e78ee888f93"
+        },
+        {
+          "reference": "reference/bb8-baseline/qualification/z_basis_circuit.stim",
+          "sha256": "82fca97eb429985b8572e03a9904a51497e28584f18675ca49fc7d1c98a1cf1f"
+        },
+        {
+          "reference": "docs/experiments/E7R_2026-11-10_record-aligned-pilot/sources/results/e6/E6W2_2026-11-10_stable-window/registration.json",
+          "sha256": "6cc74f1c95b5ce85c42f03f58ee95bbc4e12991df650f204b70a1c75108ebd78"
+        },
+        {
+          "reference": "docs/PART_6_SCHEDULED_WINDOW.md",
+          "sha256": "65da8eb4c5bf915dfa4fc96fedee9be15a45a5006f89f762f7188a101949b95c"
+        },
+        {
+          "reference": "docs/PART_7_COHERENT_FLAG_PILOT.md",
+          "sha256": "6847700346ba644d613e1616eb6fcbb1fbf52940cf2cf80ee469c67a987fbbe9"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/compliance/METHODS.md",
+          "sha256": "51c7d16590db927bc6487951203e254e19fca9e9313a85dfa1287f657805c816"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "title": "The product keeps marginals and removes dependence",
+      "provenance": "Mixed — the 2×2 tables are toy probabilities, not BB8 rates; the pair-channel construction is the archived control.",
+      "editable_figure": "figures/39-the-product-keeps-marginals-and-removes-dependence.svg",
+      "figure_sha256": "0090ddea73cc456e9f0d1789e2df0a8b16c441a02545a4e53ee2fb41f455b187",
+      "sources": [
+        {
+          "reference": "docs/PART_6_SCHEDULED_WINDOW.md",
+          "sha256": "65da8eb4c5bf915dfa4fc96fedee9be15a45a5006f89f762f7188a101949b95c"
+        },
+        {
+          "reference": "docs/experiments/E7R_2026-11-10_record-aligned-pilot/sources/results/e6/E6W2_2026-11-10_stable-window/registration.json",
+          "sha256": "6cc74f1c95b5ce85c42f03f58ee95bbc4e12991df650f204b70a1c75108ebd78"
+        },
+        {
+          "reference": "docs/PART_7_COHERENT_FLAG_PILOT.md",
+          "sha256": "6847700346ba644d613e1616eb6fcbb1fbf52940cf2cf80ee469c67a987fbbe9"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/compliance/METHODS.md",
+          "sha256": "51c7d16590db927bc6487951203e254e19fca9e9313a85dfa1287f657805c816"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "title": "Weight the flag sectors to score exact risk",
+      "provenance": "Mixed — the four listed probabilities are pedagogical. BB8 counts and scoring conventions follow the frozen converter.",
+      "editable_figure": "figures/40-weight-the-flag-sectors-to-score-exact-risk.svg",
+      "figure_sha256": "5c889b072246ccb456594aa8b9763b0d4202975a300fc9630e438eeddebbf546",
+      "sources": [
+        {
+          "reference": "docs/PART_6_SCHEDULED_WINDOW.md",
+          "sha256": "65da8eb4c5bf915dfa4fc96fedee9be15a45a5006f89f762f7188a101949b95c"
+        },
+        {
+          "reference": "docs/PART_7_COHERENT_FLAG_PILOT.md",
+          "sha256": "6847700346ba644d613e1616eb6fcbb1fbf52940cf2cf80ee469c67a987fbbe9"
+        },
+        {
+          "reference": "docs/E7_RECORD_ALIGNMENT_RECOVERY.md",
+          "sha256": "fbc713cd08bd0085e818f461f3ae685478012baf30fedd89e9a6d8e212913c5a"
+        },
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/REPORT.md",
+          "sha256": "8a9dd8cde614c2ad91416c7778f21272a795d61753a25a152c38af0cdc187509"
+        },
+        {
+          "reference": "docs/experiments/E7R_2026-11-10_record-aligned-pilot/note.md",
+          "sha256": "4433eaa692c9565edbeacdba884228a37590dc81f7ad1214bb9aa868bf1a9ff2"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "title": "The fixed-cohort sample has its own uncertainty",
+      "provenance": "Reconstructed — The archived Z/dark/fair-bit full-versus-own-match example is in percentage points (pp).",
+      "editable_figure": "figures/41-the-fixed-cohort-sample-has-its-own-uncertainty.svg",
+      "figure_sha256": "fbf9b559b0092cdeb0ff094dda23a5d630ff61e7c3504dbecb2d032746f43a5e",
+      "sources": [
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/nominal_rates.csv",
+          "sha256": "ba8dfb61d51c599c6aae306db44f4a4c9af6fc0992eb724e22d3b3f433942dfb"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/power/archived_differences.csv",
+          "sha256": "60d383c4c74b797f0edd11913bb120167b82f5e2d9cfdfcd33b73087fff747e0"
+        },
+        {
+          "reference": "docs/experiments/E7R_2026-11-10_record-aligned-pilot/registration.json",
+          "sha256": "866c07e090a1e827a125c459913b6fab28077032d649d5ac2a8b42e0792b7747"
+        },
+        {
+          "reference": "docs/experiments/E7R_2026-11-10_record-aligned-pilot/sampling_counts.csv",
+          "sha256": "01e3881ae5d0176dead1d2ce51436d2daf46609c64ea36e7ae01397009b11fc5"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/power/README.md",
+          "sha256": "86281f345e93e0a4a28ddc69ac461362451e12539d0d35d88b4d9a14a04c840d"
+        },
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/coupling_grid.csv",
+          "sha256": "8f6aed294bd776bfd79d203078a2cd7da8698de7efecc1e44c97b034e5b07707"
+        }
+      ]
+    },
+    {
+      "slide": 42,
+      "title": "Absolute failure rates across the coupling grid",
+      "provenance": "Reconstructed from E8A: five registered coefficients in each basis, scored exactly under frozen BP+OSD.",
+      "editable_figure": "figures/42-absolute-failure-rates-across-the-coupling-grid.svg",
+      "figure_sha256": "3a0f37fd0df421539f7bf945c152b4082d8dd26405aac73297e65387d9881d84",
+      "sources": [
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/coupling_grid.csv",
+          "sha256": "8f6aed294bd776bfd79d203078a2cd7da8698de7efecc1e44c97b034e5b07707"
+        },
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/REPORT.md",
+          "sha256": "8a9dd8cde614c2ad91416c7778f21272a795d61753a25a152c38af0cdc187509"
+        },
+        {
+          "reference": "docs/PART_8_FIXED_CONTROL_COUPLING.md",
+          "sha256": "3aa0f7c3068803876047422bfed92bb6911e2ce4d641d238deb28a78ae1d20cb"
+        }
+      ]
+    },
+    {
+      "slide": 43,
+      "title": "No tested coefficient doubled logical risk",
+      "provenance": "Reconstructed — the marks show the observed range over 120 BP+OSD own-zero ratios and the registered 2× criterion.",
+      "editable_figure": "figures/43-no-tested-coefficient-doubled-logical-risk.svg",
+      "figure_sha256": "f8e44709463f0a2eb5746e324b7942cd5a006b593043b235133adc0c19c83f21",
+      "sources": [
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/coupling_grid.csv",
+          "sha256": "8f6aed294bd776bfd79d203078a2cd7da8698de7efecc1e44c97b034e5b07707"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_pre-em-campaign/decoder/decoder_grid.csv",
+          "sha256": "1f413b16bfb40c21d36b9f5a66f72bdd85b08b3518c94fca436ee78d2ee9eebe"
+        },
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/REPORT.md",
+          "sha256": "8a9dd8cde614c2ad91416c7778f21272a795d61753a25a152c38af0cdc187509"
+        }
+      ]
+    },
+    {
+      "slide": 44,
+      "title": "The decoder swap preserves the contrast signs",
+      "provenance": "Reconstructed — exact grid sign counts and paired same-record interval counts answer different questions.",
+      "editable_figure": "figures/44-the-decoder-swap-preserves-the-contrast-signs.svg",
+      "figure_sha256": "360b64b3a543469d2a22445b2759239ca5a933cbc1052dc1d9038b09f33f70fe",
+      "sources": [
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/paired_counts.csv",
+          "sha256": "1393d7881ff650a5f66cb45c2dc8b2bad01131c932121b88d358d8afd64b3402"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_pre-em-campaign/decoder/decoder_grid.csv",
+          "sha256": "1f413b16bfb40c21d36b9f5a66f72bdd85b08b3518c94fca436ee78d2ee9eebe"
+        },
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/REPORT.md",
+          "sha256": "8a9dd8cde614c2ad91416c7778f21272a795d61753a25a152c38af0cdc187509"
+        }
+      ]
+    },
+    {
+      "slide": 45,
+      "title": "An active readout probe can reverse the X contrast",
+      "provenance": "Reconstructed — one exact occupation-readout contrast before and after the active phase probe; this is not a hardware uncertainty interval.",
+      "editable_figure": "figures/45-an-active-readout-probe-can-reverse-the-x-contrast.svg",
+      "figure_sha256": "3d790fa6d3bd0bcf977b45124c30c3eef573945f7273494e77d1b4118bae23b3",
+      "sources": [
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/exact_risk/contrasts.csv",
+          "sha256": "ffe009209281747f6f950baa680bc099f25062a4d71e663e11fcf9c520be3277"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/exact_risk/README.md",
+          "sha256": "43282eabb5d157b810adfbe3290ace453ca790f956558bcd35bbde29de03cac2"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/bounds/README.md",
+          "sha256": "17e0a87b7c7e6e1d856cbbbdd5ff246757da13d0d6c1412be70b8d3faf4d4114"
+        }
+      ]
+    },
+    {
+      "slide": 46,
+      "title": "Bravyi BB72: one of three markers was consistent",
+      "provenance": "Reconstructed: local 95% sampling intervals versus digitized Nature Fig. 3a marker extents. Symbols are offset horizontally for clarity.",
+      "editable_figure": "figures/46-bravyi-bb72-one-of-three-markers-was-consistent.svg",
+      "figure_sha256": "0fa7fc320700b0ef0a16ab462faecf2c367c4106d2a07938b1be7be062e0d908",
+      "sources": [
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_bravyi_benchmark_reproduction/statistics/production/summary.csv",
+          "sha256": "9842634ceb3d04b464e6db8e5a32e2d8a68908dc287301ce6335bb8cec950c68"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_bravyi_benchmark_reproduction/paper/nature_fig3a_bb72_raw_reference.json",
+          "sha256": "3b1ccb51d3074b32992e89a14781da8b8afd4d6fab6a491b615dd7679b8203f0"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_bravyi_benchmark_reproduction/README.md",
+          "sha256": "0369456696178a384b0c44ecc2de9de1343972241547de00d1fd4c9599ca3ef0"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/bravyi_versions/readback.json",
+          "sha256": "1cb07677d065261a3cf4d4dfa0fabe502ca3fc00bbaed89b4124506698ad2e54"
+        },
+        {
+          "reference": "https://www.nature.com/articles/s41586-024-07107-7#Fig3",
+          "status": "external citation"
+        }
+      ]
+    },
+    {
+      "slide": 47,
+      "title": "Di Bella varies routing; BB8 varies pair dependence",
+      "provenance": "Mixed: one reported Di Bella v2 BB72 operating point with binomial intervals; conceptual BB8 matched-output diagram.",
+      "editable_figure": "figures/47-di-bella-varies-routing-bb8-varies-pair-dependence.svg",
+      "figure_sha256": "2524912e2de16b0620937755d306d146d36fc0ed85c04d66e488cbfb057404e5",
+      "sources": [
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/di_bella_versions/README.md",
+          "sha256": "fb12cd5afa7a1428d0000b1e75bb199b5bcc395855a7e1d5c92cc1281628b88e"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/contribution/README.md",
+          "sha256": "a2e6db677ac4fd53f398c0f201c4367cfc8a913b25e8f3856e451a9d9f321a95"
+        },
+        {
+          "reference": "https://arxiv.org/pdf/2604.01040v2#page=14",
+          "status": "external citation"
+        }
+      ]
+    },
+    {
+      "slide": 48,
+      "title": "The BB8 pipeline separates two interventions",
+      "provenance": "Mixed: pipeline and four archived X-context rates. Full minus own matched is positive; full minus physical zero is negative.",
+      "editable_figure": "figures/48-the-bb8-pipeline-separates-two-interventions.svg",
+      "figure_sha256": "8bd52a5cd7d83c4b223e086df4ba429e72309cba86542b95edf2b09e1aab2b97",
+      "sources": [
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/coupling_grid.csv",
+          "sha256": "8f6aed294bd776bfd79d203078a2cd7da8698de7efecc1e44c97b034e5b07707"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/power/archived_differences.csv",
+          "sha256": "60d383c4c74b797f0edd11913bb120167b82f5e2d9cfdfcd33b73087fff747e0"
+        },
+        {
+          "reference": "docs/final/BB8_FINAL_2026-11-10/REPORT.md",
+          "sha256": "8a9dd8cde614c2ad91416c7778f21272a795d61753a25a152c38af0cdc187509"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/contribution/README.md",
+          "sha256": "a2e6db677ac4fd53f398c0f201c4367cfc8a913b25e8f3856e451a9d9f321a95"
+        },
+        {
+          "reference": "docs/experiments/BB8_2026-11-24_scientific-closure/compliance/METHODS.md",
+          "sha256": "51c7d16590db927bc6487951203e254e19fca9e9313a85dfa1287f657805c816"
+        }
+      ]
+    },
+    {
+      "slide": 49,
+      "title": "Q2 | D4–D5 coupling falls at the available gaps",
+      "provenance": "Reconstructed — discrete primary EM results and their full-matrix inverse coefficients.",
+      "editable_figure": "figures/49-q2-d4-d5-coupling-falls-at-the-available-gaps.svg",
+      "figure_sha256": "683a2382d3b0003abead3ec3321023e0cf713329afaf5c2fe3ea56d0b25f688e",
+      "sources": [
+        {
+          "reference": "docs/experiments/E9S_2026-11-27_spacing-em/d80/dan_80.json",
+          "sha256": "8c7cdc59066bb0074a5563faea9d9c0932d7b06882c59bf9e811fd2a44f49a40"
+        },
+        {
+          "reference": "data/em/bb8_glass_h2_p3_final.json",
+          "sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-27_spacing-em/d120/dan_120.json",
+          "sha256": "7998e241dc32446345df6516b4d4707222665f55cf515c8e25bd76acbd5e2a5b"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-27_spacing-em/README.md",
+          "sha256": "dffda37f3c3d52934a32451f83d012ded791d59caae62739bfe9677d6e7ef020"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/README.md",
+          "sha256": "55ba8d13c2dce3bcb38aeecd7fb79d3b6dc2bdb1407bc2fd50d65c21d6a0de1f"
+        },
+        {
+          "reference": "docs/PART_9_PHYSICAL_SPACING_STUDY.md",
+          "sha256": "3b16f971993fb051a9ef9a467275eced13f9044459665f009a1e92315208d5fe"
+        }
+      ]
+    },
+    {
+      "slide": 50,
+      "title": "Q2 | The fixed pulses still exceed the leakage limits",
+      "provenance": "Reconstructed — verified fixed-waveform screen and matched archived 100 µm numerical role.",
+      "editable_figure": "figures/50-q2-the-fixed-pulses-still-exceed-the-leakage-limits.svg",
+      "figure_sha256": "4788e5b6b95f4f38f4b15fed1e06a5aa101fb2cc180b19074224f312ae2a419c",
+      "sources": [
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/README.md",
+          "sha256": "55ba8d13c2dce3bcb38aeecd7fb79d3b6dc2bdb1407bc2fd50d65c21d6a0de1f"
+        },
+        {
+          "reference": "docs/PART_9_PHYSICAL_SPACING_STUDY.md",
+          "sha256": "3b16f971993fb051a9ef9a467275eced13f9044459665f009a1e92315208d5fe"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/d80-three-role-exact-diagnostic.json",
+          "sha256": "bf032ed183d691830af2e9eab9f1e1077a0d9f8d51678dd583592eeed8088c98"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/d120-three-role-exact-diagnostic.json",
+          "sha256": "05983e01b61bb706edf48626b8fc25e639af99c0e480bc31da8feb0259a9ebc9"
+        },
+        {
+          "reference": "docs/experiments/ML_2026-11-09_coherent-memory-loop/selected_reference.json",
+          "sha256": "e73f53d5dad4349e875de1c5a595b575290a40791581fdf03d8a577eba4f3fa0"
+        },
+        {
+          "reference": "docs/experiments/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json",
+          "sha256": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998"
+        },
+        {
+          "reference": "docs/experiments/ML_2026-11-09_coherent-memory-loop/jobs/e0d453b6b6c33a56b82cf3a41fcb5c270368f84756a02103a922ebcdaeaee564/result.json",
+          "sha256": "ac8fae0a7db4de5da04d8235589be15055754f60f8c07cde14deba44a87d0ca9"
+        }
+      ]
+    },
+    {
+      "slide": 51,
+      "title": "Q2 | 120 µm has the lowest full-arm diagnostic risk",
+      "provenance": "Reconstructed — exact conditional BB8 probabilities; bars are hypothesis ranges, not confidence intervals.",
+      "editable_figure": "figures/51-q2-120-m-has-the-lowest-full-arm-diagnostic-risk.svg",
+      "figure_sha256": "795e111024de4d1e38df2ef02139ef9033612e5b3f0ba2f79dc395e35e348782",
+      "sources": [
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/d80-three-role-exact-diagnostic.json",
+          "sha256": "bf032ed183d691830af2e9eab9f1e1077a0d9f8d51678dd583592eeed8088c98"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/d120-three-role-exact-diagnostic.json",
+          "sha256": "05983e01b61bb706edf48626b8fc25e639af99c0e480bc31da8feb0259a9ebc9"
+        },
+        {
+          "reference": "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/exact_decoder_grid.csv",
+          "sha256": "76be235008a284dea95dfb172e0f127262e79cf280ad9c4dafb759ba4ae19a19"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/single-role-readout-sensitivity-80-100-120.json",
+          "sha256": "76f02f9f33d4b4b15b59b12e4ffb4fccfd6bfbc85c7d97f4becafe42097d4dfd"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/README.md",
+          "sha256": "55ba8d13c2dce3bcb38aeecd7fb79d3b6dc2bdb1407bc2fd50d65c21d6a0de1f"
+        },
+        {
+          "reference": "docs/PART_9_PHYSICAL_SPACING_STUDY.md",
+          "sha256": "3b16f971993fb051a9ef9a467275eced13f9044459665f009a1e92315208d5fe"
+        }
+      ]
+    },
+    {
+      "slide": 52,
+      "title": "Q2 | The 120 µm advantage survives both refinements",
+      "provenance": "Reconstructed — fixed-pulse BP+OSD; observed changes from the initial setting are not uncertainty bounds.",
+      "editable_figure": "figures/52-q2-the-120-m-advantage-survives-both-refinements.svg",
+      "figure_sha256": "89ae1da8e11243bacef21a7ac3856f8a3fa0a703111337cb857a64501dcba436",
+      "sources": [
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/d80-three-role-exact-diagnostic.json",
+          "sha256": "bf032ed183d691830af2e9eab9f1e1077a0d9f8d51678dd583592eeed8088c98"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/d120-three-role-exact-diagnostic.json",
+          "sha256": "05983e01b61bb706edf48626b8fc25e639af99c0e480bc31da8feb0259a9ebc9"
+        },
+        {
+          "reference": "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/exact_decoder_grid.csv",
+          "sha256": "76be235008a284dea95dfb172e0f127262e79cf280ad9c4dafb759ba4ae19a19"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/single-role-exact-risk-80-100-120.json",
+          "sha256": "241cb16b559d5ebc1f974929a2d8a06352777e661b61e3e5b1f0d676a515dbb3"
+        },
+        {
+          "reference": "scripts/finish_bb8_q2_split_grid.py",
+          "sha256": "d1e21d38d80c169ad3720d2f1dc8bc0d5d389f83294f16dbcfe4d24c10dbcbfa"
+        },
+        {
+          "reference": "docs/PART_9_PHYSICAL_SPACING_STUDY.md",
+          "sha256": "3b16f971993fb051a9ef9a467275eced13f9044459665f009a1e92315208d5fe"
+        }
+      ]
+    },
+    {
+      "slide": 53,
+      "title": "What remains to close Q2?",
+      "provenance": "Mixed — verified Q2 status and the prospective conditions for spacing admission.",
+      "editable_figure": "figures/53-what-remains-to-close-q2.svg",
+      "figure_sha256": "f18c02b804c4fcb71b6d49b7a283bcdae0a1d48cd3e08b404ea9997219185678",
+      "sources": [
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/d80-three-role-exact-diagnostic.json",
+          "sha256": "bf032ed183d691830af2e9eab9f1e1077a0d9f8d51678dd583592eeed8088c98"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/d120-three-role-exact-diagnostic.json",
+          "sha256": "05983e01b61bb706edf48626b8fc25e639af99c0e480bc31da8feb0259a9ebc9"
+        },
+        {
+          "reference": "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/exact_decoder_grid.csv",
+          "sha256": "76be235008a284dea95dfb172e0f127262e79cf280ad9c4dafb759ba4ae19a19"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/single-role-readout-sensitivity-80-100-120.json",
+          "sha256": "76f02f9f33d4b4b15b59b12e4ffb4fccfd6bfbc85c7d97f4becafe42097d4dfd"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/README.md",
+          "sha256": "55ba8d13c2dce3bcb38aeecd7fb79d3b6dc2bdb1407bc2fd50d65c21d6a0de1f"
+        },
+        {
+          "reference": "docs/PART_9_PHYSICAL_SPACING_STUDY.md",
+          "sha256": "3b16f971993fb051a9ef9a467275eced13f9044459665f009a1e92315208d5fe"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/README.md",
+          "sha256": "305e4d97a6ad4cfcbfcee510fd275a64de5477072ec2dfacc6ce1c3ad28713ab"
+        }
+      ]
+    },
+    {
+      "slide": 54,
+      "title": "What the two comparisons establish",
+      "provenance": "Mixed — finite-model results and author contributions from the final report; pp = percentage points.",
+      "editable_figure": "figures/54-what-the-two-comparisons-establish.svg",
+      "figure_sha256": "37b280a85cd2e1a30610f9ff74af401fbaf9b0d45003d90d0a4f349d60af6d8f",
+      "sources": [
+        {
+          "reference": "Final_Report_Template.tex",
+          "sha256": "02967eb3de20cc5262993604cf3ebf6b3157d7d059033aa99a9f75c47d1fc0e5"
+        },
+        {
+          "reference": "Final_Report_Q2_rates.csv",
+          "sha256": "49dca871cc453f8368f1d64156a4c2fe8034886cccae4ee196ec605883925894"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/d80-three-role-exact-diagnostic.json",
+          "sha256": "bf032ed183d691830af2e9eab9f1e1077a0d9f8d51678dd583592eeed8088c98"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/d120-three-role-exact-diagnostic.json",
+          "sha256": "05983e01b61bb706edf48626b8fc25e639af99c0e480bc31da8feb0259a9ebc9"
+        },
+        {
+          "reference": "docs/experiments/E8V_2026-11-10_reachable-decoder-comparison/exact_decoder_grid.csv",
+          "sha256": "76be235008a284dea95dfb172e0f127262e79cf280ad9c4dafb759ba4ae19a19"
+        },
+        {
+          "reference": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/README.md",
+          "sha256": "305e4d97a6ad4cfcbfcee510fd275a64de5477072ec2dfacc6ce1c3ad28713ab"
+        }
+      ]
+    }
+  ],
+  "build_sources": {
+    "docs/presentations/BB8_RESEARCH_LECTURE/build_lecture.py": "33fd1d71f8ee4db1a7aaf1efc0ef92c63f62d1c4b1d4c86c44b88631ff0c8cc7",
+    "docs/presentations/BB8_RESEARCH_LECTURE/hardware.py": "4c53d82486af01ce3712c505dba50b5ba447547d6d3fb5a69fdd37442d4a6d23",
+    "docs/presentations/BB8_RESEARCH_LECTURE/noise.py": "335373a0a35a669df7baee1cd21df23f2b7647c53beecbcbaa2da38c52c17c18",
+    "docs/presentations/BB8_RESEARCH_LECTURE/q2_update.py": "94dcea3bbee5f0e02e1faea85e5d0f9afdc537b28e4b5c7f28a9e9de1c46bbaf",
+    "docs/presentations/BB8_RESEARCH_LECTURE/qec.py": "c833b042bae875a081bcd2d621a0d47e9e76357a7c9c721f66eaf5133f26521a",
+    "docs/presentations/BB8_RESEARCH_LECTURE/results.py": "f460ea42a785ea78a8eda6c267265ecb3691bb4f03442f06e915fd182a9696be",
+    "docs/presentations/BB8_RESEARCH_LECTURE/visual.py": "52c4f101e571521991b6256173bd45a5feffd425c5fbb53bf57f9d71991b3b56",
+    "docs/presentations/BB8_RESEARCH_WALKTHROUGH/qa_deck.py": "95a40b2e9aeedece7d09cff6ec1d16fe17f7aabdf70d4cd9a820f2d5a71472f3",
+    "docs/presentations/BB8_RESEARCH_WALKTHROUGH/render_powerpoint.ps1": "6a279bd3f21cf458d89ca96ec2dedcd23dd94ac97ab3df515552c87d9192311e",
+    "docs/presentations/BB8_RESEARCH_WALKTHROUGH/requirements.lock": "51ab42cb9689172fef1e6e7f4f5675d18a8e8f8c2854241103e1acb08506fa2c"
+  },
+  "outputs": {
+    "BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pdf": "fadc036d4c8618bfb35ead24c653efad12560e02a787c0cead313ec483c7b424",
+    "BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx": "76baf32abfb5373085bbcbc56f917bc62b47fff79c522a5b68dfd35785081a7f",
+    "EDITABLE_FIGURES.zip": "84a0af5a4fe68b4c133d7ceafb4d977bcb4755e40b155dfbb95ed58bdf390843",
+    "EVIDENCE_MANIFEST.md": "9917a63f7b0dc12b1e51e8343bbed0496e05fc146d9625da0aa9a7336a99ac84",
+    "SPEAKER_NOTES.md": "93700f1344226107cff9303453d905db2bdb3ccc70cc42c07f52d702ec78d67b"
+  }
+}

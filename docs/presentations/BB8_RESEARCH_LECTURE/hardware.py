@@ -173,13 +173,15 @@ def _motif():
     s.text(728, 364, "2 intended links", size=25, bold=True)
     s.line(661, 425, 711, 425, color=ORANGE, width=3, dash=True)
     s.text(728, 411, "4 unwanted cross-pair terms", size=25)
+    s.text(633, 462, "Island geometry: SQuADDS, row 2 (Shanto et al., 2024)", size=18, color=GRAY)
     return Slide(
         "Four Xmon islands model two BB8 links", s,
-        "Mixed — archived equal-scale metal and clearance polygons; pair graph is conceptual.",
+        "Mixed — SQuADDS cross: 210 µm center to tip, 30 µm arm width, 30 µm ground clearance. Pair graph is schematic.",
         "The left view reproduces the archived nominal layout at equal scale in both in-plane directions. Green islands are X checks; blue islands are data qubits. Each cross has a 210 µm center-to-tip reach and 30 µm-wide arms. The white regions are openings in the coplanar ground; the openings merge within each row, but the two islands are still electrically distinct. The horizontal metal-tip gap is 20 µm on each intended link. The 100 µm label is the gap between facing metal tips in adjacent rows, not the row-center pitch of 520 µm. The solid blue links represent CNOTs requested by the first BB8 layer, with X0 and X1 controlling D4 and D5 respectively. All four other capacitive pairs still enter the electrical model. The orange dashed lines identify those pairs; they are not wires or additional checks. This motif represents neighboring links, not a routed full BB8 chip.",
         "Which dimension changes in a spacing study?",
         "The 100 µm nominal inter-row metal-tip gap is the spacing variable. The intended 20 µm horizontal gap is held fixed.",
-        [E9S, GEOMETRY, HARDWARE, STACK],
+        [E9S, GEOMETRY, HARDWARE, STACK, 'configs/hardware.yaml', 'data/reference_devices.json',
+         'https://doi.org/10.22331/q-2024-09-09-1465'],
     )
 
 

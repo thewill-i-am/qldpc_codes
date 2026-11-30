@@ -21,6 +21,7 @@ from pptx.util import Pt
 
 from visual import BLUE, GRAY, HERE, NAVY, ROOT, WHITE, Scene, add_scene, rgb, screen_text, svg, text_width
 import hardware, noise, qec, results
+import q2_update
 
 WALKTHROUGH = HERE.parent / "BB8_RESEARCH_WALKTHROUGH"
 sys.path.insert(0, str(WALKTHROUGH))
@@ -32,10 +33,10 @@ SECTIONS = [
     (6, "01 / Research question"), (18, "02 / The BB8 memory"),
     (24, "03 / Geometry and electrostatics"), (33, "04 / Multilevel control"),
     (37, "05 / From gates to noise"), (45, "06 / Comparisons and results"),
-    (49, "07 / Contribution and next tests"),
+    (48, "07 / Research contribution"), (54, "08 / Q2 results and next tests"),
 ]
 SUBMISSION = "December 8, 2026"
-CUTOFF = "November 24, 2026"
+CUTOFF = q2_update.EVIDENCE_DATE
 DIM = (960, 540)
 PROVENANCE = {"Conceptual", "Reconstructed", "Pedagogical", "Mixed", "Original"}
 
@@ -67,7 +68,7 @@ def word_count(text):
 
 
 def collect():
-    slides = qec.slides() + hardware.slides() + noise.slides() + results.slides()
+    slides = qec.slides() + hardware.slides() + noise.slides() + results.slides() + q2_update.slides()
     require(len(slides) == SECTIONS[-1][0], f"Unexpected number of slides: {len(slides)}")
     require(len({item.title for item in slides}) == len(slides), "Duplicate slide title")
     for i, item in enumerate(slides, 1):
@@ -99,7 +100,7 @@ def make_pptx(slides, path):
     props.author = "William Aguilar Calvo and Dan Fiumara"
     props.title, props.subject = TITLE, "BB8 Research Lecture and Defense · ECSE 6969"
     props.keywords = "qLDPC; CSS; BB8; transmon; correlated noise; leakage; lecture"
-    props.created = props.modified = datetime(2026, 11, 27, tzinfo=timezone.utc)
+    props.created = props.modified = datetime(2026, 11, 30, tzinfo=timezone.utc)
     for i, item in enumerate(slides, 1):
         slide = pres.slides.add_slide(pres.slide_layouts[6])
         slide.background.fill.solid()
@@ -175,7 +176,7 @@ def evidence_files(slides, stage, output, renderer):
     with ZipFile(stage / "EDITABLE_FIGURES.zip", "w", compression=ZIP_DEFLATED) as z:
         for figure in sorted(figures.iterdir()):
             z.write(figure, f"figures/{figure.name}")
-    package = {"evidence_cutoff": "2026-11-24", "renderer": renderer, "slides": entries,
+    package = {"evidence_cutoff": q2_update.EVIDENCE_ISO, "renderer": renderer, "slides": entries,
                "build_sources": {str(p.relative_to(ROOT)): sha(p) for p in
                                  (*sorted(HERE.glob("*.py")), WALKTHROUGH / "qa_deck.py",
                                   WALKTHROUGH / "render_powerpoint.ps1", WALKTHROUGH / "requirements.lock")},
@@ -225,7 +226,7 @@ def verify(slides, pptx, pdf, qa, renderer, metrics):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--renderer", choices=("powerpoint", "libreoffice", "auto"), default="powerpoint")
-    parser.add_argument("--output-dir", type=Path, default=HERE / "memory-readout-visual")
+    parser.add_argument("--output-dir", type=Path, default=HERE / "final-report-update")
     parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args()
     slides = collect()

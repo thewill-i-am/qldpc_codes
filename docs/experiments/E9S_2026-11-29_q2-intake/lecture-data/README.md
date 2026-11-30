@@ -1,0 +1,5 @@
+# Report and lecture data
+
+These four compact JSON files are byte-for-byte copies of the saved fixed-pulse diagnostic outputs under `results/bb8_q2_fixed_395d887/`. The lecture builder checks the SHA-256 pins in `q2_update.py`. The three-role files give the 80 and 120 µm results; the nominal 100 µm results come from the separately archived E8V decoder grid. The [companion CSV](../../../../Final_Report_Q2_rates.csv) joins the three gaps. Its 72 `reference` rows use nine levels, a 0.00625 ns time step and both decoders. The other 144 rows cover the time and retained-level checks.
+
+**Producer check, November 30, 2026:** GitHub's `research/part-9-spacing-em` branch still pointed to [`395d8875af788b21dd62a5460502598e08326f50`](https://github.com/thewill-i-am/qldpc_codes/tree/395d8875af788b21dd62a5460502598e08326f50/docs/experiments/E9S_2026-11-27_spacing-em). Its complete tree contains `d80/dan_80.json` and `d120/dan_120.json`, and no 160 µm primary extraction. The planned 160 µm polygons do not supply capacitance or decoded risk. This check establishes the contents of the published branch, not the state of the solver on Dan's server.

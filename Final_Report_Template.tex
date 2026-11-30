@@ -1,0 +1,651 @@
+% ECSE 4969/6969 Quantum Information Processing, Fall 2026
+% Final project report template (optional).
+% Length: aim for 5 pages (ECSE 4969, 6 maximum) or 7 pages (ECSE 6969, 8 maximum); 11 pt, single spacing, 1-inch margins; figures and tables count; references excluded.
+% Upload a PDF to Gradescope.
+% Replace every italic guidance paragraph with your own text.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\newcommand{\pL}{p_{\mathrm L}}
+\definecolor{fullblue}{RGB}{32,95,139}
+\definecolor{matchorange}{RGB}{161,73,16}
+\definecolor{ancgreen}{RGB}{22,104,84}
+\definecolor{offpurple}{RGB}{103,70,133}
+% Q1: BP+OSD reference role, dark continuation, leaked_one=0.5.
+% Source: docs/final/BB8_FINAL_2026-11-10/coupling_grid.csv. Values are percent.
+% Lecture cross-check: BB8_RESEARCH_LECTURE/q2-refined-results, slides 26--27, 35, 38--43, 49--53.
+% Gates and Q2 diagnostic: docs/experiments/E9S_2026-11-29_q2-intake/README.md.
+\pgfplotstableread{
+a     xfull     xmatch    zfull     zmatch
+0     8.241026  8.204595  7.959755  7.995018
+0.25  8.230501  8.193625  7.940609  7.963323
+0.50  8.216151  8.176512  7.949332  7.981307
+0.75  8.199157  8.154955  7.986754  8.049153
+1     8.182180  8.132315  8.054116  8.167303
+}\couplingdata
+% Q2: report-scale adaptation of the verified three-role figure bundle. See
+% results/bb8_q2_fixed_395d887/q2-figures-three-role/manifest.json for source digests.
+% g = 4e^2 (C^{-1})[1,3]/h in MHz, terminal order X0,D4,X1,D5.
+\pgfplotstableread{
+s   g
+80  0.136544
+100 0.109982
+120 0.091295
+}\chargedata
+% Gate leakage in percent, same 100 um pulses, L9/N22, dt=0.00625 ns.
+% For 80/120: results/bb8_q2_fixed_395d887/d{gap}-{arm}-reference-split-screen/
+% checkpoint.json, payload.gate.metrics.worst_final_leakage, times 100.
+% For 100: ML_2026-11-09_coherent-memory-loop/selected_reference.json ->
+% finest_results (both arms), best.cycles[0].metrics.worst_final_leakage, times 100.
+\pgfplotstableread{
+s   full      off
+80  1.801374  1.225338
+100 1.254050  0.860466
+120 0.933784  0.645656
+}\leakagedata
+% Failure in percent: f=full, m=independent_full, n=no_parasitic.
+% Center = dark/fair; lo and hi are the extrema over the six leakage responses.
+% BP_OSD, reference role; nominal E8V correlated scale 1/0 = full/no_parasitic.
+\pgfplotstableread{
+s   f        flo      fhi      m        mlo      mhi      n        nlo      nhi
+80  8.166494 8.154119 8.265369 8.099568 8.052909 8.256789 8.244323 8.224492 8.310240
+100 8.182180 8.174895 8.251354 8.132315 8.100448 8.244326 8.241026 8.229144 8.285806
+120 8.062495 8.058449 8.111949 8.025168 8.003822 8.106926 8.099057 8.091958 8.132263
+}\spacingX
+\pgfplotstableread{
+s   f        flo      fhi      m        mlo      mhi      n        nlo      nhi
+80  8.139629 8.137020 8.139629 8.323344 8.310173 8.323344 7.984569 7.984566 8.006096
+100 8.054116 8.054113 8.056199 8.167303 8.165819 8.167303 7.959755 7.959753 7.980365
+120 7.992236 7.992233 7.996152 8.065915 8.065910 8.067787 7.937740 7.937737 7.956988
+}\spacingZ
+\pgfplotsset{riskaxis/.style={width=.485\linewidth,height=4.5cm,
+  xmin=-.055,xmax=1.055,ymin=7.90,ymax=8.29,xtick={0,.25,.5,.75,1},
+  xticklabels={0,.25,.50,.75,1},ytick={7.9,8.0,8.1,8.2},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1,/pgf/number format/fixed zerofill},
+  ymajorgrids,grid style={gray!25},axis lines*=left,
+  tick label style={font=\scriptsize},label style={font=\small},title style={font=\small\bfseries},
+  xlabel={Cross-pair multiplier $a$}},
+  physical/.style={color=fullblue,thick,mark=*,mark size=1.8pt},
+  matched/.style={color=matchorange,thick,dashed,mark=square,mark size=2pt,mark options={solid,fill=white}}}
+\pgfplotsset{gapaxis/.style={scale only axis,width=.228\linewidth,height=3.0cm,
+  xmin=72,xmax=128,xtick={80,100,120},scaled ticks=false,
+  axis lines*=left,ymajorgrids,grid style={gray!25},
+  tick label style={font=\scriptsize},label style={font=\small},title style={font=\small\bfseries}},
+  gaprisk/.style={gapaxis,ymin=7.90,ymax=8.35,ytick={7.9,8.0,8.1,8.2,8.3},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1,/pgf/number format/fixed zerofill}}}
+\newcommand{\gapseries}[4]{\addplot+[only marks,#3,mark size=2pt,thick,
+  error bars/.cd,y dir=both,y explicit,error bar style={semithick}]
+  table[x expr={\thisrow{s}+(#2)},y=#1,
+  y error plus expr={\thisrow{#1hi}-\thisrow{#1}},
+  y error minus expr={\thisrow{#1}-\thisrow{#1lo}}] {#4};}
+\newcommand{\gaparms}[1]{%
+  \gapseries{f}{-3}{fullblue,mark=*,mark options={fill=fullblue}}{#1}%
+  \gapseries{m}{0}{matchorange,mark=square*,mark options={fill=white}}{#1}%
+  \gapseries{n}{3}{offpurple,mark=diamond*,mark options={fill=offpurple}}{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries From Physical Layout to Logical Errors:\\
+  Modeling Correlated Noise in Superconducting qLDPC Codes}\\[6pt]
+  William Aguilar Calvo and Dan Fiumara\\[2pt]
+  ECSE 6969 \quad$\cdot$\quad Final project report \quad$\cdot$\quad December 11, 2026
+\end{center}
+
+% Scientific statements below reflect the verified November 29 evidence.
+
+\paragraph{Abstract.}
+Two CNOTs can act on disjoint qubits yet experience parasitic coupling on a superconducting chip.
+In a simulated three-round bivariate bicycle (BB) $[[8,2,2]]$ memory, failure means that the decoder
+predicts at least one of the two logical bits incorrectly in a complete shot. To test how coupling
+changes that probability, a joint four-transmon process replaces two of 96 scheduled CNOTs.
+A capacitance matrix and driven multilevel dynamics determine its output.
+At each of five parasitic coupling strengths, an independent control preserves each gate pair's
+output state, including leakage, while removing dependence between the pairs.
+At nominal coupling, the full-minus-independent difference in logical failure was $+0.050$
+percentage points in $X$ memory and $-0.113$ in $Z$ memory under the reference readout:
+in this example, a CNOT touching a leaked qubit has no effect and a leaked qubit reads as zero
+or one with equal probability. The sampled differences did not resolve either sign.
+Across both processes, both memories and six leakage responses, the largest increase relative
+to the corresponding zero-coupling rate was 2.15\%.
+In a separate fixed-pulse spacing test, $120\um$ gave lower diagnostic failure than $80$ or
+$100\um$, but still exceeded the gate-leakage limit. The comparison does not establish a safe separation.
+
+\section{Introduction and research question}
+Individual gate-pair error rates do not specify how often both pairs fail together.
+That distinction matters to a decoder: two faults can cancel in a measured parity while
+still changing a logical observable. Bravyi et al.\ constructed BB quantum low-density parity-check
+(qLDPC) memories and benchmarked their syndrome circuits under circuit-level noise~\cite{bravyi}.
+Di Bella showed that changing the routing of a BB circuit changes decoded failure in a
+geometry-dependent pair-fault model~\cite{dibella}. What that comparison leaves open is the effect
+of dependence \emph{at one fixed site}: if each gate pair retains exactly the same output state,
+including leakage, does making the two pairs independent change what the decoder gets wrong?
+
+The primary question (Q1) is how three-round logical failure varies with cross-pair coupling
+for the full process and its matched-independent control (Fig.~\ref{fig:q1}). The secondary
+question (Q2) is whether, at any tested physical separation, the full process doubles failure
+relative to switching off the parasitic terms at that same separation. The pulses remain fixed
+across layouts. Q1 isolates terms in a Hamiltonian; Q2 changes a
+whole capacitance matrix. Figure~\ref{fig:pipeline} shows where each change enters the calculation and how both reach the same decoder.
+
+% Method overview: docs/final/BB8_FINAL_2026-11-10/REPORT.md, sections 2--6;
+% docs/experiments/E9S_2026-11-29_q2-intake/README.md, fixed-waveform comparison.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+    stage/.style={align=center,minimum width=4.72cm,minimum height=1.48cm,inner sep=3pt,draw=#1,fill=#1!4},
+    flow/.style={->,>=stealth,thick,black!70,shorten <=1pt,shorten >=1pt}]
+    \node[stage=ancgreen] (layout) at (0,0) {\textbf{1. Metal layout}\\Four islands in two rows;\\Q2 varies the edge gap $s$.};
+    \node[stage=ancgreen] (em) at (5.35,0) {\textbf{2. Capacitance extraction}\\Four solves in Palace give\\the Maxwell matrix $C(s)$.};
+    \node[stage=ancgreen] (gate) at (10.70,0) {\textbf{3. Driven transmons}\\$C^{-1}$ sets the charge terms;\\Q1 scales four cross terms.};
+    \node[stage=fullblue] (window) at (10.70,-2.1) {\textbf{4. Joint gate insertion}\\Two slots in round 1, layer 1;\\all 16 leakage sectors remain.};
+    \node[stage=fullblue] (records) at (5.35,-2.1) {\textbf{5. Circuit readout}\\32 raw bits give 16 detectors\\and two logical bits.};
+    \node[stage=fullblue] (score) at (0,-2.1) {\textbf{6. BP+OSD decoding}\\Only detectors are visible;\\either wrong bit fails the shot.};
+    \foreach \src/\dst in {layout/em,em/gate,gate/window,window/records,records/score}
+      \draw[flow] (\src)--(\dst);
+  \end{tikzpicture}
+  \caption{\textbf{From a metal layout to the probability of a failed memory shot.} Q2 changes the geometry before extraction. Q1 instead keeps the $100\um$ matrix and scales four charge couplings after inversion. Both studies use the same nominal pulses, remaining circuit and decoder.}
+  \label{fig:pipeline}
+\end{figure}
+
+\section{Background}
+The BB8 test circuit is a periodic $2\times2$ toric realization. Its eight data qubits encode two
+logical qubits at distance two. Each of four $X$ checks and four $Z$ checks measures a four-qubit
+parity; only three checks of each type are independent. Eight ancillas read the checks, giving
+16 circuit qubits in total. The four-layer ordering follows Tomita and
+Svore~\cite{tomita}; their surface-code study is a scheduling reference, not a published BB8 benchmark.
+In the primary $X$ memory the data start in $|+\rangle$ and are read in $X$; in the $Z$-memory check they start in
+$|0\rangle$ and are read in $Z$. Both experiments measure both check types in every round.
+The decoder receives \emph{detectors}: parities of measurement records that have predictable values
+in the ideal circuit. Its task is to predict the two logical flips, not the entire physical error history.
+
+A transmon is a weakly anharmonic oscillator~\cite{koch}. Its lowest two levels encode a qubit,
+but a pulse can transfer amplitude to higher levels and later bring it back. In a flux-driven CZ,
+an excursion near the $|11\rangle$--$|20\rangle$ avoided crossing can generate a conditional phase.
+Wood and Gambetta distinguish population leaving the computational subspace from population
+returning to it~\cite{wood}. Here, final leakage is the population still outside that subspace
+when the gate ends. Neither a capacitance nor a leakage probability alone
+specifies which logical bit the decoder will predict.
+
+\section{Method and assumptions}
+\paragraph{Fixed circuit and software checks.}
+The BB construction uses $A=I+x$, $B=I+y$, where $x$ and $y$ shift by one site along the two
+periodic directions, with binary check matrices $H_X=[A\mid B]$ and $H_Z=[B^T\mid A^T]$.
+Each round resets the ancillas, applies Hadamards to the $X$ ancillas, executes four layers of eight
+disjoint CNOTs, undoes the Hadamards and measures the ancillas. The BB8 baseline retains its
+operation-dependent SI1000 noise model~\cite{si1000} at $p=10^{-3}$ and its fixed Stim
+record-to-detector mapping~\cite{stim}.
+As a software check, the rebuilt circuit reproduced the two primary baseline counts at their original
+seeds (71101 and 71102): 1,601 and 1,548 failures out of 20,000 shots each. A separate check of
+the $[[72,12,6]]$ protocol used three digitized markers from Bravyi et al.'s Fig.~3a~\cite{bravyi}.
+Only at $p=0.004$ did the local-to-published ratio interval lie wholly inside the prespecified
+band $[0.80,1.25]$; both $p=0.003$ (primary) and $0.005$ were inconclusive. BB72 reports
+failure per cycle; BB8 reports failure per three-round shot.
+
+\paragraph{From metal spacing to two scheduled gates.}
+Figure~\ref{fig:site} shows the Quantum Metal layout~\cite{metal}: one row pairs check ancilla
+$X0$ with data qubit $D4$, and the other pairs $X1$ with $D5$. The four terminals are ordered
+$(X0,D4,X1,D5)$. The starting dimensions for each island come from simulated design row~2 of
+the SQuADDS \texttt{qubit-TransmonCross-cap\_matrix} dataset~\cite{squadds}. Each arm extends
+$210\um$ from center to tip, is $30\um$ wide and has a nominal $30\um$ clearance to the
+coplanar ground. The ground clearance describes a single cross; the spacing variable $s$ is
+the shortest metal-edge distance \emph{between the two rows}. In Q2 the intact rows move
+symmetrically, preserving the $20\um$ within-row tip gap, the $30\um$ width over which the
+tips face each other and the $2920\times3000\um$ chip footprint.
+
+The capacitance matrix for each four-island layout was calculated for this study. The modeled
+stack contains $280\um$ of silicon ($\epsilon_r=11.45$) and a $2.2\um$ glass cover (assumed
+$\epsilon_r=4$); a metal sheet above the glass shares ground with the coplanar ground plane.
+Gmsh~\cite{gmsh} supplies the mesh. Palace~0.16.0~\cite{palace} solves four electrostatic
+problems per layout, exciting each island in turn with the others grounded. After normalization
+of each potential field by its applied voltage, the field-energy bilinear form gives the signed
+Maxwell matrix $C(s)$, where $q=C(s)V$ and $-C_{ij}$ is the mutual branch capacitance for
+$i\ne j$. The $80$, $100$ and $120\um$ extractions used a $2\um$ near-edge mesh and third-order
+fields; the planned $160\um$ matrix was unavailable at the November 29 evidence cutoff. A
+converged linear solve does not establish convergence with mesh size or exterior boundary.
+
+% Adapted from lecture panels 19 and 27. Equal-scale nominal signal geometry:
+% docs/experiments/E9S_2026-11-10_spacing-preflight/preflight.json, s=100, signal_wkt (mm).
+% Slot grid: reference/bb8-baseline/qualification/schedule.json, layers in archive order.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+    \node[font=\small\bfseries] at (1.80,1.83) {(a) Nominal metal layout};
+    \node[font=\small\bfseries] at (6.62,1.83) {(b) Charge couplings};
+    \node[font=\small\bfseries] at (12.1,1.83) {(c) Scheduled CNOT slots};
+    \begin{scope}[shift={(1.55,0)},x=3cm,y=3cm]
+      % Each signal polygon is the union of two centered 420 x 30 um strips.
+      \foreach \xx/\yy/\col in {-.22/.26/ancgreen,.22/.26/fullblue,-.22/-.26/ancgreen,.22/-.26/fullblue}{
+        \begin{scope}[shift={(\xx,\yy)}]
+          \fill[\col] (-.21,-.015) rectangle (.21,.015);
+          \fill[\col] (-.015,-.21) rectangle (.015,.21);
+        \end{scope}}
+      \foreach \xx/\yy/\id in {-.33/.35/X1,.33/.35/D5,-.33/-.35/X0,.33/-.35/D4}
+        \node[font=\scriptsize] at (\xx,\yy) {\id};
+      \draw[offpurple,thin] (.235,.05)--(.53,.05) (.235,-.05)--(.53,-.05) (.51,-.05)--(.51,.05);
+      \node[anchor=west,text=offpurple,font=\small] at (.54,0) {$s$};
+    \end{scope}
+    \begin{scope}[shift={(6.62,0)}]
+      \draw[fullblue,very thick] (-1.25,.86)--(1.25,.86) (-1.25,-.86)--(1.25,-.86);
+      \draw[matchorange,dashed,thick] (-1.25,.86)--(-1.25,-.86) (1.25,.86)--(1.25,-.86)
+        (-1.25,.86)--(1.25,-.86) (1.25,.86)--(-1.25,-.86);
+      \foreach \yy/\anc/\dat in {.86/X1/D5,-.86/X0/D4}{
+        \node[draw=ancgreen,thick,fill=white,minimum size=6.5mm,inner sep=0pt] at (-1.25,\yy) {\anc};
+        \node[draw=fullblue,circle,thick,fill=white,minimum size=6.5mm,inner sep=0pt] at (1.25,\yy) {\dat};}
+    \end{scope}
+    \begin{scope}[shift={(9.78,.81)},x=.35cm,y=-.235cm]
+      \foreach \k in {0,...,11}{\foreach \j in {0,...,7}{
+        \fill[gray!23] (\k,\j) rectangle ++(.86,.86);}}
+      \foreach \j in {0,2}{\fill[fullblue] (0,\j) rectangle ++(.86,.86);}
+      \foreach \k/\labeltext in {0/Round 1,4/Round 2,8/Round 3}{
+        \draw[gray] (\k+.12,-.35)--++(3.62,0);
+        \node[anchor=south,font=\scriptsize] at (\k+1.93,-.35) {\labeltext};}
+      \node[anchor=east,font=\scriptsize,text=ancgreen,inner sep=1pt] at (-.17,.43) {X0};
+      \node[anchor=east,font=\scriptsize,text=ancgreen,inner sep=1pt] at (-.17,2.43) {X1};
+      \node[anchor=north,font=\scriptsize] at (5.93,8.15) {4 layers/round; 8 CNOTs/layer};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{\textbf{Where the four-transmon model enters BB8.} (a) Signal metal drawn to a common scale from the archived polygons ($s=100\um$ edge to edge; ground omitted). (b) Solid links are intended; dashed links are the four cross-pair terms scaled in Q1. (c) Each column is a layer. The two filled blue slots in round 1, layer 1 ($X0\!\to\!D4$, $X1\!\to\!D5$) receive one joint process. The other 94 retain the circuit-level model.}
+  \label{fig:site}
+\end{figure}
+
+The complete matrix inverse enters the charge Hamiltonian,
+\begin{equation}
+ H(t;s)=\tfrac{(2e)^2}{2}\,\mathbf n^T C(s)^{-1}\mathbf n
+ -\sum_{i=1}^4 E_{J,i}(\Phi_i(t))\cos\varphi_i+H_{\rm drive}(t).
+ \label{eq:ham}
+\end{equation}
+Here $\mathbf n$ contains Cooper-pair number operators, $\varphi_i$ are their conjugate phases and
+$H_{\mathrm{drive}}$ is the microwave charge drive. The model sets additional junction capacitance and
+readout/control capacitive loading to zero, with $E_{J,\max}/h=(24,18,25,19)$ GHz. A multilevel
+charge-basis solver propagates the 16 dressed computational inputs. Flux pulses implement CZ;
+microwave rotations on each target convert it to CNOT. The $100\um$ waveforms, carrier frequencies
+and frame updates remain fixed. The resulting joint process replaces \emph{both} CNOTs
+$X0\!\to\!D4$ and $X1\!\to\!D5$ (Stim $8\!\to\!4$ and $9\!\to\!5$) in round one, layer one.
+The other 94 CNOT slots, scheduled measurements, resets and noise locations remain in place.
+The simulation adds no decoherence rate inferred from pulse duration.
+
+\paragraph{Validation of the Pauli approximation.}
+Let $M$ be the computational return block in the fixed output frame and $U$ the ideal two-CNOT
+operation. Removing the ideal action gives $N=U^\dagger M$. The coherent model returns
+$N\rho N^\dagger$ and loses probability $\operatorname{Tr}[(I-N^\dagger N)\rho]$.
+The proposed surrogate used four-qubit Pauli weights $|\operatorname{Tr}(PN)/16|^2$ and a
+state-independent erasure probability $\operatorname{Tr}(I-N^\dagger N)/16$. For a fixed input and
+physical model, the acceptance criterion was $\max_e |p_{\mathrm{Pauli}}(e)-p_{\mathrm{coh}}(e)|\le10^{-3}$.
+The local test used products of the six Pauli eigenstates. The circuit test included detector and
+raw logical-parity events jointly with computational return. Both counted loss in the denominator.
+For a coherent full-minus-no-parasitic contrast $|\Delta_{\mathrm{coh}}|>4\times10^{-4}$,
+the armwise error and, in the BB8 circuit test, the error in the signed contrast also had to stay
+within $0.20|\Delta_{\mathrm{coh}}|$. The surrogate exceeded the absolute tolerance in both tests (Fig.~\ref{fig:validation}a).
+
+Instead, the reference readout defines leakage relative to the dressed computational states
+in the fixed output frame. The propagated output assigns a probability to each of 16 four-bit
+leakage flags and retains the surviving qubits' joint state within each sector. No shot is discarded.
+This description drops coherence \emph{between} sectors; it applies to this one insertion with the
+declared subsequent gates and measurements. Six continuations cover two gate rules and three
+readout rules: a CNOT touching a
+leaked qubit either does nothing (\emph{dark}) or depolarizes its sole live partner, and a leaked
+measurement returns one with probability $0$, $1/2$ or $1$ before baseline readout noise.
+
+\paragraph{Controls for dependence and coupling.}
+At $s=100\um$, the Hamiltonian is $H(a,t)=H_0(t)+aH_{\mathrm{cross}}$ for $a\in\{0,0.25,0.50,0.75,1\}$.
+Only the four charge couplings between pairs are scaled, \emph{after} matrix inversion; $H_0$
+still contains both intended couplings and all drives. At each $a$, let $R_{AB}$ be the full flagged
+output of pairs $A=(X0,D4)$ and $B=(X1,D5)$ for the actual product preparation at the insertion.
+The matched control constructs each pair's channel by fixing the other pair's input and tracing
+over its output. The product of these channels gives, on the tested preparation,
+$R_A\otimes R_B$, where $R_A=\operatorname{Tr}_B R_{AB}$ and $R_B=\operatorname{Tr}_A R_{AB}$.
+The product thus preserves each pair's leakage and internal coherence while removing dependence
+\emph{between} the pairs. Both outputs pass separately through the same remaining circuit (Fig.~\ref{fig:validation}b). The vertical separation in
+Fig.~\ref{fig:q1} tests dependence. The separate doubling criterion is $\pL(a)/\pL(0)\ge2$,
+using each curve's \emph{own} $a=0$ value, not the ideal-gate software baseline.
+
+% Panel a: VC_2026-11-08_frozen-controls/candidate_e6_review.json and
+% ML_2026-11-09_coherent-memory-loop/bb8_context_review.json (both under docs/experiments/).
+% Panel b: prepared-output comparator in docs/final/BB8_FINAL_2026-11-10/REPORT.md.
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{.46\linewidth}\centering
+    {\small\bfseries (a) Error of the Pauli approximation}\par\smallskip
+    \begin{tikzpicture}\begin{axis}[xmode=log,log basis x=10,scale only axis,width=4.7cm,height=2.05cm,
+      xmin=.00058,xmax=.155,ymin=-.46,ymax=1.64,axis lines*=left,
+      xtick={.001,.01,.1},xticklabels={0.001,0.01,0.1},minor x tick num=0,
+      ytick={0,1},yticklabels={BB8,Local},tick label style={font=\small},xlabel style={font=\small},
+      xlabel={Maximum absolute probability error}]
+      \draw[offpurple,dashed,thick] (axis cs:.001,-.46)--(axis cs:.001,1.64);
+      \addplot[only marks,mark=*,mark size=2pt,color=black] coordinates {(.086357,1) (.009784,0)};
+      \node[above left,font=\scriptsize,inner sep=2pt] at (axis cs:.086357,1) {0.086357};
+      \node[above right,font=\scriptsize,inner sep=2pt] at (axis cs:.009784,0) {0.009784};
+    \end{axis}\end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.52\linewidth}\centering
+    {\small\bfseries (b) What differs between the Q1 curves?}\par\smallskip
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+      arm/.style={align=center,draw=#1,fill=#1!4,minimum width=2.9cm,minimum height=.84cm},
+      patharrow/.style={->,>=stealth,thick,black!65}]
+      \node (in) at (0,0) {Same prepared, flagged output $R_{AB}(a)$};
+      \node[arm=fullblue] (full) at (-1.83,-1.04) {Full process\\$R_{AB}$};
+      \node[arm=matchorange] (match) at (1.83,-1.04) {Matched product\\$R_A\otimes R_B$};
+      \node[align=center] (out) at (0,-2.34) {Score each output separately:\\same circuit, readout and decoder};
+      \draw[patharrow] (in.south)--++(0,-.13)-|(full.north);
+      \draw[patharrow] (in.south)--++(0,-.13)-|(match.north);
+      \draw[patharrow] (full.south)--++(0,-.21)-|([xshift=-.80cm]out.north);
+      \draw[patharrow] (match.south)--++(0,-.21)-|([xshift=.80cm]out.north);
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{\textbf{Why retain a joint output, and how to test its effect.} (a) Each point is the largest event-probability discrepancy in its test. Both exceed the $0.001$ acceptance limit (dashed line). (b) The retained model preserves coherence within each leakage sector. The independent control preserves both pairs' individual outputs, including leakage, but removes dependence between pairs.}
+  \label{fig:validation}
+\end{figure}
+
+\paragraph{Decoding and scoring a complete shot.}
+Three rounds give 24 ancilla bits; final readout adds eight data bits. The scheduled measurement
+indices map all 32 records to a 16-bit detector word $d$ and a two-bit logical outcome $o$.
+The primary decoder $f$ combines belief propagation (BP) with ordered statistics decoding
+(OSD)~\cite{roffe}. Here BP uses parallel product-sum updates for at most 80 iterations, and OSD
+uses order zero. A secondary BP plus localized statistics
+decoder (LSD)~\cite{hillmann} scores the same records. Both use fixed baseline priors and see only $d$.
+The failure probability, summed over detector words, logical outcomes and leakage sectors, is
+\begin{equation}
+  \pL=\sum_{d,o} P(d,o)\,\mathbf 1\{f(d)\ne o\},\qquad
+  P(d,o)=\sum_{u\in\{0,1\}^4} w_u P(d,o\mid u),
+\end{equation}
+where $w_u$ is the probability of flag sector $u$. Either wrong logical bit counts as one failed
+shot. The sum uses sector Born probabilities and the circuit's classical noise, eliminating
+sampling error from the finite-model expectation. A separate Monte Carlo check retained all
+50,000 shots in each of 52 nominal configurations (master seed 2026111007; two streams; fixed
+stopping). Individual rates have 95\% Wilson intervals; simultaneous comparisons use bounds
+derived from Bonferroni-adjusted Clopper--Pearson intervals.
+
+\paragraph{Physical-spacing comparison and reproducibility.}
+For Q2, each extracted $C(s)$ defines a new Hamiltonian in Eq.~\eqref{eq:ham}, with the same
+pulses at every spacing. At a given $s$, the no-parasitic control removes only the four cross-pair
+terms; it shares the full model's dressed input and output frame. Each physical model has its
+own matched product. The spatial doubling criterion is $\pL^{\mathrm{full}}(s)/\pL^{\mathrm{off}}(s)\ge2$
+\emph{at the same gap}, basis, decoder and leakage response. At all three gaps the charge cutoff
+was 22. The three numerical settings were nine levels per transmon at $0.0125$ ns, nine at $0.00625$ ns
+(the reference), and eleven at $0.0125$ ns. The nominal archive used stationary acceleration where
+its local test passed; the two new geometries used the fourth-order split propagator throughout.
+Gate qualification requires at least 99\% mean target overlap and at most 0.10\% for each
+of mean and worst-input final leakage. An unqualified pulse
+can yield a diagnostic rate but cannot establish a design spacing.
+
+\begin{flushleft}
+The \href{https://github.com/thewill-i-am/qldpc_codes/tree/a47a39e1423560bbcd3424131c1fb2c1959d9189}{BB8 circuit and coupling archive}
+contains the frozen circuits in \path{reference/bb8-baseline/qualification/} and the 120 BP+OSD
+rows used for Q1 in \path{docs/final/BB8_FINAL_2026-11-10/coupling_grid.csv}.
+The script \path{scripts/verify_final_report.py} checks that archive. Figure~\ref{fig:q1}
+plots $100\times$\texttt{exact\_finite\_model\_rate} against \texttt{scale} for
+\texttt{bridge=dark} and \texttt{leaked\_one=0.5}, grouped by basis and arm. The
+\href{https://github.com/thewill-i-am/qldpc_codes/tree/395d8875af788b21dd62a5460502598e08326f50/docs/experiments/E9S_2026-11-27_spacing-em}{spacing EM archive}
+contains the $80$ and $120\um$ matrices and solver settings. The accompanying
+\path{Final_Report_Q2_rates.csv} gives the three-round failure probabilities at all three gaps
+and resolutions. For the Q2 doubling test, the largest row-wise ratio of \texttt{p\_full} to
+\texttt{p\_off} among the \texttt{reference} rows is the reported maximum. To rescore the
+wavefunctions rather than check the tabulated rates, readers can request the Q2 working copy
+from the authors: the \path{scripts/finish_bb8_q2_split_grid.py} scorer and its dependencies,
+the fixed-pulse checkpoints and endpoint arrays for both arms, and the archived decoder effects.
+These replay materials are not all in the two linked revisions.
+\end{flushleft}
+
+\section{Results}
+\paragraph{Q1: At nominal coupling, the dependence effect changes sign with memory basis.}
+Figure~\ref{fig:q1} compares the propagated process with the independent control rebuilt at each
+coupling strength. In the illustrated leakage response, increasing $a$ from 0 to 1 lowered the
+full $X$-memory failure rate from 8.241\% to 8.182\%. Yet at $a=1$ the independent control had an
+even lower rate, 8.132\%. Thus switching on the parasitic terms \emph{lowered} failure relative to
+the physical zero-coupling case, while retaining dependence between gate pairs \emph{raised} failure
+relative to the matched control. In $Z$ memory, the full rate dipped at $a=0.25$ and then rose;
+at $a=1$ it was 8.054\%, below the matched rate of 8.167\%. At nominal coupling the signs of the
+full-minus-matched differences held for all six leakage responses in each basis under the reference
+readout convention. They do not imply that correlations are always harmful or always protective.
+
+\begin{figure}[H]
+  \centering
+  \pgfplotslegendfromname{qonecurves}\par\smallskip
+  \begin{tikzpicture}\begin{axis}[riskaxis,title={$X$ memory},ylabel={Failure per shot (\%)},
+    legend to name=qonecurves,legend columns=2,legend cell align=left,
+    legend style={draw=black!65,fill=white,font=\small,inner sep=4pt,/tikz/column 2/.style={column sep=12pt}}]
+    \addplot[physical] table[x=a,y=xfull] {\couplingdata};
+    \addlegendentry{Full four-transmon process}
+    \addplot[matched] table[x=a,y=xmatch] {\couplingdata};
+    \addlegendentry{Matched-independent control}
+  \end{axis}\end{tikzpicture}\hfill
+  \begin{tikzpicture}\begin{axis}[riskaxis,title={$Z$ memory}]
+    \addplot[physical] table[x=a,y=zfull] {\couplingdata};
+    \addplot[matched] table[x=a,y=zmatch] {\couplingdata};
+  \end{axis}\end{tikzpicture}
+  \caption{\textbf{Decoded failure versus parasitic coupling at fixed geometry.} Solid circles:
+  four-transmon process. Dashed squares: independent control with the same prepared pair marginals
+  at that $a$. Both panels use BP+OSD, dark continuation and a fair leaked-readout bit. At $a=1$,
+  the full-minus-matched difference is $+0.050$ percentage points in $X$ and $-0.113$ in $Z$.
+  The five markers on each curve are exact finite-model probabilities; lines guide the eye.}
+  \label{fig:q1}
+\end{figure}
+
+Across the five multipliers, two memories, six responses and two curves, all 120 BP+OSD ratios
+fell between 0.990992 and 1.021549 relative to each curve's own zero-coupling value. None reached
+two. BP+LSD agreed on the sign of the full-minus-matched difference in all 60 coupling, basis and
+response combinations. These comparisons cover only the tested points.
+
+\paragraph{What the sampled records could resolve.}
+For the $X$-memory example at $a=1$ in Fig.~\ref{fig:q1}, the full process failed on 4,082 of
+50,000 shots and its matched control on 4,158 of 50,000. The sampled full-minus-matched difference
+was $-0.152$ percentage points, with a simultaneous 95\% interval of $[-0.966,+0.662]$ percentage
+points. The interval includes both zero and the exact difference of $+0.050$ percentage points.
+All 48 nominal contrast intervals included zero. In a separate comparison, both decoders
+scored identical records; none of the 52 paired McNemar tests rejected equal failure rates
+after Holm correction. The samples therefore
+resolved neither the dependence contrasts nor a decoder advantage.
+
+\paragraph{Q2: Increasing separation reduced coupling; its logical effect depended on the basis.}
+At fixed pulses, increasing the gap from $80$ to $120\um$ reduced both the D4--D5 branch
+capacitance (Table~\ref{tab:q2}) and the corresponding charge coefficient in $H/h$
+(Fig.~\ref{fig:spacing}a) by about one third. In $Z$ memory, the full failure rate decreased at each successive
+gap for every leakage-response rule. In $X$ memory, the ordering of $80$ and $100\um$ depended
+on the response. In both bases, however, $120\um$ had the lowest full-process failure in every
+like-for-like comparison. At $80\um$ the markers illustrate why the choice of control matters:
+the full $X$-memory rate lies above its matched-independent control but below the rate with
+cross-pair terms switched off. The ordering reverses in $Z$ memory.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}\begin{axis}[gapaxis,title={(a) D4--D5 coupling},ylabel={Charge term (MHz)},
+    ymin=.082,ymax=.145,ytick={.09,.11,.13},yticklabels={0.09,0.11,0.13}]
+    \addplot[only marks,mark=*,color=black,mark size=2pt] table[x=s,y=g] {\chargedata};
+  \end{axis}\end{tikzpicture}\hfill
+  \begin{tikzpicture}\begin{axis}[gaprisk,title={(b) $X$ memory},ylabel={Failure per shot (\%)}]
+    \gaparms{\spacingX}
+  \end{axis}\end{tikzpicture}\hfill
+  \begin{tikzpicture}\begin{axis}[gaprisk,title={(c) $Z$ memory}]
+    \gaparms{\spacingZ}
+  \end{axis}\end{tikzpicture}\par
+  {\small Metal-edge gap $s$ ($\mu$m), all panels}\par\smallskip
+  {\small\textcolor{fullblue}{$\bullet$} Full process\qquad
+   \textcolor{matchorange}{$\square$} Matched independent\qquad
+   \textcolor{offpurple}{$\blacklozenge$} Cross-pair terms off}
+  \caption{\textbf{Fixed-pulse comparison at the three extracted gaps.} (a) The charge coefficient $4e^2(C^{-1})_{D4,D5}/h$ is computed from each full Maxwell matrix. (b,c) BP+OSD failure per three-round shot at the reference step ($0.00625$ ns). Markers show dark continuation with a fair leaked bit; bars span six leakage responses and are not confidence intervals. Symbols are offset within each gap for visibility. No extraction is available at $160\um$.}
+  \label{fig:spacing}
+\end{figure}
+
+% Finer reference: L9/N22/0.00625 ns; Maxwell entries from primary EM handoffs.
+% Q2 rates: d{80,120}-three-role-exact-diagnostic.json; nominal exact_decoder_grid.csv.
+% Nominal gate metrics: ML_2026-11-09_coherent-memory-loop/selected_reference.json and referenced jobs, cycle 1.
+\begin{table}[H]
+  \centering\small
+  \caption{\textbf{Physical spacing, gate quality and decoded failure.} Full process with the
+  $100\um$ pulses and all cross-pair terms. Gate metrics describe the two-CNOT block; logical
+  failure is per complete three-round shot (BP+OSD). Ranges span six leakage responses, not sampling uncertainty.}
+  \label{tab:q2}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}rrrrrcc@{}}
+    \hline
+    Gap & D4--D5 mutual & Target & Mean & Worst & $X$ failure & $Z$ failure \\
+    ($\mu\mathrm{m}$) & (aF) & overlap (\%) & leak (\%) & leak (\%) & (\%) & (\%) \\
+    \hline
+     80 & 299.80 & 98.657 & 0.405 & 1.801 & 8.1541--8.2654 & 8.1370--8.1396 \\
+    100 & 241.45 & 98.977 & 0.297 & 1.254 & 8.1749--8.2514 & 8.0541--8.0562 \\
+    120 & 200.41 & 99.216 & 0.232 & 0.934 & 8.0584--8.1119 & 7.9922--7.9962 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The ordering survived both numerical checks. At each of the three resolutions, $120\um$ ranked
+lowest in all 12 full-process BP+OSD comparisons (two bases times six responses). Its smallest
+lead over the next-lowest geometry was 0.0600 percentage points. At any of the three gaps,
+halving the step or increasing the number of levels changed an individual full-process rate by at
+most 0.000031 percentage points. These observed changes test numerical sensitivity, not uncertainty
+in the electrostatic extraction or the readout model.
+
+Switching off the four parasitic terms at $120\um$ reduced worst-input leakage from 0.934\% to
+0.646\%; the latter was still more than six times the 0.10\% limit. Indeed, worst leakage exceeded
+the limit in \emph{both} arms at all three gaps. Across 72 finer-step comparisons (both decoders),
+the largest full/no-parasitic risk ratio at the \emph{same} gap was 1.01943 under the reference
+readout convention. At $0.0125$ ns, switching to an occupation-based readout preserved the
+$120\um$ ranking for the full process with BP+OSD. At $80\um$, however, the signed
+\emph{difference} $\pL^{\mathrm{full}}-\pL^{\mathrm{off}}$ reversed in six of twelve $X$-memory cases
+(six responses, two decoders).
+The bounded retuning searches at $80$ and $120\um$ yielded no qualified pulse. Without the
+$160\um$ extraction or propagated EM margins, these data rank the three tested fixed-pulse cases
+but do not establish a safe spacing.
+
+\section{Discussion and limitations}
+
+\paragraph{What the matched control isolates.}
+The two $X$-memory comparisons in Fig.~\ref{fig:q1} give opposite answers because they change
+different things. Switching off the four cross-pair terms changes the evolution itself: it can
+alter the error and leakage on either gate pair as well as the dependence between them. The
+matched control keeps each pair's prepared output, including its leakage probability. Any remaining
+difference in decoded failure then comes from how the two outputs occur together and how the
+subsequent circuit and decoder score them. The two curves need not coincide even at $a=0$:
+switching off Hamiltonian terms retains the common dressed-state coordinates; taking the product
+of the marginals explicitly removes output dependence. The change of sign between $X$ and $Z$ memory is a
+reason to report both curves rather than assign a single error penalty to parasitic coupling.
+Di Bella showed that rerouting a BB circuit can reduce decoded failures under a geometry-dependent
+pair-fault model~\cite{dibella}. The BB8 comparison complements that finding: even at one unchanged site,
+pair error rates alone do not determine logical risk. The separate BB72 benchmark~\cite{bravyi}
+checks the software protocol but cannot validate a multilevel model of this BB8 site.
+
+\paragraph{Why the spacing result is useful.}
+Holding the $100\um$ pulses fixed isolates the effect of changing the layout without retuning
+the controls. Of the three layouts, $120\um$ gave the lowest full-process failure under that policy. Weaker
+cross-pair coupling is a plausible contributor to the reduction in leakage, but does not explain
+it all. Even with those four terms switched off, worst leakage fell from 0.860\% at $100\um$ to
+0.646\% at $120\um$ (Fig.~\ref{fig:leakage}). Moving the rows changes the full capacitance matrix and therefore the local
+mode energies and intended interactions seen by the same pulses. The data do not isolate which
+of these changes accounts for the residual improvement, or how much of the logical advantage
+comes from lower leakage rather than from different errors within the computational subspace.
+
+\paragraph{What limits the inference.}
+The time-step and retained-level checks test the evolution for a \emph{given} matrix; they cannot
+detect a bias in that matrix from the mesh, the exterior boundary or the assumed dielectric stack.
+Likewise, exact summation removes shot noise only for the specified model. Only four transmons
+at one insertion undergo multilevel propagation. The other 94 CNOTs use circuit-level noise and the declared rules for
+leaked inputs. A leakage flag is a simulation label, not a signal available to the decoder.
+A later coherent gate could return leaked amplitude in a way those rules do not capture. More
+shots would narrow the sampling intervals but would not determine which leakage response describes
+a device. A three-round, distance-two memory also gives no code-family threshold.
+
+\paragraph{Next tests.}
+The $120\um$ layout is the first candidate for validation. Repeating the extraction at fixed
+geometry with different mesh sizes, field orders and exterior padding would test whether electrostatic
+uncertainty can reverse the ranking in Table~\ref{tab:q2}. A $160\um$ extraction would complete
+the planned set of matrices. A separate calibration test could tune the full two-CNOT sequence at $120\um$
+starting from the nominal pulses. Only after independent overlap and leakage checks on the frozen
+pulses would a decoded-risk comparison at the \emph{same} spacing assess the benefit of retuning.
+Readout and leakage measurements on a device would still be necessary for a design recommendation.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=.81\linewidth,height=6.1cm,xmin=74,xmax=130,ymin=0,ymax=2,
+      xtick={80,100,120},ytick={0,.5,1,1.5,2},yticklabels={0,0.5,1.0,1.5,2.0},
+      xlabel={Metal-edge gap $s$ ($\mu$m)},ylabel={Worst-input final leakage (\%)},
+      axis lines*=left,ymajorgrids,grid style={gray!22},tick label style={font=\small},
+      label style={font=\small},legend style={at={(.98,.98)},anchor=north east,
+      font=\small,draw=none},legend cell align=left,
+      leak labels/.style={point meta=y,nodes near coords,
+        every node near coord/.append style={anchor=west,xshift=2pt,font=\small,
+          /pgf/number format/fixed,/pgf/number format/precision=3,/pgf/number format/fixed zerofill}}]
+      \draw[black!75,dashed,thick] (axis cs:74,.10)--(axis cs:130,.10);
+      \node[above left,font=\small] at (axis cs:130,.10) {Acceptance limit: $0.10\%$};
+      \addplot[only marks,mark=*,mark size=2.6pt,fullblue,leak labels] table[x=s,y=full] {\leakagedata};
+      \addlegendentry{Full process}
+      \addplot[only marks,mark=diamond*,mark size=3pt,offpurple,leak labels] table[x=s,y=off] {\leakagedata};
+      \addlegendentry{Cross-pair terms off}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{\textbf{Worst-input leakage exceeds the gate limit at all three gaps.} Each point is the largest probability, over computational input states, of ending outside the computational subspace after the two-CNOT block. Both models use the same $100\um$ pulses and $0.00625$ ns time step. At $120\um$, switching off the four cross-pair terms reduces leakage from $0.934\%$ to $0.646\%$, still $6.46$ times the limit.}
+  \label{fig:leakage}
+\end{figure}
+
+\section{Conclusion}
+At nominal coupling and under the reference readout, the full process had higher decoded failure
+than its matched-independent control in $X$ memory and lower failure in $Z$ memory. These signs
+follow from the finite-model probabilities; the sampled records did not resolve them. Neither process
+doubled its own zero-coupling failure rate at the five tested strengths. In the fixed-pulse spacing
+test, none of the three gaps showed a twofold penalty: under the reference readout, the largest
+ratio of failure with the cross-pair terms to failure without them at the same gap was 1.01943.
+Of the three gaps, $120\um$ gave the lowest
+full-process BP+OSD failure in both memories at all three resolutions. Its 0.934\% worst-input leakage exceeds the 0.10\% limit, making $120\um$
+a candidate for further validation rather than a demonstrated safe spacing.
+
+\paragraph{Contributions.}
+Dan Fiumara ran the electrostatic simulations for the spacing study and extracted the four-island
+capacitance matrices at $80$ and $120\um$ using the mesh and solver settings of the nominal
+$100\um$ case. William Aguilar Calvo used the matrices to model the driven gates, integrated the
+resulting joint process into the BB8 circuit, and compared decoded logical failure across coupling
+strengths, physical gaps and control models.
+
+\newpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bravyi} S. Bravyi, A. W. Cross, J. M. Gambetta, D. Maslov, P. Rall, and T. J. Yoder,
+``High-threshold and low-overhead fault-tolerant quantum memory,'' \emph{Nature} \textbf{627},
+778--782 (2024). \href{https://doi.org/10.1038/s41586-024-07107-7}{doi:10.1038/s41586-024-07107-7}.
+\bibitem{dibella} A. Di Bella, ``Geometry-induced correlated noise in qLDPC syndrome extraction,''
+\href{https://arxiv.org/abs/2604.01040v2}{arXiv:2604.01040v2} (2026), Secs.~II and VI.
+\bibitem{tomita} Y. Tomita and K. M. Svore, ``Low-distance surface codes under realistic quantum noise,''
+\emph{Phys. Rev. A} \textbf{90}, 062320 (2014).
+\href{https://doi.org/10.1103/PhysRevA.90.062320}{doi:10.1103/PhysRevA.90.062320}.
+\bibitem{koch} J. Koch et al., ``Charge-insensitive qubit design derived from the Cooper pair box,''
+\emph{Phys. Rev. A} \textbf{76}, 042319 (2007).
+\href{https://doi.org/10.1103/PhysRevA.76.042319}{doi:10.1103/PhysRevA.76.042319}.
+\bibitem{wood} C. J. Wood and J. M. Gambetta, ``Quantification and characterization of leakage errors,''
+\emph{Phys. Rev. A} \textbf{97}, 032306 (2018).
+\href{https://doi.org/10.1103/PhysRevA.97.032306}{doi:10.1103/PhysRevA.97.032306}.
+\bibitem{si1000} C. Gidney, M. Newman, and M. McEwen, ``Benchmarking the planar honeycomb code,''
+\emph{Quantum} \textbf{6}, 813 (2022).
+\href{https://doi.org/10.22331/q-2022-09-21-813}{doi:10.22331/q-2022-09-21-813}.
+\bibitem{stim} C. Gidney, ``Stim: a fast stabilizer circuit simulator,'' \emph{Quantum} \textbf{5}, 497 (2021).
+\href{https://doi.org/10.22331/q-2021-07-06-497}{doi:10.22331/q-2021-07-06-497}.
+\bibitem{metal} Z. K. Minev et al., \emph{Qiskit Metal: An Open-Source Framework for Quantum Device Design
+\& Analysis} (2021), \href{https://doi.org/10.5281/zenodo.4618153}{doi:10.5281/zenodo.4618153}.
+Software used: \href{https://github.com/qiskit-community/qiskit-metal/tree/v0.8.1}{Quantum Metal v0.8.1}.
+\bibitem{squadds} S. Shanto et al., ``SQuADDS: A validated design database and simulation workflow for superconducting qubit design,''
+\emph{Quantum} \textbf{8}, 1465 (2024).
+\href{https://doi.org/10.22331/q-2024-09-09-1465}{doi:10.22331/q-2024-09-09-1465}.
+\bibitem{gmsh} C. Geuzaine and J.-F. Remacle, ``Gmsh: A 3-D finite element mesh generator with built-in pre- and post-processing facilities,''
+\emph{Int. J. Numer. Methods Eng.} \textbf{79}, 1309--1331 (2009).
+\href{https://doi.org/10.1002/nme.2579}{doi:10.1002/nme.2579}.
+\bibitem{palace} Amazon Web Services, \emph{Palace: Parallel Large-scale Computational Electromagnetics},
+\href{https://github.com/awslabs/palace/releases/tag/v0.16.0}{release 0.16.0} (2026);
+\href{https://github.com/awslabs/palace/blob/v0.16.0/docs/src/examples/spheres.md}{electrostatic capacitance example}.
+\bibitem{roffe} J. Roffe, D. R. White, S. Burton, and E. Campbell, ``Decoding across the quantum low-density parity-check code landscape,''
+\emph{Phys. Rev. Research} \textbf{2}, 043423 (2020).
+\href{https://doi.org/10.1103/PhysRevResearch.2.043423}{doi:10.1103/PhysRevResearch.2.043423}.
+\bibitem{hillmann} T. Hillmann, L. Berent, A. O. Quintavalle, J. Eisert, R. Wille, and J. Roffe,
+``Localized statistics decoding for quantum low-density parity-check codes,'' \emph{Nat. Commun.}
+\textbf{16}, 8214 (2025). \href{https://doi.org/10.1038/s41467-025-63214-7}{doi:10.1038/s41467-025-63214-7}.
+\end{thebibliography}
+
+\end{document}
