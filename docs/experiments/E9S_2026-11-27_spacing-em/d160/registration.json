@@ -1,0 +1,63 @@
+{
+  "run_id": "E9S_h2_d160",
+  "spacing_um": 160,
+  "registered_at": "2026-11-29T15:13:56.599207+00:00",
+  "hostname": "rs-02.ecse.rpi.edu",
+  "authorization": "Owner (Dan) requested the 80/120/160 um extractions with the same settings as GF_2026-11-07_h2-p3-rs02.",
+  "comparison_policy": "Only the E9S row translation changes. Same h2 mesh plan, p3, Tol=1e-10, MaxIts=200, BoomerAMG/CG, EstimatorMG=false, AMR off, stack, exterior, boundaries, terminal order. Same server build as GF.",
+  "stopping_rule": "One four-terminal extraction. Preserve all failures; no automatic coarsening, solver tuning or retry.",
+  "limits": {
+    "mpi_ranks": 6,
+    "threads_per_rank": 1,
+    "rank_address_space_gib": 48,
+    "host_reserve_gib": 64,
+    "time_limit_seconds": null
+  },
+  "forecast": {
+    "reference_run": "GF_2026-11-07_h2-p3-rs02",
+    "reference_wall_seconds": 62372.93,
+    "reference_peak_RSS_GiB": 255.75,
+    "reference_H1_p3": 44450560,
+    "this_H1_p3": 44661610,
+    "note": "Host is shared; wall time depends on concurrent load."
+  },
+  "command": [
+    "/home/rhome/fiumad/williamcalvo/spack/opt/spack/linux-skylake_avx512/openmpi-5.0.10-ebamp4hart65j263xemmcwipyoo4dsjy/bin/mpirun",
+    "-n",
+    "6",
+    "bash",
+    "-c",
+    "ulimit -v 50331648; exec \"$@\"",
+    "_",
+    "/home/rhome/fiumad/williamcalvo/spack/opt/spack/linux-skylake_avx512/palace-0.16.0-chre3if6nqdoikwqwnuxcxq6dwmgen6h/bin/palace-x86_64.bin",
+    "/home/rhome/fiumad/williamcalvo/qldpc_codes/results/spacing_em/E9S_h2_d160/solver_config.json"
+  ],
+  "palace_binary": "/home/rhome/fiumad/williamcalvo/spack/opt/spack/linux-skylake_avx512/palace-0.16.0-chre3if6nqdoikwqwnuxcxq6dwmgen6h/bin/palace-x86_64.bin",
+  "palace_binary_sha256": "443542b32613aabcced357c6a57d455c341bb373d561b432283b487f5fc591dd",
+  "mpirun": "/home/rhome/fiumad/williamcalvo/spack/opt/spack/linux-skylake_avx512/openmpi-5.0.10-ebamp4hart65j263xemmcwipyoo4dsjy/bin/mpirun",
+  "mesh_sha256": "397a0924441d2c0b58f86da6fce87cd919290708ddeb643ced4b90aa94a934e0",
+  "solver_configuration_sha256": "131d8cb7e04a20b150aaf0de35f2ac2fed16b22e129f16103642cb8bd24e4536",
+  "source_commit": "616e7e38d1b5382f9bb693b249ec30e62d9abe57",
+  "branch": "research/part-9-spacing-em",
+  "source_modifications": "M scripts/validate_glass_geometry.py\n?? scripts/run_spacing_em.py\n?? scripts/spacing_geometry.py\n?? scripts/validate_spacing_geometry.py\n?? tests/test_spacing_geometry.py",
+  "source_sha256": {
+    "scripts/spacing_geometry.py": "162666cb60327c7b9cfcfb620adec26e4e4dac0afc4af804ef000e08c98c000e",
+    "scripts/validate_spacing_geometry.py": "c4793c0b3b9a84b65cc8998c0a8121fc05d6b8d982dd13c5996045c55eccc584",
+    "scripts/run_spacing_em.py": "9b46c034d9ea39cc5b456d7957986229d5849f9e6d992e1ac10f3b6ec34d1c41",
+    "scripts/glass_geometry.py": "ffb2c60fbed29d56e0c093a69fc014463f55e9c286a8865168512f93e392e4b0",
+    "scripts/validate_glass_geometry.py": "a97e3362cb8cdaa44fb59f27210c00f8dd1651233de13f60fc658b18bc8cd830",
+    "scripts/e4_diagnostics.py": "da7d2b7bb03fab4849ffcfc5294da6d1a5aa55f6515528d59065f04ec09c61d5",
+    "docs/experiments/GF_2026-11-07_h2-p3-rs02/geometry_plan.json": "1ee3523628ad223dce3ccad0774ab4ac36c8358b02bbf878f2f3dd19cb2f1bb6",
+    "docs/experiments/GF_2026-11-07_h2-p3-rs02/config.json": "46ed06300c851bafb40e975625296e1c95b08bbf3c729cb74f8de0d757524c78",
+    "docs/experiments/E9S_2026-11-10_spacing-preflight/preflight.json": "fe155fde6cada375de9c92c7dcc6faaa98b348baf249af8d4502af10ba958bb2",
+    "configs/e9_spacing_study.json": "4a7c74fe2d699f6abbb6fadd0149f861119d20f7fb6460427b6e44451daee016"
+  },
+  "python": "3.13.9 (main, Oct 31 2025, 23:02:44) [Clang 21.1.4 ]",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "gmsh": "4.15.2",
+    "shapely": "2.2.0",
+    "PyYAML": "6.0.3"
+  }
+}
