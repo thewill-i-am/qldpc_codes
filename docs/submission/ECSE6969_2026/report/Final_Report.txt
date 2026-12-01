@@ -53,15 +53,37 @@ parity to predict the final logical outcome.
 
 3 Method and assumptions
 
+Figure 1 follows one gate block from layout to decoded failure. The two questions change
+different inputs to the same three-round memory and frozen decoder.
+
+Figure 1: From metal spacing to logical failure. The full and cross-terms-off branches are
+separate physical evolutions; the matched product is constructed from the full output. Arrows
+into the shared circuit indicate separate evaluations, not a mixture. The independent BB72
+benchmark checks software only; it does not supply any BB8 gate or failure probability.
+
+1. Physical model: Q2 varies the metal-edge gap of two rows of transmons; Gmsh and four Palace electrostatic solves provide C(s). The full inverse sets charge interactions. Q1 varies four cross-pair terms at 100 µm. The same pulses drive 16 dressed inputs.
+2. Gate output and controls: Pauli plus uniform erasure fails the event test. Retain the joint live state in each of 16 leakage sectors; check overlap and final leakage. Score the full process, a product of its own prepared pair marginals, and a separate propagation with cross terms off at the same gap.
+3. Circuit and decoding: one joint insertion replaces two of 96 CNOTs in round 1, layer 1. After three rounds, 32 record bits give 16 detectors and two logical outcomes. Frozen BP+OSD predicts from detectors alone; BP+LSD scores the same records. Either wrong bit fails.
+4. Risk and checks: sum failure over sectors at their Born weights. Compare full and matched at fixed strength, each curve to its own zero, and full to off at the same gap. Cross-check with the nominal 52 × 50,000 sampled shots, three Q2 resolutions and readout variants; use the endpoint flags separately to measure coincidence and test selective reset.
+
+Reproducibility. In the BB8 circuit and coupling archive
+(https://github.com/thewill-i-am/qldpc_codes/tree/a47a39e1423560bbcd3424131c1fb2c1959d9189),
+scripts/verify_final_report.py checks the coupling grid and nominal counts. The spacing
+handoffs
+(https://github.com/thewill-i-am/qldpc_codes/tree/31894aa6840c3fc069505c02da16c7021654267f/docs/experiments/E9S_2026-11-27_spacing-em)
+pin the nonnominal matrices. The companion README gives commands to check the figures and
+Final_Report_Q2_four_gap_rates.csv (288 rows). Replaying the wavefunctions additionally
+requires the physical endpoints and frozen decoder effects.
+
 3.1 From two rows of metal to two scheduled gates
 
-Figure 1 identifies the two pairs. The Quantum Metal layout [4] uses the cross dimensions of
+Figure 2 identifies the two pairs. The Quantum Metal layout [4] uses the cross dimensions of
 simulated SQuADDS design row 2 [5]: each arm extends 210 μm from center to tip and is 30 μm
 wide. Both rows move symmetrically. The 20 μm tip gap within a pair, 30 μm coplanar ground
 clearance and 2920 × 3000 μm footprint remain fixed. The stack includes 280 μm of silicon
 (ϵ_(r) = 11.45), a 2.2 μm glass cover (assumed ϵ_(r) = 4) and a grounded sheet above the glass.
 
-Figure 1: One insertion in three syndrome rounds. Left: signal metal from the archived nominal
+Figure 2: One insertion in three syndrome rounds. Left: signal metal from the archived nominal
 polygons, at common scale; s is the shortest row-to-row edge gap. Center: solid links are
 intended; dashed links are parasitic. Right: the two dark slots in the first column receive the
 joint process. Each column is one layer of eight CNOTs.
@@ -154,13 +176,13 @@ their Born weights and over circuit noise. A secondary BP plus localized statist
 4.1 Q1: Coupling and dependence give different answers
 
 At nominal coupling in X memory, turning on the cross terms lowered failure from 8.241% to
-8.182% under the dark/fair response (Fig. 2, solid circles). Yet retaining dependence raised
+8.182% under the dark/fair response (Fig. 3, solid circles). Yet retaining dependence raised
 failure: the independent output at the same a = 1 scored 8.132%. In Z memory the full rate
 first dipped, then rose to 8.054%, below the matched 8.167%. The full-minus-matched differences
 at a = 1 are therefore +0.050 and −0.113 percentage points (pp), respectively. Each sign held
 across all six responses in its basis.
 
-Figure 2: Dependence at fixed geometry. Each marker is an exact three-round BP+OSD probability
+Figure 3: Dependence at fixed geometry. Each marker is an exact three-round BP+OSD probability
 at 100 μm with dark continuation and a fair leaked readout bit. Compare markers vertically to
 isolate dependence; follow one curve to compare with its own physical zero. Lines connect
 evaluated strengths only. Source: BB8 coupling grid.
@@ -212,7 +234,7 @@ Gap (µm)  Mutual (aF)  Charge (MHz)  Overlap (%)  Mean leak (%)  Worst: full (%
      120       200.41      0.091295       99.216          0.232            0.934    0.646
      160       144.84      0.065992       98.990          0.163            0.589    0.440
 
-Figure 3: Failure at fixed pulses. Markers show BP+OSD rates for dark/fair leakage at the
+Figure 4: Failure at fixed pulses. Markers show BP+OSD rates for dark/fair leakage at the
 reference step; bars span six leakage responses, not sampling intervals. The three arms are
 offset for visibility. Source: four-gap decoded-rate archive.
 
@@ -252,7 +274,7 @@ Changing step or level count moved a full-process BP+OSD rate by at most 0.00003
 The Q2 doubling test divides full by off at the same gap, holding basis, response and decoder
 fixed. The largest of 96 reference ratios (four gaps, 12 contexts, two decoders) was 1.01943.
 At 80 μm the full X marker lies above its matched product but below off; the Z ordering
-reverses (Fig. 3). This is why switching off coupling is a different control from removing
+reverses (Fig. 4). This is why switching off coupling is a different control from removing
 dependence.
 
 4.4 Endpoint leakage: coincidence versus the effect of a reset
@@ -312,7 +334,7 @@ What changes when dependence is removed? Di Bella’s logical-aware layout searc
 maximum weighted exposure of a selected family of BB72 supports by 26.11%; lower decoded
 failure in the tested simulations was a separate result [2]. Changing a route can change both
 the pair-fault weights and the local error rates. In the BB8 comparison, each matched pair
-instead has the same prepared output state as in the full process. The two curves in Fig. 2
+instead has the same prepared output state as in the full process. The two curves in Fig. 3
 differ only in how the pair outputs occur together and how the remaining circuit scores that
 dependence. The opposite X and Z signs at nominal coupling show what a single gate-error or
 leakage number misses. They do not imply a universal benefit or penalty from correlations.
@@ -325,26 +347,31 @@ pulse searches at 80, 120 and 160 μm produce qualified controls. An engineeri
 retuning would require freezing a candidate, then testing its gate quality and decoded risk
 independently at the same gap.
 
-Which uncertainties matter? Refining the solver time step or increasing its retained levels
-tests evolution for a given matrix. Neither test bounds an error in the matrix itself.
-Independent variations of mesh size, field order and exterior padding at each gap would test
-whether extraction uncertainty could reverse the ranking. Likewise, changing from dressed to
-framed occupation readout reversed the full-minus-off sign in six of twelve X cases at 80 μm at
-the original step; it reversed none of 24 cases across both bases and decoders at 160 μm. The
-latter gap still ranked lowest in all 36 BP+OSD comparisons over three readout variants. These
-checks cannot select a hardware leakage response. A later coherent gate could return amplitude
-that the one-insertion rules treat as leaked. More shots would narrow the sampling intervals
-but would not resolve that modeling uncertainty.
+Which uncertainties matter? Time-step and level checks test evolution for a given matrix; mesh
+size, field order and exterior padding affect the matrix itself. At the original step,
+switching to framed occupation readout reversed the full-minus-off sign in six of twelve X
+cases at 80 μm and none of 24 cases at 160 μm. The latter still ranked lowest in all 36 BP+OSD
+comparisons across three readout variants. None selects a device response: a later coherent
+gate could return amplitude treated as leaked here. More shots would narrow sampling intervals
+without resolving that uncertainty.
 
 6 Conclusion
 
-For this three-round BB8 memory, the same parasitic coupling lowered X failure relative to the
-physical zero yet raised it relative to the nominal matched product. The matched contrast
-reversed sign in Z; neither sign was resolved by sampling. No tested coupling doubled its own
-zero rate, and no tested gap doubled its same-gap off rate. The 160 μm layout consistently
-minimized modeled full-process failure while missing the gate targets. A safe-spacing
-recommendation needs qualified pulses, a validated leakage/readout interface and electrostatic
-uncertainty bounds; a distance-two memory gives no code-family threshold.
+Matching the two gate pairs individually did not reproduce the decoded risk of their joint
+output. At nominal coupling, keeping the dependence raised failure in X memory and lowered it
+in Z memory, even though switching the cross terms on rather than off lowered X failure in the
+dark/fair example. The choice of comparison therefore changes the answer. Exact finite-model
+probabilities identified these signs; the nominal Monte Carlo sample resolved neither. Neither
+coupling curve doubled relative to its own zero-coupling rate.
+
+Across four layouts, 160 μm gave the lowest full-process BP+OSD failure under the fixed pulses.
+The largest same-gap full/off ratio was 1.01943, far below two. Yet even the widest gap missed
+the gate targets: worst leakage was 0.589% against a 0.10% limit. Fewer than 1% of failures at
+this gap coincided with endpoint leakage in either memory. An ideal selective reset reduced
+all-shot failure by just 0.00503 pp in X and 0.00851 pp in Z; it cannot restore the state lost
+during the gate. The ranking therefore identifies a layout to test, not a safe spacing.
+Propagating mesh and boundary variations through the decoder at 120 and 160 μm would test that
+ranking before a comparison with independently qualified pulses and device-checked readout.
 
 7 Contributions
 
@@ -352,15 +379,6 @@ Dan Fiumara ran the spacing electrostatics and extracted the four-island Maxwell
 80, 120 and 160 μm using the nominal 100 μm mesh and solver settings. William Aguilar Calvo
 modeled the driven gates, integrated the joint process into the BB8 circuit, and compared
 decoded failure across strengths, spacings and controls.
-
-Reproducibility. In the BB8 circuit and coupling archive
-(https://github.com/thewill-i-am/qldpc_codes/tree/a47a39e1423560bbcd3424131c1fb2c1959d9189),
-scripts/verify_final_report.py checks the 120 coupling rows and nominal counts. The spacing
-handoffs
-(https://github.com/thewill-i-am/qldpc_codes/tree/31894aa6840c3fc069505c02da16c7021654267f/docs/experiments/E9S_2026-11-27_spacing-em)
-pin the nonnominal matrices. The companion README gives commands to check
-Final_Report_Q2_four_gap_rates.csv (288 rows) and the figures. Rescoring wavefunctions also
-requires endpoint arrays and frozen decoder effects.
 
 References
 

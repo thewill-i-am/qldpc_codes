@@ -1,6 +1,6 @@
 # BB8 final report and presentation
 
-- **Submit to Gradescope:** [ECSE 6969 report PDF — seven pages of content plus references](docs/submission/ECSE6969_2026/report/Final_Report.pdf) · [editable source and evidence](docs/submission/ECSE6969_2026/report/README.md)
+- **Submit to Gradescope:** [ECSE 6969 report PDF — eight pages of content plus references](docs/submission/ECSE6969_2026/report/Final_Report.pdf) · [methodology diagram](docs/submission/ECSE6969_2026/report/BB8_Method_Pipeline.pdf) · [editable source and evidence](docs/submission/ECSE6969_2026/report/README.md)
 - **Present on December 8:** [10-slide PowerPoint](docs/submission/ECSE6969_2026/talk/BB8_ECSE6969_Dec08_Oral.pptx) · [slides in PDF](docs/submission/ECSE6969_2026/talk/BB8_ECSE6969_Dec08_Oral.pdf) · [timed speaker notes](docs/submission/ECSE6969_2026/talk/SPEAKER_NOTES.md) · [handoff for Dan](docs/submission/ECSE6969_2026/HANDOFF_DAN.md)
 
 ## Extended report and defense backup

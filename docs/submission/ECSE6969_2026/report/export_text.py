@@ -51,6 +51,21 @@ def export(tex, pandoc):
             rows = re.findall(r"^([\d.]+ & .+?)\\\\", block, re.M)
             parsed = [r.replace("$", "").split(" & ")[:len(header_rows[label])] for r in rows]
             content = aligned(header_rows[label], parsed)
+        elif label == "fig:pipeline":
+            content = ("1. Physical model: Q2 varies the metal-edge gap of two rows of transmons; Gmsh and "
+                       "four Palace electrostatic solves provide C(s). The full inverse sets charge interactions. "
+                       "Q1 varies four cross-pair terms at 100 µm. The same pulses drive 16 dressed inputs.\n"
+                       "2. Gate output and controls: Pauli plus uniform erasure fails the event test. Retain the "
+                       "joint live state in each of 16 leakage sectors; check overlap and final leakage. Score the "
+                       "full process, a product of its own prepared pair marginals, and a separate propagation "
+                       "with cross terms off at the same gap.\n"
+                       "3. Circuit and decoding: one joint insertion replaces two of 96 CNOTs in round 1, layer 1. "
+                       "After three rounds, 32 record bits give 16 detectors and two logical outcomes. Frozen "
+                       "BP+OSD predicts from detectors alone; BP+LSD scores the same records. Either wrong bit fails.\n"
+                       "4. Risk and checks: sum failure over sectors at their Born weights. Compare full and matched "
+                       "at fixed strength, each curve to its own zero, and full to off at the same gap. Cross-check "
+                       "with the nominal 52 × 50,000 sampled shots, three Q2 resolutions and readout variants; "
+                       "use the endpoint flags separately to measure coincidence and test selective reset.")
         elif label == "fig:site":
             content = ("Rows (top to bottom): X1 → D5 and X0 → D4. Four dashed cross-row links: "
                        "X0–X1, X0–D5, D4–X1 and D4–D5. The joint process occupies two of "

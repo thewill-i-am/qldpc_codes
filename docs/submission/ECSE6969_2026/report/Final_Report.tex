@@ -10,6 +10,10 @@
 \definecolor{fullblue}{RGB}{31,82,123}
 \definecolor{matchorange}{RGB}{155,69,17}
 \definecolor{offpurple}{RGB}{92,64,119}
+\definecolor{pipeink}{RGB}{32,51,66}
+\definecolor{pipeteal}{RGB}{17,101,96}
+\definecolor{pipecool}{RGB}{223,233,237}
+\definecolor{piperule}{RGB}{165,185,193}
 \captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false,skip=5pt}
 \titleformat{\section}{\large\bfseries\color{fullblue}}{\thesection}{.65em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
@@ -126,6 +130,103 @@ the physical fault that changed a parity to predict the final logical outcome.
 
 \newpage
 \section{Method and assumptions}
+Figure~\ref{fig:pipeline} follows one gate block from layout to decoded failure. The two
+questions change different inputs to the same three-round memory and frozen decoder.
+
+% Self-contained vector plate. Coordinates describe the page, not physical dimensions.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=-1cm,>=stealth,
+  type/.style={anchor=west,inner sep=0pt,text=pipeink,font=\sffamily\footnotesize},
+  head/.style={type,font=\sffamily\bfseries\normalsize},
+  body/.style={type,anchor=north west,align=left},
+  kicker/.style={type,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont},
+  link/.style={draw=pipeink!72,line width=.75pt,->,shorten >=1pt},
+  wire/.style={draw=pipeink!72,line width=.75pt},
+  card/.style={fill=white,draw=piperule,line width=.55pt,rounded corners=2pt}]
+  % Section rails leave the right-hand feed clear of the section labels.
+  \newcommand{\plrail}[4]{%
+    \fill[#4] (0,#2) rectangle ++(.77,.42);
+    \node[inner sep=0pt,text=white,font=\sffamily\bfseries\small] at (.385,#2+.21) {#1};
+    \node[kicker,text=#4] at (1.00,#2+.21) {#3};}
+  \plrail{01}{0}{PHYSICAL MODEL}{pipeteal}
+  \draw[piperule] (4.65,.21)--(16.32,.21);
+  \foreach \x in {0,5.64,11.28}{\draw[card] (\x,.64) rectangle ++(5.04,2.47);}
+  % Small editable metal, matrix, and pulse glyphs supplement (rather than encode) the labels.
+  \foreach \x in {.30,.58}{\foreach \y in {1.00,1.30}{
+    \fill[pipeteal] (\x-.115,\y-.028) rectangle (\x+.115,\y+.028);
+    \fill[pipeteal] (\x-.028,\y-.115) rectangle (\x+.028,\y+.115);}}
+  \node[head] at (.93,1.15) {Metal layout};
+  \node[body] at (.22,1.58) {Two rows of SQuADDS crosses\\in Quantum Metal. \textbf{Q2:} set $s$\\to 80, 100, 120 or 160\,$\mu$m.};
+  \foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+    \ifnum\i=\j \def\shade{pipeteal}\else\def\shade{pipeteal!32}\fi
+    \fill[\shade] (5.88+.14*\i,.88+.14*\j) rectangle ++(.11,.11);}}
+  \node[head] at (6.61,1.15) {Electrostatics};
+  \node[body] at (5.86,1.64) {Gmsh mesh; four Palace solves.\\Extract the signed matrix $C(s)$;\\invert the full matrix.};
+  \draw[pipeteal,line width=1.2pt] (11.48,1.31)--(11.62,1.31)--(11.73,.98)--(11.93,.98)--(12.04,1.31)--(12.16,1.31);
+  \node[head] at (12.35,1.15) {Driven transmons};
+  \node[body] at (11.50,1.55) {Fixed pulses; 16 dressed inputs.\\\textbf{Q1:} at $100\um$, scale four terms\\of $H(t)$ by $a=0,.25,.5,.75,1$.};
+  \draw[link] (5.04,1.89)--(5.64,1.89); \draw[link] (10.68,1.89)--(11.28,1.89);
+  \draw[link] (13.80,3.11)--(13.80,3.94);
+
+  \plrail{02}{3.27}{GATE OUTPUT AND CONTROLS}{fullblue}
+  \draw[card,fill=fullblue!5] (0,3.94) rectangle (16.32,5.49);
+  \node[head,text=fullblue] at (.22,4.29) {Coherent return and leakage};
+  \node[body] at (.22,4.66) {Pauli plus erasure exceeds the $10^{-3}$ event tolerance.\\The live state remains coherent within each of 16 flag sectors.};
+  \draw[piperule] (9.20,4.16)--(9.20,5.27);
+  \node[kicker,text=fullblue] at (9.48,4.36) {GATE-LEVEL CHECK};
+  \node[body] at (9.48,4.65) {Mean overlap $\geq99\%$; mean and worst\\final leakage each $\leq0.10\%$.};
+  % Full and off are physical propagations; the middle lane is derived from full.
+  \draw[wire] (8.16,5.49)--(8.16,5.76);
+  \draw[link] (8.16,5.76)--(2.52,5.76)--(2.52,6.01);
+  \draw[link] (8.16,5.76)--(13.80,5.76)--(13.80,6.01);
+  \foreach \x/\col in {0/fullblue,5.64/matchorange,11.28/offpurple}{
+    \draw[card,fill=\col!4] (\x,6.01) rectangle ++(5.04,1.99);
+    \fill[\col] (\x,6.09) rectangle ++(.065,1.83);}
+  \node[head,text=fullblue] at (.22,6.40) {Full process};
+  \node[body] at (.22,6.81) {Prepared joint output $R_{AB}$.\\Pair $A$: X0--D4.\\Pair $B$: X1--D5.};
+  \node[head,text=matchorange] at (5.86,6.40) {Own matched product};
+  \node[body] at (5.86,6.81) {$R_A\otimes R_B$ from the full output.\\Same pair marginals and leakage;\\the pairs are now independent.};
+  \node[head,text=offpurple] at (11.50,6.40) {Cross terms off};
+  \node[body] at (11.50,6.81) {Propagate again at the same $s$\\with four cross terms removed;\\same input, frame and controls.};
+  \draw[link,draw=matchorange] (5.04,7.02)--(5.64,7.02);
+  \draw[wire] (2.52,8.00)--(2.52,8.31)--(13.80,8.31)--(13.80,8.00);
+  \draw[wire] (8.16,8.00)--(8.16,8.31); \fill[pipeink!72] (8.16,8.31) circle[radius=1.5pt];
+  \draw[link] (8.16,8.31)--(8.16,9.10);
+
+  \plrail{03}{8.48}{BB8 CIRCUIT AND DECODING}{fullblue}
+  \draw[card] (0,9.10) rectangle (16.32,11.57);
+  \node[head] at (.22,9.52) {One insertion per shot};
+  \node[body] at (.22,9.96) {Round 1, layer 1: two of 96 CNOTs.\\SI1000 noise at $p=0.001$;\\six leakage-response rules.};
+  \draw[link] (5.64,10.14)--(6.18,10.14);
+  \node[head] at (6.37,9.52) {Record conversion};
+  \node[body] at (6.37,9.96) {Three rounds; $X$ or $Z$ memory.\\32 bits give 16 detectors $d$\\and two logical outcomes $o$.};
+  \draw[link] (10.85,10.14)--(11.36,10.14);
+  \node[head] at (11.58,9.52) {Detector-only decoding};
+  \node[body] at (11.58,9.96) {BP+OSD predicts $f(d)$.\\BP+LSD scores the same $d$.\\Either wrong bit fails the shot.};
+  \draw[link] (13.80,11.57)--(13.80,12.35);
+
+  \plrail{04}{11.69}{LOGICAL RISK AND CHECKS}{pipeteal}
+  \draw[card,fill=pipeteal!5] (0,12.35) rectangle (16.32,15.31);
+  \node[head,text=pipeteal] at (.22,12.77) {One probability per three-round shot};
+  \node[body] at (.22,13.19) {Exact $p_{\rm L}$ sums all sectors at their Born weights.\\
+    \textbf{Q1} Compare full and matched at each $a$; test each\\curve against its own $a=0$ rate.\\
+    \textbf{Q2} Compare full to off at the same physical gap.};
+  \draw[piperule] (9.20,12.61)--(9.20,15.04);
+  \node[kicker,text=pipeteal] at (9.48,12.77) {CROSS-CHECKS AND FOLLOW-UP};
+  \node[body] at (9.48,13.19) {Nominal sampling: $52\times50{,}000$ shots.\\
+    Q2: three resolutions and readout checks.\\
+    Sector weights: leakage among failures;\\ideal reset only on flagged transmons.};
+\end{tikzpicture}
+\caption{From metal spacing to logical failure. The full and cross-terms-off branches are separate
+physical evolutions; the matched product is constructed from the full output. Arrows into the
+shared circuit indicate separate evaluations, not a mixture. The independent BB72 benchmark
+checks software only; it does not supply any BB8 gate or failure probability.}\label{fig:pipeline}
+\end{figure}
+
+\noindent\textbf{Reproducibility.} In the \href{https://github.com/thewill-i-am/qldpc_codes/tree/a47a39e1423560bbcd3424131c1fb2c1959d9189}{BB8 circuit and coupling archive}, \path{scripts/verify_final_report.py} checks the coupling grid and nominal counts. The \href{https://github.com/thewill-i-am/qldpc_codes/tree/31894aa6840c3fc069505c02da16c7021654267f/docs/experiments/E9S_2026-11-27_spacing-em}{spacing handoffs} pin the nonnominal matrices. The companion README gives commands to check the figures and \path{Final_Report_Q2_four_gap_rates.csv} (288 rows). Replaying the wavefunctions additionally requires the physical endpoints and frozen decoder effects.
+
+\newpage
 \subsection{From two rows of metal to two scheduled gates}
 Figure~\ref{fig:site} identifies the two pairs. The Quantum Metal layout~\cite{metal} uses
 the cross dimensions of simulated SQuADDS design row 2~\cite{squadds}: each arm extends
@@ -407,33 +508,36 @@ did the separate bounded pulse searches at 80, 120 and $160\um$ produce qualifie
 An engineering comparison of retuning would require freezing a candidate, then testing its
 gate quality and decoded risk independently at the same gap.
 
-\noindent\textbf{Which uncertainties matter?} Refining the solver time step or increasing its retained
-levels tests evolution for a given matrix. Neither test bounds an error in the matrix itself.
-Independent variations of mesh size, field order and exterior padding at each gap would test
-whether extraction uncertainty could reverse the ranking. Likewise, changing from dressed to
-framed occupation readout reversed the full-minus-off sign in six of twelve $X$ cases at $80\um$
-at the original step; it reversed none of 24 cases across both bases and decoders at $160\um$.
-The latter gap still ranked lowest in all 36 BP+OSD comparisons over three readout variants.
-These checks cannot select a hardware leakage response. A later coherent gate could return
-amplitude that the one-insertion rules treat as leaked. More shots would narrow the sampling
-intervals but would not resolve that modeling uncertainty.
+\noindent\textbf{Which uncertainties matter?} Time-step and level checks test evolution for a
+given matrix; mesh size, field order and exterior padding affect the matrix itself. At the
+original step, switching to framed occupation readout reversed the full-minus-off sign in six
+of twelve $X$ cases at $80\um$ and none of 24 cases at $160\um$. The latter still ranked
+lowest in all 36 BP+OSD comparisons across three readout variants. None selects a device
+response: a later coherent gate could return amplitude treated as leaked here. More shots
+would narrow sampling intervals without resolving that uncertainty.
 
 \section{Conclusion}
-For this three-round BB8 memory, the same parasitic coupling lowered $X$ failure relative
-to the physical zero yet raised it relative to the nominal matched product. The matched
-contrast reversed sign in $Z$; neither sign was resolved by sampling. No tested coupling
-doubled its own zero rate, and no tested gap doubled its same-gap off rate. The $160\um$
-layout consistently minimized modeled full-process failure while missing the gate targets.
-A safe-spacing recommendation needs qualified pulses, a validated leakage/readout interface
-and electrostatic uncertainty bounds; a distance-two memory gives no code-family threshold.
+Matching the two gate pairs individually did not reproduce the decoded risk of their joint
+output. At nominal coupling, keeping the dependence raised failure in $X$ memory and lowered
+it in $Z$ memory, even though switching the cross terms on rather than off lowered $X$ failure
+in the dark/fair example. The choice of comparison therefore changes the answer. Exact
+finite-model probabilities identified these signs; the nominal Monte Carlo sample resolved neither.
+Neither coupling curve doubled relative to its own zero-coupling rate.
+
+Across four layouts, $160\um$ gave the lowest full-process BP+OSD failure under the fixed pulses.
+The largest same-gap full/off ratio was 1.01943, far below two. Yet even the widest gap missed
+the gate targets: worst leakage was 0.589\% against a 0.10\% limit. Fewer than 1\% of failures
+at this gap coincided with endpoint leakage in either memory. An ideal selective reset reduced
+all-shot failure by just 0.00503 pp in $X$ and 0.00851 pp in $Z$; it cannot restore the state
+lost during the gate. The ranking therefore identifies a layout to test, not a safe spacing.
+Propagating mesh and boundary variations through the decoder at 120 and $160\um$ would test
+that ranking before a comparison with independently qualified pulses and device-checked readout.
 
 \section{Contributions}
 Dan Fiumara ran the spacing electrostatics and extracted the four-island Maxwell matrices
 at 80, 120 and $160\um$ using the nominal $100\um$ mesh and solver settings. William Aguilar
 Calvo modeled the driven gates, integrated the joint process into the BB8 circuit, and
 compared decoded failure across strengths, spacings and controls.
-
-\noindent\textbf{Reproducibility.} In the \href{https://github.com/thewill-i-am/qldpc_codes/tree/a47a39e1423560bbcd3424131c1fb2c1959d9189}{BB8 circuit and coupling archive}, \path{scripts/verify_final_report.py} checks the 120 coupling rows and nominal counts. The \href{https://github.com/thewill-i-am/qldpc_codes/tree/31894aa6840c3fc069505c02da16c7021654267f/docs/experiments/E9S_2026-11-27_spacing-em}{spacing handoffs} pin the nonnominal matrices. The companion README gives commands to check \path{Final_Report_Q2_four_gap_rates.csv} (288 rows) and the figures. Rescoring wavefunctions also requires endpoint arrays and frozen decoder effects.
 
 \clearpage
 \begin{thebibliography}{99}
