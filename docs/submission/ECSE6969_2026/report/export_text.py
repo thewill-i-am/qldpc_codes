@@ -1,0 +1,107 @@
+"""Export this edition as reflowable text, including the numbers behind its figures."""
+
+import argparse
+import os
+import re
+import subprocess
+from pathlib import Path
+
+
+def aligned(headers, rows):
+    lines = [headers, *rows]
+    widths = [max(map(len, column)) for column in zip(*lines, strict=True)]
+    return "\n".join("  ".join(cell.rjust(w) for cell, w in zip(row, widths)) for row in lines)
+
+
+def export(tex, pandoc):
+    data = {name: [line.split() for line in rows.strip().splitlines()[1:]]
+            for rows, name in re.findall(r"\\pgfplotstableread\{([^{}]+)\}\\(\w+)", tex)}
+    refs = re.findall(r"\\bibitem\{(\w+)\}", tex)
+    body = tex.split(r"\begin{document}", 1)[1].split(r"\end{document}", 1)[0]
+    body = body.replace(r"\clearpage", "").replace(r"\newpage", "")
+    body = body.replace(r"\begin{center}", "").replace(r"\end{center}", "")
+    body = re.sub(r"\\\\\[\d+pt\]", "\n\n", body)
+    body = body.replace(r"\begin{thebibliography}{99}", "\n\nReferences\n\n").replace(r"\end{thebibliography}", "")
+    body = re.sub(r"\\bibitem\{(\w+)\}", lambda m: f"\n\n[{refs.index(m[1]) + 1}] ", body)
+    body = re.sub(r"\\cite\{([\w,]+)\}", lambda m: "[" + ", ".join(str(refs.index(k) + 1) for k in m[1].split(",")) + "]", body)
+    body = re.sub(r"\\href\{([^{}]+)\}\{([^{}]+)\}", lambda m: m[2] + r" (\verb|" + m[1] + "|)", body)
+    body = re.sub(r"\\path\{([^}]+)\}", lambda m: r"\verb|" + m[1] + "|", body)
+    body = body.replace(r"\um", r"\,\mu\mathrm{m}").replace(r"\pL", r"p_{\mathrm{L}}")
+    # Transcribe the displayed equations rather than relying on a PDF font's reading order.
+    body = re.sub(r"\\begin\{equation\}.*?\\end\{equation\}",
+                  "\n\nEQUATIONONE\n\n", body, flags=re.S)
+    body = re.sub(r"\\\[.*?\\\]", "\n\nPAIROUTPUT\n\n", body, flags=re.S)
+    supplements = {
+        "EQUATIONONE": "H(t;s) = (2e)² nᵀ C(s)⁻¹ n / 2 − Σᵢ Eⱼ,ᵢ(Φᵢ(t)) cos φᵢ + H_drive(t).   (1)",
+        "PAIROUTPUT": "R_A(a) ⊗ R_B(a),   R_A = Tr_B(R_AB),   R_B = Tr_A(R_AB).",
+    }
+    labels = {}
+    header_rows = {
+        "tab:gate": ("Gap (µm)", "Mutual (aF)", "Charge (MHz)", "Overlap (%)", "Mean leak (%)", "Worst: full (%)", "off (%)"),
+        "tab:reset": ("Gap (µm)", "Basis", "P(L)", "P(F|L)", "P(L|F)", "P(F)", "Reset (%)", "Drop (pp)"),
+        "tab:bb72": ("p", "Failures/shots", "Local rate", "Graph center", "Ratio", "Conditional bounds"),
+    }
+
+    def visual(match):
+        kind, block = match[1], match[0]
+        cap, label = re.search(r"\\caption\{(.*?)\}\s*\\label\{([^}]+)\}", block, re.S).groups()
+        count = 1 + sum(key.split(":")[0] == label.split(":")[0] for key in labels)
+        labels[label] = count
+        if kind == "table":
+            rows = re.findall(r"^([\d.]+ & .+?)\\\\", block, re.M)
+            parsed = [r.replace("$", "").split(" & ")[:len(header_rows[label])] for r in rows]
+            content = aligned(header_rows[label], parsed)
+        elif label == "fig:site":
+            content = ("Rows (top to bottom): X1 → D5 and X0 → D4. Four dashed cross-row links: "
+                       "X0–X1, X0–D5, D4–X1 and D4–D5. The joint process occupies two of "
+                       "eight CNOT slots in round 1, layer 1.")
+        elif label == "fig:q1":
+            content = ("Solid circles: full four-transmon process. Dashed open squares: own matched product.\n\n" +
+                       aligned(("a", "X full (%)", "X matched (%)", "Z full (%)", "Z matched (%)"), data["couplingdata"]))
+        elif label == "fig:gaps":
+            rows = []
+            for basis in "XZ":
+                for gap, *rates in data["spacing" + basis]:
+                    for i, arm in enumerate(("Full", "Own matched", "Cross terms off")):
+                        center, low, high = rates[3*i:3*i+3]
+                        rows.append((basis, gap, arm, center, low + "–" + high))
+            content = aligned(("Memory", "Gap (µm)", "Arm", "Dark/fair (%)", "Six-response range (%)"), rows)
+        else:
+            raise ValueError(label)
+        tag = "VISUAL" + label.split(":")[1].upper()
+        supplements[tag] = content
+        return f"\n\n{kind.title()} {count}: {cap}\n\n{tag}\n\n"
+
+    body = re.sub(r"\\begin\{(figure|table)\}.*?\\end\{\1\}", visual, body, flags=re.S)
+    body = re.sub(r"\\ref\{([^}]+)\}", lambda m: str(labels[m[1]]), body)
+    section, sub = 0, 0
+
+    def heading(m):
+        nonlocal section, sub
+        if m[1] == "section":
+            section, sub = section + 1, 0
+        else:
+            sub += 1
+        n = f"{section}.{sub}" if sub else str(section)
+        return f"\n\n{n}  {m[2]}\n\n"
+
+    body = re.sub(r"\\(section|subsection)\{([^}]+)\}", heading, body)
+    out = subprocess.run([pandoc, "-f", "latex", "-t", "plain", "--wrap=auto", "--columns=95"],
+                         input=body, text=True, capture_output=True, check=True)
+    if out.stderr:
+        raise RuntimeError(out.stderr)
+    text = out.stdout.replace(" ⋅", " · ")
+    for tag, value in supplements.items():
+        if text.count(tag) != 1:
+            raise ValueError(f"Missing or duplicate export marker: {tag}")
+        text = text.replace(tag, value)
+    return text
+
+
+if __name__ == "__main__":
+    here = Path(__file__).resolve().parent
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pandoc", default=os.environ.get("PANDOC", "pandoc"))
+    parser.add_argument("--output", type=Path, default=here / "Final_Report.txt")
+    args = parser.parse_args()
+    args.output.write_text(export((here / "Final_Report.tex").read_text(encoding="utf-8"), args.pandoc), encoding="utf-8")

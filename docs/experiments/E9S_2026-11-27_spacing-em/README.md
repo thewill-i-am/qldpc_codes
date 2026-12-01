@@ -1,14 +1,15 @@
-# E9S spacing EM extractions — 80 and 120 µm (Dan)
+# E9S spacing EM extractions — 80, 120 and 160 µm (Dan)
 
-**Status:** two primary four-terminal extractions `EXTRACTED`; 160 µm still running on rs02 (not included).
+**Status:** three primary four-terminal extractions `EXTRACTED` (80, 120, 160 µm).
 **Branch:** `research/part-9-spacing-em`, based on `616e7e3` (`research/bb8-leakage-transport`).
 
 Handoff records in the v1 wire format, for `--dry-run --matrix` / `--evaluate`:
 
 - [`d80/dan_80.json`](d80/dan_80.json)
 - [`d120/dan_120.json`](d120/dan_120.json)
+- [`d160/dan_160.json`](d160/dan_160.json)
 
-Both validate with `scripts/render_bb8_spacing_results.py` (schema, hashes, signed symmetric
+All three validate with `scripts/render_bb8_spacing_results.py` (schema, hashes, signed symmetric
 positive-definite C, inverse, energy normalization, raw-result binding, full mesh audit including
 `fixed-chip-e9s-polygons-and-gaps` and `primary-solver-and-units`). `risk` is `null` by design.
 
@@ -24,14 +25,16 @@ Only the E9S rigid row translation changes. One attempt each; no retries.
 | 80 | 1,692,672 | 9,727,206 | 44,415,280 | 151/151/151/151 | 83,365 s (23.2 h) | 254.8 GiB |
 | 100 (GF, reference) | 1,694,016 | 9,734,934 | 44,450,560 | 151/151/150/150 | 62,373 s | 255.8 GiB |
 | 120 | 1,699,464 | 9,766,260 | 44,593,570 | 151/151/150/150 | 80,262 s (22.3 h) | 255.1 GiB |
+| 160 | 1,702,056 | 9,781,164 | 44,661,610 | 150/150/150/150 | 83,692 s (23.2 h) | 256.0 GiB |
 
-rs02 was shared with other users' jobs (load about 50 of 56 cores) during both runs, which likely explains the longer wall times.
+rs02 was shared with other users' jobs (load about 50 of 56 cores) during all three runs, which likely explains the longer wall times.
 
 | d (µm) | Max cross-pair mutual (D4–D5) | Intended X0–D4 / X1–D5 | Diagonal |
 |---:|---:|---:|---:|
 | 80 | 299.80 aF | 1030.9 / 1030.8 aF | 583.56 fF |
 | 100 | 241.45 aF | 1030.8 / 1030.8 aF | 583.56 fF |
 | 120 | 200.41 aF | 1030.8 / 1030.7 aF | 583.56 fF |
+| 160 | 144.85 aF | 1030.7 / 1030.7 aF | 583.56 fF |
 
 ## Mesh adapter
 

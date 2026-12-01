@@ -33,7 +33,7 @@ SECTIONS = [
     (6, "01 / Research question"), (18, "02 / The BB8 memory"),
     (24, "03 / Geometry and electrostatics"), (33, "04 / Multilevel control"),
     (37, "05 / From gates to noise"), (45, "06 / Comparisons and results"),
-    (48, "07 / Research contribution"), (54, "08 / Q2 results and next tests"),
+    (48, "07 / Research contribution"), (56, "08 / Q2 results and next tests"),
 ]
 SUBMISSION = "December 8, 2026"
 CUTOFF = q2_update.EVIDENCE_DATE
@@ -226,7 +226,7 @@ def verify(slides, pptx, pdf, qa, renderer, metrics):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--renderer", choices=("powerpoint", "libreoffice", "auto"), default="powerpoint")
-    parser.add_argument("--output-dir", type=Path, default=HERE / "final-report-update")
+    parser.add_argument("--output-dir", type=Path, default=HERE / "final-four-gaps")
     parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args()
     slides = collect()

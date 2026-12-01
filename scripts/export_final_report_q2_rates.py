@@ -1,17 +1,22 @@
 """Export Q2 shot-failure probabilities from the saved three-role grids."""
 import csv
+import argparse
 import hashlib
 import itertools
 import json
 from pathlib import Path
-import sys
 
-root, dest = map(Path, sys.argv[1:])
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('root', type=Path)
+parser.add_argument('dest', type=Path)
+parser.add_argument('--four-gaps', action='store_true', help='Include the 31894aa 160 µm follow-up')
+args = parser.parse_args(); root, dest = args.root, args.dest
 out = root / 'docs/experiments/E9S_2026-11-29_q2-intake/lecture-data'
 pins = {
     'exact_decoder_grid.csv': '76be235008a284dea95dfb172e0f127262e79cf280ad9c4dafb759ba4ae19a19',
     'd80-three-role-exact-diagnostic.json': 'bf032ed183d691830af2e9eab9f1e1077a0d9f8d51678dd583592eeed8088c98',
     'd120-three-role-exact-diagnostic.json': '05983e01b61bb706edf48626b8fc25e639af99c0e480bc31da8feb0259a9ebc9',
+    'd160-three-role-exact-diagnostic.json': '055c21c41018761ed1c770843d6942ced9d751bee242df162ff5863b7eb8792b',
 }
 
 def checked(path):
@@ -25,9 +30,11 @@ with nominal.open() as f:
                     for r in csv.DictReader(f)}
 roles = {'time':(9,.0125),'reference':(9,.00625),'basis':(11,.0125)}
 rows = []
-for gap in (80,100,120):
+gaps = (80,100,120,160) if args.four_gaps else (80,100,120)
+for gap in gaps:
     if gap != 100:
-        grid=json.loads(checked(out/f'd{gap}-three-role-exact-diagnostic.json').read_text())
+        folder = root/'docs/experiments/E9S_2026-11-30_d160' if gap==160 else out
+        grid=json.loads(checked(folder/f'd{gap}-three-role-exact-diagnostic.json').read_text())
         assert grid['spacing_um']==gap and grid['evidence']=='DIAGNOSTIC_ONLY'
     for role,(levels,dt) in roles.items():
         if gap!=100:
@@ -44,7 +51,7 @@ for gap in (80,100,120):
             assert all(0<v<1 for v in rates)
             rows.append((gap,role,levels,dt,b,bridge,p,decoder,*rates))
 fine=[r for r in rows if r[1]=='reference']
-assert len(rows)==216 and len(fine)==72 and round(max(r[-3]/r[-1] for r in fine),5)==1.01943
+assert len(rows)==72*len(gaps) and len(fine)==24*len(gaps) and round(max(r[-3]/r[-1] for r in fine),5)==1.01943
 with dest.open('w',newline='',encoding='utf-8') as f:
     w=csv.writer(f,lineterminator='\n')
     w.writerow(('gap_um','role','levels_per_transmon','time_step_ns','memory_basis','leaked_gate_rule',

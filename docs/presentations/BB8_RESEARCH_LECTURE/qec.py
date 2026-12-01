@@ -373,7 +373,7 @@ def _two_tests(scales, spacing):
     _rule(s, 721, 313, 1063, GREEN, 2)
     _text(s, 892, 324, "pL(cross-pair terms off at d)", 22, NAVY, True)
     _text(s, 308, 388, f"Peak archived ratio: {peak:.3f}×", 21, PURPLE, True)
-    _text(s, 892, 388, "No validated spacing-to-risk curve", 21, RED, True)
+    _text(s, 892, 388, "Peak same-gap ratio: 1.01943×", 21, GREEN, True)
     s.rect(40, 432, 1120, 46, fill=LIGHT)
     _text(s, 600, 439, "Doubling requires a ratio ≥ 2 · neither test divides by the ideal-CX software baseline", 21, NAVY, True)
     return _slide("Coupling and spacing are different tests", s,
@@ -387,10 +387,10 @@ def _two_tests(scales, spacing):
          nor a claim about infinite distance. Divide the physical curve by the physical zero and
          the matched-independent curve by its own zero, keeping memory basis, continuation and
          decoder fixed. No tested coefficient doubled either curve's rate. Moving metal can also
-         change intended couplings and local modes. A future spatial doubling test compares full
-         with cross-pair terms off at the same qualified gap and control policy, with a positive
-          reference and uncertainty on both rates. Filled marks now indicate the available primary
-          matrices at 80, 100 and 120 micrometers. The open 160 micrometer mark is still pending.
+          change intended couplings and local modes. The spatial doubling test compares full risk
+          with risk after turning off the cross-pair terms at the same gap. All four marks represent
+          completed primary extractions. The maximum across the 96 reference comparisons is 1.01943;
+          the fixed pulses still fail the leakage targets.
         """,
         "Is α = 0 a physical distance?", "No. It switches off four Hamiltonian coefficients.",
           PROPOSAL, "AGENTS.md", SWEEP, GRID, PART8, SPACING, PREFLIGHT, MATRIX,
@@ -497,9 +497,9 @@ def _q2_spacing(candidates, spacing):
     _text(s, 600, 466, "Same scale across scenarios. A spacing-to-risk curve remains unvalidated.", 18, GRAY)
     return _slide("Q2: Move the rows to change the physical gap", s,
         "Reconstructed — registered metal polygons at a common scale, with equally magnified views of the D4–D5 edge gap.",
-        "Now look at the shapes rather than at the coupling lines. The two intact rows move apart symmetrically, and the within-row shapes and intended twenty micrometer gap stay fixed. Compare all four layouts at the same scale. The close-ups below magnify only the facing tips, by the same factor in each panel. The bracket touches the signal metal edges, so its length represents eighty, one hundred, one hundred twenty, or one hundred sixty micrometers. It does not measure the distance between row centers. A physical geometry changes the entire capacitance matrix and can change more than the four unwanted terms. The archived one hundred micrometer matrix is the nominal input, and audited primary extractions are available at eighty and one hundred twenty. The one hundred sixty micrometer return is still pending. We do not map these four gaps to the five Q1 coefficients or infer a safe spacing.",
+        "Read the four layouts at the same scale. The intact rows move symmetrically while the twenty micrometer gap within each gate pair stays fixed. Each inset magnifies two facing metal tips by the same factor. The bracket measures the edge-to-edge separation between the rows; it does not measure their center-to-center pitch. Each layout has its own four-terminal Maxwell matrix. Dan supplied the 80, 120 and 160 micrometer electrostatic extractions under the numerical settings of the nominal 100 micrometer case. Changing geometry can change intended coupling and local mode energies as well as the four unwanted terms. The five Q1 multipliers therefore cannot be assigned distances by relabeling the axis.",
         "Does the 160 µm layout correspond to a particular value of a?",
-        "No. It is a registered physical geometry. Its new capacitance matrix is needed before determining couplings or decoded risk.",
+        "No. Its couplings come from a separate Maxwell matrix, and its logical risk comes from propagating the fixed pulses and scoring the resulting circuit.",
         SPACING, PREFLIGHT, MATRIX, PART9, Q2_INTAKE)
 
 

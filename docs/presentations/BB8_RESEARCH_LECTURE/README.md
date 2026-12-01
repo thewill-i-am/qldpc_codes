@@ -4,21 +4,21 @@
 
 Rensselaer Polytechnic Institute · ECSE 6969 · December 8, 2026
 
-Numerical evidence through November 29, 2026. The [November 30 producer check](../../experiments/E9S_2026-11-29_q2-intake/lecture-data/README.md) found no 160 µm primary extraction in the published branch.
+Numerical evidence through November 30, 2026, including [Dan’s 160 µm matrix and the four-gap replay](../../experiments/E9S_2026-11-30_d160/README.md).
 
 ## Presentation package
 
 | Resource | Contents |
 |---|---|
-| [Presentation PDF](final-report-update/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pdf) | 54 widescreen slides exported by PowerPoint. |
-| [Editable PowerPoint](final-report-update/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx) | Native shapes, vectors and text, with full English narration in each slide's Notes pane. |
-| [Speaker notes](final-report-update/SPEAKER_NOTES.md) | Spoken explanation, transitions, caveats and an oral-defense question and answer for each slide. |
-| [Evidence manifest](final-report-update/EVIDENCE_MANIFEST.md) · [Source audit](SOURCE_AUDIT.md) | Slide-to-source links and visual provenance. The [JSON manifest](final-report-update/EVIDENCE_MANIFEST.json) records byte hashes for evidence, SVGs and outputs. |
-| [Editable scientific figures](final-report-update/EDITABLE_FIGURES.zip) | 54 standalone SVGs; the Q2 plots are vector-based. The archived mesh illustration on slide 22 is raster. |
-| [Final report](../../../Final_Report_Template.pdf) · [Q2 rates](../../../Final_Report_Q2_rates.csv) | Methods, citations, and 216 fixed-pulse diagnostic rows covering the three numerical settings. |
+| [Presentation PDF](final-four-gaps/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pdf) | 56 widescreen slides exported by PowerPoint. |
+| [Editable PowerPoint](final-four-gaps/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx) | Native shapes and text with English narration in the Notes pane. |
+| [Speaker notes](final-four-gaps/SPEAKER_NOTES.md) | Narration and a defense question and answer for every slide. |
+| [Evidence manifest](final-four-gaps/EVIDENCE_MANIFEST.md) · [Source audit](SOURCE_AUDIT.md) | Slide-to-source links. The [JSON manifest](final-four-gaps/EVIDENCE_MANIFEST.json) records hashes for evidence, SVGs and outputs. |
+| [Editable scientific figures](final-four-gaps/EDITABLE_FIGURES.zip) | 56 standalone SVGs; the archived mesh illustration on slide 22 is raster. |
+| [Final report](../../../Final_Report_Template.pdf) · [Four-gap Q2 rates](../../../Final_Report_Q2_four_gap_rates.csv) | Methods, citations and 288 fixed-pulse diagnostic rows. |
 | [Oral defense guide](ORAL_DEFENSE.md) | A short introduction and questions about the code, hardware model, controls, uncertainties and comparative claims. |
 
-Slide 19 identifies the SQuADDS cross dimensions. Slide 42 keys the full and matched-independent curves by line and marker. Slides 49–54 cover EM, reference-step leakage and decoded risk, numerical sensitivity, the producer check, the same-gap ratio and the authors’ contributions. See the [release checks](final-report-update/RELEASE_QA.md).
+Slide 19 credits SQuADDS; slide 42 keys the Q1 curves by line and marker. Slide 46 gives the BB72 ratio-band excursions. Slides 49–52 compare all four gaps; slides 53–54 distinguish leakage coincidence from selective-reset effects; slides 55–56 give the outstanding qualification tests, the same-gap ratio and author contributions. See the [release checks](final-four-gaps/RELEASE_QA.md).
 
 ## Lecture arc
 
@@ -29,7 +29,7 @@ Slide 19 identifies the SQuADDS cross dimensions. Slide 42 keys the full and mat
 5. **34–37 · Gate to noise:** ideal removal, the rejected Pauli reduction, coherent return, and the state retained inside a flag sector.
 6. **38–45 · Comparisons and results:** matched marginals, a worked example of exact scoring, the sampled results, the coefficient sweep, and separate decoder/readout checks.
 7. **46–48 · Research contribution:** separate BB72 and Di Bella comparisons and opposite signs for the two BB8 interventions.
-8. **49–54 · Q2 results and next tests:** primary EM data, fixed-pulse gate screens, finer-step BB8 failure, time/basis sensitivity, remaining qualification work and report conclusions.
+8. **49–56 · Q2 results and next tests:** four primary extractions, gate and logical outcomes, numerical sensitivity, sector decomposition, selective reset and conclusions.
 
 The lecture reads the recorded experiment data directly, including [hash-pinned Q2 inputs](../../experiments/E9S_2026-11-29_q2-intake/lecture-data/). The build does not execute physics, noise sampling or decoder campaigns.
 
@@ -46,4 +46,4 @@ uv pip sync --python "$env/bin/python" docs/presentations/BB8_RESEARCH_WALKTHROU
 "$env/bin/python" -B "$deck/build_lecture.py" --renderer powerpoint
 ```
 
-The visual sources are `qec.py`, `hardware.py`, `noise.py`, `results.py`, `q2_update.py` and the shared `visual.py`. The default output is `final-report-update/`; its ignored `results/qa/` contains PowerPoint text bounds, per-slide PNG proofs and contact sheets.
+The visual sources are `qec.py`, `hardware.py`, `noise.py`, `results.py`, `q2_update.py` and the shared `visual.py`. The default output is `final-four-gaps/`; its ignored `results/qa/` contains PowerPoint text bounds, per-slide PNG proofs and contact sheets. The older [three-gap release](final-report-update/RELEASE_QA.md) is preserved.

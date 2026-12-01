@@ -326,7 +326,9 @@ def _bb72():
         s.text((rx(lo) + rx(hi)) / 2, y0 + 13, f"[{lo:.4f}, {hi:.4f}]", 18, color, align="center")
     s.text(975, 399, "Shaded: prespecified [0.80, 1.25] band", 18, bold=True, align="center")
 
-    _band(s, f"{n:,} unique trials  ·  One qualified marker match  ·  Author counts and build unknown")
+    low = .80 - float(rows[0]['conditional_ratio_lo'])
+    high = float(rows[-1]['conditional_ratio_hi']) - 1.25
+    _band(s, f"Ratio bounds: {low:.6f} below 0.80 at p = 0.003   ·   {high:.6f} above 1.25 at p = 0.005")
     return Slide(
         "Bravyi BB72: one of three markers was consistent", s,
         "Reconstructed: local 95% sampling intervals versus digitized Nature Fig. 3a marker extents. Symbols are offset horizontally for clarity.",
@@ -336,7 +338,7 @@ def _bb72():
         "The two noiseless closing cycles do not enter the denominator. The orange ranges are digitized figure "
         "coordinates, not author sampling intervals. Divide the local confidence interval by the graph ordinate "
         "range. Only the prespecified secondary point at p = 0.004 lies wholly inside [0.80, 1.25]; the primary "
-        "0.003 and secondary 0.005 remain inconclusive. Later diagnostics found zero disagreements among 96 "
+        f"0.003 and secondary 0.005 remain inconclusive. At the primary point, the ratio was {rows[0]['local_to_graph_center_ratio']}, with bounds [{rows[0]['conditional_ratio_lo']}, {rows[0]['conditional_ratio_hi']}]. The production cohort included {n:,} shots. Later diagnostics found zero disagreements among 96 "
         "held-out paired histories at 0.005; they are outside production and do not recover the historical runtime, "
         "counts or stopping rules. This redrawing supports one marker comparison, not a curve or a threshold. "
         "Next, a different BB72 study asks how routed geometry changes simulated risk.",

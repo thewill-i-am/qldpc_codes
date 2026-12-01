@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img">
+<title>BP+OSD infers faults, then predicts logical flips</title>
+<desc>Pedagogical — invented fault graph and detector bits; the real decoder uses the frozen BB8 error model.</desc>
+<rect width="1200" height="500" fill="#FFFFFF"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#142C43" text-anchor="start"><tspan x="36" y="38.62">TOY DETECTOR ERROR MODEL</tspan></text>
+<text font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#4D6272" text-anchor="start"><tspan x="36" y="85.8">Candidate faults</tspan></text>
+<text font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#4D6272" text-anchor="start"><tspan x="36" y="280.8">Observed detectors</tspan></text>
+<line x1="157" y1="139" x2="157" y2="217" fill="none" stroke="#226C9B" stroke-width="3"/>
+<line x1="157" y1="139" x2="313" y2="217" fill="none" stroke="#226C9B" stroke-width="3"/>
+<line x1="313" y1="139" x2="313" y2="217" fill="none" stroke="#4D6272" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="313" y1="139" x2="469" y2="217" fill="none" stroke="#4D6272" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="469" y1="139" x2="157" y2="217" fill="none" stroke="#4D6272" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="469" y1="139" x2="469" y2="217" fill="none" stroke="#4D6272" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="157" cy="120" r="25" fill="#E8F2FA" stroke="#226C9B" stroke-width="2"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#226C9B" text-anchor="middle"><tspan x="157" y="126.44">f₁</tspan></text>
+<rect x="132" y="214" width="50" height="45" fill="#FFF0E4" stroke="#9F4A13" stroke-width="1"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#9F4A13" text-anchor="middle"><tspan x="157" y="243.44">1</tspan></text>
+<circle cx="313" cy="120" r="25" fill="#E8F2FA" stroke="#226C9B" stroke-width="2"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#226C9B" text-anchor="middle"><tspan x="313" y="126.44">f₂</tspan></text>
+<rect x="288" y="214" width="50" height="45" fill="#FFF0E4" stroke="#9F4A13" stroke-width="1"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#9F4A13" text-anchor="middle"><tspan x="313" y="243.44">1</tspan></text>
+<circle cx="469" cy="120" r="25" fill="#E8F2FA" stroke="#226C9B" stroke-width="2"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#226C9B" text-anchor="middle"><tspan x="469" y="126.44">f₃</tspan></text>
+<rect x="444" y="214" width="50" height="45" fill="#F0F5F8" stroke="#C6D5DE" stroke-width="1"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#4D6272" text-anchor="middle"><tspan x="469" y="243.44">0</tspan></text>
+<text font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#226C9B" text-anchor="start"><tspan x="36" y="335.68">Solid blue: f₁ flips detectors 1 and 2.</tspan></text>
+<text font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#142C43" text-anchor="start"><tspan x="36" y="375.68">f₂ and f₃ together also give (1, 1, 0).</tspan></text>
+<line x1="567" y1="22" x2="567" y2="409" fill="none" stroke="#C6D5DE" stroke-width="2"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#226C9B" text-anchor="start"><tspan x="610" y="50.56">1   BP exchanges messages</tspan></text>
+<text font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#142C43" text-anchor="start"><tspan x="610" y="87.68">Use the fault priors and detector bits</tspan><tspan x="610" y="113.42">to update how likely each fault is.</tspan></text>
+<text font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#664594" text-anchor="start"><tspan x="610" y="175.56">2   OSD repairs an inconsistent guess</tspan></text>
+<text font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#142C43" text-anchor="start"><tspan x="610" y="212.68">Use BP’s ranking to find a fault pattern</tspan><tspan x="610" y="238.42">that gives the observed parities.</tspan></text>
+<text font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#13715A" text-anchor="start"><tspan x="610" y="300.56">3   Predict two logical flips</tspan></text>
+<text font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#142C43" text-anchor="start"><tspan x="610" y="337.68">Combine the logical effects of the</tspan><tspan x="610" y="363.42">chosen faults with XOR.</tspan></text>
+<rect x="36" y="429" width="1128" height="47" fill="#F0F5F8" stroke="none" stroke-width="1"/>
+<text font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#142C43" text-anchor="middle"><tspan x="600" y="458.68">Two fault histories can agree on the detectors and disagree on the logical flips.</tspan></text>
+</svg>

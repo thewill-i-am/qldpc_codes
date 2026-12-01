@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qldpc:bb8:production:endpoint:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "binding", "binding_sha256", "frames", "terminal_order", "state_coordinates", "endpoint", "endpoint_columns_sha256"],
+  "properties": {
+    "kind": {"const": "bb8-v-production-endpoint-v1"},
+    "binding_sha256": {"$ref": "#/$defs/digest"},
+    "endpoint_columns_sha256": {"$ref": "#/$defs/digest"},
+    "terminal_order": {"const": ["X0", "D4", "X1", "D5"]},
+    "state_coordinates": {"const": "ISOLATED_IDLE_MODE_PRODUCT_ORDER"},
+    "endpoint": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {
+      "path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/digest"}
+    }},
+    "frames": {"type": "object", "additionalProperties": false, "required": ["native", "common"], "properties": {
+      "native": {"$ref": "#/$defs/frame"}, "common": {"$ref": "#/$defs/frame"}
+    }},
+    "binding": {"type": "object", "additionalProperties": false,
+      "required": ["registration_sha256", "role", "arm", "run_id", "matrix_payload_sha256", "waveform_sha256", "native_frame_sha256", "common_frame_sha256", "preparation_sha256", "embedding_sha256", "levels", "dt_ns", "charge_cutoff"],
+      "properties": {
+        "registration_sha256": {"$ref": "#/$defs/digest"}, "run_id": {"$ref": "#/$defs/digest"},
+        "matrix_payload_sha256": {"$ref": "#/$defs/digest"}, "waveform_sha256": {"$ref": "#/$defs/digest"},
+        "native_frame_sha256": {"$ref": "#/$defs/digest"}, "common_frame_sha256": {"$ref": "#/$defs/digest"},
+        "preparation_sha256": {"$ref": "#/$defs/digest"}, "embedding_sha256": {"$ref": "#/$defs/digest"},
+        "role": {"enum": ["primary", "time_refinement", "basis_refinement", "joint_refinement"]},
+        "arm": {"enum": ["full", "no_parasitic"]}, "levels": {"enum": [4, 5, 7]},
+        "dt_ns": {"enum": [0.125, 0.0625, 0.03125]}, "charge_cutoff": {"const": 22}
+      }
+    }
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "vector": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+    "frame": {"type": "object", "additionalProperties": false,
+      "required": ["origin_ns", "endpoint_ns", "frequencies_GHz", "offsets_rad"],
+      "properties": {"origin_ns": {"type": "number"}, "endpoint_ns": {"type": "number"},
+        "frequencies_GHz": {"$ref": "#/$defs/vector"}, "offsets_rad": {"$ref": "#/$defs/vector"}}
+    }
+  }
+}

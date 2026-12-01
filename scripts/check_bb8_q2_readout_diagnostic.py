@@ -28,6 +28,11 @@ def run():
     baseline = load(primary)
     h, cases, refs, decoders, context_sources = inputs()
     require({str(d): ref for d, ref in refs.items()} == baseline['endpoints'], 'Endpoint lineage changed')
+    return evaluate_readouts(primary,baseline,h,cases,refs,decoders,context_sources)
+
+
+def evaluate_readouts(primary,baseline,h,cases,refs,decoders,context_sources):
+    """Score only the supplied same-role endpoints, retaining the original three instruments."""
     circuits = {b: circuit(ROOT, b) for b in ('x', 'z')}
     tables = {b: decoder_tables(c, decoders[b])[:2] for b, c in circuits.items()}
     levels = ROLES[ROLE][0]

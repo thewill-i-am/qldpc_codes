@@ -1,0 +1,12 @@
+{
+  "campaign": "BB8_2026-11-24_production-closure",
+  "branch": "research/bb8-production-closure",
+  "base_commit": "616e7e38d1b5382f9bb693b249ec30e62d9abe57",
+  "predecessor": "docs/experiments/BB8_2026-11-24_joint-chronology/EXPORT_MANIFEST.json",
+  "predecessor_state": "Campaigns III and IV are verified byte-sealed pending packets carried into this branch",
+  "matrix_hashes": {"h2_p3": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235", "h12_p3": "9c08a573445f2355bbf7d79bcb682a2694f4db8595b7b83b5d16863972e30792"},
+  "thresholds": {"minimum_overlap": 0.99, "max_mean_and_worst_leakage": 0.001, "max_isometry_defect": 1e-9, "local_phase_caps_rad": 0.10, "minimum_local_CZ_basis_return": 0.995, "minimum_local_relative_diagonal": 0.5, "map_and_leakage_movement_cap": 0.0002},
+  "comparison": "Family A fixed archival; Family B calibrated full-H freeze and identical same-matrix no-parasitic paired controls, full-derived shared preparation/readout; Family C stress hypotheses only",
+  "resources": {"new_Palace_jobs": 0, "new_Monte_Carlo_shots": 0, "max_simultaneous_driven_workers": 2, "address_space_GiB_per_worker": 4, "numeric_threads_per_worker": 1, "initial_allocation": "Agent 2 CZ2 at most 2400 active seconds and Agent 7 production archive demo at most 260 seconds share initial slots. Agents 1/3 diagnose from archives; Agent 4 shares at most 3000 active seconds after diagnosis and available slot; Agent 5 independent validation has at most 2400 seconds when separately registered and granted. Exact finite candidate lists, benchmarks, thread/AS guards, and stop conditions are required before worker dispatch. No uncontrolled extension."},
+  "assignments": ["0 coordination", "1 worst-state diagnosis", "2 CZ2 refinement", "3 chronological CZ1 transfer", "4 constrained motif search", "5 independent qualification", "6 fast reuse/scheduler", "7 production composite engine", "8 authenticated exact risk", "9 representation/phase", "10 independent audit"]
+}

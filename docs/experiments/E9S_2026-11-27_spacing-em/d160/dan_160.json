@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "status": "EXTRACTED",
+  "spacing_um": 160,
+  "terminal_order": [
+    "X0",
+    "D4",
+    "X1",
+    "D5"
+  ],
+  "units": {
+    "spacing_um": "um",
+    "C_F": "F",
+    "C_inverse_per_F": "1/F",
+    "near_edge_mesh_length_um": "um",
+    "mesh_coordinates": "mm"
+  },
+  "C_F": [
+    [
+      5.835591659556e-13,
+      -1.030700527897e-15,
+      -1.448482811902e-16,
+      -5.136686370876e-17
+    ],
+    [
+      -1.030700527897e-15,
+      5.835555974055e-13,
+      -5.136666792291e-17,
+      -1.448395311645e-16
+    ],
+    [
+      -1.448482811902e-16,
+      -5.136666792291e-17,
+      5.83556864982e-13,
+      -1.030695523526e-15
+    ],
+    [
+      -5.136686370876e-17,
+      -1.448395311645e-16,
+      -1.030695523526e-15,
+      5.835583406986e-13
+    ]
+  ],
+  "C_inverse_per_F": [
+    [
+      1713627764816.0,
+      3026756989.887,
+      425885710.4262,
+      152343013.8879
+    ],
+    [
+      3026756989.887,
+      1713638243953.0,
+      152343749.3149,
+      425861542.0979
+    ],
+    [
+      425885710.4262,
+      152343749.3149,
+      1713634521620.0,
+      3026740000.133
+    ],
+    [
+      152343013.8879,
+      425861542.0979,
+      3026740000.133,
+      1713630188127.0
+    ]
+  ],
+  "geometry": {
+    "family": "E9S_FIXED_CHIP_GLASS_TOP_GROUND_V1",
+    "chip_size_um": [
+      2920,
+      3000
+    ],
+    "chip_center_um": [
+      0,
+      0
+    ],
+    "row_y_offsets_um": [
+      -30,
+      30
+    ],
+    "intended_tip_gap_um": 20,
+    "intended_tip_overlap_um": 30,
+    "signal_ground_clearance_um": 30,
+    "interrow_ground_strip_um": 100,
+    "clearance_to_chip_edge_um": [
+      1000.0,
+      1000.0,
+      970.0,
+      970.0
+    ],
+    "stim_order": [
+      8,
+      4,
+      9,
+      5
+    ],
+    "polygons": {
+      "path": "docs/experiments/E9S_2026-11-10_spacing-preflight/preflight.json",
+      "sha256": "fe155fde6cada375de9c92c7dcc6faaa98b348baf249af8d4502af10ba958bb2",
+      "json_pointer": "/candidates/3",
+      "units": "mm"
+    },
+    "physics_contract": {
+      "path": "configs/hardware_glass_top_ground_v1.yaml",
+      "sha256": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68"
+    },
+    "static_circuit_contract": {
+      "path": "configs/hardware.yaml",
+      "sha256": "f88485f70d45572007fdccde8fb200eadf376fe69bf3bc69ae34dde05c04a1c6"
+    }
+  },
+  "boundaries": {
+    "physical_ground_z_um": [
+      0,
+      2.2
+    ],
+    "ground_potential_V": 0,
+    "exterior_medium": "vacuum",
+    "exterior_relative_permittivity": 1,
+    "exterior_padding_um": {
+      "lateral": 1000,
+      "below_substrate": 1000,
+      "above_top_ground": 1000
+    },
+    "far_faces": "six Dirichlet V=0 computational faces",
+    "bare_interfaces": "silicon underside/sides and glass sides dielectric-vacuum; no backside metal",
+    "excitation": "one terminal at a time; other signals and both physical grounds at zero; normalize by actual applied voltages"
+  },
+  "mesh": {
+    "method": "Conforming 2D partition extruded in graded layers; every triangular prism split consistently into three tetrahedra",
+    "near_edge_mesh_length_um": 2,
+    "far_mesh_length_um": 250,
+    "geometry_order": 1,
+    "nodes": 1702056,
+    "tetrahedra": 9781164,
+    "H1_degrees_of_freedom": 44661610,
+    "artifact": {
+      "locator": "rs-02.ecse.rpi.edu:/home/rhome/fiumad/williamcalvo/qldpc_codes/results/spacing_em/E9S_h2_d160/export/layered.msh",
+      "sha256": "397a0924441d2c0b58f86da6fce87cd919290708ddeb643ced4b90aa94a934e0",
+      "availability": "ARCHIVAL_DIGEST_ONLY"
+    },
+    "geometry_plan": {
+      "path": "docs/experiments/GF_2026-11-07_h2-p3-rs02/geometry_plan.json",
+      "sha256": "1ee3523628ad223dce3ccad0774ab4ac36c8358b02bbf878f2f3dd19cb2f1bb6"
+    },
+    "geometry_audit": {
+      "path": "docs/experiments/E9S_2026-11-27_spacing-em/d160/audit.json",
+      "sha256": "a940f085b3cb88c80788c58b87de5bc03fc6a7c396d19b170f6054011d334f9c"
+    }
+  },
+  "solver": {
+    "name": "Palace",
+    "version": "0.16.0",
+    "changeset": "869ee5c",
+    "binary": {
+      "locator": "rs-02.ecse.rpi.edu:/home/rhome/fiumad/williamcalvo/spack/opt/spack/linux-skylake_avx512/palace-0.16.0-chre3if6nqdoikwqwnuxcxq6dwmgen6h/bin/palace-x86_64.bin",
+      "sha256": "443542b32613aabcced357c6a57d455c341bb373d561b432283b487f5fc591dd",
+      "availability": "ARCHIVAL_DIGEST_ONLY"
+    },
+    "configuration": {
+      "path": "docs/experiments/E9S_2026-11-27_spacing-em/d160/solver_config.json",
+      "sha256": "131d8cb7e04a20b150aaf0de35f2ac2fed16b22e129f16103642cb8bd24e4536"
+    },
+    "field_order": 3,
+    "linear_method": "CG + BoomerAMG",
+    "linear_relative_tolerance": 1e-10,
+    "linear_max_iterations": 200,
+    "mesh_length_scale_m": 0.001,
+    "adaptivity": false,
+    "mpi_ranks": 6,
+    "threads_per_rank": 1
+  },
+  "provenance": {
+    "run_id": "E9S_h2_d160",
+    "hostname": "rs-02.ecse.rpi.edu",
+    "source_repository": "rs-02.ecse.rpi.edu:/home/rhome/fiumad/williamcalvo/qldpc_codes",
+    "source_commit": "616e7e38d1b5382f9bb693b249ec30e62d9abe57",
+    "source_modifications": "M scripts/validate_glass_geometry.py\n?? scripts/run_spacing_em.py\n?? scripts/spacing_geometry.py\n?? scripts/validate_spacing_geometry.py\n?? tests/test_spacing_geometry.py",
+    "registration": {
+      "path": "docs/experiments/E9S_2026-11-27_spacing-em/d160/registration.json",
+      "sha256": "c2fe82ed54167bc15ef4615fef627cce0240d7ad085144b8dea5fd88117a55b0"
+    },
+    "raw_result": {
+      "path": "docs/experiments/E9S_2026-11-27_spacing-em/d160/raw_result.json",
+      "sha256": "053324539e52fa5610a08bbbbec99ab60afa39325cd8cd2613f041ed643332a2"
+    },
+    "acceptance_record": null
+  },
+  "risk": null
+}
