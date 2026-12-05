@@ -1,6 +1,23 @@
-# From Physical Layout to Logical Errors — BB8
+# From Physical Layout to Logical Errors: Modeling Correlated Noise in Superconducting qLDPC Codes
 
 **William Aguilar Calvo and Dan Fiumara · ECSE 6969**
+
+How much does a decoder care if two neighboring gates fail together? This study models four driven transmons at one site in a three-round BB8 quantum memory. Two of the 96 scheduled CNOTs are simulated jointly. A control preserves each gate pair’s output for the prepared input while removing dependence between the pairs. A shot fails if the decoder predicts either logical bit incorrectly.
+
+## Final report and presentations
+
+| Resource | What it contains |
+|---|---|
+| **[Final report (PDF)](docs/submission/ECSE6969_2026/report/Final_Report.pdf)** · [LaTeX](docs/submission/ECSE6969_2026/report/Final_Report.tex) | Methods, coupling curves, spacing results and limitations. Start with Figure 3 for the full versus matched comparison. |
+| **[59-slide defense (PowerPoint)](docs/presentations/BB8_RESEARCH_LECTURE/final-retuned-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx)** · [PDF](docs/presentations/BB8_RESEARCH_LECTURE/final-retuned-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pdf) | Full technical presentation. Slides 55–59 cover recalibration; slide 57 compares logical failure before and after retuning. |
+| [10-slide oral presentation](docs/submission/ECSE6969_2026/talk/BB8_ECSE6969_Dec08_Oral.pptx) · [speaker notes](docs/submission/ECSE6969_2026/talk/SPEAKER_NOTES.md) | Short presentation with an 11-minute rehearsal target. |
+| [Recalibrated pulses and gate checks](experiments/leakage_retune/README.md) · [decoded results](experiments/leakage_retune/logical/RESULTS.md) | Frozen waveforms, numerical checks and comparisons against the original pulses. |
+
+## Findings
+
+- **Coupling:** At the nominal 100 µm site, with recalibrated pulses and the reference leakage response, dependence slightly raised modeled failure in X memory and lowered it in Z memory. None of the five tested coupling strengths doubled a curve’s failure rate relative to its own zero-coupling value.
+- **Pulse recalibration:** At all four row gaps (80, 100, 120 and 160 µm), recalibration reduced worst-input endpoint leakage by about 96–97%. Yet decoded failure **fell in X and rose in Z at every gap**. At 160 µm, the reference X rate fell from 8.014% to 7.773%, while Z rose from 7.948% to 8.338%. Returning to the qubit levels does not guarantee a correct gate.
+- **Spacing:** With a separate waveform at each gap, the lowest modeled failure occurred at 160 µm for X and 80 µm for Z. The reference Z advantage over 160 µm was only 0.000315 percentage points. These comparisons rank layout–pulse combinations; they do not establish a hardware spacing recommendation.
 
 ## Scope
 
@@ -9,17 +26,16 @@ toric construction. The research question is how geometry-induced correlated
 coupling changes logical memory failure relative to a fixed baseline and a
 matched-marginal independent control.
 
-The methodological source is `Progress_Check_William_Dan (1).pdf` in
-`C:\Users\aguilw\Downloads\`. Following the owner's November 6, 2026 direction,
-the PDF's larger-code benchmark reproduction is **outside this project's scope**.
-Literature citations do not imply reproduction of those benchmarks.
+The separate BB72 benchmark checks the software against three published graph points. Only one met the comparison criterion; the other two were inconclusive. The [report evidence guide](docs/submission/ECSE6969_2026/report/README.md) maps the progress-check commitments to the final results.
 
 All active documentation, experiment notes and plot labels are in **English**.
 
 Personal study guide requested in Spanish:
 [all nine stages, results, open problems and glossary](docs/GUIA_EN_ESPANOL_DE_LOS_9_PASOS.md).
 
-## Plan and current milestone
+## Development history and milestone records
+
+The entries below describe the state of the study at each checkpoint. The final results are summarized above.
 
 - [Campaign II: leakage transport, fixed-control h12 continuation, recalibration, and spacing readiness](docs/experiments/BB8_2026-11-24_leakage-transport/README.md).
 - [November 24 pre-EM campaign: exact replay, nominal pipeline, archived sensitivity, and Dan's spacing handoff](docs/experiments/BB8_2026-11-24_pre-em-campaign/README.md).
@@ -75,7 +91,7 @@ Personal study guide requested in Spanish:
 - E8 coupling-grid checkpoint: **`a546bc7`** on `research/part-8-coupling-risk`.
 - Pre-EM campaign branch: **`research/bb8-pre-em-campaign`**.
 
-**Physical-spacing planning is now underway.** The E9S S0 registration and
+**Historical spacing preflight.** The E9S S0 registration and
 analytic preflight pass for 80/100/120/160 µm at fixed chip/stack/boundaries,
 with unchanged intended gaps/overlap. The current suite has **137 passing tests**.
 Complete C(d), pointwise intended-gate validity and downstream numerical precision
@@ -284,16 +300,7 @@ Use distinct `--output` directories to retain previous runs.
 
 ## Remaining scientific work
 
-With the software baseline, local contract and deterministic geometry complete,
-resolve E4's measured numerical blockers before constructing the scheduled
-Hamiltonian, validating a reduced channel, injecting traceable circuit faults,
-and estimating logical-rate ratios with controls and uncertainty. Compare BP+LSD
-separately. Translate coupling to spacing
-only after validating the geometry–coupling relation.
-
-E2 contains small, explicitly unconverged electrostatic pilot extractions. No
-validated physical channel, spacing crossover or complete physical-to-logical
-result is established.
+The reported risks are conditional on the extracted matrices, delivered waveforms and leakage-readout assumptions. The nominal extraction did not pass the mesh/order convergence checks, and exterior-domain convergence has not been tested. The driven-gate refinements do not resolve those electromagnetic uncertainties. Extending the result beyond one joint insertion also requires validating how later coherent gates act on leaked population.
 The earlier repository's physics results are outside the authorized reuse scope.
 
 `doctor` finds Palace through PATH or `PALACE_BIN`. E2 located the existing
@@ -325,9 +332,8 @@ No dependency changes were made in the QEC venv.
 
 ### Research roles
 
-**William:** geometry, EM extraction and physical modeling.
-**Dan:** QEC circuits, fault injection, sampling and decoders.
-**Both:** interfaces, channel validation, uncertainty analysis, report and presentation.
+- **Dan Fiumara:** spacing electrostatics and four-island capacitance matrices at 80, 120 and 160 µm.
+- **William Aguilar Calvo:** driven gate modeling, integration into the BB8 circuit and comparisons of decoded logical failure.
 
 ## Version control
 
@@ -346,7 +352,4 @@ git log --oneline
 
 Remote repository: https://github.com/thewill-i-am/qldpc_codes
 
-`main` contains the merged work through Part 3. Part 4 work is on
-`research/part-4-em-convergence`. Commit author: William Aguilar-Calvo
-(`wil-20-01@live.com`). VS Code's Source Control view (`Ctrl+Shift+G`) can
-review and record changes.
+`main` contains the final report, both presentations and the compact recalibration evidence. See the [deliverables index](FINAL_DELIVERABLES.md) for current and archived editions.
