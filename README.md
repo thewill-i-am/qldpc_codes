@@ -4,19 +4,29 @@
 
 How much does a decoder care if two neighboring gates fail together? This study models four driven transmons at one site in a three-round BB8 quantum memory. Two of the 96 scheduled CNOTs are simulated jointly. A control preserves each gate pair’s output for the prepared input while removing dependence between the pairs. A shot fails if the decoder predicts either logical bit incorrectly.
 
-## From chip layout to logical failure
-
-![Four steps: Quantum Metal defines the island geometry; Gmsh and Palace extract the capacitance matrix; a multilevel solver computes the joint gate output; Stim maps measurement records to detectors and BP+OSD predicts logical flips.](docs/submission/ECSE6969_2026/lecture22/Pipeline.png)
-
 ## Final report and presentations
 
 **Lecture 22 course submission (ECSE 6969):** [Presentation — PowerPoint](docs/submission/ECSE6969_2026/lecture22/Course_Defense_18.pptx) · [Presentation — PDF](docs/submission/ECSE6969_2026/lecture22/Course_Defense_18.pdf) · [Workflow figure](docs/submission/ECSE6969_2026/lecture22/Pipeline.png) · [Report — PDF](docs/submission/ECSE6969_2026/lecture22/Visual_Report.pdf) · [Report — LaTeX](docs/submission/ECSE6969_2026/lecture22/Visual_Report.tex).
 
-The 18-slide talk is drawn from the 65-slide teaching defense. Slide 3 traces the workflow; slide 4 compares sparse checks in surface and BB codes; slide 8 connects the Maxwell matrix to the driven Hamiltonian and its BB8 insertion. Slides 1–10 give Dan eight minutes for the question, course connection and electrostatics; slides 11–17 give William eight minutes for the controls, decoded results and limitations. Slide 18 opens the ten-minute team Q&A. The visual report uses 11-point type and eight body pages plus references; page 2 maps the research workflow. The [seven-page report](docs/submission/ECSE6969_2026/lecture22/Course_Report.pdf) and [earlier course slides](docs/submission/ECSE6969_2026/lecture22/Course_Presentation.pptx) are also available. Lecture 22 (slides 10, 12–17) lists the proposed talk slot as December 8 at 10:00 and the slides/report deadline as December 11 at 11:59 pm.
+The **18-slide presentation** is timed for eight minutes per presenter and ten minutes of team Q&A. The **course report** has eight pages of analysis plus references.
+
+| Where to look | Question answered |
+|---|---|
+| Slide 4 | What makes a code qLDPC, and how does a surface-code check compare with a bivariate bicycle check? |
+| Slide 8 | How does the Maxwell capacitance matrix enter the driven Hamiltonian, and where does the simulated gate replace two CNOTs in BB8? |
+| Slide 10 | How was the Pauli approximation tested against coherent dynamics, and why was it rejected? |
+| Slides 13–14 | At fixed coupling, does the full process give the same logical failure rate as its matched independent control? |
+| Slides 15–16 | Why can retuning reduce endpoint leakage while improving X memory and worsening Z memory? |
+
+## From chip layout to logical failure
+
+![Four steps: Quantum Metal defines the island geometry; Gmsh and Palace extract the capacitance matrix; a multilevel solver computes the joint gate output; Stim maps measurement records to detectors and BP+OSD predicts logical flips.](docs/submission/ECSE6969_2026/lecture22/Pipeline.png)
+
+## Supporting materials
 
 | Resource | What it contains |
 |---|---|
-| **[Final report (PDF)](docs/submission/ECSE6969_2026/report/Final_Report.pdf)** · [LaTeX](docs/submission/ECSE6969_2026/report/Final_Report.tex) | Methods, coupling curves, spacing results and limitations. Start with Figure 3 for the full versus matched comparison. |
+| [Extended research report (PDF)](docs/submission/ECSE6969_2026/report/Final_Report.pdf) · [LaTeX](docs/submission/ECSE6969_2026/report/Final_Report.tex) | Full results, including the spacing controls and separate BB72 software benchmark. Figure 3 compares full and matched coupling curves. |
 | **[65-slide teaching defense (PowerPoint)](docs/presentations/BB8_RESEARCH_LECTURE/teaching-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx)** · [PDF](docs/presentations/BB8_RESEARCH_LECTURE/teaching-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pdf) | Worked examples explain shot scoring, leakage and pair dependence. Slides 62–63 compare decoded failure before and after retuning. |
 | [10-slide oral presentation](docs/submission/ECSE6969_2026/talk/BB8_ECSE6969_Dec08_Oral.pptx) · [speaker notes](docs/submission/ECSE6969_2026/talk/SPEAKER_NOTES.md) | Short presentation with an 11-minute rehearsal target. |
 | [Recalibrated pulses and gate checks](experiments/leakage_retune/README.md) · [decoded results](experiments/leakage_retune/logical/RESULTS.md) | Frozen waveforms, numerical checks and comparisons against the original pulses. |
