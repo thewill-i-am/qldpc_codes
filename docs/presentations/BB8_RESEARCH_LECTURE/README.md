@@ -4,7 +4,9 @@
 
 Rensselaer Polytechnic Institute · ECSE 6969 · December 8, 2026
 
-**Current long defense: 59 slides, including per-gap recalibration.** [Editable PowerPoint](final-retuned-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx) · [PDF](final-retuned-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pdf) · [speaker notes](final-retuned-defense/SPEAKER_NOTES.md) · [evidence by slide](final-retuned-defense/EVIDENCE_MANIFEST.md). Slides 55–59 compare gate targets, pair dependence, decoded memory failure and endpoint leakage. The underlying build now defaults to `final-retuned-defense`.
+**Current teaching defense: 65 slides.** [Editable PowerPoint](teaching-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx) · [PDF](teaching-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pdf) · [speaker notes](teaching-defense/SPEAKER_NOTES.md). The worked examples follow one shot (3, 17), distinguish leakage from phase error (32), illustrate matched marginals (42), and walk through the controls and the 160 µm result (60, 62). The complete spacing chart follows on slide 63. The builder defaults to `teaching-defense`.
+
+[Previous 59-slide defense](final-retuned-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx).
 
 ## Archived 56-slide fixed-pulse package
 

@@ -21,7 +21,7 @@ from pptx.util import Pt
 
 from visual import BLUE, GRAY, HERE, NAVY, ROOT, WHITE, Scene, add_scene, rgb, screen_text, svg, text_width
 import hardware, noise, qec, results
-import q2_update, retuned_defense
+import q2_update, retuned_defense, teaching
 
 WALKTHROUGH = HERE.parent / "BB8_RESEARCH_WALKTHROUGH"
 sys.path.insert(0, str(WALKTHROUGH))
@@ -30,11 +30,11 @@ import qa_deck
 TITLE = "From Physical Layout to Logical Errors: Modeling Correlated Noise in Superconducting qLDPC Codes"
 STEM = "BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture"
 SECTIONS = [
-    (6, "01 / Research question"), (18, "02 / The BB8 memory"),
-    (24, "03 / Geometry and electrostatics"), (33, "04 / Multilevel control"),
-    (37, "05 / From gates to noise"), (45, "06 / Original pulses: comparisons and results"),
-    (48, "07 / Research contribution"), (54, "08 / Spacing with original pulses"),
-    (59, "09 / Recalibrated pulses and final conclusions"),
+    (7, "01 / Research question"), (20, "02 / The BB8 memory"),
+    (26, "03 / Geometry and electrostatics"), (36, "04 / Multilevel control"),
+    (40, "05 / From gates to noise"), (49, "06 / Original pulses: comparisons and results"),
+    (52, "07 / Research contribution"), (58, "08 / Spacing with original pulses"),
+    (65, "09 / Recalibrated pulses and final conclusions"),
 ]
 SUBMISSION = "December 8, 2026"
 CUTOFF = 'December 1, 2026'
@@ -70,6 +70,8 @@ def word_count(text):
 
 def collect():
     slides = qec.slides() + hardware.slides() + noise.slides() + results.slides() + q2_update.slides()[:-2] + retuned_defense.slides()
+    inserts = teaching.inserts()
+    slides = [entry for i,slide in enumerate(slides,1) for entry in ([slide,inserts[i]] if i in inserts else [slide])]
     require(len(slides) == SECTIONS[-1][0], f"Unexpected number of slides: {len(slides)}")
     require(len({item.title for item in slides}) == len(slides), "Duplicate slide title")
     for i, item in enumerate(slides, 1):
@@ -227,7 +229,7 @@ def verify(slides, pptx, pdf, qa, renderer, metrics):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--renderer", choices=("powerpoint", "libreoffice", "auto"), default="powerpoint")
-    parser.add_argument("--output-dir", type=Path, default=HERE / "final-retuned-defense")
+    parser.add_argument("--output-dir", type=Path, default=HERE / "teaching-defense")
     parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args()
     slides = collect()
