@@ -1,6 +1,6 @@
-From Physical Layout to Logical Errors
+From Physical Layout to Logical Errors:
 
-Correlated Gates in a BB8 Quantum Memory
+Modeling Correlated Noise in Superconducting qLDPC Codes
 
 William Aguilar Calvo and Dan Fiumara
 
@@ -10,14 +10,13 @@ Abstract. Two simultaneous CNOTs on disjoint qubits need not fail independently.
 three-round bivariate bicycle (BB) [[8, 2, 2]] memory, four driven transmons replace two of 96
 scheduled CNOTs. At each of five coupling strengths, the full process is compared with an
 independent control that preserves the output of each gate pair, including leakage. At nominal
-coupling, retaining dependence changed the probability of at least one wrong logical prediction
-by +0.050 percentage points in X memory and −0.113 in Z memory when a gate touching a leaked
-qubit did nothing and a leaked measurement returned a fair bit. These are exact differences in
-the finite model; sampled shots did not resolve either sign. No curve doubled its own
-zero-coupling failure rate. A separate test held the pulses fixed across four physical gaps.
-The 160 μm layout had the lowest full-process failure in all 12 like-for-like comparisons at
-each of three resolutions, but its gate missed both overlap and leakage targets. The data
-establish neither a safe spacing nor a threshold.
+coupling, the recalibrated full process failed more often than its matched control in X memory
+and less often in Z memory under the reference leakage response. No tested strength doubled
+either curve’s zero-coupling rate. Across four gaps, recalibrating the pulses reduced
+worst-input gate leakage by 96–97% relative to the original pulses. Nevertheless, three-round
+logical failure fell in X and rose in Z at every gap. At 160 μm the reference rates changed
+from 8.01443% to 7.77298% in X and from 7.94806% to 8.33827% in Z. Lower gate leakage alone
+does not predict better memory performance in both bases.
 
 1 Introduction
 
@@ -61,19 +60,19 @@ separate physical evolutions; the matched product is constructed from the full o
 into the shared circuit indicate separate evaluations, not a mixture. The independent BB72
 benchmark checks software only; it does not supply any BB8 gate or failure probability.
 
-1. Physical model: Q2 varies the metal-edge gap of two rows of transmons; Gmsh and four Palace electrostatic solves provide C(s). The full inverse sets charge interactions. Q1 varies four cross-pair terms at 100 µm. The same pulses drive 16 dressed inputs.
+1. Physical model: Q2 varies the metal-edge gap of two rows of transmons; Gmsh and four Palace electrostatic solves provide C(s). The full inverse sets charge interactions. Q1 varies four cross-pair terms at 100 µm with a frozen waveform. Q2 compares the original pulse policy and gap-specific recalibration.
 2. Gate output and controls: Pauli plus uniform erasure fails the event test. Retain the joint live state in each of 16 leakage sectors; check overlap and final leakage. Score the full process, a product of its own prepared pair marginals, and a separate propagation with cross terms off at the same gap.
 3. Circuit and decoding: one joint insertion replaces two of 96 CNOTs in round 1, layer 1. After three rounds, 32 record bits give 16 detectors and two logical outcomes. Frozen BP+OSD predicts from detectors alone; BP+LSD scores the same records. Either wrong bit fails.
 4. Risk and checks: sum failure over sectors at their Born weights. Compare full and matched at fixed strength, each curve to its own zero, and full to off at the same gap. Cross-check with the nominal 52 × 50,000 sampled shots, three Q2 resolutions and readout variants; use the endpoint flags separately to measure coincidence and test selective reset.
 
-Reproducibility. In the BB8 circuit and coupling archive
-(https://github.com/thewill-i-am/qldpc_codes/tree/a47a39e1423560bbcd3424131c1fb2c1959d9189),
-scripts/verify_final_report.py checks the coupling grid and nominal counts. The spacing
-handoffs
+Reproducibility. The BB8 circuit archive
+(https://github.com/thewill-i-am/qldpc_codes/tree/a47a39e1423560bbcd3424131c1fb2c1959d9189) and
+spacing handoffs
 (https://github.com/thewill-i-am/qldpc_codes/tree/31894aa6840c3fc069505c02da16c7021654267f/docs/experiments/E9S_2026-11-27_spacing-em)
-pin the nonnominal matrices. The companion README gives commands to check the figures and
-Final_Report_Q2_four_gap_rates.csv (288 rows). Replaying the wavefunctions additionally
-requires the physical endpoints and frozen decoder effects.
+identify the baseline and matrices. In the recalibration worktree,
+experiments/leakage_retune/logical/report.py verifies the retuned Q1 and Q2 curves from the
+saved sector states and decoder effects. The companion README links the original and
+recalibrated data for each figure.
 
 3.1 From two rows of metal to two scheduled gates
 
@@ -83,12 +82,11 @@ wide. Both rows move symmetrically. The 20 μm tip gap within a pair, 30 μm
 clearance and 2920 × 3000 μm footprint remain fixed. The stack includes 280 μm of silicon
 (ϵ_(r) = 11.45), a 2.2 μm glass cover (assumed ϵ_(r) = 4) and a grounded sheet above the glass.
 
-Figure 2: One insertion in three syndrome rounds. Left: signal metal from the archived nominal
-polygons, at common scale; s is the shortest row-to-row edge gap. Center: solid links are
-intended; dashed links are parasitic. Right: the two dark slots in the first column receive the
-joint process. Each column is one layer of eight CNOTs.
+Figure 2: (a) The row gap s = 100 μm is measured between facing metal tips. (b) Solid links
+join intended pairs; dashed links connect different pairs. (c) The two dark slots mark the
+joint insertion in round 1, layer 1.
 
-Rows (top to bottom): X1 → D5 and X0 → D4. Four dashed cross-row links: X0–X1, X0–D5, D4–X1 and D4–D5. The joint process occupies two of eight CNOT slots in round 1, layer 1.
+Nominal layout: s = 100 µm between the facing vertical metal tips, as marked by the arrow. Within each row the facing-tip gap stays at 20 µm. Rows (top to bottom): X1 → D5 and X0 → D4. Four dashed cross-row links: X0–X1, X0–D5, D4–X1 and D4–D5. The joint process occupies two of eight CNOT slots in round 1, layer 1.
 
 For each gap, Gmsh [6] supplies a 2 μm near-edge mesh. Palace 0.16.0 [7] solves four
 third-order electrostatic problems, exciting one island at a time with the others grounded. The
@@ -104,21 +102,21 @@ microwaves. In terminal order (X0, D4, X1, D5), the assumed E_(J, max 
 loading. A transmon’s lowest two levels encode a qubit; a flux pulse near the |11⟩–|20⟩
 crossing can produce a conditional phase and temporarily populate higher levels [8, 9]. A
 multilevel solver propagates all 16 dressed computational inputs. Flux-driven CZs and microwave
-target rotations approximate the two CNOTs. Pulses, carriers and frame updates stay at their
-100 μm settings.
+target rotations approximate the two CNOTs. The original policy transfers the same 100 μm
+pulses to every gap. The second policy calibrates one waveform per gap: 65 smoothly
+interpolated flux offsets on each CZ hold, microwave rotations and frame updates are optimized
+for gate leakage and overlap. All four waveforms retain the original 2031.74 ns block and are
+frozen before logical scoring.
 
-The nonnominal matrices passed the geometry, solver, signed-matrix and inverse checks used for
-intake. For those gaps the propagator uses a fourth-order split step throughout; the nominal
-archive uses stationary acceleration on intervals where its local test passed. Neither
-agreement of the numerical propagators nor convergence of a linear solve establishes
-convergence with mesh size or exterior boundary.
+The nonnominal matrices passed geometry, solver and inverse checks. Nonnominal gates use a
+fourth-order split step; the original nominal archive also uses verified stationary
+acceleration. The nominal extraction did not meet the mesh/order convergence criteria;
+exterior-domain convergence remains untested.
 
-In round 1, layer 1, the joint output replaces X0 → D4 and X1 → D5 (Stim 8 → 4 and 9 → 5). The
-remaining 94 CNOTs, scheduled resets, measurements and operation-dependent SI1000 noise at
-p = 10⁻³ stay in place [10, 11]. No additional decoherence rate is inferred from pulse
-duration. At original seeds 71101 and 71102, a rebuild of the corrected software baseline
-reproduced 1,601 and 1,548 failures in two fixed runs of 20,000 shots. This checks the circuit,
-not the driven gate.
+The joint block replaces Stim CNOTs 8 → 4 and 9 → 5. All other gates, resets, measurements and
+SI1000 noise (p = 10⁻³) retain their scheduled positions [10, 11]. No extra decoherence rate is
+inferred from pulse duration. The baseline reproduced 1,601 and 1,548 failures in 20,000 shots
+each at seeds 71101 and 71102, a check of the circuit alone.
 
 3.2 Why the circuit retains coherence and leakage
 
@@ -137,13 +135,15 @@ error missed by up to 0.009881 in circuit. Each approximation exceeded the absol
 of 16 circuit contexts. These failures rule out the tested reduction, not the Pauli noise
 already specified for the rest of the circuit.
 
-The replacement instead keeps all 16 four-bit leakage flags in the dressed output frame. Within
-each flag sector the live qubits retain their joint state. Inter-sector coherence is dropped
-because the declared continuation and readout do not mix the sectors coherently. Six responses
-test sensitivity to how leaked qubits behave: a CNOT touching a leaked qubit either does
-nothing (dark) or depolarizes its sole live partner; a leaked measurement returns one with
-probability 0, 1/2 or 1 before baseline readout noise. Data flags persist; an ancilla flag
-clears at its scheduled reset. No flag reaches the decoder and no shot is discarded.
+The replacement instead keeps all 16 four-bit leakage flags in the dressed output frame. In the
+no-leakage sector, the circuit continues from MρM^(†) with its original weight: coherent gate
+errors survive, and the remaining operations follow the scheduled SI1000 model. Within each
+flag sector the live qubits retain their joint state. Inter-sector coherence is dropped because
+the declared continuation and readout do not mix the sectors coherently. Six responses test
+sensitivity to how leaked qubits behave: a CNOT touching a leaked qubit either does nothing
+(dark) or depolarizes its sole live partner; a leaked measurement returns one with probability
+0, 1/2 or 1 before baseline readout noise. Data flags persist; an ancilla flag clears at its
+scheduled reset. No flag reaches the decoder and no shot is discarded.
 
 3.3 Constructing the two controls
 
@@ -175,20 +175,22 @@ their Born weights and over circuit noise. A secondary BP plus localized statist
 
 4.1 Q1: Coupling and dependence give different answers
 
-At nominal coupling in X memory, turning on the cross terms lowered failure from 8.241% to
-8.182% under the dark/fair response (Fig. 3, solid circles). Yet retaining dependence raised
-failure: the independent output at the same a = 1 scored 8.132%. In Z memory the full rate
-first dipped, then rose to 8.054%, below the matched 8.167%. The full-minus-matched differences
-at a = 1 are therefore +0.050 and −0.113 percentage points (pp), respectively. Each sign held
-across all six responses in its basis.
+Figure 3 isolates pair dependence before and after recalibration. Moving along a curve changes
+four couplings at fixed controls; comparing the two curves at the same a removes dependence
+while preserving the prepared pair marginals. At a = 1, full versus matched failure is 7.80994%
+versus 7.80852% in X, and 8.41634% versus 8.44877% in Z. The corresponding full-minus-matched
+differences are +0.00142 and −0.03242 percentage points (pp). The original pulse gave larger
+differences of the same signs: +0.050 and −0.113 pp.
 
-Figure 3: Dependence at fixed geometry. Each marker is an exact three-round BP+OSD probability
-at 100 μm with dark continuation and a fair leaked readout bit. Compare markers vertically to
-isolate dependence; follow one curve to compare with its own physical zero. Lines connect
-evaluated strengths only. Source: BB8 coupling grid.
+Figure 3: Logical failure versus coupling at the fixed 100 μm layout. Top: original waveform.
+Bottom: waveform recalibrated at a = 1. Each stays fixed through its own sweep. Points are
+exact three-round BP+OSD probabilities under dark/fair readout. The bottom panels use different
+vertical scales to resolve the matched-control differences. Lines connect evaluated strengths
+only.
 
 Solid circles: full four-transmon process. Dashed open squares: own matched product.
 
+Original pulse
    a  X full (%)  X matched (%)  Z full (%)  Z matched (%)
    0    8.241026       8.204595    7.959755       7.995018
 0.25    8.230501       8.193625    7.940609       7.963323
@@ -196,88 +198,167 @@ Solid circles: full four-transmon process. Dashed open squares: own matched prod
 0.75    8.199157       8.154955    7.986754       8.049153
    1    8.182180       8.132315    8.054116       8.167303
 
+Recalibrated pulse
+   a  X full (%)  X matched (%)  Z full (%)  Z matched (%)
+   0    7.792547       7.777233    8.436435       8.474953
+0.25    7.775541       7.767148    8.407341       8.432290
+0.50    7.768794       7.765040    8.392538       8.411776
+0.75    7.777814       7.776249    8.394464       8.416108
+   1    7.809944       7.808521    8.416342       8.448767
+
 The doubling test uses p_(L)(a)/p_(L)(0) for the same curve, not the ideal-window software
 baseline (7.7375% in X, 7.7483% in Z). Across five strengths, two bases, six responses and two
-curves, the 120 BP+OSD ratios ranged from 0.990992 to 1.021549. None doubled; the grid does not
-exclude a crossing between or beyond its points. BP+LSD agreed on the sign of the dependence
-contrast in all 60 strength, basis and response settings.
+curves, the 120 BP+OSD ratios ranged from 0.992545 to 1.005464 with the recalibrated pulse,
+versus 0.990992 to 1.021549 originally. Neither sweep reached two.
 
 4.2 What the sampled records could resolve
 
-The curves have no shot noise: they sum the finite model. A separate Monte Carlo check retained
-50,000 shots in each of 52 nominal configurations (two streams, fixed stopping, master seed
-2026111007). In the a = 1, X, dark/fair example, full failed on 4,082 shots and matched on
-4,158. The sampled difference, −0.152 pp, has the opposite sign from the exact +0.050 pp. Its
-simultaneous 95% interval, [−0.966, +0.662] pp, contains both zero and the exact difference.
-Individual rates use Wilson intervals; simultaneous differences use Bonferroni-adjusted
-Clopper–Pearson bounds. All 48 nominal contrast intervals included zero. With both decoders
-applied to the same 2.6 million records, none of 52 paired McNemar tests rejected equal failure
-rates after Holm correction. Neither a dependence sign nor a decoder advantage was
-statistically resolved.
+The curves sum the finite model without shot noise. For the original pulses, 52 nominal
+configurations used 50,000 shots each (two streams, fixed stopping, master seed 2026111007). In
+X memory at a = 1 with dark/fair response, full failed on 4,082 shots and matched on 4,158. The
+sampled difference was −0.152 pp; its simultaneous 95% interval [−0.966, +0.662] pp contains
+zero and the exact +0.050 pp. All 48 contrast intervals included zero; none of 52 paired
+decoder tests rejected equal failure after Holm correction. A separate recalibrated-pulse check
+sampled 50,000 shots per gap, basis and arm under dark/fair continuation (1.6 million records).
+At 100 μm, the full process failed in 3,809 X and 4,241 Z shots; the pointwise 95% Wilson
+intervals were [7.389, 7.854]% and [8.241, 8.729]%, respectively.
 
-4.3 Q2: Fixed pulses across four physical gaps
+4.3 Q2: How the four physical gaps change the coupling
 
-Moving the rows farther apart reduced both the D4–D5 branch capacitance and the corresponding
-charge coefficient (Table 1). That ordering does not carry over to all gate metrics: only
-120 μm reached 99% target overlap. At 160 μm, overlap was 98.990% and worst-input final leakage
-was 0.589%, against limits of 99% and 0.10%. Mean leakage also exceeded 0.10%. None of the four
-fixed-pulse gates qualified.
+All four spacings use the island dimensions, stack and within-row tip gap. Only the distance
+between the two rows changes. Moving the rows changes the entire Maxwell matrix. Figure 4
+follows the D4–D5 parasitic link, from the mutual capacitance of the two data islands to its
+coefficient in the driven Hamiltonian.
 
-Table 1: Gate quality with the 100 μm pulses. Mutual capacitance is −C_(D4, D5); the charge
-coefficient is 4e²(C⁻¹)_(D4, D5)/h. Overlap and mean leakage are for the full two-CNOT block.
-Worst leakage is evaluated with cross terms present and absent. Source: Maxwell handoffs and
-reference-step gate checkpoints.
+Figure 4: Electrical coupling and worst-input final leakage at the four simulated gaps. (a,b)
+D4–D5 mutual capacitance and its charge coefficient 4e²(C⁻¹)_(D4, D5)/h. (c,d) Leakage after
+the same two-CNOT block. Each off control uses its full process’s waveform without further
+fitting; only the recalibrated full process falls below the limit at every gap.
 
-Gap (µm)  Mutual (aF)  Charge (MHz)  Overlap (%)  Mean leak (%)  Worst: full (%)  off (%)
-      80       299.80      0.136544       98.657          0.405            1.801    1.225
-     100       241.45      0.109982       98.977          0.297            1.254    0.860
-     120       200.41      0.091295       99.216          0.232            0.934    0.646
-     160       144.84      0.065992       98.990          0.163            0.589    0.440
+Gap (µm)  D4–D5 mutual (aF)  D4–D5 charge term (MHz)
+      80             299.80                 0.136544
+     100             241.45                 0.109982
+     120             200.41                 0.091295
+     160             144.84                 0.065992
 
-Figure 4: Failure at fixed pulses. Markers show BP+OSD rates for dark/fair leakage at the
-reference step; bars span six leakage responses, not sampling intervals. The three arms are
-offset for visibility. Source: four-gap decoded-rate archive.
+Worst-input leakage (%), limit 0.10%:
+Gap (µm)  Original full  Original off  Retuned full  Retuned off
+      80       1.801374      1.225338      0.068936     0.763130
+     100       1.254050      0.860466      0.041722     0.517751
+     120       0.933784      0.645656      0.028620     0.336824
+     160       0.588604      0.439857      0.015681     0.173011
 
-Memory  Gap (µm)              Arm  Dark/fair (%)  Six-response range (%)
-     X        80             Full       8.166494       8.154119–8.265369
-     X        80      Own matched       8.099568       8.052909–8.256789
-     X        80  Cross terms off       8.244323       8.224492–8.310240
-     X       100             Full       8.182180       8.174895–8.251354
-     X       100      Own matched       8.132315       8.100448–8.244326
-     X       100  Cross terms off       8.241026       8.229144–8.285806
-     X       120             Full       8.062495       8.058449–8.111949
-     X       120      Own matched       8.025168       8.003822–8.106926
-     X       120  Cross terms off       8.099057       8.091958–8.132263
-     X       160             Full       8.014433       8.012149–8.044964
-     X       160      Own matched       7.991504       7.982425–8.042009
-     X       160  Cross terms off       8.038997       8.037823–8.059601
-     Z        80             Full       8.139629       8.137020–8.139629
-     Z        80      Own matched       8.323344       8.310173–8.323344
-     Z        80  Cross terms off       7.984569       7.984566–8.006096
-     Z       100             Full       8.054116       8.054113–8.056199
-     Z       100      Own matched       8.167303       8.165819–8.167303
-     Z       100  Cross terms off       7.959755       7.959753–7.980365
-     Z       120             Full       7.992236       7.992233–7.996152
-     Z       120      Own matched       8.065915       8.065910–8.067787
-     Z       120  Cross terms off       7.937740       7.937737–7.956988
-     Z       160             Full       7.948059       7.948056–7.952523
-     Z       160      Own matched       7.983838       7.983835–7.992118
-     Z       160  Cross terms off       7.930674       7.930672–7.944820
+Halving the D4–D5 coefficient does not imply halving the decoded failure probability.
 
-At each resolution, 160 μm had the lowest full-process BP+OSD failure in all 12 comparisons
-(two bases by six responses, held fixed across gaps). Full Z failure decreased at each gap; the
-80/100 μm ordering in X depended on the leakage response. The smallest lead over the
-second-lowest rate was 0.04173 pp. With charge cutoff 22, the three settings were nine levels
-per transmon at 0.0125 or 0.00625 ns (the latter is the reference), and eleven at 0.0125 ns.
-Changing step or level count moved a full-process BP+OSD rate by at most 0.000031 pp.
+4.4 Q2: What changes when each gap has its own pulse?
+
+Increasing the metal-edge gap from 80 to 160 μm reduced the D4–D5 mutual capacitance from
+299.80 to 144.84 aF. Under the original pulse policy, all four layouts missed the worst-leakage
+target. With a separately frozen pulse at each gap, all four passed both leakage targets and
+the overlap target at all three numerical resolutions (Table 1).
+
+Table 1: Gate performance before and after recalibration. All entries except the gap are
+percentages at the reference resolution. Targets: overlap  ≥ 99%; mean and coherent worst-input
+leakage each  ≤ 0.10%. The gate block and its duration are unchanged.
+
+Gap (µm)  Worst old (%)  Worst new (%)  Mean old (%)  Mean new (%)  Overlap old (%)  Overlap new (%)
+      80        1.80137        0.06894       0.40538       0.01803         98.65667         99.06470
+     100        1.25405        0.04172       0.29733       0.01087         98.97748         99.15173
+     120        0.93378        0.02862       0.23202       0.00751         99.21614         99.15237
+     160        0.58860        0.01568       0.16309       0.00413         98.98974         99.31783
+
+Figure 5: Full-process logical failure for the two pulse policies. Both panels use the same
+vertical scale, frozen BP+OSD and the dark/fair reference response. Points compare simulated
+layout–pulse combinations, not manufactured devices.
+
+Gap (µm)  X original (%)  X retuned (%)  Z original (%)  Z retuned (%)
+      80        8.166494       7.830599        8.139629       8.337958
+     100        8.182180       7.809944        8.054116       8.416342
+     120        8.062495       7.792156        7.992236       8.458359
+     160        8.014433       7.772982        7.948059       8.338274
+
+Retuning lowered full-process failure in X and raised it in Z at every gap, under all six
+response rules and both decoders. At 160 μm, the dark/fair X rate fell from 8.01443% to
+7.77298%; the Z rate rose from 7.94806% to 8.33827%. Originally, 160 μm ranked lowest in both
+memories. After retuning, 160 μm ranked lowest in X, but 80 μm ranked lowest in Z, only
+0.000315 pp below 160 μm in the illustrated setting. The ranking held at nine levels with
+0.0125 or 0.00625 ns steps and eleven levels with 0.0125 ns steps (cutoff 22).
 
 The Q2 doubling test divides full by off at the same gap, holding basis, response and decoder
-fixed. The largest of 96 reference ratios (four gaps, 12 contexts, two decoders) was 1.01943.
-At 80 μm the full X marker lies above its matched product but below off; the Z ordering
-reverses (Fig. 4). This is why switching off coupling is a different control from removing
-dependence.
+fixed. The largest of 96 reference ratios (four gaps, 12 contexts, two decoders) was 1.002350
+after recalibration, versus 1.019430 with the original pulses. Neither policy showed a twofold
+penalty. Within each comparison, full and off use the identical waveform; only the four
+cross-pair Hamiltonian terms differ.
 
-4.4 Endpoint leakage: coincidence versus the effect of a reset
+4.5 Spacing controls: full, matched and cross terms off
+
+Figure 6 gives the arm-by-arm comparison behind the same-gap test. Circles and squares compare
+outputs with identical pair marginals; circles and diamonds compare two physical propagations
+under the same pulses. Top and bottom rows repeat these comparisons under the original and
+recalibrated pulse policies, respectively.
+
+Figure 6: Decoded failure by physical gap and comparator (BP+OSD, reference step). Markers show
+the dark/fair response; bars span all six leakage responses and are not confidence intervals.
+Small horizontal offsets separate arms evaluated at the same gap. The bottom panels magnify
+their respective vertical ranges.
+
+  Policy  Memory  Gap (µm)              Arm  Dark/fair (%)  Six-response range (%)
+Original       X        80             Full       8.166494       8.154119–8.265369
+Original       X        80          Matched       8.099568       8.052909–8.256789
+Original       X        80  Cross terms off       8.244323       8.224492–8.310240
+Original       X       100             Full       8.182180       8.174895–8.251354
+Original       X       100          Matched       8.132315       8.100448–8.244326
+Original       X       100  Cross terms off       8.241026       8.229144–8.285806
+Original       X       120             Full       8.062495       8.058449–8.111949
+Original       X       120          Matched       8.025168       8.003822–8.106926
+Original       X       120  Cross terms off       8.099057       8.091958–8.132263
+Original       X       160             Full       8.014433       8.012149–8.044964
+Original       X       160          Matched       7.991504       7.982425–8.042009
+Original       X       160  Cross terms off       8.038997       8.037823–8.059601
+Original       Z        80             Full       8.139629       8.137020–8.139629
+Original       Z        80          Matched       8.323344       8.310173–8.323344
+Original       Z        80  Cross terms off       7.984569       7.984566–8.006096
+Original       Z       100             Full       8.054116       8.054113–8.056199
+Original       Z       100          Matched       8.167303       8.165819–8.167303
+Original       Z       100  Cross terms off       7.959755       7.959753–7.980365
+Original       Z       120             Full       7.992236       7.992233–7.996152
+Original       Z       120          Matched       8.065915       8.065910–8.067787
+Original       Z       120  Cross terms off       7.937740       7.937737–7.956988
+Original       Z       160             Full       7.948059       7.948056–7.952523
+Original       Z       160          Matched       7.983838       7.983835–7.992118
+Original       Z       160  Cross terms off       7.930674       7.930672–7.944820
+ Retuned       X        80             Full       7.830599       7.830564–7.835866
+ Retuned       X        80          Matched       7.828315       7.827599–7.836572
+ Retuned       X        80  Cross terms off       7.824653       7.823570–7.854009
+ Retuned       X       100             Full       7.809944       7.809799–7.813809
+ Retuned       X       100          Matched       7.808521       7.808198–7.813570
+ Retuned       X       100  Cross terms off       7.792547       7.791491–7.809864
+ Retuned       X       120             Full       7.792156       7.792146–7.794732
+ Retuned       X       120          Matched       7.790909       7.790672–7.794436
+ Retuned       X       120  Cross terms off       7.780978       7.780073–7.794624
+ Retuned       X       160             Full       7.772982       7.772946–7.774278
+ Retuned       X       160          Matched       7.772188       7.772022–7.774053
+ Retuned       X       160  Cross terms off       7.764833       7.764583–7.771497
+ Retuned       Z        80             Full       8.337958       8.331055–8.337958
+ Retuned       Z        80          Matched       8.381601       8.373229–8.381601
+ Retuned       Z        80  Cross terms off       8.399237       8.358715–8.399237
+ Retuned       Z       100             Full       8.416342       8.411935–8.416342
+ Retuned       Z       100          Matched       8.448767       8.443482–8.448767
+ Retuned       Z       100  Cross terms off       8.436435       8.414593–8.436435
+ Retuned       Z       120             Full       8.458359       8.455385–8.458359
+ Retuned       Z       120          Matched       8.483605       8.480112–8.483605
+ Retuned       Z       120  Cross terms off       8.459601       8.448206–8.459601
+ Retuned       Z       160             Full       8.338274       8.336672–8.338274
+ Retuned       Z       160          Matched       8.352661       8.350755–8.352661
+ Retuned       Z       160  Cross terms off       8.331194       8.327014–8.331194
+
+For example, at 160 μm after recalibration the full, matched and off rates are 7.77298%,
+7.77219% and 7.76483% in X, compared with 8.33827%, 8.35266% and 8.33119% in Z. At this gap the
+full process has lower Z failure than the matched product but higher failure than the physical
+off control. Neither comparison alone estimates the effect of changing the pulse policy; that
+comparison is shown in Fig. 5.
+
+4.6 Original pulses: endpoint leakage and selective reset
 
 Let L mean that at least one transmon is leaked at the end of the physical block for the actual
 BB8 input, and F mean that the shot fails. For sector u the subnormalized state ρ_(u)
@@ -287,10 +368,9 @@ all eight dark/fair full-process rates within 4.2 × 10⁻¹⁷ in probabili
 the leaked shots failed, but only 1.49% of X failures and 1.31% of Z failures coincided with
 leakage (Table 2).
 
-Table 2: Endpoint leakage and ideal selective reset. Probabilities are percentages; the last
-column gives the signed reduction P(F) − P_(reset)(F) in percentage points. All use the
-reference step, full process, BP+OSD and dark/fair response. Source: archived sector states and
-decoder effects.
+Table 2: Selective reset with the original pulses. Probabilities are percentages; the last
+column gives P(F) − P_(reset)(F) in percentage points. All use the reference step, full
+process, BP+OSD and dark/fair response. Recalibrated rates in Fig. 5 involve no reset.
 
 Gap (µm)  Basis      P(L)  P(F|L)   P(L|F)      P(F)  Reset (%)  Drop (pp)
      120      X  0.230390  52.124  1.48947  8.062495   8.056826  +0.005669
@@ -304,7 +384,7 @@ noise or detector information is added. Coincidence does not measure how many fa
 prevents: preparing zero cannot restore unknown quantum information. The drop in the last
 column is a net change over all shots.
 
-4.5 External software check: three BB72 graph coordinates
+4.7 External software check: three BB72 graph coordinates
 
 A separate fixed-shot comparison used Bravyi et al.’s released [[72, 12, 6]] simulator and the
 blue diamonds in their Fig. 3a [1]. Here q is the probability of any residual logical Pauli on
@@ -339,39 +419,35 @@ differ only in how the pair outputs occur together and how the remaining circuit
 dependence. The opposite X and Z signs at nominal coupling show what a single gate-error or
 leakage number misses. They do not imply a universal benefit or penalty from correlations.
 
-Why does the widest gap still fail the gate test? Even with parasitic terms off, worst leakage
-falls from 0.860% at 100 μm to 0.440% at 160 μm, still 4.4 times the limit. Changing the full
-matrix also changes the local mode energies and intended interactions seen by the fixed pulses.
-The data do not isolate which change lowers the decoded rate. Nor did the separate bounded
-pulse searches at 80, 120 and 160 μm produce qualified controls. An engineering comparison of
-retuning would require freezing a candidate, then testing its gate quality and decoded risk
-independently at the same gap.
+Why can lower leakage accompany higher logical failure? At 160 μm in Z memory, recalibration
+lowered P(F ∩ L) by 0.06855 pp but raised P(F ∩ ¬L) by 0.45877 pp (reference resolution,
+BP+OSD, dark/fair response). The net increase was 0.39021 pp. Here ¬L means no leakage at the
+block endpoint; it does not exclude a temporary excursion during a gate. The decomposition
+locates the increase without identifying a unique physical fault. The gate objective rewards
+computational return and target overlap; it does not minimize either memory’s decoded failure.
 
 Which uncertainties matter? Time-step and level checks test evolution for a given matrix; mesh
-size, field order and exterior padding affect the matrix itself. At the original step,
-switching to framed occupation readout reversed the full-minus-off sign in six of twelve X
-cases at 80 μm and none of 24 cases at 160 μm. The latter still ranked lowest in all 36 BP+OSD
-comparisons across three readout variants. None selects a device response: a later coherent
-gate could return amplitude treated as leaked here. More shots would narrow sampling intervals
-without resolving that uncertainty.
+size, field order and exterior padding affect the matrix itself. At the original step with the
+original pulses, switching to framed occupation readout reversed the full-minus-off sign in six
+of twelve X cases at 80 μm and none of 24 cases at 160 μm. The latter still ranked lowest in
+all 36 BP+OSD comparisons across three readout variants. None selects a device response: a
+later coherent gate could return amplitude treated as leaked here. More shots would narrow
+sampling intervals without resolving that uncertainty. In a reduced-model stress test, a common
+flux offset of ±0.0001 Φ₀ on both CZ pulses broke the gate targets at every gap.
 
 6 Conclusion
 
-Matching the two gate pairs individually did not reproduce the decoded risk of their joint
-output. At nominal coupling, keeping the dependence raised failure in X memory and lowered it
-in Z memory, even though switching the cross terms on rather than off lowered X failure in the
-dark/fair example. The choice of comparison therefore changes the answer. Exact finite-model
-probabilities identified these signs; the nominal Monte Carlo sample resolved neither. Neither
-coupling curve doubled relative to its own zero-coupling rate.
-
-Across four layouts, 160 μm gave the lowest full-process BP+OSD failure under the fixed pulses.
-The largest same-gap full/off ratio was 1.01943, far below two. Yet even the widest gap missed
-the gate targets: worst leakage was 0.589% against a 0.10% limit. Fewer than 1% of failures at
-this gap coincided with endpoint leakage in either memory. An ideal selective reset reduced
-all-shot failure by just 0.00503 pp in X and 0.00851 pp in Z; it cannot restore the state lost
-during the gate. The ranking therefore identifies a layout to test, not a safe spacing.
-Propagating mesh and boundary variations through the decoder at 120 and 160 μm would test that
-ranking before a comparison with independently qualified pulses and device-checked readout.
+Matching the pair outputs changed the model’s decoded failure even at fixed coupling and input.
+At nominal strength, dependence raised failure in X and lowered it in Z under the dark/fair
+response for both pulse policies. At the five tested strengths, no Q1 curve doubled relative to
+its own zero-coupling rate. Recalibration met the modeled gate targets at all four gaps, yet
+improved the three-round X memory and worsened the Z memory at every gap. With recalibrated
+pulses, the largest same-gap full/off ratio was 1.00235; the tested settings show no twofold
+penalty. The lowest-failure layout–pulse combination depends on the memory basis: 160 μm for X,
+80 μm for Z. In Z, the latter led 160 μm by only 0.000315 pp under reference BP+OSD with
+dark/fair response; this modeled difference does not establish a preferred device spacing. A
+fabricated device would additionally require characterized flux delivery, readout and
+electromagnetic uncertainty margins.
 
 7 Contributions
 

@@ -1,0 +1,245 @@
+{
+  "gap_um": 80,
+  "waveform": {
+    "microwave": [
+      {
+        "node": 1,
+        "start_ns": 540,
+        "duration_ns": 80,
+        "angle": 1.5707963267948966,
+        "phase": -1.5707963267948966,
+        "carrier_GHz": 2.1525694929677286,
+        "scale": 1.0050967733655045,
+        "envelope": "sin2",
+        "drag_ns": 4.220837610850539,
+        "detuning_MHz": 1.0380095764247221,
+        "phase_offset": 3.2824161922140203,
+        "origin_ns": 540
+      },
+      {
+        "node": 1,
+        "start_ns": 620,
+        "duration_ns": 80,
+        "angle": 3.141592653589793,
+        "phase": 0,
+        "carrier_GHz": 2.1525694929677286,
+        "scale": 0.9212933787201492,
+        "envelope": "sin2",
+        "drag_ns": 2.9871679378837994,
+        "detuning_MHz": -0.7508218660858366,
+        "phase_offset": 3.676625418908323,
+        "origin_ns": 540
+      },
+      {
+        "node": 1,
+        "start_ns": 1313.1307469348549,
+        "duration_ns": 80,
+        "angle": 1.5707963267948966,
+        "phase": -1.5707963267948966,
+        "carrier_GHz": 2.1525694929677286,
+        "scale": 1.0805636013058766,
+        "envelope": "sin2",
+        "drag_ns": 2.1033090087483526,
+        "detuning_MHz": 1.733190204743297,
+        "phase_offset": 3.876034725751004,
+        "origin_ns": 540
+      },
+      {
+        "node": 1,
+        "start_ns": 1393.1307469348549,
+        "duration_ns": 80,
+        "angle": 3.141592653589793,
+        "phase": 0,
+        "carrier_GHz": 2.1525694929677286,
+        "scale": 0.9550993205504531,
+        "envelope": "sin2",
+        "drag_ns": 2.55567221954889,
+        "detuning_MHz": -0.9813070956728008,
+        "phase_offset": 1.9057773244427263,
+        "origin_ns": 540
+      },
+      {
+        "node": 3,
+        "start_ns": 1633.1307469348549,
+        "duration_ns": 80,
+        "angle": 1.5707963267948966,
+        "phase": -1.5707963267948966,
+        "carrier_GHz": 2.212488167173259,
+        "scale": 1.0188515712797883,
+        "envelope": "sin2",
+        "drag_ns": 3.139776313139579,
+        "detuning_MHz": -0.7464682699306385,
+        "phase_offset": 0.2654558025301277,
+        "origin_ns": 540
+      },
+      {
+        "node": 3,
+        "start_ns": 1713.1307469348549,
+        "duration_ns": 80,
+        "angle": 3.141592653589793,
+        "phase": 0,
+        "carrier_GHz": 2.212488167173259,
+        "scale": 1.005194253657349,
+        "envelope": "sin2",
+        "drag_ns": 2.427714859359199,
+        "detuning_MHz": 1.7042512591340526,
+        "phase_offset": 5.2630995305970245,
+        "origin_ns": 540
+      },
+      {
+        "node": 3,
+        "start_ns": 2401.735662024877,
+        "duration_ns": 80,
+        "angle": 1.5707963267948966,
+        "phase": -1.5707963267948966,
+        "carrier_GHz": 2.212488167173259,
+        "scale": 1.0047627766004412,
+        "envelope": "sin2",
+        "drag_ns": 1.2255533530647649,
+        "detuning_MHz": 0.28722036313833466,
+        "phase_offset": 10.40475406409574,
+        "origin_ns": 540
+      },
+      {
+        "node": 3,
+        "start_ns": 2481.735662024877,
+        "duration_ns": 80,
+        "angle": 3.141592653589793,
+        "phase": 0,
+        "carrier_GHz": 2.212488167173259,
+        "scale": 0.9678040336226488,
+        "envelope": "sin2",
+        "drag_ns": 2.0209810090282136,
+        "detuning_MHz": 0.16561002182048515,
+        "phase_offset": 4.245038812993309,
+        "origin_ns": 540
+      }
+    ],
+    "flux": [
+      {
+        "node": 0,
+        "start_ns": 700,
+        "amplitude": 0.21732240396794017,
+        "ramp_ns": 157.4057893265853,
+        "hold_ns": 298.31916828168426
+      },
+      {
+        "node": 2,
+        "start_ns": 1793.1307469348549,
+        "amplitude": 0.210992415161712,
+        "ramp_ns": 27.95369491499472,
+        "hold_ns": 552.6975252600328,
+        "shape": "quintic"
+      }
+    ],
+    "events": [
+      {
+        "physical_pair": [
+          0,
+          1
+        ],
+        "local_pair": [
+          0,
+          1
+        ],
+        "start_ns": 540,
+        "cz_start_ns": 700,
+        "cz_end_ns": 1313.1307469348549,
+        "end_ns": 1483.1307469348549
+      },
+      {
+        "external_slot_local_idle_start_ns": 1483.1307469348549,
+        "external_slot_local_idle_end_ns": 1633.1307469348549
+      },
+      {
+        "physical_pair": [
+          2,
+          3
+        ],
+        "local_pair": [
+          2,
+          3
+        ],
+        "start_ns": 1633.1307469348549,
+        "cz_start_ns": 1793.1307469348549,
+        "cz_end_ns": 2401.735662024877,
+        "end_ns": 2571.735662024877
+      }
+    ],
+    "frames": [
+      [
+        1313.1307469348549,
+        [
+          4.602708007818327,
+          0.24973100510912805,
+          -0.006048076695195581,
+          -0.011127426771884608
+        ]
+      ],
+      [
+        1483.1307469348549,
+        [
+          -0.06353896640910067,
+          -0.010108106892727032,
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        2401.735662024877,
+        [
+          -0.020594731409975364,
+          0.007757061629258598,
+          0.11029695553667551,
+          0.32780811329108406
+        ]
+      ],
+      [
+        2571.735662024877,
+        [
+          0.0,
+          0.0,
+          0.02528669188364977,
+          -0.004930546882039423
+        ]
+      ]
+    ],
+    "output_calibration_angles_rad": [
+      5.118843477042283,
+      3.3232730348306743,
+      -0.06617943912123063,
+      1.918328161841446
+    ],
+    "physical_duration_ns": 2031.735662024877,
+    "start_ns": 540,
+    "end_ns": 2571.735662024877
+  },
+  "screen_metrics": {
+    "average_target_overlap": 0.9906062853866527,
+    "average_final_leakage": 0.0032380419668613936,
+    "worst_final_leakage": 0.012610147035265085,
+    "isometry_defect": 6.828253231123823e-13
+  },
+  "independent_metrics": {
+    "average_target_overlap": 0.9906145727957676,
+    "average_final_leakage": 0.0032374078570689413,
+    "worst_final_leakage": 0.012610533937742696
+  },
+  "independent_method": "Pruned, lab IQ DOP853, moving basis + connection, K6",
+  "objective": 0.012691098084436619,
+  "training_source": "results/leakage_retune/screen/all80/candidate.json",
+  "source_sha256": "f4ae5e7ed3e5348496420c4881968f0da440da40eb261efad28c5a3867a1d435",
+  "model": {
+    "gap_um": 80,
+    "cap": 6,
+    "ramp_steps": 128,
+    "iq_dt": 0.5,
+    "knots": 25,
+    "local_levels": 9,
+    "matrix_path": "docs/experiments/E9S_2026-11-27_spacing-em/d80/dan_80.json",
+    "matrix_sha256": "8c7cdc59066bb0074a5563faea9d9c0932d7b06882c59bf9e811fd2a44f49a40",
+    "anchor_sha256": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+    "model_sha256": "11273bc449ccc434dd31525d194dcce5bb747364d9505154613d0790e4d4a2d4"
+  },
+  "status": "COMMISSIONING_PILOT_NOT_QUALIFIED"
+}

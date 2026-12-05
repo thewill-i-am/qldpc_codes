@@ -1,0 +1,151 @@
+{
+  "status": "FROZEN_BEFORE_INDEPENDENT_HOLDOUT",
+  "gap_um": 80,
+  "stage": "reduced_endpoint_screen",
+  "candidate": "experiments/leakage_retune/by_gap/d80/candidate.json",
+  "candidate_file_sha256": "956e0a6a07150523ec14649c04840d2e1784c7733cd6e3506751cc4b788e97b0",
+  "git_base": "1f995bc15b77531ad9250cfa1c5143931d0c81a2",
+  "explicit_fixed_controls": true,
+  "postselection": false,
+  "model": {
+    "gap_um": 80,
+    "cap": 6,
+    "ramp_steps": 256,
+    "iq_dt": 0.25,
+    "knots": 41,
+    "local_levels": 9,
+    "matrix_path": "docs/experiments/E9S_2026-11-27_spacing-em/d80/dan_80.json",
+    "matrix_sha256": "8c7cdc59066bb0074a5563faea9d9c0932d7b06882c59bf9e811fd2a44f49a40",
+    "anchor_sha256": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+    "model_sha256": "dc1cb8251a68e7ae27239866267f980e4572bfa696404a0d240621db1b64331a"
+  },
+  "screen_metrics": {
+    "average_target_overlap": 0.9906926335314791,
+    "average_final_leakage": 0.0019566264849022463,
+    "worst_final_leakage": 0.00754259213366093,
+    "isometry_defect": 1.8488234971202362e-13
+  },
+  "source": {
+    "source": "results/leakage_retune/screen/d80_offmin/sum.json",
+    "record_sha256": "07202cd8581a3b697cde1ff97b4a1c526a075fd3fbe25aee9a47a53983f9a707",
+    "coarse": {
+      "average_target_overlap": 0.9906989222188239,
+      "average_final_leakage": 0.0019566910051962427,
+      "worst_final_leakage": 0.007542619682914253,
+      "isometry_defect": 3.0448479303494873e-13
+    },
+    "fine": {
+      "average_target_overlap": 0.9906926335314791,
+      "average_final_leakage": 0.0019566264849022463,
+      "worst_final_leakage": 0.00754259213366093,
+      "isometry_defect": 1.8488234971202362e-13
+    }
+  },
+  "independent_column_readback": {
+    "average": 0.001956626484845434,
+    "worst": 0.007542592133531858,
+    "gram_error": 2.4239406291050233e-13,
+    "overlap": 0.9906926335314596
+  },
+  "dominant_dressed_leakage_rows": [
+    {
+      "total_excitation": 3,
+      "dominant_product_label": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "label_weight": 0.9988017730754016,
+      "worst_leakage_contribution": 0.0027525221328820785
+    },
+    {
+      "total_excitation": 3,
+      "dominant_product_label": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "label_weight": 0.9971904292345611,
+      "worst_leakage_contribution": 0.0021327805695339854
+    },
+    {
+      "total_excitation": 3,
+      "dominant_product_label": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "label_weight": 0.996979653922221,
+      "worst_leakage_contribution": 0.0008383842188947715
+    },
+    {
+      "total_excitation": 2,
+      "dominant_product_label": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "label_weight": 0.9973115806242546,
+      "worst_leakage_contribution": 0.0006555408257340943
+    },
+    {
+      "total_excitation": 4,
+      "dominant_product_label": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "label_weight": 0.9985295914655724,
+      "worst_leakage_contribution": 0.0002540218074946691
+    }
+  ],
+  "fine_finalist_comparison": "results/leakage_retune/screen/d80_readback/summary.json",
+  "selection": "Prefer overlap >= .9905 then minimize mean + worst leakage, frames fixed during readback.",
+  "evaluations_including_cartesian_maps_and_replays": 756698,
+  "evaluations_by_trace_directory": {
+    "results/leakage_retune/screen/d80_composite": 30282,
+    "results/leakage_retune/screen/d80_composite_bal": 518,
+    "results/leakage_retune/screen/d80_dense": 15452,
+    "results/leakage_retune/screen/d80_dense_orbit": 204640,
+    "results/leakage_retune/screen/d80_fringe": 11847,
+    "results/leakage_retune/screen/d80_hybrid": 315016,
+    "results/leakage_retune/screen/d80_hybrid_seed0_fit": 467,
+    "results/leakage_retune/screen/d80_hybrid_seed1_fit": 470,
+    "results/leakage_retune/screen/d80_hybrid_seed1_fit_bal": 518,
+    "results/leakage_retune/screen/d80_hybrid_seed4_fit": 467,
+    "results/leakage_retune/screen/d80_joint0": 301,
+    "results/leakage_retune/screen/d80_joint1": 301,
+    "results/leakage_retune/screen/d80_joint10": 301,
+    "results/leakage_retune/screen/d80_joint11": 301,
+    "results/leakage_retune/screen/d80_joint12": 301,
+    "results/leakage_retune/screen/d80_joint13": 301,
+    "results/leakage_retune/screen/d80_joint2": 301,
+    "results/leakage_retune/screen/d80_joint3": 301,
+    "results/leakage_retune/screen/d80_joint4": 301,
+    "results/leakage_retune/screen/d80_joint4_iq": 383,
+    "results/leakage_retune/screen/d80_joint5": 301,
+    "results/leakage_retune/screen/d80_joint6": 301,
+    "results/leakage_retune/screen/d80_joint7": 301,
+    "results/leakage_retune/screen/d80_joint8": 301,
+    "results/leakage_retune/screen/d80_joint9": 301,
+    "results/leakage_retune/screen/d80_joint_short": 9803,
+    "results/leakage_retune/screen/d80_long": 314,
+    "results/leakage_retune/screen/d80_offmin": 152476,
+    "results/leakage_retune/screen/d80_readback": 9,
+    "results/leakage_retune/screen/d80_short": 301,
+    "results/leakage_retune/screen/d80_short_iq": 382,
+    "results/leakage_retune/screen/d80_transit": 8457,
+    "results/leakage_retune/screen/d80_warm": 301,
+    "results/leakage_retune/screen/d80_warm_iq": 381
+  },
+  "resources": {
+    "logical_cpu": 2,
+    "blas_threads": 1,
+    "RLIMIT_AS_GiB": 3
+  }
+}

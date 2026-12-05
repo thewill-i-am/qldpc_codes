@@ -159,14 +159,14 @@ def art(slide, i, title):
     s = Scene()
     sections = ['','Physical layout','Controlled experiment','Model check','Q1   /   Coupling sweep',
                 'Q1   /   Size and uncertainty','Q2   /   Physical spacing','Q2   /   Gate qualification',
-                'Q2   /   Leakage and intervention','Conclusion']
+                'Q2   /   Failure with and without endpoint leakage','Conclusion']
     sources = ['', 'Nominal four-island model · Palace electrostatic extraction',
                'Corrected BB [[8,2,2]] baseline · three rounds · SI1000 at p = 0.001',
                'Frozen-controls local screen (VC) and BB8 context screen (ML)',
-               'Exact model · 100 µm · BP+OSD · dark continuation, fair leaked bit · pp = percentage points',
+               'Original pulses · 100 µm · BP+OSD · dark continuation, fair leaked bit · pp = percentage points',
                'Coupling grid: exact finite model · sampled contrasts: fixed nominal cohort',
                'Four-gap reference grid · BP+OSD curves · dark continuation, fair leaked bit',
-               'Two-CNOT gate metrics · full process · transferred 100 µm pulses',
+               'Two-CNOT gate metrics · full process · reference resolution',
                '160 µm · full process · reference step · BP+OSD · dark continuation, fair leaked bit',
                'ECSE 6969 · December 8, 2026']
     if i > 1:
@@ -192,7 +192,7 @@ def art(slide, i, title):
         s.text(621,460,'Keep the pair outputs fixed.',31,NAVY,True)
         s.text(621,516,'Does dependence between two\ngate pairs change decoded failure?',25,NAVY)
         s.line(38,618,1162,618,LINE)
-        s.text(40,632,'Di Bella, arXiv:2604.01040v2 (2026) · BB8 evidence through November 30, 2026',16,GRAY)
+        s.text(40,632,'Di Bella, arXiv:2604.01040v2 (2026) · BB8 fixed-pulse and recalibrated simulations',16,GRAY)
         s.text(1159,630,'01 / 10',18,GRAY,True,'right')
     elif i == 2:
         add_scene(slide,s,0)
@@ -222,7 +222,7 @@ def art(slide, i, title):
             s.text(x,298,l,23,c,True)
             s.text(x,350,v,44,c,True)
         s.text(42,470,'Values are maximum absolute probability differences, not logical failure rates.',21,GRAY)
-        bar(s,540,'Keep the joint live state within each leakage sector. Count every sector.',PALE,GREEN)
+        bar(s,540,'No endpoint leakage? Keep the actual gate output, including coherent errors.',PALE,GREEN,23)
     elif i == 5:
         grid = csv_rows(results.GRID)
         vals = {(r['basis'],r['arm'],float(r['scale'])):100*float(r['exact_finite_model_rate']) for r in grid
@@ -261,64 +261,55 @@ def art(slide, i, title):
         s.text(627,331,f'{d:+.3f} pp'.replace('-','−'),44,ORANGE,True)
         s.text(627,414,f'Simultaneous 95% interval:\n[{lo:+.3f}, {hi:+.3f}] percentage points'.replace('-','−'),23,NAVY)
         check(cover==len(diffs),'Revisit sampling conclusion')
-        bar(s,537,f'All {cover} nominal contrast intervals include zero. Neither sign is resolved.',size=24)
+        bar(s,537,'Retuned nominal full − matched:  X +0.0014 pp   /   Z −0.0324 pp',size=24)
     elif i == 7:
-        data = list(csv.DictReader(q2.verified_bytes(q2.REPORT_RATES).decode().splitlines()))
-        ref = [r for r in data if r['role']=='reference']
-        mx = max(float(r['p_full'])/float(r['p_off']) for r in ref)
-        rates = {(int(r['gap_um']),r['memory_basis']):100*float(r['p_full']) for r in ref
-                 if r['decoder']=='BP_OSD' and r['leaked_gate_rule']=='dark' and float(r['prob_one_if_leaked'])==.5}
-        series = [(b.upper()+' memory',[rates[d,b] for d in q2.GAPS],c,sq) for b,c,sq in [('x',GREEN,False),('z',PURPLE,True)]]
-        s.text(40,137,'Full-process failure per three-round shot (%)',23,NAVY,True)
-        legend(s,75,187,'X memory',GREEN)
-        legend(s,331,187,'Z memory',PURPLE,True)
-        charts.append(((40,232,598,269),q2.GAPS,series,(7.9,8.3,.1),True))
-        s.text(338,515,'Row-edge gap (µm)',24,GRAY,False,'center')
-        s.line(662,148,662,564,LINE,2)
-        s.text(698,155,'120 → 160 µm',32,NAVY,True)
-        for n,(b,c) in enumerate((('x',GREEN),('z',PURPLE))):
-            s.text(698,224+48*n,f'{b.upper()}:  {rates[120,b]:.4f}%  →  {rates[160,b]:.4f}%',25,c,True)
-        s.line(698,340,1155,340,LINE)
-        s.text(698,366,'Spatial doubling test',24,NAVY,True)
-        s.text(698,415,'Full / cross terms off at the same gap',21,GRAY)
-        s.text(698,466,f'{mx:.5f}×',40,BLUE,True)
-        s.text(698,527,f'Maximum of {len(ref)} reference comparisons',21,GRAY)
+        rows = csv_rows('experiments/leakage_retune/logical/four-gap-v1/rates.csv')
+        sel = {(int(r['gap_um']),r['basis']):r for r in rows if r['role']=='reference' and
+               r['decoder']=='BP_OSD' and r['bridge']=='dark' and float(r['leaked_one'])==.5}
+        s.text(40,132,'Failure per three-round shot (%)',22,NAVY,True)
+        legend(s,546,132,'Original pulses',BLUE)
+        legend(s,822,132,'Retuned per gap',ORANGE,True)
+        for j,b in enumerate(('x','z')):
+            x=40+573*j
+            s.text(x+272,182,b.upper()+' memory',26,NAVY,True,'center')
+            series=[(label,[100*float(sel[d,b][k]) for d in q2.GAPS],col,sq) for k,label,col,sq in
+                    [('p_fixed','Original pulses',BLUE,False),('p_retuned','Retuned per gap',ORANGE,True)]]
+            charts.append(((x,224,548,229),q2.GAPS,series,(7.6,8.6,.2),True))
+        s.text(600,465,'Row-edge gap (µm)',22,GRAY,False,'center')
+        bar(s,535,'Largest same-gap full / off ratio:   original 1.01943×   |   retuned 1.00235×',size=23)
     elif i == 8:
-        s.text(40,142,'Full two-CNOT process, using the same pulses at both gaps',26,GRAY)
+        s.text(40,142,'Worst endpoint leakage over gate inputs (%)',26,GRAY)
         s.rect(40,220,1120,62,NAVY)
-        cols = (63,642,831,1050)
-        for j,t in enumerate(('Gate metric','Target','120 µm','160 µm')):
+        cols = (63,502,687,876,1060)
+        for j,t in enumerate(('Pulse policy','80 µm','100 µm','120 µm','160 µm')):
             s.text(cols[j],234,t,24,WHITE,True,'left' if j==0 else 'center')
-        metrics = {d:q2.load(q2.GRIDS[d])['gates']['full/reference']['metrics'] for d in (120,160)}
-        rows = [('Mean target overlap','≥ 99%', 'average_target_overlap'),('Mean final leakage','≤ 0.10%', 'average_final_leakage'),
-                ('Worst-input final leakage','≤ 0.10%', 'worst_final_leakage')]
-        for k,(label,goal,key) in enumerate(rows):
+        metrics={int(r['gap_um']):r for r in csv_rows('experiments/leakage_retune/report/frozen-grid-v1/roles.csv') if r['role']=='reference'}
+        for k,(label,policy) in enumerate([('Original','original'),('Retuned per gap','retuned')]):
             yy = 297+69*k
             s.text(63,yy,label,25,NAVY,True)
-            s.text(cols[1],yy,goal,25,GRAY,False,'center')
-            for j,d in enumerate((120,160),2):
-                s.text(cols[j],yy,f'{100*metrics[d][key]:.3f}%',25,GREEN if d==120 and k==0 else RED,True,'center')
+            for j,d in enumerate(q2.GAPS,1):
+                v=100*float(metrics[d][policy+'_worst_leakage_fraction'])
+                s.text(cols[j],yy,f'{v:.4f}%',25,GREEN if k else RED,True,'center')
             s.line(40,yy+46,1160,yy+46,LINE)
-        bar(s,539,'120 µm passes overlap only. At 160 µm all three gate metrics miss.',DEPEND,ORANGE)
+        s.text(50,457,'Gate targets: mean and worst leakage ≤ 0.10%; mean target overlap ≥ 99%.',24,NAVY)
+        bar(s,539,'All four retuned gates met all three targets at every tested resolution.',PALE,GREEN)
     elif i == 9:
-        rows = {r['basis']:r for r in csv.DictReader(q2.verified_bytes(q2.SECTORS160).decode().splitlines())}
-        s.text(40,138,'160 µm  ·  a flag means leakage at the end of the two-CNOT block.',26,GRAY)
-        s.line(595,212,595,477,LINE,2)
-        for x,heading,desc,col,key,scale,fmt,unit in (
-            (41,'Coincidence','Among failed shots, what share\nhad an endpoint flag?',BLUE,'p_L_given_F',100,'.3f','%'),
-            (628,'Ideal selective reset','How much does resetting flagged\ntransmons reduce all-shot failure?',GREEN,'delta_pp',1,'+.6f',' pp')):
-            s.text(x,212,heading,31,col,True)
-            s.text(x,280,desc,23,NAVY)
-            for n,b in enumerate(('X','Z')):
-                s.text(x,368+53*n,f'{b}    {float(rows[b][key])*scale:{fmt}}{unit}',29,col,True)
-        bar(s,535,'A reset to |0⟩ clears the flag; it does not restore lost quantum information.',size=24)
+        r=next(r for r in csv_rows('experiments/leakage_retune/logical/four-gap-v1/reference_decomposition.csv') if r['gap_um']=='160' and r['basis']=='z')
+        s.text(40,145,'Z memory at 160 µm: change in failed shots after recalibration',28,NAVY,True)
+        s.text(40,209,'All three changes use all shots as the denominator.',23,GRAY)
+        for n,(label,key) in enumerate([('Failure with endpoint leakage','drop_from_leaked_pp'),('Failure without endpoint leakage','drop_from_no_leak_pp'),('Net change in logical failure','total_drop_pp')]):
+            y=277+73*n
+            s.text(55,y,label,28,NAVY,n==2)
+            s.text(1135,y,f'{-float(r[key]):+.5f} pp'.replace('-','−'),30,BLUE,True,'right')
+            s.line(45,y+51,1155,y+51,LINE)
+        bar(s,540,'Returning to the qubit levels does not guarantee the intended gate.',PALE,GREEN)
     elif i == 10:
         s.rect(40,143,1120,218,NAVY)
-        s.text(65,164,'At one nominal site',22,TEAL,True)
-        s.text(65,208,'Dependence raises X risk and lowers Z risk in the model.',29,WHITE,True)
-        s.text(65,283,'The sampled contrasts do not resolve either sign.',25,WHITE)
-        s.text(42,393,'160 µm ranks lowest with fixed pulses, but it does not qualify.',29,NAVY,True)
-        s.text(42,449,'Next: qualify retuned pulses, validate readout and propagate EM uncertainty.',23,GRAY)
+        s.text(65,164,'Across all four simulated layouts',22,TEAL,True)
+        s.text(65,208,'Less leakage improved X memory but worsened Z memory.',29,WHITE,True)
+        s.text(65,283,'At fixed nominal coupling, pair dependence also had opposite signs in X and Z.',23,WHITE)
+        s.text(42,393,'With retuning: lowest X failure at 160 µm; lowest Z at 80 µm.',27,NAVY,True)
+        s.text(42,449,'The Z lead over 160 µm was just 0.000315 pp. No device spacing is established.',22,GRAY)
         s.line(40,508,1160,508,LINE)
         s.text(41,530,'Dan Fiumara',23,GREEN,True)
         s.text(41,570,'Spacing electrostatics and capacitance matrices',20,NAVY)
@@ -361,7 +352,7 @@ def verify(pptx,pdf,qa,metrics,notes,expected):
     inventory, previews = [], []
     with ZipFile(pptx) as z:
         check(z.testzip() is None, 'Corrupt PPTX')
-        check(sum(name.endswith('.xlsx') for name in z.namelist())==3,'Missing editable chart workbooks')
+        check(sum(name.endswith('.xlsx') for name in z.namelist())==sum(map(len,expected)),'Missing editable chart workbooks')
     with pymupdf.open(pdf) as doc:
         check(len(doc)==len(notes),'PDF page count')
         for i,(page,slide,(_,lines),plots,row) in enumerate(zip(doc,pres.slides,notes,expected,metrics['slides'],strict=True),1):
@@ -392,7 +383,7 @@ def verify(pptx,pdf,qa,metrics,notes,expected):
                 ticks = qa_deck.norm(page.get_text(clip=clip))
                 for tick in (('80','100','120','160') if xy else results.SCALE_LABELS):
                     check(tick in ticks,f'PDF chart missing horizontal tick {tick}: {ticks}')
-                check('8.0' in ticks and '8.3' in ticks,f'PDF chart missing risk-axis ticks: {ticks}')
+                check('8.0' in ticks and ('8.4' if xy else '8.3') in ticks,f'PDF chart missing risk-axis ticks: {ticks}')
             check(not page.get_images(),f'Unexpected raster on page {i}')
             p = qa/f'slide-{i:02}.png'
             page.get_pixmap(matrix=pymupdf.Matrix(1.5,1.5),alpha=False).save(p)

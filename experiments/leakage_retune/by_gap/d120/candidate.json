@@ -1,0 +1,240 @@
+{
+  "gap_um": 120,
+  "waveform": {
+    "microwave": [
+      {
+        "node": 1,
+        "start_ns": 540,
+        "duration_ns": 80,
+        "angle": 1.5707963267948966,
+        "phase": -1.5707963267948966,
+        "carrier_GHz": 2.1525694929677286,
+        "scale": 1.2514997961602994,
+        "envelope": "sin2",
+        "drag_ns": 4.448832118491956,
+        "detuning_MHz": -1.5026923500351403,
+        "phase_offset": 0.7554814392576805,
+        "origin_ns": 540
+      },
+      {
+        "node": 1,
+        "start_ns": 620,
+        "duration_ns": 80,
+        "angle": 3.141592653589793,
+        "phase": 0,
+        "carrier_GHz": 2.1525694929677286,
+        "scale": 0.8524970475343682,
+        "envelope": "sin2",
+        "drag_ns": 4.3631094515483655,
+        "detuning_MHz": 1.8408175629189187,
+        "phase_offset": 5.956427623098554,
+        "origin_ns": 540
+      },
+      {
+        "node": 1,
+        "start_ns": 1313.1307469348549,
+        "duration_ns": 80,
+        "angle": 1.5707963267948966,
+        "phase": -1.5707963267948966,
+        "carrier_GHz": 2.1525694929677286,
+        "scale": 1.0703283090375735,
+        "envelope": "sin2",
+        "drag_ns": 4.607103770539807,
+        "detuning_MHz": -2.5066356468557354,
+        "phase_offset": 10.913004099359886,
+        "origin_ns": 540
+      },
+      {
+        "node": 1,
+        "start_ns": 1393.1307469348549,
+        "duration_ns": 80,
+        "angle": 3.141592653589793,
+        "phase": 0,
+        "carrier_GHz": 2.1525694929677286,
+        "scale": 0.9264444595737387,
+        "envelope": "sin2",
+        "drag_ns": 3.7512901730727366,
+        "detuning_MHz": -1.093023668380785,
+        "phase_offset": 2.5065785901250877,
+        "origin_ns": 540
+      },
+      {
+        "node": 3,
+        "start_ns": 1633.1307469348549,
+        "duration_ns": 80,
+        "angle": 1.5707963267948966,
+        "phase": -1.5707963267948966,
+        "carrier_GHz": 2.212488167173259,
+        "scale": 1.1915178560893778,
+        "envelope": "sin2",
+        "drag_ns": 6.379195176505722,
+        "detuning_MHz": -0.8035353945303912,
+        "phase_offset": 4.077545859936166,
+        "origin_ns": 540
+      },
+      {
+        "node": 3,
+        "start_ns": 1713.1307469348549,
+        "duration_ns": 80,
+        "angle": 3.141592653589793,
+        "phase": 0,
+        "carrier_GHz": 2.212488167173259,
+        "scale": 1.2237501653274334,
+        "envelope": "sin2",
+        "drag_ns": 5.780280494999329,
+        "detuning_MHz": 2.400435799895254,
+        "phase_offset": 2.1058857313076116,
+        "origin_ns": 540
+      },
+      {
+        "node": 3,
+        "start_ns": 2401.735662024877,
+        "duration_ns": 80,
+        "angle": 1.5707963267948966,
+        "phase": -1.5707963267948966,
+        "carrier_GHz": 2.212488167173259,
+        "scale": 0.9414116541068033,
+        "envelope": "sin2",
+        "drag_ns": 4.299995711043687,
+        "detuning_MHz": 1.984917757242553,
+        "phase_offset": -0.10909780794168064,
+        "origin_ns": 540
+      },
+      {
+        "node": 3,
+        "start_ns": 2481.735662024877,
+        "duration_ns": 80,
+        "angle": 3.141592653589793,
+        "phase": 0,
+        "carrier_GHz": 2.212488167173259,
+        "scale": 0.9674617097929317,
+        "envelope": "sin2",
+        "drag_ns": 4.199076511103042,
+        "detuning_MHz": 0.051604718939853814,
+        "phase_offset": 1.034026778422629,
+        "origin_ns": 540
+      }
+    ],
+    "flux": [
+      {
+        "node": 0,
+        "start_ns": 700,
+        "amplitude": 0.21631542888387637,
+        "ramp_ns": 59.82788363712541,
+        "hold_ns": 493.47497966060405
+      },
+      {
+        "node": 2,
+        "start_ns": 1793.1307469348549,
+        "amplitude": 0.21050081508408103,
+        "ramp_ns": 4.860979212684091,
+        "hold_ns": 598.882956664654,
+        "shape": "quintic"
+      }
+    ],
+    "events": [
+      {
+        "physical_pair": [
+          0,
+          1
+        ],
+        "local_pair": [
+          0,
+          1
+        ],
+        "start_ns": 540,
+        "cz_start_ns": 700,
+        "cz_end_ns": 1313.1307469348549,
+        "end_ns": 1483.1307469348549
+      },
+      {
+        "external_slot_local_idle_start_ns": 1483.1307469348549,
+        "external_slot_local_idle_end_ns": 1633.1307469348549
+      },
+      {
+        "physical_pair": [
+          2,
+          3
+        ],
+        "local_pair": [
+          2,
+          3
+        ],
+        "start_ns": 1633.1307469348549,
+        "cz_start_ns": 1793.1307469348549,
+        "cz_end_ns": 2401.735662024877,
+        "end_ns": 2571.735662024877
+      }
+    ],
+    "frames": [
+      [
+        1313.1307469348549,
+        [
+          6.515623213288833,
+          0.306700462384362,
+          -0.003353844812462699,
+          0.002374730636388828
+        ]
+      ],
+      [
+        1483.1307469348549,
+        [
+          -0.06353896640910067,
+          -0.010108106892727032,
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        2401.735662024877,
+        [
+          -0.0002459435460944135,
+          -6.6028851962154505e-06,
+          2.0882772266660177,
+          0.34865927008359365
+        ]
+      ],
+      [
+        2571.735662024877,
+        [
+          0.0,
+          0.0,
+          0.02528669188364977,
+          -0.004930546882039423
+        ]
+      ]
+    ],
+    "output_calibration_angles_rad": [
+      1.8810621701579529,
+      6.091680576423714,
+      2.9088785787198015,
+      0.8624629698905223
+    ],
+    "physical_duration_ns": 2031.735662024877,
+    "start_ns": 540,
+    "end_ns": 2571.735662024877
+  },
+  "screen_metrics": {
+    "average_target_overlap": 0.9902329668276519,
+    "average_final_leakage": 0.0006870251376791536,
+    "worst_final_leakage": 0.002840205213233471,
+    "isometry_defect": 1.5205104986295812e-13
+  },
+  "objective": 0.00285738084167545,
+  "trial": 1,
+  "label": "results/leakage_retune/screen/d120_compare/candidate.json:trial=1",
+  "elapsed_s": 27.841940523008816,
+  "model": {
+    "gap_um": 120,
+    "cap": 6,
+    "ramp_steps": 256,
+    "iq_dt": 0.125,
+    "knots": 61,
+    "local_levels": 11,
+    "matrix_path": "docs/experiments/E9S_2026-11-27_spacing-em/d120/dan_120.json",
+    "matrix_sha256": "7998e241dc32446345df6516b4d4707222665f55cf515c8e25bd76acbd5e2a5b",
+    "anchor_sha256": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+    "model_sha256": "dc1cb8251a68e7ae27239866267f980e4572bfa696404a0d240621db1b64331a"
+  },
+  "status": "REDUCED_ENDPOINT_SCREEN_ONLY"
+}

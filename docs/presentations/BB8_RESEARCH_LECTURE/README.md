@@ -4,9 +4,9 @@
 
 Rensselaer Polytechnic Institute · ECSE 6969 · December 8, 2026
 
-Numerical evidence through November 30, 2026, including [Dan’s 160 µm matrix and the four-gap replay](../../experiments/E9S_2026-11-30_d160/README.md).
+**Current long defense: 59 slides, including per-gap recalibration.** [Editable PowerPoint](final-retuned-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx) · [PDF](final-retuned-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pdf) · [speaker notes](final-retuned-defense/SPEAKER_NOTES.md) · [evidence by slide](final-retuned-defense/EVIDENCE_MANIFEST.md). Slides 55–59 compare gate targets, pair dependence, decoded memory failure and endpoint leakage. The underlying build now defaults to `final-retuned-defense`.
 
-## Presentation package
+## Archived 56-slide fixed-pulse package
 
 | Resource | Contents |
 |---|---|

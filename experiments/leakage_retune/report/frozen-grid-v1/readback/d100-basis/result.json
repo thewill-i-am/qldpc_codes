@@ -1,0 +1,77 @@
+{
+  "status": "COMPLETE_SINGLE_ROLE_GATE_REPLAY",
+  "role": "basis",
+  "gap_um": 100,
+  "levels": 11,
+  "dt_ns": 0.0125,
+  "steps": 162604,
+  "gate": {
+    "checks": {
+      "overlap": true,
+      "average_leakage": true,
+      "worst_leakage": true
+    },
+    "passed": true,
+    "metrics": {
+      "average_target_overlap": 0.9915169195316892,
+      "entanglement_overlap": 0.9909935232729999,
+      "average_final_leakage": 0.00010874032928498423,
+      "worst_final_leakage": 0.0004187408551838967,
+      "max_basis_population_transfer": 0.9941843823684389,
+      "computational_trace_preservation_defect": 0.000418740855184464,
+      "leakage_policy": "No projection renormalization; loss from the idle-dressed computational subspace is retained"
+    }
+  },
+  "embedding_isometry_defect": 7.479560980470885e-15,
+  "states_isometry_defect": 6.437168523062155e-11,
+  "leakage_gram_error": 6.436792210806155e-11,
+  "mean_leakage_from_singulars": 0.00010874032928480382,
+  "worst_leakage_from_singulars": 0.0004187408551820093,
+  "mean_outside_population": 0.00010874031932278232,
+  "witness_outside_population": 0.00041874088758095965,
+  "singular_values": [
+    0.9999999773801179,
+    0.9999998689130924,
+    0.9999996518540359,
+    0.9999992219402072,
+    0.9999990291121472,
+    0.999998273806458,
+    0.9999968275503553,
+    0.9999961981379617,
+    0.999994455622876,
+    0.9999904830082423,
+    0.9999879815084114,
+    0.9999843139589574,
+    0.9998023858406871,
+    0.9997959758061999,
+    0.9997947416789624,
+    0.9997906076498309
+  ],
+  "outside_population_by_basis_input": [
+    3.3494406459926573e-07,
+    8.540187657538515e-06,
+    9.957888718907007e-06,
+    1.682981586919194e-05,
+    2.390502473843678e-06,
+    4.2707337461899605e-06,
+    1.513742379233527e-05,
+    1.434232860707155e-05,
+    3.7567095129155043e-06,
+    2.561949674627033e-05,
+    0.0004055288057219168,
+    0.0004044719976607054,
+    1.497314740583226e-06,
+    1.949419779570083e-05,
+    0.0003964000818445429,
+    0.0004112726802122051
+  ],
+  "files": {
+    "plan.json": "f831d851e4f6b3be62b437a528b9b28106aeb13ce71a7d1bb9fae77b2e68e63e",
+    "candidate.json": "655d9d1207317d180e17e311dcc6e51df67d6baad402fe8008fba1c6f5b978a4",
+    "controls.json": "2df4f7197ae6440afc8a5a6c43375cb597d0b3e2c47a03a5012137306a54544b",
+    "endpoint.npz": "f0a1b165bcb9510d3e6952567d3c426e7d89857867ea844f716e04956d405f51"
+  },
+  "wall_seconds": 7796.648244287004,
+  "peak_rss_KiB": 489492,
+  "peak_virtual_KiB": 697104
+}

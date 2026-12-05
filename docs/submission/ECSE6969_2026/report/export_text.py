@@ -37,7 +37,7 @@ def export(tex, pandoc):
     }
     labels = {}
     header_rows = {
-        "tab:gate": ("Gap (µm)", "Mutual (aF)", "Charge (MHz)", "Overlap (%)", "Mean leak (%)", "Worst: full (%)", "off (%)"),
+        "tab:gate": ("Gap (µm)", "Worst old (%)", "Worst new (%)", "Mean old (%)", "Mean new (%)", "Overlap old (%)", "Overlap new (%)"),
         "tab:reset": ("Gap (µm)", "Basis", "P(L)", "P(F|L)", "P(L|F)", "P(F)", "Reset (%)", "Drop (pp)"),
         "tab:bb72": ("p", "Failures/shots", "Local rate", "Graph center", "Ratio", "Conditional bounds"),
     }
@@ -54,7 +54,7 @@ def export(tex, pandoc):
         elif label == "fig:pipeline":
             content = ("1. Physical model: Q2 varies the metal-edge gap of two rows of transmons; Gmsh and "
                        "four Palace electrostatic solves provide C(s). The full inverse sets charge interactions. "
-                       "Q1 varies four cross-pair terms at 100 µm. The same pulses drive 16 dressed inputs.\n"
+                       "Q1 varies four cross-pair terms at 100 µm with a frozen waveform. Q2 compares the original pulse policy and gap-specific recalibration.\n"
                        "2. Gate output and controls: Pauli plus uniform erasure fails the event test. Retain the "
                        "joint live state in each of 16 leakage sectors; check overlap and final leakage. Score the "
                        "full process, a product of its own prepared pair marginals, and a separate propagation "
@@ -67,20 +67,25 @@ def export(tex, pandoc):
                        "with the nominal 52 × 50,000 sampled shots, three Q2 resolutions and readout variants; "
                        "use the endpoint flags separately to measure coincidence and test selective reset.")
         elif label == "fig:site":
-            content = ("Rows (top to bottom): X1 → D5 and X0 → D4. Four dashed cross-row links: "
+            content = ("Nominal layout: s = 100 µm between the facing vertical metal tips, as marked by the arrow. Within each row the facing-tip gap stays at 20 µm. Rows (top to bottom): X1 → D5 and X0 → D4. Four dashed cross-row links: "
                        "X0–X1, X0–D5, D4–X1 and D4–D5. The joint process occupies two of "
                        "eight CNOT slots in round 1, layer 1.")
         elif label == "fig:q1":
             content = ("Solid circles: full four-transmon process. Dashed open squares: own matched product.\n\n" +
-                       aligned(("a", "X full (%)", "X matched (%)", "Z full (%)", "Z matched (%)"), data["couplingdata"]))
+                       '\n\n'.join(policy+'\n'+aligned(("a", "X full (%)", "X matched (%)", "Z full (%)", "Z matched (%)"), data[key])
+                                   for policy,key in [('Original pulse','couplingdata'),('Recalibrated pulse','retunecoupling')]))
+        elif label == 'fig:emgaps':
+            content = aligned(('Gap (µm)','D4–D5 mutual (aF)','D4–D5 charge term (MHz)'), data['emgaps'])+'\n\nWorst-input leakage (%), limit 0.10%:\n'+aligned(('Gap (µm)','Original full','Original off','Retuned full','Retuned off'),data['worstgaps'])
+        elif label == 'fig:spacingarms':
+            rows=[]
+            for policy,prefix in [('Original','spacing'),('Retuned','retuneSpacing')]:
+                for basis in 'XZ':
+                    for s,*v in data[prefix+basis]:
+                        for i,arm in enumerate(('Full','Matched','Cross terms off')):
+                            mid,lo,hi=v[3*i:3*i+3]; rows.append((policy,basis,s,arm,mid,lo+'–'+hi))
+            content=aligned(('Policy','Memory','Gap (µm)','Arm','Dark/fair (%)','Six-response range (%)'),rows)
         elif label == "fig:gaps":
-            rows = []
-            for basis in "XZ":
-                for gap, *rates in data["spacing" + basis]:
-                    for i, arm in enumerate(("Full", "Own matched", "Cross terms off")):
-                        center, low, high = rates[3*i:3*i+3]
-                        rows.append((basis, gap, arm, center, low + "–" + high))
-            content = aligned(("Memory", "Gap (µm)", "Arm", "Dark/fair (%)", "Six-response range (%)"), rows)
+            content = aligned(("Gap (µm)", "X original (%)", "X retuned (%)", "Z original (%)", "Z retuned (%)"), data['policydata'])
         else:
             raise ValueError(label)
         tag = "VISUAL" + label.split(":")[1].upper()

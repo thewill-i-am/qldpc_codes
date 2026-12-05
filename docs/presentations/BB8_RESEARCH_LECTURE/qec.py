@@ -253,13 +253,13 @@ def _cover(candidate, frame):
     _text(s, 875, 257, "Circuit excerpt · 4 of 16 wires", 17, GRAY)
 
     _rule(s, 34, 285, 1166)
-    _text(s, 600, 300, "How do unintended capacitive interactions influence decoded\n"
-          "logical failure in superconducting qLDPC codes?", 30, NAVY, True)
+    _text(s, 600, 300, "Modeling Correlated Noise in Superconducting qLDPC Codes", 30, NAVY, True)
+    _text(s, 600, 357, "Does reducing gate leakage also reduce decoded failure?", 23, GRAY)
     s.rect(34, 405, 1132, 50, fill=BLUE_WASH)
     _text(s, 600, 413, "Logical failure rate pL = P(either decoded bit is wrong in a complete shot)", 24, BLUE, True)
     _text(s, 34, 467, "William Aguilar Calvo  ·  Dan Fiumara", 19, NAVY, True, "left")
     _text(s, 600, 469, "RPI  /  ECSE 6969", 16, GRAY, True)
-    _text(s, 1166, 469, f"December 8, 2026  ·  Evidence through {EVIDENCE_DATE.split(',')[0]}", 16, GRAY, align="right")
+    _text(s, 1166, 469, "December 8, 2026  ·  Recalibrated-pulse edition", 16, GRAY, align="right")
     return _slide("From Physical Layout to Logical Errors", s,
         "Mixed — nominal preflight polygons and a two-slot excerpt of the corrected BB8 schedule.",
         """

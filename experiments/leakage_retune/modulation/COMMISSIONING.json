@@ -1,0 +1,924 @@
+{
+  "cases": [
+    {
+      "gap_um": 100,
+      "candidate_path": "experiments/leakage_retune/modulation/pilots/gap100_v1.json",
+      "candidate_sha256": "655d9d1207317d180e17e311dcc6e51df67d6baad402fe8008fba1c6f5b978a4",
+      "fine_screen": {
+        "average_target_overlap": 0.9915088506462636,
+        "average_final_leakage": 0.0001081992477200977,
+        "worst_final_leakage": 0.0004146869434956679,
+        "isometry_defect": 2.4107404686806793e-13
+      },
+      "source": "results/leakage_retune/modulation/hybrid100/candidate.json",
+      "controls": [
+        {
+          "anchors": 65,
+          "amplitude": 0.21808214145468835,
+          "ramp_ns": 158.32988271331192,
+          "hold_ns": 296.47098150823103,
+          "signed_correction_range": [
+            -0.015,
+            0.01499540189945492
+          ],
+          "interval_ns": 4.63235908606611,
+          "peak_hold_slew_Phi0_per_ns": 0.00808191123905642,
+          "independent_physical_flux_max_error": 1.1579279202145187e-15
+        },
+        {
+          "anchors": 65,
+          "amplitude": 0.21243753377839,
+          "ramp_ns": 5.726309511123808,
+          "hold_ns": 597.1522960677745,
+          "signed_correction_range": [
+            -0.015,
+            0.010614255281844757
+          ],
+          "interval_ns": 9.330504626058977,
+          "peak_hold_slew_Phi0_per_ns": 0.003567004747742763,
+          "independent_physical_flux_max_error": 7.754213937616328e-16
+        }
+      ],
+      "baseline": {
+        "source": "docs/experiments/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json",
+        "full_archive": {
+          "average_target_overlap": 0.9897747842297833,
+          "average_final_leakage": 0.002973330012219999,
+          "worst_final_leakage": 0.012540503483256638
+        },
+        "signed_errors": {
+          "average_target_overlap": -1.3672814791809706e-05,
+          "average_final_leakage": 3.7667307356548108e-06,
+          "worst_final_leakage": 1.734505689876542e-05
+        },
+        "map_source": "/mnt/c/Users/aguilw/qldpc-bb8-leakage-retune/docs/experiments/ML_2026-11-09_coherent-memory-loop/jobs/dadcac0f6d5e022a63da58c91185fb1dd9e9ab02534009f00b7b253d6948c60a/result.json",
+        "map_source_sha256": "1ee87170ce0bb7e37c37be95a2ba9e12d96f8e237e837edf6736bce217e41998",
+        "map_error_phase_aligned": 0.0006941038500471403,
+        "leakage_gram_operator_error": 2.8069438974000747e-05,
+        "full_leakage_spectrum": [
+          2.3068241579293987e-05,
+          3.214099613735982e-05,
+          0.00019997376632484033,
+          0.0002849733955800414,
+          0.00038898108547010793,
+          0.0004312755225964343,
+          0.0005661582283778732,
+          0.000815788657476342,
+          0.0011444183859773823,
+          0.0012375529081538614,
+          0.0018040336052368093,
+          0.002922178980262897,
+          0.004030342946374792,
+          0.010398366255835635,
+          0.010753523736880452,
+          0.012540503483256533
+        ],
+        "screen_leakage_spectrum": [
+          2.3107611766687836e-05,
+          3.2174070733595997e-05,
+          0.00020049892653578298,
+          0.0002860244227200457,
+          0.00039018904475966227,
+          0.00043249062121366634,
+          0.0005682236330486922,
+          0.0008182607336351755,
+          0.0011478835718913738,
+          0.0012405440685580831,
+          0.001808080957607052,
+          0.002928634912301284,
+          0.004039500133877384,
+          0.010405243369864672,
+          0.010754843268620501,
+          0.012557848540155129
+        ],
+        "full_worst_witness_overlap_sq": 0.9999878717265697,
+        "screen_leakage_on_full_worst_input": 0.012557813847277792
+      },
+      "sampling": [
+        {
+          "substeps": 4,
+          "exact_spectral": false,
+          "metrics": {
+            "average_target_overlap": 0.9913595248800159,
+            "average_final_leakage": 0.0001098002533247433,
+            "worst_final_leakage": 0.0004240254491164608,
+            "isometry_defect": 1.7224789321460414e-13
+          },
+          "seconds": 14.355146833055187,
+          "phase_aligned_M_difference_to_finest": 0.004316631897007739,
+          "leakage_gram_difference_to_finest": 3.914767751611149e-05,
+          "witness_overlap_sq": 0.02984179660741392
+        },
+        {
+          "substeps": 4,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9913595248799955,
+            "average_final_leakage": 0.00010980025338269694,
+            "worst_final_leakage": 0.00042402544910224993,
+            "isometry_defect": 2.2669764650804593e-13
+          },
+          "seconds": 1.3075562110170722,
+          "phase_aligned_M_difference_to_finest": 0.004316631897360934,
+          "leakage_gram_difference_to_finest": 3.9147677532231745e-05,
+          "witness_overlap_sq": 0.02984179829022749
+        },
+        {
+          "substeps": 8,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9914816950070249,
+            "average_final_leakage": 0.0001074108774832272,
+            "worst_final_leakage": 0.0004099560671112501,
+            "isometry_defect": 2.2486840858846826e-13
+          },
+          "seconds": 2.6195674129994586,
+          "phase_aligned_M_difference_to_finest": 0.0008584562672877995,
+          "leakage_gram_difference_to_finest": 8.799440002810306e-06,
+          "witness_overlap_sq": 0.9759353940133857
+        },
+        {
+          "substeps": 16,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9915088506462636,
+            "average_final_leakage": 0.0001081992477200977,
+            "worst_final_leakage": 0.0004146869434956679,
+            "isometry_defect": 2.4107404686806793e-13
+          },
+          "seconds": 5.199065224966034,
+          "phase_aligned_M_difference_to_finest": 0.0,
+          "leakage_gram_difference_to_finest": 0.0,
+          "witness_overlap_sq": 0.9999999999999964
+        }
+      ],
+      "tensor_check": {
+        "metrics": {
+          "average_target_overlap": 0.991514969200657,
+          "average_final_leakage": 0.0001086463561130735,
+          "worst_final_leakage": 0.0004171741810138352
+        },
+        "dt_ns": 0.0375,
+        "levels": 9,
+        "status": "COARSE_SINGLE_GRID_FULL_TENSOR_COMMISSIONING_CHECK",
+        "seconds": 653.546252863016,
+        "steps": 54230,
+        "peak_RSS_MiB": 237.734375,
+        "gram_error": 2.2252603617052136e-11,
+        "source": "results/leakage_retune/modulation/tensor100",
+        "result_sha256": "288eb38a6bdb0291f6889deef5938565bffcd86422243a81352ef896f9600200",
+        "fine_screen_readback": {
+          "map_op_norm_global_phase_aligned": 0.0017296929688006533,
+          "leakage_gram_op_norm_difference": 3.4518955205541685e-06,
+          "worst_witness_overlap_sq": 0.9980362373940628
+        }
+      }
+    },
+    {
+      "gap_um": 120,
+      "candidate_path": "experiments/leakage_retune/modulation/pilots/gap120_v1.json",
+      "candidate_sha256": "50235b4f7b42e9c776a56d9d7e582d2d1fcf1c5fb41054a538836efad3b8c8e6",
+      "fine_screen": {
+        "average_target_overlap": 0.9915143994327478,
+        "average_final_leakage": 7.46018846919938e-05,
+        "worst_final_leakage": 0.00028389275725648755,
+        "isometry_defect": 3.4432083677923717e-13
+      },
+      "source": "results/leakage_retune/modulation/hybrid120/candidate.json",
+      "controls": [
+        {
+          "anchors": 65,
+          "amplitude": 0.21809721314188937,
+          "ramp_ns": 158.35159391780843,
+          "hold_ns": 296.427559099238,
+          "signed_correction_range": [
+            -0.015,
+            0.014798166942225147
+          ],
+          "interval_ns": 4.631680610925594,
+          "peak_hold_slew_Phi0_per_ns": 0.007993904396451342,
+          "independent_physical_flux_max_error": 7.73686670285656e-16
+        },
+        {
+          "anchors": 65,
+          "amplitude": 0.21241932557969914,
+          "ramp_ns": 5.654081611263995,
+          "hold_ns": 597.2967518674941,
+          "signed_correction_range": [
+            -0.015,
+            0.01068939389039877
+          ],
+          "interval_ns": 9.332761747929595,
+          "peak_hold_slew_Phi0_per_ns": 0.0034242570220460286,
+          "independent_physical_flux_max_error": 8.439429710627167e-16
+        }
+      ],
+      "baseline": {
+        "source": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/d120-three-role-exact-diagnostic.json",
+        "full_archive": {
+          "average_target_overlap": 0.9921616709016469,
+          "average_final_leakage": 0.002320309939730203,
+          "worst_final_leakage": 0.00933876733600536
+        },
+        "signed_errors": {
+          "average_target_overlap": -1.3040973616096352e-05,
+          "average_final_leakage": 3.743225847729903e-06,
+          "worst_final_leakage": 1.609668172997125e-05
+        }
+      },
+      "sampling": [
+        {
+          "substeps": 4,
+          "exact_spectral": false,
+          "metrics": {
+            "average_target_overlap": 0.9913519341206426,
+            "average_final_leakage": 7.474003459462253e-05,
+            "worst_final_leakage": 0.0002868270980517229,
+            "isometry_defect": 2.2031481177276294e-13
+          },
+          "seconds": 15.387160519021563,
+          "phase_aligned_M_difference_to_finest": 0.004247518589069463,
+          "leakage_gram_difference_to_finest": 2.804278311264765e-05,
+          "witness_overlap_sq": 0.06979672139588866
+        },
+        {
+          "substeps": 4,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9913519341206305,
+            "average_final_leakage": 7.474003464569279e-05,
+            "worst_final_leakage": 0.00028682709820582186,
+            "isometry_defect": 2.243532909299138e-13
+          },
+          "seconds": 1.4168586079613306,
+          "phase_aligned_M_difference_to_finest": 0.004247518589268798,
+          "leakage_gram_difference_to_finest": 2.8042783090418228e-05,
+          "witness_overlap_sq": 0.06979672114549448
+        },
+        {
+          "substeps": 8,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9914844510641013,
+            "average_final_leakage": 7.365676495008078e-05,
+            "worst_final_leakage": 0.0002796594695433363,
+            "isometry_defect": 2.3306623661589365e-13
+          },
+          "seconds": 2.822349993046373,
+          "phase_aligned_M_difference_to_finest": 0.0008326834484988797,
+          "leakage_gram_difference_to_finest": 7.62044494668055e-06,
+          "witness_overlap_sq": 0.8909319382035933
+        },
+        {
+          "substeps": 16,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9915143994327478,
+            "average_final_leakage": 7.46018846919938e-05,
+            "worst_final_leakage": 0.00028389275725648755,
+            "isometry_defect": 3.4432083677923717e-13
+          },
+          "seconds": 5.390656762989238,
+          "phase_aligned_M_difference_to_finest": 0.0,
+          "leakage_gram_difference_to_finest": 0.0,
+          "witness_overlap_sq": 1.0000000000000027
+        }
+      ],
+      "tensor_check": {
+        "metrics": {
+          "average_target_overlap": 0.991521517746506,
+          "average_final_leakage": 7.508878420647846e-05,
+          "worst_final_leakage": 0.00028617121489760144
+        },
+        "dt_ns": 0.0375,
+        "levels": 9,
+        "status": "COARSE_SINGLE_GRID_FULL_TENSOR_COMMISSIONING_CHECK",
+        "seconds": 442.85469858301803,
+        "steps": 54226,
+        "peak_RSS_MiB": 270.98046875,
+        "gram_error": 3.2412970294349594e-11,
+        "source": "results/leakage_retune/modulation/tensor120",
+        "result_sha256": "fde6ce87d19742d60c4fc38cfba94fae16b1889f76d3af33dc1953d1206093ee",
+        "fine_screen_readback": {
+          "map_op_norm_global_phase_aligned": 0.0017307436029451266,
+          "leakage_gram_op_norm_difference": 3.032152407844669e-06,
+          "worst_witness_overlap_sq": 0.9972316694162308
+        }
+      }
+    },
+    {
+      "gap_um": 160,
+      "candidate_path": "experiments/leakage_retune/modulation/pilots/gap160_margin.json",
+      "candidate_sha256": "05b8f06dd07d9a68f1bcd7b4448d19372d7418d0a9c03aa6430ea4f653397396",
+      "fine_screen": {
+        "average_target_overlap": 0.9931687135822124,
+        "average_final_leakage": 4.089582792743407e-05,
+        "worst_final_leakage": 0.00015539027706434894,
+        "isometry_defect": 2.4543338238641634e-13
+      },
+      "source": "results/leakage_retune/modulation/margin160/candidate.json",
+      "controls": [
+        {
+          "anchors": 65,
+          "amplitude": 0.21811080812086925,
+          "ramp_ns": 158.40684873520902,
+          "hold_ns": 296.3170494644368,
+          "signed_correction_range": [
+            -0.01498827599053852,
+            0.014447324163933555
+          ],
+          "interval_ns": 4.629953897881825,
+          "peak_hold_slew_Phi0_per_ns": 0.007815440153012896,
+          "independent_physical_flux_max_error": 1.2264494975156026e-15
+        },
+        {
+          "anchors": 65,
+          "amplitude": 0.2123857536839749,
+          "ramp_ns": 5.722780339914441,
+          "hold_ns": 597.1593544101933,
+          "signed_correction_range": [
+            -0.014909371766135967,
+            0.010305016756680866
+          ],
+          "interval_ns": 9.33061491265927,
+          "peak_hold_slew_Phi0_per_ns": 0.003444499163870327,
+          "independent_physical_flux_max_error": 1.321859288694327e-15
+        }
+      ],
+      "baseline": {
+        "source": "docs/experiments/E9S_2026-11-30_d160/d160-three-role-exact-diagnostic.json",
+        "full_archive": {
+          "average_target_overlap": 0.9898978200718676,
+          "average_final_leakage": 0.0016309911065233162,
+          "worst_final_leakage": 0.005886450333569604
+        },
+        "signed_errors": {
+          "average_target_overlap": -1.3418107634555199e-05,
+          "average_final_leakage": 3.904943795762783e-06,
+          "worst_final_leakage": 1.8602113996069036e-05
+        }
+      },
+      "sampling": [
+        {
+          "substeps": 4,
+          "exact_spectral": false,
+          "metrics": {
+            "average_target_overlap": 0.9929990509648448,
+            "average_final_leakage": 4.220463143045361e-05,
+            "worst_final_leakage": 0.0001621704778748123,
+            "isometry_defect": 3.4214785070647054e-13
+          },
+          "seconds": 7.735561023990158,
+          "phase_aligned_M_difference_to_finest": 0.00448523888538278,
+          "leakage_gram_difference_to_finest": 2.2370209574997467e-05,
+          "witness_overlap_sq": 0.49525232063533664
+        },
+        {
+          "substeps": 4,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9929990509648571,
+            "average_final_leakage": 4.220463147563969e-05,
+            "worst_final_leakage": 0.00016217047786015737,
+            "isometry_defect": 1.8811288712985535e-13
+          },
+          "seconds": 0.7563519620453008,
+          "phase_aligned_M_difference_to_finest": 0.0044852388859953855,
+          "leakage_gram_difference_to_finest": 2.237020971181024e-05,
+          "witness_overlap_sq": 0.4952523194908263
+        },
+        {
+          "substeps": 8,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9931373518649999,
+            "average_final_leakage": 4.020661056192143e-05,
+            "worst_final_leakage": 0.00015321636476450795,
+            "isometry_defect": 2.1951077041961578e-13
+          },
+          "seconds": 1.554827387968544,
+          "phase_aligned_M_difference_to_finest": 0.000879544217812464,
+          "leakage_gram_difference_to_finest": 5.52130185357785e-06,
+          "witness_overlap_sq": 0.9716344910196341
+        },
+        {
+          "substeps": 16,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9931687135822124,
+            "average_final_leakage": 4.089582792743407e-05,
+            "worst_final_leakage": 0.00015539027706434894,
+            "isometry_defect": 2.4543338238641634e-13
+          },
+          "seconds": 2.925527391023934,
+          "phase_aligned_M_difference_to_finest": 0.0,
+          "leakage_gram_difference_to_finest": 0.0,
+          "witness_overlap_sq": 0.9999999999999976
+        }
+      ],
+      "independent_pruned": {
+        "metrics": {
+          "average_target_overlap": 0.9931764515472454,
+          "average_final_leakage": 4.261765464175227e-05,
+          "worst_final_leakage": 0.0001593747331450901
+        },
+        "K": 6,
+        "seconds": 100.3748492699815,
+        "sha256": "00ceeda96405fc73f07c99d6c2b4c63273bcfe55d8dfb1758e6c84475798be21"
+      },
+      "tensor_check": {
+        "metrics": {
+          "average_target_overlap": 0.993175475031779,
+          "average_final_leakage": 4.125874016924769e-05,
+          "worst_final_leakage": 0.0001567995675277878
+        },
+        "dt_ns": 0.0375,
+        "levels": 9,
+        "status": "COARSE_SINGLE_GRID_FULL_TENSOR_COMMISSIONING_CHECK",
+        "seconds": 442.8410899550072,
+        "steps": 54234,
+        "peak_RSS_MiB": 291.15625,
+        "gram_error": 5.66925439456847e-11,
+        "source": "results/leakage_retune/modulation/tensor_margin160",
+        "result_sha256": "6e8719efb9cb1a9729108636c7982b5d08c4651451240415b64ac46e83a6c120",
+        "fine_screen_readback": {
+          "map_op_norm_global_phase_aligned": 0.0017402501692768881,
+          "leakage_gram_op_norm_difference": 2.2147395140140486e-06,
+          "worst_witness_overlap_sq": 0.9951937601045988
+        }
+      }
+    },
+    {
+      "gap_um": 160,
+      "candidate_path": "experiments/leakage_retune/modulation/pilots/gap160_v1.json",
+      "candidate_sha256": "a0ba0b483075ddf60fae13f8ea8821941959ab5e5a88187be6826e9ebb892d86",
+      "fine_screen": {
+        "average_target_overlap": 0.9906238904648257,
+        "average_final_leakage": 9.626678701368796e-05,
+        "worst_final_leakage": 0.0003562128223495442,
+        "isometry_defect": 2.8372288573530647e-13
+      },
+      "source": "results/leakage_retune/modulation/b160/candidate.json",
+      "controls": [
+        {
+          "anchors": 65,
+          "amplitude": 0.21631997978514497,
+          "ramp_ns": 59.905760387141875,
+          "hold_ns": 493.31922616057113,
+          "signed_correction_range": [
+            -0.005194170075984909,
+            0.004696595497532464
+          ],
+          "interval_ns": 7.708112908758924,
+          "peak_hold_slew_Phi0_per_ns": 0.0018750648399184359,
+          "independent_physical_flux_max_error": 3.0444397003392965e-16
+        },
+        {
+          "anchors": 65,
+          "amplitude": 0.21051189508337398,
+          "ramp_ns": 4.936116442130415,
+          "hold_ns": 598.7326822057613,
+          "signed_correction_range": [
+            -0.010777269287246927,
+            0.009455178764618457
+          ],
+          "interval_ns": 9.35519815946502,
+          "peak_hold_slew_Phi0_per_ns": 0.002008509422327433,
+          "independent_physical_flux_max_error": 7.476658181460039e-16
+        }
+      ],
+      "baseline": {
+        "source": "docs/experiments/E9S_2026-11-30_d160/d160-three-role-exact-diagnostic.json",
+        "full_archive": {
+          "average_target_overlap": 0.9898978200718676,
+          "average_final_leakage": 0.0016309911065233162,
+          "worst_final_leakage": 0.005886450333569604
+        },
+        "signed_errors": {
+          "average_target_overlap": -1.3418107634555199e-05,
+          "average_final_leakage": 3.904943795762783e-06,
+          "worst_final_leakage": 1.8602113996069036e-05
+        }
+      },
+      "sampling": [
+        {
+          "substeps": 4,
+          "exact_spectral": false,
+          "metrics": {
+            "average_target_overlap": 0.9905121504125783,
+            "average_final_leakage": 9.244223823812181e-05,
+            "worst_final_leakage": 0.00034012642510083957,
+            "isometry_defect": 1.9316615171817038e-13
+          },
+          "seconds": 12.379365024040453,
+          "phase_aligned_M_difference_to_finest": 0.002304774821695138,
+          "leakage_gram_difference_to_finest": 5.672329154159828e-05,
+          "witness_overlap_sq": 0.48606610342274365
+        },
+        {
+          "substeps": 4,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9905121504126375,
+            "average_final_leakage": 9.244223827453713e-05,
+            "worst_final_leakage": 0.00034012642512004643,
+            "isometry_defect": 2.050389405076627e-13
+          },
+          "seconds": 1.1346237949910574,
+          "phase_aligned_M_difference_to_finest": 0.002304774819677757,
+          "leakage_gram_difference_to_finest": 5.6723291540356654e-05,
+          "witness_overlap_sq": 0.4860660945081255
+        },
+        {
+          "substeps": 8,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9906028267885828,
+            "average_final_leakage": 9.51235954291807e-05,
+            "worst_final_leakage": 0.00035084116682326805,
+            "isometry_defect": 2.63362116833653e-13
+          },
+          "seconds": 2.6484237170079723,
+          "phase_aligned_M_difference_to_finest": 0.0004487749998809643,
+          "leakage_gram_difference_to_finest": 1.1979949376768182e-05,
+          "witness_overlap_sq": 0.9773739830861826
+        },
+        {
+          "substeps": 16,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9906238904648257,
+            "average_final_leakage": 9.626678701368796e-05,
+            "worst_final_leakage": 0.0003562128223495442,
+            "isometry_defect": 2.8372288573530647e-13
+          },
+          "seconds": 5.376145401969552,
+          "phase_aligned_M_difference_to_finest": 0.0,
+          "leakage_gram_difference_to_finest": 0.0,
+          "witness_overlap_sq": 0.999999999999996
+        }
+      ],
+      "independent_pruned": {
+        "metrics": {
+          "average_target_overlap": 0.9906272613486602,
+          "average_final_leakage": 9.958688607403232e-05,
+          "worst_final_leakage": 0.000363896179106038
+        },
+        "K": 6,
+        "seconds": 175.74028890498448,
+        "sha256": "25cf8af5dd1aca337a255916be8e5a80d0cca6ee0f4da600101d51b5deb78b23"
+      },
+      "tensor_check": {
+        "metrics": {
+          "average_target_overlap": 0.9906304531555632,
+          "average_final_leakage": 9.67764671914173e-05,
+          "worst_final_leakage": 0.00035856345472606854
+        },
+        "dt_ns": 0.025,
+        "levels": 9,
+        "status": "COARSE_SINGLE_GRID_FULL_TENSOR_COMMISSIONING_CHECK",
+        "seconds": 1434.2477530239848,
+        "steps": 81366,
+        "peak_RSS_MiB": 299.203125,
+        "gram_error": 6.31379688215054e-11,
+        "source": "results/leakage_retune/modulation/tensor160",
+        "result_sha256": "51141181d675e745992b03437306435e90484e220496365f15c97b15b05d1f0e",
+        "fine_screen_readback": {
+          "map_op_norm_global_phase_aligned": 0.00041839133382981026,
+          "leakage_gram_op_norm_difference": 4.7858455933266545e-06,
+          "worst_witness_overlap_sq": 0.9972746892404238
+        }
+      }
+    },
+    {
+      "gap_um": 80,
+      "candidate_path": "experiments/leakage_retune/modulation/pilots/gap80_margin.json",
+      "candidate_sha256": "bdd2c2fa919ed6a40c6c0c961ae1e64685fe61ae19e0f8b7523eb5157386483f",
+      "fine_screen": {
+        "average_target_overlap": 0.9921863800677142,
+        "average_final_leakage": 0.00018008355283316568,
+        "worst_final_leakage": 0.0006964289560296155,
+        "isometry_defect": 3.989496335552305e-13
+      },
+      "source": "results/leakage_retune/modulation/margin80/candidate.json",
+      "controls": [
+        {
+          "anchors": 65,
+          "amplitude": 0.21807916789549386,
+          "ramp_ns": 158.40381468265838,
+          "hold_ns": 296.3231175695381,
+          "signed_correction_range": [
+            -0.014999363474612538,
+            0.014650384853564881
+          ],
+          "interval_ns": 4.630048712024033,
+          "peak_hold_slew_Phi0_per_ns": 0.007875033881518195,
+          "independent_physical_flux_max_error": 8.309325449928906e-16
+        },
+        {
+          "anchors": 65,
+          "amplitude": 0.21241569328496543,
+          "ramp_ns": 5.976808667721058,
+          "hold_ns": 596.65129775458,
+          "signed_correction_range": [
+            -0.01499999125263207,
+            0.010146419580106788
+          ],
+          "interval_ns": 9.322676527415313,
+          "peak_hold_slew_Phi0_per_ns": 0.0035193482009683234,
+          "independent_physical_flux_max_error": 1.0061396160665481e-15
+        }
+      ],
+      "baseline": {
+        "source": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/d80-three-role-exact-diagnostic.json",
+        "full_archive": {
+          "average_target_overlap": 0.9865670094626627,
+          "average_final_leakage": 0.004054010158843102,
+          "worst_final_leakage": 0.018015295839948875
+        },
+        "signed_errors": {
+          "average_target_overlap": -1.40019848511308e-05,
+          "average_final_leakage": 3.3847819471688467e-06,
+          "worst_final_leakage": 1.6355181267080354e-05
+        }
+      },
+      "sampling": [
+        {
+          "substeps": 4,
+          "exact_spectral": false,
+          "metrics": {
+            "average_target_overlap": 0.992060869598625,
+            "average_final_leakage": 0.00018061881441444605,
+            "worst_final_leakage": 0.0007097277954355441,
+            "isometry_defect": 2.1764962938958025e-13
+          },
+          "seconds": 7.761374354013242,
+          "phase_aligned_M_difference_to_finest": 0.004564669930322351,
+          "leakage_gram_difference_to_finest": 5.921188942791167e-05,
+          "witness_overlap_sq": 0.022345992207498302
+        },
+        {
+          "substeps": 4,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9920608695985546,
+            "average_final_leakage": 0.0001806188144684029,
+            "worst_final_leakage": 0.0007097277954725145,
+            "isometry_defect": 2.2730535492790794e-13
+          },
+          "seconds": 0.817163637955673,
+          "phase_aligned_M_difference_to_finest": 0.0045646699331006405,
+          "leakage_gram_difference_to_finest": 5.921188946834133e-05,
+          "witness_overlap_sq": 0.022345992111096474
+        },
+        {
+          "substeps": 8,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9921599023389407,
+            "average_final_leakage": 0.00017872023193177267,
+            "worst_final_leakage": 0.0006872698194745341,
+            "isometry_defect": 2.109012520150196e-13
+          },
+          "seconds": 1.4637336310115643,
+          "phase_aligned_M_difference_to_finest": 0.001065043959827572,
+          "leakage_gram_difference_to_finest": 1.645507720696991e-05,
+          "witness_overlap_sq": 0.8291683116002121
+        },
+        {
+          "substeps": 16,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9921812459840519,
+            "average_final_leakage": 0.00017973931497416995,
+            "worst_final_leakage": 0.0006941562415757607,
+            "isometry_defect": 3.40203532676855e-13
+          },
+          "seconds": 2.8315743699786253,
+          "phase_aligned_M_difference_to_finest": 0.00021197476512630235,
+          "leakage_gram_difference_to_finest": 3.4739730160007823e-06,
+          "witness_overlap_sq": 0.9975388214084444
+        },
+        {
+          "substeps": 32,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9921863800677142,
+            "average_final_leakage": 0.00018008355283316568,
+            "worst_final_leakage": 0.0006964289560296155,
+            "isometry_defect": 3.989496335552305e-13
+          },
+          "seconds": 5.7441740880021825,
+          "phase_aligned_M_difference_to_finest": 0.0,
+          "leakage_gram_difference_to_finest": 0.0,
+          "witness_overlap_sq": 0.9999999999999991
+        }
+      ],
+      "independent_pruned": {
+        "metrics": {
+          "average_target_overlap": 0.9921881146478697,
+          "average_final_leakage": 0.00018201802083972485,
+          "worst_final_leakage": 0.0007003913512009241
+        },
+        "K": 6,
+        "seconds": 101.50594851502683,
+        "sha256": "934c2d886127083f0822a12c10f516853e5e472da81929dd9e4326fdbc9779ea"
+      },
+      "tensor_check": {
+        "metrics": {
+          "average_target_overlap": 0.9921797799017265,
+          "average_final_leakage": 0.0001802849720038413,
+          "worst_final_leakage": 0.0006976736322094057
+        },
+        "dt_ns": 0.05,
+        "levels": 9,
+        "status": "COARSE_SINGLE_GRID_FULL_TENSOR_COMMISSIONING_CHECK",
+        "seconds": 358.321142839035,
+        "steps": 40698,
+        "peak_RSS_MiB": 279.16796875,
+        "gram_error": 3.58947331633268e-11,
+        "source": "results/leakage_retune/modulation/tensor_margin80",
+        "result_sha256": "e568dac031a6debd6390b700962af757dfff7795e9aeb21529ed03bb56a45cb8",
+        "fine_screen_readback": {
+          "map_op_norm_global_phase_aligned": 0.004812998564716473,
+          "leakage_gram_op_norm_difference": 2.0132216879748685e-06,
+          "worst_witness_overlap_sq": 0.9989177093426653
+        }
+      }
+    },
+    {
+      "gap_um": 80,
+      "candidate_path": "experiments/leakage_retune/modulation/pilots/gap80_v1.json",
+      "candidate_sha256": "05b6cf12d768b4aea021ce06eb725f338aaa25e5c500e3b3b4e029b3745337d5",
+      "fine_screen": {
+        "average_target_overlap": 0.990645043355493,
+        "average_final_leakage": 0.0001799635007817546,
+        "worst_final_leakage": 0.000687657847037948,
+        "isometry_defect": 4.770256096545343e-13
+      },
+      "source": "results/leakage_retune/modulation/sp80fit/candidate.json",
+      "controls": [
+        {
+          "anchors": 65,
+          "amplitude": 0.21808366408206833,
+          "ramp_ns": 158.35352655662012,
+          "hold_ns": 296.4236938216146,
+          "signed_correction_range": [
+            -0.015,
+            0.014679949693963325
+          ],
+          "interval_ns": 4.631620215962728,
+          "peak_hold_slew_Phi0_per_ns": 0.007855516427213828,
+          "independent_physical_flux_max_error": 1.4242079737769586e-15
+        },
+        {
+          "anchors": 65,
+          "amplitude": 0.21240981778508564,
+          "ramp_ns": 5.864203830738799,
+          "hold_ns": 596.8765074285445,
+          "signed_correction_range": [
+            -0.015,
+            0.010228585554253008
+          ],
+          "interval_ns": 9.326195428571008,
+          "peak_hold_slew_Phi0_per_ns": 0.0035856680126730733,
+          "independent_physical_flux_max_error": 1.4944642745540193e-15
+        }
+      ],
+      "baseline": {
+        "source": "docs/experiments/E9S_2026-11-29_q2-intake/lecture-data/d80-three-role-exact-diagnostic.json",
+        "full_archive": {
+          "average_target_overlap": 0.9865670094626627,
+          "average_final_leakage": 0.004054010158843102,
+          "worst_final_leakage": 0.018015295839948875
+        },
+        "signed_errors": {
+          "average_target_overlap": -1.40019848511308e-05,
+          "average_final_leakage": 3.3847819471688467e-06,
+          "worst_final_leakage": 1.6355181267080354e-05
+        }
+      },
+      "sampling": [
+        {
+          "substeps": 4,
+          "exact_spectral": false,
+          "metrics": {
+            "average_target_overlap": 0.9904993289362188,
+            "average_final_leakage": 0.00017553522409463618,
+            "worst_final_leakage": 0.000667622177972671,
+            "isometry_defect": 2.1864922919719045e-13
+          },
+          "seconds": 13.880238278012257,
+          "phase_aligned_M_difference_to_finest": 0.00466750085608138,
+          "leakage_gram_difference_to_finest": 5.9548297728938345e-05,
+          "witness_overlap_sq": 0.0058394601777605444
+        },
+        {
+          "substeps": 4,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9904993289361603,
+            "average_final_leakage": 0.00017553522412550038,
+            "worst_final_leakage": 0.0006676221780357317,
+            "isometry_defect": 2.2215207543153794e-13
+          },
+          "seconds": 1.500295798003208,
+          "phase_aligned_M_difference_to_finest": 0.004667500859399238,
+          "leakage_gram_difference_to_finest": 5.954829766688243e-05,
+          "witness_overlap_sq": 0.005839459626005939
+        },
+        {
+          "substeps": 8,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9906138281962901,
+            "average_final_leakage": 0.0001775160791273045,
+            "worst_final_leakage": 0.0006740120139294703,
+            "isometry_defect": 1.8063702512956708e-13
+          },
+          "seconds": 2.7311847480013967,
+          "phase_aligned_M_difference_to_finest": 0.001089578289458628,
+          "leakage_gram_difference_to_finest": 1.784125563631914e-05,
+          "witness_overlap_sq": 0.984751715602381
+        },
+        {
+          "substeps": 16,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.9906389639013815,
+            "average_final_leakage": 0.00017940745273303804,
+            "worst_final_leakage": 0.0006846201576705679,
+            "isometry_defect": 2.4201093355138224e-13
+          },
+          "seconds": 5.274225951987319,
+          "phase_aligned_M_difference_to_finest": 0.00021689389093964407,
+          "leakage_gram_difference_to_finest": 3.7600263987330387e-06,
+          "witness_overlap_sq": 0.9995775842598243
+        },
+        {
+          "substeps": 32,
+          "exact_spectral": true,
+          "metrics": {
+            "average_target_overlap": 0.990645043355493,
+            "average_final_leakage": 0.0001799635007817546,
+            "worst_final_leakage": 0.000687657847037948,
+            "isometry_defect": 4.770256096545343e-13
+          },
+          "seconds": 10.802813996968325,
+          "phase_aligned_M_difference_to_finest": 0.0,
+          "leakage_gram_difference_to_finest": 0.0,
+          "witness_overlap_sq": 1.0000000000000009
+        }
+      ],
+      "independent_pruned": {
+        "metrics": {
+          "average_target_overlap": 0.9906484342937818,
+          "average_final_leakage": 0.00018046513422553812,
+          "worst_final_leakage": 0.0006903914363534103
+        },
+        "K": 6,
+        "seconds": 212.74699854303617,
+        "sha256": "ab61a2ce5f6e3a231f5c30b45135c565e8da8ef60e7c0ec57ad1cdd452c749c1"
+      },
+      "tensor_check": {
+        "metrics": {
+          "average_target_overlap": 0.990646650784838,
+          "average_final_leakage": 0.00018028345909448795,
+          "worst_final_leakage": 0.0006893451123242134
+        },
+        "dt_ns": 0.025,
+        "levels": 9,
+        "status": "COARSE_SINGLE_GRID_FULL_TENSOR_COMMISSIONING_CHECK",
+        "seconds": 1236.683398914989,
+        "steps": 81380,
+        "peak_RSS_MiB": 279.78125,
+        "gram_error": 4.710105013208692e-11,
+        "source": "results/leakage_retune/modulation/tensor80",
+        "result_sha256": "5e0d367fedd281c79cc2c870f81da618ab29ce6aba276210af76f7ce9e9aad5e",
+        "fine_screen_readback": {
+          "map_op_norm_global_phase_aligned": 0.00045595594160375164,
+          "leakage_gram_op_norm_difference": 2.4093873267281e-06,
+          "worst_witness_overlap_sq": 0.9998130052548765
+        }
+      },
+      "second_tensor_grid": {
+        "metrics": {
+          "average_target_overlap": 0.9906439235576329,
+          "average_final_leakage": 0.00018027732496772586,
+          "worst_final_leakage": 0.0006892795607964519
+        },
+        "dt_ns": 0.04,
+        "seconds": 424.07891335798195,
+        "source": "results/leakage_retune/modulation/tensor80_timecheck",
+        "result_sha256": "f43848bf595c775df366304aad50dadbec96f191c3178869fba9f8afc3debb5e",
+        "comparison": {
+          "map_op_norm_global_phase_aligned": 0.001672794084946355,
+          "leakage_gram_op_norm_difference": 1.1878468146763345e-07,
+          "worst_witness_overlap_sq": 0.9999997836214428
+        }
+      }
+    }
+  ],
+  "physical_parser_sha256": "ca19bc26675996ca2584d9c3590c5e7b8b2bcbdcbe9733490e2f775356a722b1",
+  "pulse_definition_sha256": "251de528b5b43cd7029366d60a18b404aa1c4594e4a00636ee7aaa0dfe576a8b"
+}

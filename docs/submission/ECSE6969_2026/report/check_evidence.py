@@ -12,6 +12,7 @@ ROOT = HERE.parents[3]
 EXP = ROOT / 'docs/experiments'
 FINAL = ROOT / 'docs/final/BB8_FINAL_2026-11-10'
 FOURTH = EXP / 'E9S_2026-11-30_d160'
+RETUNE = ROOT / 'experiments/leakage_retune'
 TEX = (HERE / 'Final_Report.tex').read_text(encoding='utf-8')
 
 
@@ -78,22 +79,24 @@ def check_q2():
 
 
 def check_tables():
+    gates = load(RETUNE/'report/frozen-grid-v1/summary.json')['roles']
     for gap, *values in table('gate'):
-        if gap == '100':
-            matrix = load(ROOT / 'data/em/bb8_glass_h2_p3_final.json')
-            folder = EXP / 'ML_2026-11-09_coherent-memory-loop'
-            paths = load(folder / 'selected_reference.json')['finest_results']
-            full, off = [load(folder / paths[a])['best']['cycles'][0]['metrics'] for a in ('full', 'no_parasitic')]
-        else:
-            matrix = load(EXP / f'E9S_2026-11-27_spacing-em/d{gap}/dan_{gap}.json')
-            folder = FOURTH if gap == '160' else EXP / 'E9S_2026-11-29_q2-intake/lecture-data'
-            gates = load(folder / f'd{gap}-three-role-exact-diagnostic.json')['gates']
-            full, off = [gates[f'{a}/reference']['metrics'] for a in ('full', 'no_parasitic')]
-        assert matrix['terminal_order'] == ['X0', 'D4', 'X1', 'D5']
-        c = -1e18 * matrix['C_F'][1][3]
-        g = 4*(1.602176634e-19)**2 / 6.62607015e-34 * matrix['C_inverse_per_F'][1][3] / 1e6
-        pct = [full[k] for k in ('average_target_overlap', 'average_final_leakage', 'worst_final_leakage')]
-        assert values == [f'{c:.2f}', f'{g:.6f}', *(f'{100*x:.3f}' for x in [*pct, off['worst_final_leakage']])]
+        r, = [r for r in gates if r['role']=='reference' and r['gap_um']==int(gap)]
+        assert values == [f'{100*r[policy][metric]:.5f}' for metric in ('worst_leakage_fraction','mean_leakage_fraction','target_overlap_fraction') for policy in ('original','retuned')]
+    q1=csvrows(RETUNE/'logical/q1-v1/rates.csv'); q2=csvrows(RETUNE/'logical/four-gap-v1/rates.csv')
+    for basis in 'xz':
+        for gap,*bars in plot('retuneSpacing'+basis.upper()):
+            six=[r for r in q2 if (r['gap_um'],r['basis'],r['role'],r['decoder'])==(gap,basis,'reference','BP_OSD')]; assert len(six)==6
+            mid,=[r for r in six if r['bridge']=='dark' and float(r['leaked_one'])==.5]
+            v=[100*x for k in ('p_retuned','p_retuned_matched','p_retuned_off') for x in (float(mid[k]),min(float(r[k]) for r in six),max(float(r[k]) for r in six))]
+            assert bars == [f'{x:.6f}' for x in v]
+    for gap,c,g in plot('emgaps'):
+        m=load(ROOT/'data/em/bb8_glass_h2_p3_final.json' if gap=='100' else EXP/f'E9S_2026-11-27_spacing-em/d{gap}/dan_{gap}.json')
+        assert c==f"{-1e18*m['C_F'][1][3]:.2f}" and g==f"{4*(1.602176634e-19)**2/6.62607015e-34*m['C_inverse_per_F'][1][3]/1e6:.6f}"
+    for a,*v in plot('retunecoupling'):
+        assert v==[f'{100*float(r[k]):.6f}' for b in 'xz' for r in q1 if (float(r['scale']),r['basis'],r['decoder'],r['bridge'],float(r['leaked_one']))==(float(a),b,'BP_OSD','dark',.5) for k in ('p_full','p_matched')]
+    for gap,*v in plot('policydata'):
+        assert v==[f'{100*float(r[k]):.6f}' for b in 'xz' for r in q2 if (r['gap_um'],r['basis'],r['role'],r['decoder'],r['bridge'],float(r['leaked_one']))==(gap,b,'reference','BP_OSD','dark',.5) for k in ('p_fixed','p_retuned')]
 
     leak = csvrows(EXP / 'E9L_2026-11-30_leakage-reset/summary.csv') + csvrows(FOURTH / 'leakage_reset.csv')
     for gap, basis, *cells in table('reset'):
@@ -112,7 +115,7 @@ def check_tables():
         assert cells[:6] == [row['p'], f"{row['failures']}/{int(row['shots']):,}",
                              f"{float(row['p_L']):.9f}", f"{float(row['graph_p_L']):.9f}",
                              f'{float(ratio):.6f}', f'[{float(lo):.6f},{float(hi):.6f}]']
-    print('Tables: four Maxwell matrices and gate metrics, four reset cases, three BB72 graph comparisons verified.')
+    print('Verified retuned curves, original/retuned four-gap rates and gate metrics, original reset cases and BB72.')
 
 
 if __name__ == '__main__':
