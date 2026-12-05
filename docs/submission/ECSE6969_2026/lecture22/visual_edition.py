@@ -8,7 +8,7 @@ from retuned_defense import rows, GATE, Q1, REPORT
 
 b=course.b
 out=course.HERE
-stem=out/'Course_Defense_18'
+stem=out/'Course_Defense_17'
 
 def card(s,x,y,w,h,label,body):
     s.rect(x,y,w,h,LIGHT); s.text(x+18,y+14,label,22,BLUE,True); s.text(x+18,y+59,body,22,NAVY)
@@ -159,31 +159,10 @@ def hamiltonian_bridge(source):
         notes='Palace gives the Maxwell capacitance matrix for the four metal islands, in the wire order shown. Inverting the entire matrix sets the charging energy; its off-diagonal entries couple the transmons. The junction model and applied flux and microwave pulses supply the remaining terms. The solver evolves the prepared state over the complete driven block. BB8 uses the resulting joint output, retaining the computational state and endpoint leakage sectors, once in round one, layer one. It replaces the two scheduled CNOTs X0 to D4 and X1 to D5. The remaining circuit then runs to decoded failure.',
         question='Does Palace supply the complete Hamiltonian?',answer='It supplies the capacitance matrix. Junction parameters and applied controls are also required to obtain the driven Hamiltonian.',sources=['data/em/bb8_glass_h2_p3_final.json',REPORT])
 
-def sparse_checks(source):
-    s=Scene();s.text(40,7,'Quantum low-density parity-check (qLDPC) codes',25,NAVY,True)
-    s.text(40,52,'As the code grows, each check touches only a bounded number of qubits, and vice versa.',22,GRAY)
-    for left,name,is_bb in [(35,'Square-lattice surface code',False),(615,'Published 144-qubit BB example',True)]:
-        s.rect(left,110,550,248,LIGHT);s.text(left+275,123,name,23,NAVY,True,'center')
-        x=left+275;y=238
-        near=[(x-47,y),(x+47,y),(x,y-43),(x,y+43)]
-        far=[(x-192,y-30),(x+190,y+33)] if is_bb else []
-        for a,c in near:s.line(x,y,a,c,BLUE,2)
-        for a,c in far:s.line(x,y,a,c,ORANGE,2,True)
-        for a,c in near+far:s.circle(a,c,8,BLUE)
-        s.rect(x-11,y-11,22,22,GREEN)
-        s.text(x,312,'One bulk check: 4 nearby data qubits' if not is_bb else 'One check: 4 short links + 2 longer links',20,NAVY,False,'center')
-    s.text(40,380,'Both are qLDPC. Sparse checks need not be geometrically local.',25,BLUE,True)
-    s.text(40,434,'This study: BB8 stores two logical qubits in eight data qubits on a 2 × 2 torus.',21,NAVY)
-    return replace(source,title='A surface code is one example of a qLDPC code',scene=s,
-        caption='Pedagogical — one check per diagram. Visual references: Bravyi et al., Fig. 1 (2023 preprint); Fowler et al., Fig. 1 (2012).',
-        notes='A square is a parity check and the dots are data qubits. In a square-lattice surface code a bulk check touches four neighbors. In the published 144-qubit bivariate bicycle example one check touches six qubits: four short links and two longer links in the authors’ layout. Both have bounded check weight and bounded participation per qubit as the corresponding families grow. Sparse describes how many connections there are; it does not specify their lengths on a chip. The published 144-qubit example motivates the geometry question. The simulation here uses BB8, a small distance-two toric realization with four-body checks.',
-        question='Is the surface code outside the qLDPC class?',answer='No. The square-lattice surface code is a familiar qLDPC family with geometrically local checks.',sources=['https://arxiv.org/pdf/2308.07915#page=4','https://arxiv.org/pdf/1208.0928#page=6','https://errorcorrectionzoo.org/c/qldpc',REPORT])
-
 def deck():
     slides=b.collect(); selected=[]; time=0
     b.SECTIONS=[(1,'Research question'),(3,'Study design / Workflow'),(4,'Measurement / Course connection'),(6,'Physical model / Layout to coupling'),(7,'Physical evidence'),(8,'Model selection / Pauli agreement test'),(10,'Circuit experiment / Control and observable'),(12,'Q1 results / Dependence at fixed layout'),(14,'Q2 results / Gate and memory performance'),(15,'Interpretation / Scope and next test')]
     b.SECTIONS=[(last+(last>=6),label) for last,label in b.SECTIONS]
-    b.SECTIONS=[(last+(last>=4),label) for last,label in b.SECTIONS]
     for i,(n,seconds,cue) in enumerate(course.PLAN):
         item=artwork(n,slides[n-1]);name='Dan Fiumara' if i<7 else 'William Aguilar Calvo'
         seconds+={23:-15,25:15,29:-15,46:15}.get(n,0)
@@ -192,12 +171,11 @@ def deck():
         pieces=[(item,seconds,cue)] if n!=3 else [(item,32,'Explain what Di Bella showed and what matching holds fixed.'),(pipeline(item),seconds-32,'Trace the four tools and their outputs.')]
         if n==23:pieces=[(item,seconds-25,cue),(hamiltonian_bridge(item),40,'Trace the matrix through the Hamiltonian to the four-wire block.')]
         if n==53:pieces=[(item,seconds-15,cue)]
-        if n==12:pieces=[(sparse_checks(item),35,'Compare the number of links with their physical length.'),(item,seconds-35,cue)]
         for part,sec,guide in pieces:
             selected.append(replace(part,notes=f'{name} | {time//60}:{time%60:02d}–{(time+sec)//60}:{(time+sec)%60:02d}. {guide}\n\n'+part.notes));time+=sec
         if i==6:assert time==480
     assert time==960
-    b.SECTIONS.append((18,'Discussion'))
+    b.SECTIONS.append((17,'Discussion'))
     s=Scene(); bookend(s);s.text(53,120,'Thank you',72,WHITE,True);s.text(57,259,'Questions?',30,'#8CDACA')
     selected.append(replace(selected[-1],title='Questions and discussion',scene=s,caption='Conceptual — two neighboring gate pairs in the BB8 memory.',notes='Team Q&A: ten minutes. Invite questions from the audience.'))
     from formula_art import typeset

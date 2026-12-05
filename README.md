@@ -6,17 +6,21 @@ How much does a decoder care if two neighboring gates fail together? This study 
 
 ## Final report and presentations
 
-**Lecture 22 course submission (ECSE 6969):** [Presentation — PowerPoint](docs/submission/ECSE6969_2026/lecture22/Course_Defense_18.pptx) · [Presentation — PDF](docs/submission/ECSE6969_2026/lecture22/Course_Defense_18.pdf) · [Workflow figure](docs/submission/ECSE6969_2026/lecture22/Pipeline.png) · [Report — PDF](docs/submission/ECSE6969_2026/lecture22/Visual_Report.pdf) · [Report — LaTeX](docs/submission/ECSE6969_2026/lecture22/Visual_Report.tex).
+| Course submission | Files | Format |
+|---|---|---|
+| Oral defense | [PowerPoint](docs/submission/ECSE6969_2026/lecture22/Course_Defense_17.pptx) · [PDF](docs/submission/ECSE6969_2026/lecture22/Course_Defense_17.pdf) | 17 slides; eight minutes per presenter, then ten minutes for questions |
+| Technical report | [PDF](docs/submission/ECSE6969_2026/lecture22/Visual_Report.pdf) · [LaTeX](docs/submission/ECSE6969_2026/lecture22/Visual_Report.tex) | Eight pages of analysis plus references |
 
-The **18-slide presentation** is timed for eight minutes per presenter and ten minutes of team Q&A. The **course report** has eight pages of analysis plus references.
+[Workflow](#from-chip-layout-to-logical-failure) · [Findings](#findings) · [Supporting materials](#supporting-materials) · [Development history](#development-history-and-milestone-records) · [Environment and commands](#environment-and-commands)
+
+### Presentation guide
 
 | Where to look | Question answered |
 |---|---|
-| Slide 4 | What makes a code qLDPC, and how does a surface-code check compare with a bivariate bicycle check? |
-| Slide 8 | How does the Maxwell capacitance matrix enter the driven Hamiltonian, and where does the simulated gate replace two CNOTs in BB8? |
-| Slide 10 | How was the Pauli approximation tested against coherent dynamics, and why was it rejected? |
-| Slides 13–14 | At fixed coupling, does the full process give the same logical failure rate as its matched independent control? |
-| Slides 15–16 | Why can retuning reduce endpoint leakage while improving X memory and worsening Z memory? |
+| 1–4 · Question and measurement | What can dependence between two gates change, and how does a parity check reveal errors? |
+| 5–9 · Physical model | How does the Maxwell matrix enter the driven Hamiltonian (slide 7)? Why was the Pauli approximation rejected (slide 9)? |
+| 10–13 · Controlled experiment | Which CNOTs are replaced? How does decoded failure vary with coupling for the full and matched processes? |
+| 14–17 · Results and discussion | How does retuning affect leakage and logical failure in each memory basis? What can the model establish? |
 
 ## From chip layout to logical failure
 
@@ -52,6 +56,9 @@ Personal study guide requested in Spanish:
 [all nine stages, results, open problems and glossary](docs/GUIA_EN_ESPANOL_DE_LOS_9_PASOS.md).
 
 ## Development history and milestone records
+
+<details>
+<summary>Browse campaign records, earlier results and milestone reports</summary>
 
 The entries below describe the state of the study at each checkpoint. The final results are summarized above.
 
@@ -214,6 +221,8 @@ These fit the old absolute phase allocation, but the registered non-increasing
 trend fails, and the last h step changes self/mutual C entries by up to 1.61%/5.93%.
 The combined mesh/order gate remains FAIL; conditional domain runs were deferred.
 See the linked record for the full matrix/order differences and precision caveat.
+
+</details>
 
 ## Environment and commands
 
