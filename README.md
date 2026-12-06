@@ -8,7 +8,7 @@ How much does a decoder care if two neighboring gates fail together? This study 
 
 | Course submission | Files | Format |
 |---|---|---|
-| Oral defense | [PowerPoint](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2.pptx) · [PDF](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2.pdf) · [Speaker notes](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2.md) | 25 timed slides (eight minutes per presenter), followed by Q&A and five backup slides |
+| Oral defense | [PowerPoint](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2_Bloch.pptx) · [PDF](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2_Bloch.pdf) · [Speaker notes](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2_Bloch.md) | 26 timed slides (eight minutes per presenter), followed by Q&A and five backup slides |
 | Technical report | [PDF](docs/submission/ECSE6969_2026/lecture22/Visual_Report.pdf) · [LaTeX](docs/submission/ECSE6969_2026/lecture22/Visual_Report.tex) | Eight pages of analysis plus references |
 
 [Workflow](#from-chip-layout-to-logical-failure) · [Findings](#findings) · [Supporting materials](#supporting-materials) · [Development history](#development-history-and-milestone-records) · [Environment and commands](#environment-and-commands)
@@ -20,10 +20,11 @@ Start with the four Xmon islands on slide 2. On slide 3 (Q1), the islands stay 1
 | Where to look | Question answered |
 |---|---|
 | 1–4 · Site and questions | Where are the four Xmon islands? What changes when coupling is scaled at fixed geometry (Q1), or when the physical gap changes (Q2)? |
-| 5–13 · Physical and circuit models | How do pulses generate a joint gate, why did the Pauli approximation fail, and what noise acts at the other 94 CNOT positions? |
-| 14–19 · From measurement to failure | What does a detector tell the decoder? How is one shot scored, and what does matching preserve? |
-| 20–25 · Results | How do the full and matched risk curves differ? What happens to leakage and decoded failure when pulses are retuned? |
-| 26–31 · Discussion | Team Q&A and supporting evidence. |
+| 5–6 · Workflow and memory basis | [Slide 6](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2_Bloch.pdf#page=6) uses Bloch spheres to show how X and Z memories are prepared and read out. Y is shown as a single-qubit reference. |
+| 7–14 · Physical and circuit models | How do pulses generate a joint gate, why did the Pauli approximation fail, and what noise acts at the other 94 CNOT positions? |
+| 15–20 · From measurement to failure | What does a detector tell the decoder? How is one shot scored, and what does matching preserve? |
+| 21–26 · Results | How do the full and matched risk curves differ? What happens to leakage and decoded failure when pulses are retuned? |
+| 27–32 · Discussion | Team Q&A and supporting evidence. |
 
 ## From chip layout to logical failure
 

@@ -2,7 +2,7 @@
 
 ## Course submission
 
-- **Oral defense:** [PowerPoint](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2.pptx) · [PDF](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2.pdf) · [timed speaker notes](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2.md). Slides 2–4 introduce the four islands, the fixed-layout coupling sweep (Q1) and the physical spacing sweep (Q2). Slides 1–25 are timed; slide 26 opens Q&A, followed by five backup slides.
+- **Oral defense:** [PowerPoint](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2_Bloch.pptx) · [PDF](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2_Bloch.pdf) · [timed speaker notes](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2_Bloch.md). Slides 2–4 introduce the four islands, the fixed-layout coupling sweep (Q1) and the physical spacing sweep (Q2). Slide 6 illustrates memory preparation with Bloch spheres. Slides 1–26 are timed; slide 27 opens Q&A, followed by five backup slides.
 - **Technical report:** [PDF](docs/submission/ECSE6969_2026/lecture22/Visual_Report.pdf) · [LaTeX](docs/submission/ECSE6969_2026/lecture22/Visual_Report.tex). Eight pages of analysis plus references.
 
 ## Supporting editions

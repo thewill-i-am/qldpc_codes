@@ -15,6 +15,7 @@ slides=[]; notes=[]; elapsed=0; sec=[]
 
 def add(slide,seconds,say,part):
     global elapsed
+    if seconds and part in ('Question','Physical site / two intended gates','Q1 / coupling strength','Q2 / physical spacing','Method / ideal versus actual','Method / leakage','Hybrid circuit / location'): seconds-=5
     who=('Dan' if elapsed<480 else 'William') if seconds else 'Q&A'
     stamp=lambda t:f'{t//60}:{t%60:02}'
     text=(f'{who} · {stamp(elapsed)}–{stamp(elapsed+seconds)}. ' if seconds else 'Untimed. ')+say
@@ -37,6 +38,21 @@ add(replace(original(5),caption='Di Bella varied routing. Here the site stays fi
 t=original(6);s=cloned(t);s.ops=[(k,(a[0],a[1],'Within-pair gap stays at 20 µm. Each row separation has its own Maxwell matrix.',*a[3:]) if k=='text' and a[2].startswith('Same scale across scenarios.') else a) for k,a in s.ops]
 add(replace(t,scene=s),23,'Now the metal moves. Compare the facing blue tips in the bottom insets: their gap grows from 80 to 160 micrometers. Each geometry needs its own electrostatic extraction. Later we score both the transferred pulse and a pulse retuned for each gap.','Q2 / physical spacing')
 add(v.pipeline(original(3)),16,'Trace the arrows: geometry gives a matrix; the driven solver gives a joint gate output; the memory produces measurements. Decoding gives the failure probability.','Method / workflow')
+s=Scene();s.text(40,6,'Each arrow shows the prepared state of one data qubit.',23,GRAY)
+for i,(basis,gate,ket,color) in enumerate([('X','Reset → H','basis plus ket',BLUE),('Z','Reset','basis zero ket',GREEN),('Y','Reset → H → S','basis plus i ket',PURPLE)]):
+    x=36+383*i;cx=x+178;cy=177;r=69
+    s.rect(x,55,360,292,'#F6F4F9' if i==2 else LIGHT);s.text(cx,68,basis+('  ·  reference only' if i==2 else ' memory'),24,color,True,'center')
+    s.circle(cx,cy,r,WHITE,LINE,2)
+    s.poly([(cx+r*math.cos(k*math.pi/32),cy+18*math.sin(k*math.pi/32)) for k in range(65)],stroke=LINE,width=1.4)
+    vectors={'X':(64,7),'Y':(-38,17),'Z':(0,-67)}
+    for axis,(dx,dy) in vectors.items():
+        s.arrow(cx,cy,cx+dx,cy+dy,color if axis==basis else LINE,5 if axis==basis else 1.5)
+        s.text(cx+dx+({'X':13,'Y':-13,'Z':12}[axis]),cy+dy-11,axis,16,color if axis==basis else GRAY,axis==basis,'center')
+    s.circle(cx,cy,3,NAVY);s.text(cx,254,gate,22,color,True,'center');s.text(cx,291,ket,27,NAVY,False,'center')
+s.rect(36,363,1126,91,NAVY)
+for x,t in [(221,'Prepare 8 in X or Z'),(594,'3 syndrome rounds'),(975,'Read in the same basis')]:s.text(x,393,t,23,WHITE,True,'center')
+for x in (389,765):s.arrow(x,410,x+42,410,'#8CDACA',3)
+add(own('X and Z memory label what is prepared and read out',s,'X and Z: verified BB8 circuit preparations and final measurements. H is Hadamard; S is the phase gate.',[CIR,'reference/bb8-baseline/qualification/z_basis_circuit.stim',REPORT],'Do X and Z label the two logical bits?','No. Each basis is a separate memory experiment that evaluates both encoded bits.'),35,'Start with Z: reset each data qubit to zero. For X, prepare plus on each data qubit, equivalent to a Hadamard after reset. The check rounds establish the stabilizer information. Read the data in the same basis and use the checks to predict both logical flips. Y is a useful comparison: on one qubit, Hadamard then S prepares plus-i. That single-qubit recipe is not an encoded BB8 Y experiment.','Method / memory basis')
 add(v.hamiltonian_bridge(original(23)),24,'Palace supplies capacitances. The inverse matrix, junction terms and pulses determine the Hamiltonian. Its evolution gives the output that replaces both named slots together.','Method / physical gate')
 
 # Preserve the native arc artwork from the teaching defense without its formal W/M/N panel.
@@ -122,10 +138,12 @@ if __name__=='__main__':
     b.SECTIONS=sec
     MATH.update({'R_AB versus R_A tensor R_B':r'R_{AB}\quad\mathrm{vs.}\quad R_A\otimes R_B','Rₓ(180°)† Rₓ(190°) = Rₓ(10°)':r'R_x(180^\circ)^\dagger R_x(190^\circ)=R_x(10^\circ)','X drawn with p = sin²(5°) each step':r'\text{Draw }X\text{ with }p=\sin^2(5^\circ)\text{ per step.}'})
     used={a[2] for slide in slides for k,a in slide.scene.ops if k=='text'}
+    MATH.update({'basis plus ket':r'\lvert+\rangle','basis zero ket':r'\lvert0\rangle','basis plus i ket':r'\lvert+i\rangle'})
+    MATH.update({'X preparation from zero':r'\lvert0\rangle\;\xrightarrow{H}\;\lvert+\rangle=\frac{\lvert0\rangle+\lvert1\rangle}{\sqrt{2}}','Z preparation from reset':r'\mathrm{reset}\;\longrightarrow\;\lvert0\rangle','Y preparation from zero':r'\lvert0\rangle\;\xrightarrow{H}\;\lvert+\rangle\;\xrightarrow{S}\;\frac{\lvert0\rangle+i\lvert1\rangle}{\sqrt{2}}'})
     for label in list(MATH):
         if label not in used:del MATH[label]
     for value in ('0','0.25','0.5','0.75','1'): MATH['a = '+value]='a='+value
-    typeset(slides,OUT/'walkthrough_formulas');stem=OUT/'BB8_Defense_Q1_Q2';ppt=stem.with_suffix('.pptx');pdf=stem.with_suffix('.pdf');b.make_pptx(slides,ppt)
+    typeset(slides,OUT/'walkthrough_formulas');stem=OUT/'BB8_Defense_Q1_Q2_Bloch';ppt=stem.with_suffix('.pptx');pdf=stem.with_suffix('.pdf');b.make_pptx(slides,ppt)
     with TemporaryDirectory(dir='/tmp/opencode') as tmp:
         qa=Path(tmp);engine,metrics=b.qa_deck.export_pdf(ppt,pdf,qa,'powerpoint');b.verify(slides,ppt,pdf,qa,engine,metrics)
     stem.with_suffix('.md').write_text('# BB8 defense · presenter notes\n\n'+ '\n\n'.join(f'## {i}. {sl.title}\n\n{n}' for i,(sl,n) in enumerate(zip(slides,notes),1))+'\n')
