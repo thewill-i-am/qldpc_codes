@@ -135,11 +135,14 @@ for n,cue in [(23,'Excite one conductor at a time. Invert the whole extracted ma
     add(original(n),0,cue,'Appendix / optional detail')
 
 def write_public_notes(path):
-    def script(line):
-        return (line.removeprefix('Dan · ').removeprefix('William · ')
-                .replace('William will show what the decoder can do with clues like this.', 'Next, consider how a decoder uses these clues.')
-                .replace('Dan extracted the spacing electrostatics; William modeled gates and scored the memory. ', ''))
-    path.write_text('# BB8 defense · presenter notes\n\n'+'\n\n'.join(f'## {i}. {sl.title}\n\n{script(n)}' for i,(sl,n) in enumerate(zip(slides,notes),1))+'\n')
+    from public_notes import SCRIPT
+    assert set(SCRIPT)=={s.title for s in slides}, 'Check that the rehearsal guide matches the current deck'
+    parts=['# BB8 defense · presenter notes', 'Use **What to say** as the timed script. **What this means** is a rehearsal cue: the idea the audience should take away.']
+    for i,(sl,n) in enumerate(zip(slides,notes,strict=True),1):
+        clock=n.partition('. ')[0].split(' · ')[-1]
+        spoken,meaning=SCRIPT[sl.title]
+        parts.extend([f'## {i}. {sl.title}',f'*{clock}*',f'**What to say:** {spoken}',f'**What this means:** {meaning}'])
+    path.write_text('\n\n'.join(parts)+'\n',encoding='utf-8')
 
 if __name__=='__main__':
     b.SECTIONS=sec

@@ -1,129 +1,259 @@
 # BB8 defense · presenter notes
 
+Use **What to say** as the timed script. **What this means** is a rehearsal cue: the idea the audience should take away.
+
 ## 1. From Physical Layout to Logical Errors
 
-0:00–0:13. If each neighboring gate looks identical in isolation, can their dependence still change the chance of losing a stored bit? Start with the four islands.
+*0:00–0:13*
+
+**What to say:** Picture two gates running side by side. Suppose each gate looks exactly the same when inspected on its own. Could the memory still fail more often because of what the gates do together?
+
+**What this means:** The outcome of interest is a lost logical bit after decoding. The opening question is whether testing the two gate pairs separately gives enough information to predict that outcome.
 
 ## 2. Four Xmon islands model two BB8 links
 
-0:13–0:28. Each cross is one transmon island. Follow the top pair, then the bottom pair. Those are the two intended CNOTs. The dashed links cross between pairs: these motivate both questions.
+*0:13–0:28*
+
+**What to say:** Each cross is a superconducting island. Trace the solid link across the top row, then the one across the bottom. Those are the two intended gates. The dashed links connect different rows: the circuit never requests those gates, but the metal islands still interact.
+
+**What this means:** Disjoint wires in a circuit diagram need not be electrically independent on a chip. The four islands make that distinction visible.
 
 ## 3. Q1: Turn up the parasitic coupling without moving the transmons
 
-0:28–0:46. Nothing moves. Watch only the orange links: the multiplier scales four cross-pair Hamiltonian coefficients from off to nominal. The intended links and the pulse stay fixed. At each setting compare the full process to a control with the same prepared pair outputs.
+*0:28–0:46*
+
+**What to say:** Read left to right. The crosses stay put. Only the four orange links get stronger, until they reach their nominal values. At each point, compare the joint gate output with a control that keeps the individual pair outputs the same.
+
+**What this means:** Q1 isolates a change in the model’s coupling coefficients. Zero switches off four terms; it does not turn the remaining driven gates into perfect gates.
 
 ## 4. Q2: Move the rows to change the physical gap
 
-0:46–1:04. Now the metal moves. Compare the facing blue tips in the bottom insets: their gap grows from 80 to 160 micrometers. Each geometry needs its own electrostatic extraction. Later we score both the transferred pulse and a pulse retuned for each gap.
+*0:46–1:04*
+
+**What to say:** Now watch the metal tips instead of the orange lines. Their separation grows from 80 to 160 micrometers. Each drawing is a new layout, so each needs its own electrical calculation.
+
+**What this means:** A physical gap is a different input from the Q1 multiplier. Moving metal can change several electrical properties at once; there is no direct conversion from the multiplier to micrometers.
 
 ## 5. How a chip layout becomes a logical failure rate
 
-1:04–1:20. Trace the arrows: geometry gives a matrix; the driven solver gives a joint gate output; the memory produces measurements. Decoding gives the failure probability.
+*1:04–1:20*
+
+**What to say:** Follow the arrows. The layout gives a capacitance matrix. The matrix and the pulses give a gate output. The memory circuit produces measurements. The decoder makes a prediction that can finally be scored.
+
+**What this means:** Each step hands a different quantity to the next. A capacitance is an input to dynamics; a logical failure is a verdict on an entire memory shot.
 
 ## 6. X and Z memory label what is prepared and read out
 
-1:20–1:55. Start with Z: reset each data qubit to zero. For X, prepare plus on each data qubit, equivalent to a Hadamard after reset. The check rounds establish the stabilizer information. Read the data in the same basis and use the checks to predict both logical flips. Y is a useful comparison: on one qubit, Hadamard then S prepares plus-i. That single-qubit recipe is not an encoded BB8 Y experiment.
+*1:20–1:55*
+
+**What to say:** Look at the green sphere: reset prepares zero, and the final measurement is in Z. On the blue sphere, a Hadamard after reset prepares plus, and the final measurement is in X. Each experiment prepares eight data qubits, runs three check rounds and scores two logical bits. The purple arrow shows how adding a phase gate prepares plus-i on one qubit.
+
+**What this means:** X and Z are two separate memory experiments, not the names of the two logical bits. Y is a reference for understanding the picture; the BB8 results compare X and Z.
 
 ## 7. From the Maxwell matrix to two CNOT slots in BB8
 
-1:55–2:19. Palace supplies capacitances. The inverse matrix, junction terms and pulses determine the Hamiltonian. Its evolution gives the output that replaces both named slots together.
+*1:55–2:19*
+
+**What to say:** Start with the matrix on the left. Its inverse sets the charging part of the Hamiltonian. Add the junction terms and the applied pulses, then evolve the four transmons. On the right, their joint output takes the place of two CNOTs.
+
+**What this means:** The circuit receives the operation produced by the pulse simulation. Applying the two ideal CNOTs again would count those gates twice.
 
 ## 8. The residual is what remains after removing the intended gate
 
-2:19–2:54. Follow the blue rotation to 190 degrees. The desired turn was 180. Compare with the ideal by composing with its inverse: the remaining ten degrees are the residual. This is a one-qubit illustration, not a fitted angle for the CNOTs.
+*2:19–2:54*
+
+**What to say:** Imagine asking for a 180-degree rotation and getting 190 degrees. To describe just the error, undo the intended 180 degrees on paper. What remains is a ten-degree rotation. The little orange arc is that leftover error.
+
+**What this means:** Removing the ideal gate is a mathematical comparison. The angle belongs to this one-qubit example; it is not an angle measured for either BB8 gate.
 
 ## 9. Return and a correct gate are different questions
 
-2:54–3:28. Draw a bracket around the bottom two levels with your pointer. Both are valid qubit levels. The four percent on zero returned but did not reach the target. Return alone also says nothing about whether a relative phase is correct.
+*2:54–3:28*
+
+**What to say:** Start at level zero and aim for level one. In this example, 95 percent reaches one, 4 percent ends at zero and 1 percent ends at two. Count the bottom two levels together: 99 percent returned to the qubit space. Only 95 percent reached the intended level.
+
+**What this means:** A leakage check asks which levels are occupied. It can miss a wrong value or a wrong phase that stays inside the qubit levels.
 
 ## 10. Two error models pass different information to the next gate
 
-3:28–4:08. A coherent rotation leaves a superposition. Its phase affects what the next gate does. In the alternative model a classical draw chooses an operator. XX, for example, can flip two qubits together. This is not the matched independent control introduced later.
+*3:28–4:08*
+
+**What to say:** On the left, the next gate acts on the actual quantum state, including its relative phase. On the right, a random draw selects an error pattern. One possible pattern is XX: the same draw flips two qubits together.
+
+**What this means:** Two distinctions matter here. Replacing coherent amplitudes with random Pauli patterns is one modeling choice. Making the two gate pairs independent is another. A Pauli model can still have correlated errors.
 
 ## 11. One matching measurement does not validate the next one
 
-4:08–4:48. Start at zero. After one step match the flip probability. After three coherent steps the angles add; for three independent I/X draws the outcome flips only after an odd number of X draws. That gives 6.70 versus 2.24 percent. These are toy repetitions, not three BB8 insertions.
+*4:08–4:48*
+
+**What to say:** After one step, both models predict a flip about 0.76 percent of the time. Now repeat three times without measuring in between. Three small rotations add to a larger angle. Three random flips produce a flip only if their number is odd. The final probabilities separate: 6.70 versus 2.24 percent.
+
+**What this means:** One matching measurement does not establish that two models leave the same state for the next operation. Three repetitions illustrate that point; the actual BB8 block is inserted once.
 
 ## 12. The tested Pauli-plus-erasure shortcut missed the tolerance
 
-4:48–5:35. Subtract the two event probabilities and take the largest absolute difference. The smaller observed maximum already exceeds the limit nearly tenfold. So the two-CNOT block keeps each sector’s joint state with its original weight. This rejects this candidate, not all Pauli models. The field solver also does not establish mesh or exterior-domain convergence.
+*4:48–5:35*
+
+**What to say:** Give both models the same input and ask about the same event. The largest allowed probability difference was 0.10 percentage points. The observed maximum was 8.64 points locally and 0.98 points in the BB8 test. Both exceeded the limit, so the calculation retained the joint quantum state within each leakage sector.
+
+**What this means:** The numbers measure disagreement between two predictions, not the chance that the memory fails. Only the tested gate approximation was rejected; the circuit’s scheduled noise still applies.
 
 ## 13. Only two of 96 CNOT slots change in BB8
 
-5:35–6:05. Each round has four layers of eight CNOTs, making 96 positions in three rounds. Zoom into the first column: two slots, X0 to D4 and X1 to D5, are replaced simultaneously by one four-transmon process. The other six slots in that layer remain circuit gates.
+*5:35–6:05*
+
+**What to say:** Count the grid: eight CNOTs per layer, four layers per round, three rounds. That makes 96 slots. Now find the two highlighted slots in the first layer of round one. A single four-transmon simulation supplies both gates together.
+
+**What this means:** The experiment changes one place in an otherwise common circuit. It does not simulate all 96 CNOTs from pulses or repeat the physical block every round.
 
 ## 14. What is simulated at the other 94 CNOT positions?
 
-6:05–7:13. Trace the ordinary pair: Stim CX 1 to 12 then DEPOLARIZE2 at 0.001 if both wires are live. That is the total weight of fifteen nonidentity Paulis, not the logical error rate. The two selected ideal CX instructions alone are removed: scheduled layer noise still acts once. With one leaked participant, only its live partner gets the reduced single-qubit channel; with neither live there is no target. Other scheduled reset, idle and readout errors remain. For example the ancilla measurement bit flips with probability 0.005.
+*6:05–7:13*
+
+**What to say:** Take the ordinary CNOT from wire 1 to wire 12. When both qubits are in their computational space, the model applies the intended CNOT and then a noise step: 99.9 percent identity, 0.1 percent shared across fifteen Pauli faults. At the two highlighted slots the pulse output replaces the ideal gates. The scheduled noise still acts once on the live qubits. Even the measurement has its own error probability: 0.005 here.
+
+**What this means:** SI1000 specifies noise at different circuit locations. Its parameter 0.001 is neither a universal error rate for every operation nor the final logical failure rate. A failed shot alone cannot identify the gate responsible.
 
 ## 15. The ancilla reads parity, not the two individual bits
 
-7:13–8:00. Point at the two controls feeding one ancilla. Starting at zero, it toggles once per one. The strings 00 and 11 both give even, while 01 and 10 give odd. Two flips can take 00 to 11 without changing the check. Next, consider how a decoder uses these clues.
+*7:13–8:00*
+
+**What to say:** Imagine the ancilla as a bit that toggles once for each one. For 00 it never toggles. For 11 it toggles twice and ends in the same place. For 01 or 10 it toggles once. It tells us even or odd, but cannot say which data bit was one.
+
+**What this means:** A check supplies partial information. Two changes can cancel in one parity, which is why the decoder needs a pattern of clues rather than a single alarm.
 
 ## 16. A detector is a change relative to an expected parity
 
-8:00–8:30. Recall the ancilla. Now compare two of its readings. The expected parity of this comparison is zero. Here zero followed by one gives detector 4 equal to one. This is one clue among sixteen, not an announcement that a logical bit was lost.
+*8:00–8:30*
+
+**What to say:** Take the same check in rounds one and two. In this BB8 detector, the reference expects the two readings to agree. If the first reads zero and the next reads one, their parity is odd: detector 4 fires.
+
+**What this means:** A detector is a bit computed from measurements. A one says that this parity disagreed with its expected value; it is not yet a wrong logical bit.
 
 ## 17. What is a decoder? A rule for interpreting incomplete clues
 
-8:30–9:12. Think of an inference problem, not a machine that sees the error. Both explanations fit the same clue, but only one changes the logical bit in this toy. BP exchanges likelihood information under baseline priors. OSD uses the reliability ordering to obtain a consistent candidate. Its logical effect gives the prediction. BB8 needs two predicted bits. Only the evaluator can check them.
+*8:30–9:12*
+
+**What to say:** An odd parity fits at least two stories: only A flipped, or only B flipped. Suppose only the first story changes a logical bit. The clue alone cannot settle which story happened. The decoder uses the full pattern of sixteen clues and a noise model to predict two logical flips.
+
+**What this means:** BP+OSD is the rule that makes that inference in this study. Its job is to predict the logical effect; it need not reconstruct every physical error. It never sees the answer used to score its prediction.
 
 ## 18. Score the shot once: did either logical prediction disagree?
 
-9:12–10:00. The vertical bar is just a separator. Follow the left branch: only detectors go to the decoder. Follow the right: final logical parities, relative to the reference, go to the evaluator. One disagreement is one failed shot. Two disagreements still count once. Having active detectors does not prevent a correct prediction.
+*9:12–10:00*
+
+**What to say:** Follow the fork. The same 32 measurements give the decoder sixteen detector bits and give the evaluator two observed logical bits. In this example the prediction is 00 and the observed result is 01. One disagreement adds one failed shot. If the result had been 11, that would still add only one.
+
+**What this means:** The score is per complete three-round shot, not per detector, bit or round. The record and prediction shown are illustrative; they are not a particular archived BP+OSD decision.
 
 ## 19. Why an independent control? Equal fault rates can change the clues
 
-10:00–10:32. Each pair still has a ten percent fault chance. If they always coincide there is no odd result. Independently, A alone and B alone contribute nine percent each; both flip one percent of the time and cancel in this parity. The decoder consumes clues like these. Eighteen percent is a toy parity rate, not a BB8 logical failure rate.
+*10:00–10:32*
+
+**What to say:** Look at either fault separately: it happens ten percent of the time in both pictures. When they always happen together, neither occurs alone, so parity never changes. When they are independent, only A flips nine percent of the time and only B flips another nine percent. That gives eighteen percent odd parity.
+
+**What this means:** The individual fault rates do not tell us how often faults coincide. That missing information can change the evidence available to a decoder. Eighteen percent is the toy parity probability, not BB8 logical failure.
 
 ## 20. Two different joint outputs enter the same memory test
 
-10:32–11:05. In the toy, only two scalar fault rates were matched. Here each full pair state, including its flags, is preserved. The arrows mean separate evaluations, not a mixture. With the decoder fixed, a difference in risk tests what dependence between the pairs contributes.
+*10:32–11:05*
+
+**What to say:** The upper branch keeps the actual four-transmon output. For the lower branch, keep what each pair looks like on its own, including leakage, then take the product of those two pair states. Send each branch separately through the same remaining circuit and the same decoder.
+
+**What this means:** The matched control preserves more than a pair’s error percentage: it preserves its complete output for the prepared input. A difference in decoded risk then probes the dependence removed between pairs.
 
 ## 21. Read horizontally: turn up coupling without moving the metal
 
-11:05–11:45. Trace the green arrow over X. It scales four parasitic charge terms from off to nominal; the waveform stays fixed. Read one curve at a time. The plotted height is the probability that at least one logical prediction was wrong. The bands span six modeled leakage responses. No tested strength doubled its own curve’s zero-coupling rate.
+*11:05–11:45*
+
+**What to say:** Pick one curve and follow it from left to right. The metal stays at 100 micrometers and the pulse stays fixed. Only the four cross-pair coefficients change. The vertical axis is the chance of at least one wrong logical prediction after three rounds. The shading spans six assumptions about leakage response.
+
+**What this means:** This reading asks what happens as coupling changes for one model. To test doubling, compare that curve with its own value at zero coupling. No tested point doubled it; the shaded range is not a confidence interval.
 
 ## 22. Read vertically: hold coupling fixed and compare the two arms
 
-11:45–12:20. Point to the green bracket at the right of X. These are the full and matched probabilities at the same nominal strength. In Z the ordering reverses. Under the recalibrated nominal pulse the differences are +0.00142 and −0.03242 percentage points. Those are model signs.
+*11:45–12:20*
+
+**What to say:** Now stop at nominal strength. In the X panel, compare the two ends of the green bracket: full risk is about 8.182 percent and matched risk about 8.132 percent. The gap is about 0.050 percentage points. In Z the ordering reverses. The retuned pulse also gives opposite signs in X and Z.
+
+**What this means:** The horizontal coordinate has not moved. This gap isolates pair dependence under the specified model and response. A positive difference in X does not imply that correlations always make memory worse.
 
 ## 23. The sample did not resolve the small modeled difference
 
-12:20–12:58. Each of those 4,082 is a record scored exactly as on the earlier fork. The graph takes a different route: sum model probabilities for all disagreements. The original sampled interval covers both zero and the exact positive contrast. Do not interpret a small exact sign as an experimentally resolved sign.
+*12:20–12:58*
+
+**What to say:** Count failed records instead of adding their probability weights. The original full process failed 4,082 times in 50,000 attempts: 8.164 percent. Its match failed 4,158 times: 8.316 percent. The sample puts full below matched, although the exact model puts it slightly above. The interval on the slide contains zero.
+
+**What this means:** An exact model sum and a finite sample can give different orderings for a tiny effect. These shots did not establish the sign of the full-minus-matched difference.
 
 ## 24. Recalibration cuts gate leakage at every spacing
 
-12:58–13:41. Now change the experiment: move the metal and extract a new capacitance matrix at each gap. Within each column compare full processes before and after recalibration. The target is endpoint leakage and overlap, not the decoded memory. The worst input now passes the leakage limit at all four gaps.
+*12:58–13:41*
+
+**What to say:** Q2 actually moves the metal. Each gap has its own matrix. At any one gap, compare the original and retuned bars: the retuned waveform leaves less population outside the qubit levels. Even the worst input is below the dashed leakage target at each gap.
+
+**What this means:** This is a gate-level result. The pulses were optimized for leakage and overlap; to find out whether the stored information is safer, the next slide runs each gate through the decoder.
 
 ## 25. Q2 | Retuning improves X memory and worsens Z memory
 
-13:41–14:59. Read vertically at a fixed gap. At 160 micrometers X falls from 8.01443 to 7.77298 percent, while Z rises from 7.94806 to 8.33827 percent. This direction holds at every gap. Across retuned points both layout and waveform change. The full/off test disables four physical cross terms and recomputes evolution; it does not preserve pair outputs like matching does. Neither policy reached a factor of two in this test.
+*13:41–14:59*
+
+**What to say:** Choose 160 micrometers and compare the two pulses vertically. In X, failure falls from 8.014 to 7.773 percent. In Z, it rises from 7.948 to 8.338 percent. The same directions hold at all four gaps. The separate full/off comparison keeps the pulse but removes four physical coupling terms and recalculates the gate.
+
+**What this means:** Better gate leakage can accompany worse logical performance in one basis. Also keep the controls straight: switching off physical couplings can change each pair’s output, whereas matching preserves those outputs.
 
 ## 26. Evaluate the gate and layout by decoded memory failure
 
-14:59–16:00. First answer Q1: keeping the same prepared pair marginals did not guarantee the same decoded risk. Then answer Q2: less leakage at all four gaps did not improve both memories. The slight Z lead of 80 over 160 micrometers is not a spacing recommendation. A device claim requires EM, flux delivery and readout margins.
+*14:59–16:00*
+
+**What to say:** Q1 showed that matching each pair on its own did not guarantee the same decoded risk. Q2 showed that reducing leakage improved X memory but worsened Z memory at every tested gap. The lowest retuned Z rate at 80 micrometers barely differs from the one at 160. That is too little to recommend a fabrication spacing.
+
+**What this means:** Judge a proposed layout and pulse by the memory task in both bases. The conclusions hold for the simulated circuit; hardware guidance also needs uncertainty bounds on the electrical model, pulse delivery and readout.
 
 ## 27. Questions and discussion
 
-Untimed. Pause here. The following pages are available only if asked.
+*Untimed*
+
+**What to say:** Thank you. What would you like to look at more closely?
+
+**What this means:** Pause for questions. Use the following figures only when they help answer the question asked.
 
 ## 28. Palace extracts capacitance from four voltage solves
 
-Untimed. Excite one conductor at a time. Invert the whole extracted matrix, not individual entries.
+*Untimed*
+
+**What to say:** Raise the voltage on one conductor and ground the other three. Repeat with each conductor in turn. Together those solutions give the capacitance matrix. The gate calculation inverts the whole matrix.
+
+**What this means:** The electrical response belongs to a coupled four-island system. Taking the reciprocal of one entry would not give its charging interaction.
 
 ## 29. Q2 | D4–D5 coupling falls at the available gaps
 
-Untimed. Compare the end points: a lower coefficient is not a proportionally lower failure rate.
+*Untimed*
+
+**What to say:** Compare the two end points. As the rows move apart, the two data islands couple less strongly. Roughly halving this coupling does not mean the memory fails half as often.
+
+**What this means:** The electrical change is upstream of the pulses, syndrome measurements and decoder. Those steps determine whether a physical interaction becomes a logical error.
 
 ## 30. A Z check reads parity without reading the data
 
-Untimed. Use the ket examples to explain why an ancilla can reveal a parity without reading both data values.
+*Untimed*
+
+**What to say:** For 10, the ancilla toggles once. Now consider a superposition of 00 and 11: both components have even parity, so both leave the ancilla at zero. Reading zero does not reveal which even component the data occupy.
+
+**What this means:** The measurement can distinguish parity sectors while preserving a superposition within a sector. That is why an ancilla can extract a syndrome without reading out the encoded information.
 
 ## 31. Q1 | With retuning, dependence still has opposite signs
 
-Untimed. Read retuned full against its own matched product at each fixed strength.
+*Untimed*
+
+**What to say:** Take the pulse tuned at nominal coupling and hold it fixed through the sweep. Compare full with its own matched output at the rightmost point. The exact difference is +0.00142 percentage points in X and −0.03242 in Z under the reference response.
+
+**What this means:** Retuning makes the X contrast especially small. Read each pair of curves within its own panel: the two vertical scales differ, and neither plotted sign is a hardware measurement.
 
 ## 32. Returning to the qubit levels does not guarantee a correct gate
 
-Untimed. Split failed shots by endpoint leakage; the nonleaked contribution rose more than the leaked contribution fell.
+*Untimed*
+
+**What to say:** At 160 micrometers, split Z-memory failures into two groups: leakage present at the block endpoint, or absent. After retuning, the first group contributes 0.06855 percentage points less to total failure. The second contributes 0.45877 more. Adding the unrounded changes gives a net increase of 0.39021 points.
+
+**What this means:** Both contributions use all shots as their denominator, so they can be added. The split locates the increase among shots without endpoint leakage; it cannot identify a unique error or rule out temporary leakage.
