@@ -15,6 +15,8 @@ How much does a decoder care if two neighboring gates fail together? This study 
 
 ### Presentation guide
 
+Start with the four Xmon islands on slide 2. On slide 3 (Q1), the islands stay 100 µm apart while the four parasitic coupling terms are scaled. On slide 4 (Q2), the rows move to gaps of 80, 100, 120 and 160 µm, and each layout gets its own capacitance matrix. See the [deliverables index](FINAL_DELIVERABLES.md) for the course submission and supporting editions.
+
 | Where to look | Question answered |
 |---|---|
 | 1–4 · Site and questions | Where are the four Xmon islands? What changes when coupling is scaled at fixed geometry (Q1), or when the physical gap changes (Q2)? |

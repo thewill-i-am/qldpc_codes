@@ -1,9 +1,16 @@
 # BB8 final report and presentation
 
+## Course submission
+
+- **Oral defense:** [PowerPoint](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2.pptx) · [PDF](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2.pdf) · [timed speaker notes](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2.md). Slides 2–4 introduce the four islands, the fixed-layout coupling sweep (Q1) and the physical spacing sweep (Q2). Slides 1–25 are timed; slide 26 opens Q&A, followed by five backup slides.
+- **Technical report:** [PDF](docs/submission/ECSE6969_2026/lecture22/Visual_Report.pdf) · [LaTeX](docs/submission/ECSE6969_2026/lecture22/Visual_Report.tex). Eight pages of analysis plus references.
+
+## Supporting editions
+
 - **Current teaching defense (65 slides):** [PowerPoint](docs/presentations/BB8_RESEARCH_LECTURE/teaching-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx) · [PDF](docs/presentations/BB8_RESEARCH_LECTURE/teaching-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pdf) · [speaker notes](docs/presentations/BB8_RESEARCH_LECTURE/teaching-defense/SPEAKER_NOTES.md). [Previous 59-slide edition](docs/presentations/BB8_RESEARCH_LECTURE/final-retuned-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx).
 
 - **Current full-results report:** [PDF — four spacings, original and recalibrated pulses, ten content pages plus references](docs/submission/ECSE6969_2026/report/Final_Report.pdf) · [methodology diagram](docs/submission/ECSE6969_2026/report/BB8_Method_Pipeline.pdf) · [editable source and evidence](docs/submission/ECSE6969_2026/report/README.md)
-- **Present on December 8:** [10-slide PowerPoint](docs/submission/ECSE6969_2026/talk/BB8_ECSE6969_Dec08_Oral.pptx) · [slides in PDF](docs/submission/ECSE6969_2026/talk/BB8_ECSE6969_Dec08_Oral.pdf) · [timed speaker notes](docs/submission/ECSE6969_2026/talk/SPEAKER_NOTES.md) · [handoff for Dan](docs/submission/ECSE6969_2026/HANDOFF_DAN.md)
+- **Earlier 10-slide rehearsal edition:** [PowerPoint](docs/submission/ECSE6969_2026/talk/BB8_ECSE6969_Dec08_Oral.pptx) · [PDF](docs/submission/ECSE6969_2026/talk/BB8_ECSE6969_Dec08_Oral.pdf) · [speaker notes](docs/submission/ECSE6969_2026/talk/SPEAKER_NOTES.md) · [handoff for Dan](docs/submission/ECSE6969_2026/HANDOFF_DAN.md)
 
 ## Extended report and defense backup
 
