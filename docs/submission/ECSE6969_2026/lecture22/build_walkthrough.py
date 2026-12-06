@@ -134,6 +134,13 @@ add(own('Questions and discussion',s,'Ten minutes for team Q&A. Supporting figur
 for n,cue in [(23,'Excite one conductor at a time. Invert the whole extracted matrix, not individual entries.'),(53,'Compare the end points: a lower coefficient is not a proportionally lower failure rate.'),(12,'Use the ket examples to explain why an ancilla can reveal a parity without reading both data values.'),(61,'Read retuned full against its own matched product at each fixed strength.'),(64,'Split failed shots by endpoint leakage; the nonleaked contribution rose more than the leaked contribution fell.')]:
     add(original(n),0,cue,'Appendix / optional detail')
 
+def write_public_notes(path):
+    def script(line):
+        return (line.removeprefix('Dan · ').removeprefix('William · ')
+                .replace('William will show what the decoder can do with clues like this.', 'Next, consider how a decoder uses these clues.')
+                .replace('Dan extracted the spacing electrostatics; William modeled gates and scored the memory. ', ''))
+    path.write_text('# BB8 defense · presenter notes\n\n'+'\n\n'.join(f'## {i}. {sl.title}\n\n{script(n)}' for i,(sl,n) in enumerate(zip(slides,notes),1))+'\n')
+
 if __name__=='__main__':
     b.SECTIONS=sec
     MATH.update({'R_AB versus R_A tensor R_B':r'R_{AB}\quad\mathrm{vs.}\quad R_A\otimes R_B','Rₓ(180°)† Rₓ(190°) = Rₓ(10°)':r'R_x(180^\circ)^\dagger R_x(190^\circ)=R_x(10^\circ)','X drawn with p = sin²(5°) each step':r'\text{Draw }X\text{ with }p=\sin^2(5^\circ)\text{ per step.}'})
@@ -146,4 +153,4 @@ if __name__=='__main__':
     typeset(slides,OUT/'walkthrough_formulas');stem=OUT/'BB8_Defense_Q1_Q2_Bloch';ppt=stem.with_suffix('.pptx');pdf=stem.with_suffix('.pdf');b.make_pptx(slides,ppt)
     with TemporaryDirectory(dir='/tmp/opencode') as tmp:
         qa=Path(tmp);engine,metrics=b.qa_deck.export_pdf(ppt,pdf,qa,'powerpoint');b.verify(slides,ppt,pdf,qa,engine,metrics)
-    stem.with_suffix('.md').write_text('# BB8 defense · presenter notes\n\n'+ '\n\n'.join(f'## {i}. {sl.title}\n\n{n}' for i,(sl,n) in enumerate(zip(slides,notes),1))+'\n')
+    write_public_notes(stem.with_suffix('.md'))
