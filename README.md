@@ -8,7 +8,7 @@ How much does a decoder care if two neighboring gates fail together? This study 
 
 | Course submission | Files | Format |
 |---|---|---|
-| Oral defense | [PowerPoint](docs/submission/ECSE6969_2026/lecture22/Course_Defense_17.pptx) · [PDF](docs/submission/ECSE6969_2026/lecture22/Course_Defense_17.pdf) | 17 slides; eight minutes per presenter, then ten minutes for questions |
+| Oral defense | [PowerPoint](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2.pptx) · [PDF](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2.pdf) · [Speaker notes](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2.md) | 25 timed slides (eight minutes per presenter), followed by Q&A and five backup slides |
 | Technical report | [PDF](docs/submission/ECSE6969_2026/lecture22/Visual_Report.pdf) · [LaTeX](docs/submission/ECSE6969_2026/lecture22/Visual_Report.tex) | Eight pages of analysis plus references |
 
 [Workflow](#from-chip-layout-to-logical-failure) · [Findings](#findings) · [Supporting materials](#supporting-materials) · [Development history](#development-history-and-milestone-records) · [Environment and commands](#environment-and-commands)
@@ -17,10 +17,11 @@ How much does a decoder care if two neighboring gates fail together? This study 
 
 | Where to look | Question answered |
 |---|---|
-| 1–4 · Question and measurement | What can dependence between two gates change, and how does a parity check reveal errors? |
-| 5–9 · Physical model | How does the Maxwell matrix enter the driven Hamiltonian (slide 7)? Why was the Pauli approximation rejected (slide 9)? |
-| 10–13 · Controlled experiment | Which CNOTs are replaced? How does decoded failure vary with coupling for the full and matched processes? |
-| 14–17 · Results and discussion | How does retuning affect leakage and logical failure in each memory basis? What can the model establish? |
+| 1–4 · Site and questions | Where are the four Xmon islands? What changes when coupling is scaled at fixed geometry (Q1), or when the physical gap changes (Q2)? |
+| 5–13 · Physical and circuit models | How do pulses generate a joint gate, why did the Pauli approximation fail, and what noise acts at the other 94 CNOT positions? |
+| 14–19 · From measurement to failure | What does a detector tell the decoder? How is one shot scored, and what does matching preserve? |
+| 20–25 · Results | How do the full and matched risk curves differ? What happens to leakage and decoded failure when pulses are retuned? |
+| 26–31 · Discussion | Team Q&A and supporting evidence. |
 
 ## From chip layout to logical failure
 
