@@ -9,7 +9,10 @@ How much does a decoder care if two neighboring gates fail together? This study 
 | Course submission | Files | Format |
 |---|---|---|
 | Oral defense | [PowerPoint](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2_Bloch.pptx) · [PDF](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2_Bloch.pdf) · [Speaker notes](docs/submission/ECSE6969_2026/lecture22/BB8_Defense_Q1_Q2_Bloch.md) | 26 timed slides (eight minutes per presenter), followed by Q&A and five backup slides |
-| Technical report | [PDF](docs/submission/ECSE6969_2026/lecture22/Visual_Report.pdf) · [LaTeX](docs/submission/ECSE6969_2026/lecture22/Visual_Report.tex) | Eight pages of analysis plus references |
+| **Final report — citation-reviewed Fig6 edition** | [PDF](docs/submission/ECSE6969_2026/report/Final_Report.pdf) · [LaTeX](docs/submission/ECSE6969_2026/report/Final_Report.tex) · [source assets and build instructions](docs/submission/ECSE6969_2026/report/README.md) | Nine pages, 20 references and five footnotes linking nine repositories |
+
+**Public repository:** [github.com/thewill-i-am/qldpc_codes](https://github.com/thewill-i-am/qldpc_codes), accessible without authentication.
+The [citation review](docs/submission/ECSE6969_2026/report/CITATION_REVIEW.md) documents the seven added references, source checks and repository links.
 
 [Workflow](#from-chip-layout-to-logical-failure) · [Findings](#findings) · [Supporting materials](#supporting-materials) · [Development history](#development-history-and-milestone-records) · [Environment and commands](#environment-and-commands)
 
@@ -34,7 +37,7 @@ Start with the four Xmon islands on slide 2. On slide 3 (Q1), the islands stay 1
 
 | Resource | What it contains |
 |---|---|
-| [Extended research report (PDF)](docs/submission/ECSE6969_2026/report/Final_Report.pdf) · [LaTeX](docs/submission/ECSE6969_2026/report/Final_Report.tex) | Full results, including the spacing controls and separate BB72 software benchmark. Figure 3 compares full and matched coupling curves. |
+| [Report evidence guide](docs/submission/ECSE6969_2026/report/README.md) · [supplied Fig6 PDF](docs/submission/ECSE6969_2026/report/before_citation_review/Final_Report.pdf) · [previous 11-page edition](docs/submission/ECSE6969_2026/report/before_fig6_final/Final_Report.pdf) | Figure/data provenance and preserved prior editions. The current PDF is rebuilt from editable LaTeX with reviewed citations and the original vector figures. |
 | **[65-slide teaching defense (PowerPoint)](docs/presentations/BB8_RESEARCH_LECTURE/teaching-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx)** · [PDF](docs/presentations/BB8_RESEARCH_LECTURE/teaching-defense/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pdf) | Worked examples explain shot scoring, leakage and pair dependence. Slides 62–63 compare decoded failure before and after retuning. |
 | [10-slide oral presentation](docs/submission/ECSE6969_2026/talk/BB8_ECSE6969_Dec08_Oral.pptx) · [speaker notes](docs/submission/ECSE6969_2026/talk/SPEAKER_NOTES.md) | Short presentation with an 11-minute rehearsal target. |
 | [Recalibrated pulses and gate checks](experiments/leakage_retune/README.md) · [decoded results](experiments/leakage_retune/logical/RESULTS.md) | Frozen waveforms, numerical checks and comparisons against the original pulses. |

@@ -1,0 +1,81 @@
+{
+  "revision_date": "2026-12-10",
+  "base_commit": "fa74f73f02bbbafd805911c11ce9f5397679798c",
+  "build_command": "latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=results/submission_2026-12-10/revised docs/submission/ECSE6969_2026/report/Final_Report.tex",
+  "build_log_path": "results/submission_2026-12-10/revised/Final_Report.log",
+  "build_log_sha256": "0c0f24a909ad6f3a7d21b1375ff8969398dbe42e70e90ee2cb85e42384b076c8",
+  "page_count": 11,
+  "content_pages": 10,
+  "reference_pages": 1,
+  "versions": {
+    "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "latexmk": "Latexmk, John Collins, 9 March 2026. Version 4.88",
+    "pandoc": "pandoc 3.11",
+    "pymupdf": "2.2"
+  },
+  "checks": {
+    "displayed_number_check": "Q1: 20 plotted points; 120 own-zero ratios; range 0.9909921047791489 1.0215490671259417\nQ2: 24 markers and six-rule ranges; 12/12 lowest at 160 \u00b5m at each resolution; 96 reference ratios; maximum 1.0194300160656\nVerified retuned curves, original/retuned four-gap rates and gate metrics, original reset cases and BB72.\nVerified nominal EM sensitivity table, percentage changes and baseline interval.",
+    "archived_arithmetic_and_em_assertions": "PASS: audit_revision.py",
+    "same_engine_pixel_identical_pages_at_144_dpi": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11
+    ],
+    "figure3_source_and_all_plot_data_unchanged": true,
+    "unresolved_latex_references": false,
+    "overfull_or_underfull_boxes": false,
+    "text_outside_page": [],
+    "invalid_internal_pdf_destinations": [],
+    "rendered_pages_visually_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "remaining_latex_warning": "Inherited 8.5 pt bold sans-serif font substitutes an available size; visually inspected."
+  },
+  "original_sha256": {
+    "BB8_Method_Pipeline.pdf": "8c1736404ab06af01a866d3eb4f765f10d98de9918e9786ef6b2c7bdf91ac113",
+    "Final_Report.pdf": "24813b9bc9fd694e5db2cb3853e266939f14c4558d80bbc1de8cee1bfb88208e",
+    "Final_Report.tex": "1b142c4adc4a1feaad1b7ffb81232055163771face33d6127e04ca1600be1b7b",
+    "Final_Report.txt": "46c4ce167dd1d7acc5f456a7918b6c2a5a06849d32605fa1142923db269be7f5"
+  },
+  "delivered_sha256": {
+    "Final_Report.pdf": "d29cf99c2b736731947da893b24b327375b714c60f8d92da2055929c2cd07cd2",
+    "Final_Report.tex": "b68f252ce931d831ff7b09e2dd2bb8f228bbb6a21b764a153b003853b1f2bb52",
+    "Final_Report.txt": "bb8a2cdf669f0c8e7149ee232494c8c852d69e71c43ecd0f350d534cc604c7ff",
+    "BB8_Method_Pipeline.pdf": "6d360c0ef790c3708b3158971e0f2a13b80f0db3a65810553ce970ed8a3a5f95",
+    "revision_evidence.json": "e56bb154e48fe778e272d9808f0bfe815ddc38e4b524babd2f1b5855e465978c",
+    "audit_revision.py": "9f2b5e9081e583712e791a7e797f6ec4223cc1c89a31dd09788ba04be50866b8",
+    "check_evidence.py": "9a6bed42fd75c255d933ca2586b8dbf583cf072b883ba83300656022a2ff94ca",
+    "export_text.py": "afa7d057b77666387b5fe0d40db856e0d40967aadc7a90da0e07184b609c5d59",
+    "REVISION_NOTES.md": "f4f1e9a6d9558e501999fcabd552ac482464dcdf51a10b63ccfae5a154bd321a",
+    "README.md": "c07691339bc787e16718d3d00cf004684f3858731ea56dadebd1faac80e7d6f0"
+  },
+  "published_reference_verification": {
+    "nature_pdf_sha256": "0eac61b2f22ce7b617f0aa432fb8d461ad91be9fb41a071367f0f8dabb04179d",
+    "matches_archived_pdf": true,
+    "supplement_pdf_sha256": "c036a7a2c1a609316b62b1d05fb1a09c03f359374e018c331ac9b59d6aed54d9",
+    "figure3a_marker_outline_sequences_checked": [
+      56,
+      58,
+      60
+    ]
+  },
+  "remaining_unverified": [
+    "BB72 raw shards, seed list and wrapper absent; no fresh sampling or original paper-count equivalence",
+    "No mesh refinement below 2 um or current-stack exterior-domain solve",
+    "No propagation of EM variations into complete driven/logical risks"
+  ]
+}

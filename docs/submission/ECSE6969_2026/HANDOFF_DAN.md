@@ -1,6 +1,6 @@
 # William and Dan · final review and rehearsal
 
-**Report for Gradescope:** [Final_Report.pdf](report/Final_Report.pdf) (8 content pages, references on page 9). The complete method is pictured on p. 2 and the main Q1 curve on p. 5. **For the oral:** [10-slide PowerPoint](talk/BB8_ECSE6969_Dec08_Oral.pptx), [PDF fallback](talk/BB8_ECSE6969_Dec08_Oral.pdf), [timed notes](talk/SPEAKER_NOTES.md). Keep the [56-slide lecture](../../presentations/BB8_RESEARCH_LECTURE/final-four-gaps/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx) open separately for questions; the [jump card](talk/README.md#backup-jump-card) maps each short slide to backup numbers.
+**Report for Gradescope:** [Final_Report.pdf](report/Final_Report.pdf), the citation-reviewed Fig6 edition (8 content pages, references on page 9). The physical insertion is pictured on p. 2, the controls on p. 3 and the main Q1 curve on p. 4. **For the oral:** [10-slide PowerPoint](talk/BB8_ECSE6969_Dec08_Oral.pptx), [PDF fallback](talk/BB8_ECSE6969_Dec08_Oral.pdf), [timed notes](talk/SPEAKER_NOTES.md). Keep the [56-slide lecture](../../presentations/BB8_RESEARCH_LECTURE/final-four-gaps/BB8_From_Physical_Layout_to_Logical_Errors_Research_Lecture.pptx) open separately for questions; the [jump card](talk/README.md#backup-jump-card) maps each short slide to backup numbers.
 
 ### Before the oral
 

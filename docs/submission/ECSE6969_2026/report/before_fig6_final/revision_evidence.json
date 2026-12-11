@@ -1,0 +1,848 @@
+{
+  "scope": "Local arithmetic/provenance readback of historical outputs; no new physics or shots",
+  "environment": {
+    "python": "3.12.11",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "pyyaml": "6.0.4"
+  },
+  "bb72": {
+    "points": [
+      {
+        "p": 0.003,
+        "failures": 536,
+        "shots": 18400,
+        "q": 0.029130434782608697,
+        "per_cycle": 0.0049150729824747,
+        "ci95": [
+          0.004508508990205364,
+          0.005348199638538377
+        ],
+        "approximate_published": 0.0055758150124713465,
+        "conditional_ratio_bounds": [
+          0.7826620733694808,
+          0.9909449928973829
+        ],
+        "status": "graph_coordinate_inconclusive"
+      },
+      {
+        "p": 0.004,
+        "failures": 450,
+        "shots": 5000,
+        "q": 0.09,
+        "per_cycle": 0.015595556519907749,
+        "ci95": [
+          0.014195811775381947,
+          0.017092945162702836
+        ],
+        "approximate_published": 0.01463898735562325,
+        "conditional_ratio_bounds": [
+          0.9386396647733322,
+          1.2063023052841724
+        ],
+        "status": "graph_coordinate_consistent"
+      },
+      {
+        "p": 0.005,
+        "failures": 526,
+        "shots": 2400,
+        "q": 0.21916666666666668,
+        "per_cycle": 0.04039377304552731,
+        "ci95": [
+          0.03706202798935172,
+          0.04392790688416612
+        ],
+        "approximate_published": 0.032839818581974815,
+        "conditional_ratio_bounds": [
+          1.0923910576367828,
+          1.3819427599809195
+        ],
+        "status": "graph_coordinate_inconclusive"
+      }
+    ],
+    "raw_shards_and_seeds_recovered": false,
+    "qualification": "Intervals verified from archived aggregate counts, not a raw-shot recount"
+  },
+  "em": {
+    "terminal_order": [
+      "X0",
+      "D4",
+      "X1",
+      "D5"
+    ],
+    "index_zero_based": [
+      1,
+      3
+    ],
+    "convention": "4 e^2 (C^-1)[1,3]/h in MHz, full 4x4 inverse; mutual=-C[1,3] in aF",
+    "cases": {
+      "h2_p3": {
+        "near_edge_um": 2,
+        "mutual_aF": 241.4516462156,
+        "charge_coefficient_MHz": 0.10998232441022968,
+        "provenance": {
+          "run_id": "GF_2026-11-07_h2-p3-rs02",
+          "result_path": "docs/experiments/GF_2026-11-07_h2-p3-rs02/raw_result.json",
+          "result_sha256": "f897f89a70b5c16f05754a85fdcaf1f5554cc52a7945f6a415b27df5300a7248",
+          "matrix_key": "matrix.C_F",
+          "config_path": "docs/experiments/GF_2026-11-07_h2-p3-rs02/config.json",
+          "config_sha256": "46ed06300c851bafb40e975625296e1c95b08bbf3c729cb74f8de0d757524c78",
+          "manifest_path": "docs/experiments/GF_2026-11-07_h2-p3-rs02/EXPORT_MANIFEST.json",
+          "registration_path": "docs/experiments/GF_2026-11-07_h2-p3-rs02/registration.json",
+          "geometry_plan_path": "docs/experiments/GF_2026-11-07_h2-p3-rs02/geometry_plan.json",
+          "mesh_sha256": "74df7c0d017539bac9bb02883e6a0f477801806f4b13552a7c9aa6275cf941e8",
+          "mesh_parameters": {
+            "method": "Conforming 2D partition extruded in graded layers; every triangular prism split consistently into three tetrahedra",
+            "in_plane_near_um": 2,
+            "in_plane_far_um": 250,
+            "distance_min_um": 20,
+            "distance_max_um": 250,
+            "lower_vacuum_z_um": [
+              -1280,
+              -1030,
+              -780,
+              -530,
+              -380,
+              -280
+            ],
+            "silicon_z_um": [
+              -280,
+              -160,
+              -80,
+              -40,
+              -20,
+              -10,
+              -5,
+              -2.2,
+              0
+            ],
+            "glass_z_um": [
+              0,
+              1.1,
+              2.2
+            ],
+            "upper_vacuum_offsets_um": [
+              0,
+              5,
+              15,
+              35,
+              75,
+              155,
+              315,
+              565,
+              1000
+            ],
+            "geometry_order": 1,
+            "anisotropy_policy": "Thin aligned cells are intentional; report shape metrics and reject degenerate or excessive-aspect cells. These are implementation guards, not accuracy criteria."
+          },
+          "configuration": {
+            "Problem": {
+              "Type": "Electrostatic",
+              "Verbose": 2,
+              "OutputFormats": {
+                "GridFunction": true,
+                "Paraview": false
+              }
+            },
+            "Model": {
+              "L0": 0.001,
+              "Refinement": {
+                "UniformLevels": 0,
+                "MaxIts": 0
+              },
+              "CrackInternalBoundaryElements": false,
+              "RefineCrackElements": false,
+              "AddInterfaceBoundaryElements": false
+            },
+            "Domains": {
+              "Materials": [
+                {
+                  "Attributes": [
+                    1
+                  ],
+                  "Permittivity": 1.0,
+                  "Permeability": 1.0,
+                  "LossTan": 0.0
+                },
+                {
+                  "Attributes": [
+                    2
+                  ],
+                  "Permittivity": 11.45,
+                  "Permeability": 1.0,
+                  "LossTan": 0.0
+                },
+                {
+                  "Attributes": [
+                    3
+                  ],
+                  "Permittivity": 4.0,
+                  "Permeability": 1.0,
+                  "LossTan": 0.0
+                }
+              ]
+            },
+            "Boundaries": {
+              "Ground": {
+                "Attributes": [
+                  101,
+                  102,
+                  111,
+                  112,
+                  113,
+                  114,
+                  115,
+                  116
+                ]
+              },
+              "Terminal": [
+                {
+                  "Index": 1,
+                  "Attributes": [
+                    1
+                  ]
+                },
+                {
+                  "Index": 2,
+                  "Attributes": [
+                    2
+                  ]
+                },
+                {
+                  "Index": 3,
+                  "Attributes": [
+                    3
+                  ]
+                },
+                {
+                  "Index": 4,
+                  "Attributes": [
+                    4
+                  ]
+                }
+              ],
+              "Postprocessing": {
+                "SurfaceFlux": [
+                  {
+                    "Index": 1,
+                    "Attributes": [
+                      1
+                    ],
+                    "Type": "Electric",
+                    "TwoSided": true
+                  },
+                  {
+                    "Index": 2,
+                    "Attributes": [
+                      2
+                    ],
+                    "Type": "Electric",
+                    "TwoSided": true
+                  },
+                  {
+                    "Index": 3,
+                    "Attributes": [
+                      3
+                    ],
+                    "Type": "Electric",
+                    "TwoSided": true
+                  },
+                  {
+                    "Index": 4,
+                    "Attributes": [
+                      4
+                    ],
+                    "Type": "Electric",
+                    "TwoSided": true
+                  }
+                ]
+              }
+            },
+            "Solver": {
+              "Order": 3,
+              "Electrostatic": {
+                "Save": 1
+              },
+              "Linear": {
+                "Type": "BoomerAMG",
+                "KSPType": "CG",
+                "Tol": 1e-10,
+                "MaxIts": 200,
+                "EstimatorMG": false
+              }
+            }
+          },
+          "palace_changeset": "869ee5c",
+          "palace_binary_sha256": "443542b32613aabcced357c6a57d455c341bb373d561b432283b487f5fc591dd",
+          "mpi_ranks": 6,
+          "threads": 1,
+          "H1_dof": 44450560,
+          "recovered_after_completion": false,
+          "canonical_artifact": "data/em/bb8_glass_h2_p3_final.json",
+          "canonical_sha256": "40a152806b611634137862c09c4e21d9e0204ccfd174432eb530edb8ed5c7235",
+          "remote_raw_directory": "/home/rhome/fiumad/williamcalvo/qldpc_codes/results/glass_convergence/GF_2026-11-07_h2-p3-rs02"
+        },
+        "algebra": {
+          "minimum_eigenvalue_F": 5.822191030418568e-13,
+          "row_sums_F": [
+            5.822200718057371e-13,
+            5.822173010948178e-13,
+            5.82218882575549e-13,
+            5.82220159681506e-13
+          ],
+          "inverse_max_entry_identity_defect": 2.1538326677728037e-13,
+          "energy_closure_relative": 6.386581323308707e-13
+        }
+      },
+      "h12_p3": {
+        "near_edge_um": 12,
+        "mutual_aF": 248.3752636696,
+        "charge_coefficient_MHz": 0.11012714172120472,
+        "provenance": {
+          "run_id": "GC_2026-11-07_workstation-02",
+          "result_path": "docs/experiments/GC_2026-11-07_workstation-02/cases/h12_p3/result.json",
+          "result_sha256": "9c08a573445f2355bbf7d79bcb682a2694f4db8595b7b83b5d16863972e30792",
+          "matrix_key": "matrix.C_F",
+          "config_path": "docs/experiments/GC_2026-11-07_workstation-02/cases/h12_p3/config.json",
+          "config_sha256": "4fb22040dc0376bd72e63d58f89bdf8dc64ba9468754a2b68a7b86927eae5fa5",
+          "manifest_path": "docs/experiments/GC_2026-11-07_workstation-02/EXPORT_MANIFEST.json",
+          "registration_path": "docs/experiments/GC_2026-11-07_workstation-02/registration.json",
+          "geometry_plan_path": "docs/experiments/GC_2026-11-07_workstation-02/meshes/h12/geometry_plan.json",
+          "mesh_sha256": "2597360b5e225e0a21c23401032c0ee074a9b97a98b5b7a71395a0325465560f",
+          "mesh_parameters": {
+            "method": "Conforming 2D partition extruded in graded layers; every triangular prism split consistently into three tetrahedra",
+            "in_plane_near_um": 12,
+            "in_plane_far_um": 250,
+            "distance_min_um": 20,
+            "distance_max_um": 250,
+            "lower_vacuum_z_um": [
+              -1280,
+              -1030,
+              -780,
+              -530,
+              -380,
+              -280
+            ],
+            "silicon_z_um": [
+              -280,
+              -160,
+              -80,
+              -40,
+              -20,
+              -10,
+              -5,
+              -2.2,
+              0
+            ],
+            "glass_z_um": [
+              0,
+              1.1,
+              2.2
+            ],
+            "upper_vacuum_offsets_um": [
+              0,
+              5,
+              15,
+              35,
+              75,
+              155,
+              315,
+              565,
+              1000
+            ],
+            "geometry_order": 1,
+            "anisotropy_policy": "Thin aligned cells are intentional; report shape metrics and reject degenerate or excessive-aspect cells. These are implementation guards, not accuracy criteria."
+          },
+          "configuration": {
+            "Problem": {
+              "Type": "Electrostatic",
+              "Verbose": 2,
+              "OutputFormats": {
+                "GridFunction": true,
+                "Paraview": false
+              }
+            },
+            "Model": {
+              "L0": 0.001,
+              "Refinement": {
+                "UniformLevels": 0,
+                "MaxIts": 0
+              },
+              "CrackInternalBoundaryElements": false,
+              "RefineCrackElements": false,
+              "AddInterfaceBoundaryElements": false
+            },
+            "Domains": {
+              "Materials": [
+                {
+                  "Attributes": [
+                    1
+                  ],
+                  "Permittivity": 1.0,
+                  "Permeability": 1.0,
+                  "LossTan": 0.0
+                },
+                {
+                  "Attributes": [
+                    2
+                  ],
+                  "Permittivity": 11.45,
+                  "Permeability": 1.0,
+                  "LossTan": 0.0
+                },
+                {
+                  "Attributes": [
+                    3
+                  ],
+                  "Permittivity": 4.0,
+                  "Permeability": 1.0,
+                  "LossTan": 0.0
+                }
+              ]
+            },
+            "Boundaries": {
+              "Ground": {
+                "Attributes": [
+                  101,
+                  102,
+                  111,
+                  112,
+                  113,
+                  114,
+                  115,
+                  116
+                ]
+              },
+              "Terminal": [
+                {
+                  "Index": 1,
+                  "Attributes": [
+                    1
+                  ]
+                },
+                {
+                  "Index": 2,
+                  "Attributes": [
+                    2
+                  ]
+                },
+                {
+                  "Index": 3,
+                  "Attributes": [
+                    3
+                  ]
+                },
+                {
+                  "Index": 4,
+                  "Attributes": [
+                    4
+                  ]
+                }
+              ],
+              "Postprocessing": {
+                "SurfaceFlux": [
+                  {
+                    "Index": 1,
+                    "Attributes": [
+                      1
+                    ],
+                    "Type": "Electric",
+                    "TwoSided": true
+                  },
+                  {
+                    "Index": 2,
+                    "Attributes": [
+                      2
+                    ],
+                    "Type": "Electric",
+                    "TwoSided": true
+                  },
+                  {
+                    "Index": 3,
+                    "Attributes": [
+                      3
+                    ],
+                    "Type": "Electric",
+                    "TwoSided": true
+                  },
+                  {
+                    "Index": 4,
+                    "Attributes": [
+                      4
+                    ],
+                    "Type": "Electric",
+                    "TwoSided": true
+                  }
+                ]
+              }
+            },
+            "Solver": {
+              "Order": 3,
+              "Electrostatic": {
+                "Save": 1
+              },
+              "Linear": {
+                "Type": "BoomerAMG",
+                "KSPType": "CG",
+                "Tol": 1e-10,
+                "MaxIts": 200,
+                "EstimatorMG": false
+              }
+            }
+          },
+          "palace_changeset": "869ee5c",
+          "palace_binary_sha256": "44a20a8dc04438fd1ff66c4a3f3b24305e8fcf08bc00659f513f06ad7accd264",
+          "mpi_ranks": 6,
+          "threads": 1,
+          "H1_dof": 2269540,
+          "recovered_after_completion": false
+        },
+        "algebra": {
+          "minimum_eigenvalue_F": 5.900894436314535e-13,
+          "row_sums_F": [
+            5.900866264029508e-13,
+            5.900924180372684e-13,
+            5.900921444119145e-13,
+            5.900865978242385e-13
+          ],
+          "inverse_max_entry_identity_defect": 3.185229857649574e-13,
+          "energy_closure_relative": 3.9980676145421474e-13
+        }
+      },
+      "h16_p3": {
+        "near_edge_um": 16,
+        "mutual_aF": 251.8599022999,
+        "charge_coefficient_MHz": 0.11022025828908284,
+        "provenance": {
+          "run_id": "GC_2026-11-07_workstation-02",
+          "result_path": "docs/experiments/GC_2026-11-07_workstation-02/cases/h16_p3/result.json",
+          "result_sha256": "4fad9d69c9e5333829daed56b8dcaf52c8b30b07b6bc930f695b07b1031aee3c",
+          "matrix_key": "matrix.C_F",
+          "config_path": "docs/experiments/GC_2026-11-07_workstation-02/cases/h16_p3/config.json",
+          "config_sha256": "e60477da07395fd7e8cb03d661b4567d12b84d6de256820d9ee4f3d48e6430b4",
+          "manifest_path": "docs/experiments/GC_2026-11-07_workstation-02/EXPORT_MANIFEST.json",
+          "registration_path": "docs/experiments/GC_2026-11-07_workstation-02/registration.json",
+          "geometry_plan_path": "docs/experiments/GC_2026-11-07_workstation-02/meshes/h16/geometry_plan.json",
+          "mesh_sha256": "7b3a77018ca563337d6a0ef37904475413fc9b4a765fe0b64b2db6032c223b6f",
+          "mesh_parameters": {
+            "method": "Conforming 2D partition extruded in graded layers; every triangular prism split consistently into three tetrahedra",
+            "in_plane_near_um": 16,
+            "in_plane_far_um": 250,
+            "distance_min_um": 20,
+            "distance_max_um": 250,
+            "lower_vacuum_z_um": [
+              -1280,
+              -1030,
+              -780,
+              -530,
+              -380,
+              -280
+            ],
+            "silicon_z_um": [
+              -280,
+              -160,
+              -80,
+              -40,
+              -20,
+              -10,
+              -5,
+              -2.2,
+              0
+            ],
+            "glass_z_um": [
+              0,
+              1.1,
+              2.2
+            ],
+            "upper_vacuum_offsets_um": [
+              0,
+              5,
+              15,
+              35,
+              75,
+              155,
+              315,
+              565,
+              1000
+            ],
+            "geometry_order": 1,
+            "anisotropy_policy": "Thin aligned cells are intentional; report shape metrics and reject degenerate or excessive-aspect cells. These are implementation guards, not accuracy criteria."
+          },
+          "configuration": {
+            "Problem": {
+              "Type": "Electrostatic",
+              "Verbose": 2,
+              "OutputFormats": {
+                "GridFunction": true,
+                "Paraview": false
+              }
+            },
+            "Model": {
+              "L0": 0.001,
+              "Refinement": {
+                "UniformLevels": 0,
+                "MaxIts": 0
+              },
+              "CrackInternalBoundaryElements": false,
+              "RefineCrackElements": false,
+              "AddInterfaceBoundaryElements": false
+            },
+            "Domains": {
+              "Materials": [
+                {
+                  "Attributes": [
+                    1
+                  ],
+                  "Permittivity": 1.0,
+                  "Permeability": 1.0,
+                  "LossTan": 0.0
+                },
+                {
+                  "Attributes": [
+                    2
+                  ],
+                  "Permittivity": 11.45,
+                  "Permeability": 1.0,
+                  "LossTan": 0.0
+                },
+                {
+                  "Attributes": [
+                    3
+                  ],
+                  "Permittivity": 4.0,
+                  "Permeability": 1.0,
+                  "LossTan": 0.0
+                }
+              ]
+            },
+            "Boundaries": {
+              "Ground": {
+                "Attributes": [
+                  101,
+                  102,
+                  111,
+                  112,
+                  113,
+                  114,
+                  115,
+                  116
+                ]
+              },
+              "Terminal": [
+                {
+                  "Index": 1,
+                  "Attributes": [
+                    1
+                  ]
+                },
+                {
+                  "Index": 2,
+                  "Attributes": [
+                    2
+                  ]
+                },
+                {
+                  "Index": 3,
+                  "Attributes": [
+                    3
+                  ]
+                },
+                {
+                  "Index": 4,
+                  "Attributes": [
+                    4
+                  ]
+                }
+              ],
+              "Postprocessing": {
+                "SurfaceFlux": [
+                  {
+                    "Index": 1,
+                    "Attributes": [
+                      1
+                    ],
+                    "Type": "Electric",
+                    "TwoSided": true
+                  },
+                  {
+                    "Index": 2,
+                    "Attributes": [
+                      2
+                    ],
+                    "Type": "Electric",
+                    "TwoSided": true
+                  },
+                  {
+                    "Index": 3,
+                    "Attributes": [
+                      3
+                    ],
+                    "Type": "Electric",
+                    "TwoSided": true
+                  },
+                  {
+                    "Index": 4,
+                    "Attributes": [
+                      4
+                    ],
+                    "Type": "Electric",
+                    "TwoSided": true
+                  }
+                ]
+              }
+            },
+            "Solver": {
+              "Order": 3,
+              "Electrostatic": {
+                "Save": 1
+              },
+              "Linear": {
+                "Type": "BoomerAMG",
+                "KSPType": "CG",
+                "Tol": 1e-10,
+                "MaxIts": 200,
+                "EstimatorMG": false
+              }
+            }
+          },
+          "palace_changeset": "869ee5c",
+          "palace_binary_sha256": "44a20a8dc04438fd1ff66c4a3f3b24305e8fcf08bc00659f513f06ad7accd264",
+          "mpi_ranks": 6,
+          "threads": 1,
+          "H1_dof": 1451170,
+          "recovered_after_completion": false
+        },
+        "algebra": {
+          "minimum_eigenvalue_F": 5.939443151795646e-13,
+          "row_sums_F": [
+            5.939391278848166e-13,
+            5.939489963445233e-13,
+            5.939402208037333e-13,
+            5.939489531024328e-13
+          ],
+          "inverse_max_entry_identity_defect": 3.5127456499139953e-13,
+          "energy_closure_relative": 5.825689620127209e-13
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "from_case": "h2_p3",
+        "to_case": "h12_p3",
+        "kind": "mesh_plus_build_and_or_MPI",
+        "config_changes": [],
+        "mesh_parameter_changes": [
+          "in_plane_near_um"
+        ],
+        "same_mesh_hash": false,
+        "build_changed": true,
+        "mpi_or_thread_layout_changed": false,
+        "mutual_aF_change_percent": 2.8674964791160162,
+        "charge_coefficient_MHz_change_percent": 0.13167325909104743
+      },
+      {
+        "from_case": "h16_p3",
+        "to_case": "h12_p3",
+        "kind": "in_plane_mesh_only",
+        "config_changes": [],
+        "mesh_parameter_changes": [
+          "in_plane_near_um"
+        ],
+        "same_mesh_hash": false,
+        "build_changed": false,
+        "mpi_or_thread_layout_changed": false,
+        "mutual_aF_change_percent": -1.3835622893836774,
+        "charge_coefficient_MHz_change_percent": -0.08448226244752721
+      }
+    ],
+    "historical_sources": {
+      "GC_2026-11-07_workstation-02": {
+        "source_commit": "4b36752be18e20d5ab606ebb7b0263b99255a6d5",
+        "source_modifications": "?? configs/glass_workstation_convergence.json\n?? docs/experiments/GC_2026-11-07_workstation/\n?? scripts/run_glass_workstation.py\n?? uv.lock\n",
+        "environment": {
+          "python": "3.13.12 (main, Feb  3 2026, 22:52:12) [Clang 21.1.4 ]",
+          "executable": "/home/dan/Documents/Research/qldpc_codes/.venv/bin/python",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1",
+          "gmsh": "4.15.2",
+          "shapely": "2.2.0",
+          "yaml": "6.0.3"
+        }
+      },
+      "GC_2026-11-06_glass-convergence": {},
+      "GEM_2026-11-06_glass-1h": {
+        "source_commit": "57395b5c32667c6c27485455bb1a067692c0a675",
+        "worktree": " M .gitattributes\n M PROJECT_PLAN.md\n M README.md\n M docs/experiments/INDEX.md\n?? configs/e4_adaptive.json\n?? configs/e4_convergence.json\n?? configs/e4_p3_pilot.json\n?? configs/glass_em_one_hour.json\n?? configs/glass_em_pilot.json\n?? configs/glass_top_ground_geometry.json\n?? configs/hardware_glass_top_ground_v1.yaml\n?? docs/PART_4_EM_CONVERGENCE.md\n?? docs/experiments/E4A_2026-11-06_adaptive-investigation/\n?? docs/experiments/E4P3_2026-11-06_fixed-mesh-pilot/\n?? docs/experiments/E4_2026-11-06_bounded-convergence/\n?? docs/experiments/GEM_2026-11-06_glass-pilot/\n?? docs/experiments/GG_2026-11-06_layered-geometry/\n?? docs/models/\n?? docs/reviews/\n?? scripts/analyze_e4_adaptive.py\n?? scripts/build_e4_review.py\n?? scripts/collect_e4_adaptive_sources.py\n?? scripts/e4_diagnostics.py\n?? scripts/e4_mesh.py\n?? scripts/export_e4_adaptive.py\n?? scripts/export_e4_record.py\n?? scripts/export_glass_em_record.py\n?? scripts/export_glass_geometry_record.py\n?? scripts/glass_geometry.py\n?? scripts/run_e4_adaptive.py\n?? scripts/run_e4_convergence.py\n?? scripts/run_e4_p3_pilot.py\n?? scripts/run_glass_em.py\n?? scripts/run_glass_em_hour.py\n?? scripts/run_glass_geometry.py\n?? scripts/validate_glass_geometry.py\n?? tests/test_e4_adaptive.py\n?? tests/test_e4_diagnostics.py\n?? tests/test_glass_em.py\n?? tests/test_glass_geometry.py\n",
+        "environment": {
+          "numpy": "1.26.4",
+          "scipy": "1.17.1",
+          "gmsh": "4.15.2",
+          "PyYAML": "6.0.3"
+        }
+      },
+      "GF_2026-11-07_h2-p3-rs02": {
+        "source_repository": "/home/dan/Documents/Research/qldpc_codes",
+        "source_commit": "4b36752be18e20d5ab606ebb7b0263b99255a6d5",
+        "source_modifications": " M PROJECT_PLAN.md\n?? configs/glass_h2_rs02.json\n?? configs/glass_h4_workstation.json\n?? configs/glass_h5_workstation.json\n?? configs/glass_workstation_convergence.json\n?? docs/experiments/GC_2026-11-07_workstation-02/\n?? docs/experiments/GC_2026-11-07_workstation/\n?? docs/experiments/GF_2026-11-07_h0p5-preflight/\n?? docs/experiments/GF_2026-11-07_h2-p3-rs02/\n?? docs/experiments/GF_2026-11-07_h4-p3/\n?? docs/experiments/GF_2026-11-07_h5-p3-02/\n?? docs/experiments/GF_2026-11-07_h5-p3/\n?? scripts/export_glass_workstation.py\n?? scripts/forecast_glass_fine_mesh.py\n?? scripts/notify_simulation_completion.py\n?? scripts/palace_systemd_guard.py\n?? scripts/recover_glass_workstation.py\n?? scripts/run_glass_fine_workstation.py\n?? scripts/run_glass_h2_rs02.py\n?? scripts/run_glass_rs02.py\n?? scripts/run_glass_workstation.py\n?? tests/test_fine_mesh_forecast.py\n?? tests/test_glass_workstation.py\n?? tests/test_simulation_notification.py\n?? uv.lock\n",
+        "remote_commit": "9f16479a7e7dd8700ae961904f56585d0be221d3",
+        "remote_modifications": "?? configs/glass_h2_rs02.json\n?? scripts/notify_simulation_completion.py\n?? scripts/run_glass_h2_rs02.py\n?? uv.lock\n",
+        "python_environment": "3.13.9 (main, Oct 31 2025, 23:02:44) [Clang 21.1.4 ]\n1.26.4 1.17.1 4.15.2 2.2.0 6.0.3\n",
+        "spack_version": "1.3.0.dev0 (cc4a9ed92130423cc57eb694616af02b0fde7c86)"
+      }
+    },
+    "domain": {
+      "status": "GEOMETRY_ONLY_NOT_SOLVED",
+      "factor": "lateral_padding_um",
+      "baseline": 1000,
+      "proposed": 1500,
+      "chip_bounds_mm": [
+        -1.46,
+        -1.5,
+        1.46,
+        1.5
+      ],
+      "baseline_outer_bounds_mm": [
+        -2.46,
+        -2.5,
+        2.46,
+        2.5
+      ],
+      "proposed_outer_bounds_mm": [
+        -2.96,
+        -3.0,
+        2.96,
+        3.0
+      ],
+      "physical_conductors_unchanged": true
+    },
+    "finer_than_2_um": "NOT_RUN: no local Palace/Gmsh/MPI or prescribed Linux environment"
+  },
+  "input_sha256": {
+    "docs/experiments/GF_2026-11-07_h2-p3-rs02/postpro/terminal-C.csv": "2ac6e0679b4a23c87af1fef50c77b37b0e56d75ffd1f3041b7932e935241ae1a",
+    "docs/experiments/GF_2026-11-07_h2-p3-rs02/raw_result.json": "f897f89a70b5c16f05754a85fdcaf1f5554cc52a7945f6a415b27df5300a7248",
+    "docs/experiments/GF_2026-11-07_h2-p3-rs02/config.json": "46ed06300c851bafb40e975625296e1c95b08bbf3c729cb74f8de0d757524c78",
+    "docs/experiments/GF_2026-11-07_h2-p3-rs02/EXPORT_MANIFEST.json": "456fe1a3be1e8a884b92b0959841fb0e43871a08f1f8c5cd6112a57fa017d065",
+    "docs/experiments/GF_2026-11-07_h2-p3-rs02/registration.json": "ade4a40469451fb69f538bf213842ea8d0929bf0a324804353de0f6ad28a41e3",
+    "docs/experiments/GF_2026-11-07_h2-p3-rs02/geometry_plan.json": "1ee3523628ad223dce3ccad0774ab4ac36c8358b02bbf878f2f3dd19cb2f1bb6",
+    "docs/experiments/GC_2026-11-07_workstation-02/cases/h12_p3/result.json": "9c08a573445f2355bbf7d79bcb682a2694f4db8595b7b83b5d16863972e30792",
+    "docs/experiments/GC_2026-11-07_workstation-02/cases/h12_p3/config.json": "4fb22040dc0376bd72e63d58f89bdf8dc64ba9468754a2b68a7b86927eae5fa5",
+    "docs/experiments/GC_2026-11-07_workstation-02/EXPORT_MANIFEST.json": "86c2b301d451bce468a2dc6c0695fb73918e15e1c2150692f60da458b386c0f6",
+    "docs/experiments/GC_2026-11-07_workstation-02/registration.json": "4e6e9b0ace78c2ab4bc345f773a3ec114fc2784d13a9c2733e8229491fd2ba4d",
+    "docs/experiments/GC_2026-11-07_workstation-02/meshes/h12/geometry_plan.json": "ab120163c2f94188d4a5a2ebb8a9cbfd66dd6cd5d2b0c2b9bd9607ae082701aa",
+    "docs/experiments/GC_2026-11-07_workstation-02/cases/h16_p3/result.json": "4fad9d69c9e5333829daed56b8dcaf52c8b30b07b6bc930f695b07b1031aee3c",
+    "docs/experiments/GC_2026-11-07_workstation-02/cases/h16_p3/config.json": "e60477da07395fd7e8cb03d661b4567d12b84d6de256820d9ee4f3d48e6430b4",
+    "docs/experiments/GC_2026-11-07_workstation-02/meshes/h16/geometry_plan.json": "7bf76e2d06f3bacbcabaafe1832fbe3397ab24a339888c087f89273161a4501a",
+    "docs/submission/ECSE6969_2026/report/audit_revision.py": "9f2b5e9081e583712e791a7e797f6ec4223cc1c89a31dd09788ba04be50866b8",
+    "scripts/bb8_archived_em_sensitivity.py": "781ad3a2ac20c61df3c6581d7488f2d2b8cd0a70758d8c993602d69d4f0ed203",
+    "scripts/analyze_bravyi_benchmark.py": "0f83be0db4f2149ccb32599c1d6c42cacbb33151d0f34f4d362444bbf824bf7c",
+    "scripts/glass_geometry.py": "ffb2c60fbed29d56e0c093a69fc014463f55e9c286a8865168512f93e392e4b0",
+    "src/qldpc_study/hamiltonian.py": "cc6da61a637ed90897e2a8390a31194047f30bb634d8f71e97c22060cd16f84b",
+    "configs/hardware_glass_top_ground_v1.yaml": "9c4a65e54127f7ecf2829e7ee510d32079a006fd1341b35659a191eb1af6ff68",
+    "docs/experiments/E3_2026-11-06_deterministic-motif/s100/geometry.json": "1c9cde6b124eeffc9107a044f046225bce029655e043ae86e01b92ea76e82a71",
+    "docs/experiments/BB8_2026-11-24_bravyi_benchmark_reproduction/statistics/production/analysis.json": "dfdbf5f43f8cfea6af555f0ed772bcd916dcbf940742e99cfc151370501d1573",
+    "docs/experiments/BB8_2026-11-24_bravyi_benchmark_reproduction/statistics/production/summary.csv": "9842634ceb3d04b464e6db8e5a32e2d8a68908dc287301ce6335bb8cec950c68",
+    "docs/experiments/BB8_2026-11-24_bravyi_benchmark_reproduction/paper/nature_fig3a_bb72_raw_reference.json": "3b1ccb51d3074b32992e89a14781da8b8afd4d6fab6a491b615dd7679b8203f0"
+  }
+}

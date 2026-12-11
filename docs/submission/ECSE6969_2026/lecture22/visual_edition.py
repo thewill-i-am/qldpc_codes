@@ -102,11 +102,7 @@ def artwork(n,item):
     return item
 
 def report():
-    text=(course.HERE.parent/'report/Final_Report.tex').read_text(); pages=text.split('\\newpage\n')
-    prior=(out/'Course_Report.tex').read_text().split('\\newpage\n');assert len(prior)==7
-    prior[0]=prior[0].replace('William Aguilar Calvo and Dan Fiumara\\\\',r'{\large\bfseries Dan Fiumara}\qquad {\large\bfseries William Aguilar Calvo}\\')
-    prior[1]=prior[1].replace(r'\section{Method and assumptions}'+'\n','',1)
-    prior.insert(1,pages[1].replace('The companion README links the original and recalibrated data for each figure.', r'The original and recalibrated data underlying each figure are indexed in the project repository.\footnote{Code, data, and instructions for reproducing the figures: \url{https://github.com/thewill-i-am/qldpc_codes/tree/main}.}'));(out/'Visual_Report.tex').write_text('\\newpage\n'.join(prior))
+    course.report('Visual_Report')
 def pipeline(source):
     s=Scene(); s.text(42,16,'Follow one block of two neighboring CNOTs through four steps.',26,NAVY,True)
     for i,(title,tool,output) in enumerate([

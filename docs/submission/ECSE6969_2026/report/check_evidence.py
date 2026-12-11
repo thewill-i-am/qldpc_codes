@@ -1,6 +1,7 @@
-"""Read-only check of the submission's displayed numbers against the compact archives."""
+"""Check current tables/prose, preserved plotting data and vector-figure hashes."""
 
 import csv
+import hashlib
 import json
 import re
 from collections import defaultdict
@@ -14,6 +15,7 @@ FINAL = ROOT / 'docs/final/BB8_FINAL_2026-11-10'
 FOURTH = EXP / 'E9S_2026-11-30_d160'
 RETUNE = ROOT / 'experiments/leakage_retune'
 TEX = (HERE / 'Final_Report.tex').read_text(encoding='utf-8')
+PLOT_TEX = (HERE / 'before_fig6_final/Final_Report.tex').read_text(encoding='utf-8')
 
 
 def csvrows(path):
@@ -31,7 +33,7 @@ def table(label):
 
 
 def plot(name):
-    block = re.search(r'\\pgfplotstableread\{([^{}]+)\}\\' + name + r'\b', TEX)[1]
+    block = re.search(r'\\pgfplotstableread\{([^{}]+)\}\\' + name + r'\b', PLOT_TEX)[1]
     return [line.split() for line in block.strip().splitlines()[1:]]
 
 
@@ -99,26 +101,44 @@ def check_tables():
         assert v==[f'{100*float(r[k]):.6f}' for b in 'xz' for r in q2 if (r['gap_um'],r['basis'],r['role'],r['decoder'],r['bridge'],float(r['leaked_one']))==(gap,b,'reference','BP_OSD','dark',.5) for k in ('p_fixed','p_retuned')]
 
     leak = csvrows(EXP / 'E9L_2026-11-30_leakage-reset/summary.csv') + csvrows(FOURTH / 'leakage_reset.csv')
-    for gap, basis, *cells in table('reset'):
-        row, = [r for r in leak if (r['gap_um'], r['basis']) == (gap, basis)]
-        columns = zip(('p_L', 'p_F_given_L', 'p_L_given_F', 'p_F', 'p_F_reset'), (6, 3, 5, 6, 6))
-        expected = [f'{100*float(row[k]):.{d}f}' for k, d in columns]
-        assert cells == expected + [f"{float(row['delta_pp']):+.6f}"]
+    for basis in 'XZ':
+        row, = [r for r in leak if (r['gap_um'], r['basis']) == ('120', basis)]
+        assert f"{100*float(row['p_L_given_F']):.2f}" in TEX
+        assert f"{float(row['delta_pp']):.6f}" in TEX
 
     bb72 = csvrows(EXP / 'BB8_2026-11-24_bravyi_benchmark_reproduction/statistics/production/summary.csv')
     for cells, row in zip(table('bb72'), bb72, strict=True):
-        ratio, lo, hi = (row[k] for k in ('local_to_graph_center_ratio', 'conditional_ratio_lo', 'conditional_ratio_hi'))
-        if row['p'] == '0.003':
-            assert all(v in TEX for v in (ratio, lo, hi, f'{.8-float(lo):.6f}'))
-        if row['p'] == '0.005':
-            assert f'{float(hi)-1.25:.6f}' in TEX
-        assert cells[:6] == [row['p'], f"{row['failures']}/{int(row['shots']):,}",
-                             f"{float(row['p_L']):.9f}", f"{float(row['graph_p_L']):.9f}",
-                             f'{float(ratio):.6f}', f'[{float(lo):.6f},{float(hi):.6f}]']
+        expected = [row['p'], f"{row['failures']}/{int(row['shots']):,}",
+                         f"{float(row['p_L']):.6f}",
+                         f"[{float(row['p_L_ci95_lo']):.6f},{float(row['p_L_ci95_hi']):.6f}]",
+                         f"{float(row['graph_p_L']):.6f}",
+                          f"[{float(row['conditional_ratio_lo']):.4f},{float(row['conditional_ratio_hi']):.4f}]"]
+        assert cells == [re.sub(r'(?<!\d)0(?=\.)', '', cell) for cell in expected]
+    evidence = load(HERE / 'revision_evidence.json')
+    for near, mutual, charge in table('emsensitivity'):
+        row = evidence['em']['cases'][f'h{near}_p3']
+        assert (mutual, charge) == (f"{row['mutual_aF']:.5f}", f"{row['charge_coefficient_MHz']:.8f}")
+    for comparison in evidence['em']['comparisons']:
+        for key in ('mutual_aF_change_percent', 'charge_coefficient_MHz_change_percent'):
+            assert f"{comparison[key]:+.4f}" in TEX
+    nominal = [r for r in q1 if (float(r['scale']),r['decoder'],r['bridge'],float(r['leaked_one'])) == (1,'BP_OSD','dark',.5)]
+    assert len(nominal) == 2
+    for r in nominal:
+        assert f"{abs(100*(float(r['p_full'])-float(r['p_matched']))):.5f} percentage points" in TEX
     print('Verified retuned curves, original/retuned four-gap rates and gate metrics, original reset cases and BB72.')
+    print('Verified nominal EM sensitivity table, percentage changes and abstract contrasts.')
+
+
+def check_figures():
+    provenance = load(HERE / 'figures/provenance.json')
+    assert len(provenance['figures']) == 6
+    for item in provenance['figures']:
+        assert hashlib.sha256((HERE / item['file']).read_bytes()).hexdigest() == item['sha256']
+    print('Verified six vector extracts against their intake hashes; plot-number checks use the preserved plotting source.')
 
 
 if __name__ == '__main__':
     check_q1()
     check_q2()
     check_tables()
+    check_figures()

@@ -1,0 +1,95 @@
+{
+  "edition": "Citation-reviewed owner Fig6 report",
+  "date": "2026-12-10",
+  "base_commit": "fa74f73f02bbbafd805911c11ce9f5397679798c",
+  "working_tree": "Uncommitted document changes at build time.",
+  "supplied_pdf": {
+    "supplied_filename": "ECSE6969_Final_Report_Fig6.pdf",
+    "path": "docs/submission/ECSE6969_2026/report/before_citation_review/Final_Report.pdf",
+    "sha256": "cef22f77b915b54ac53134136762719c116ae4c6c054630a13ad3aecd5a93f44",
+    "byte_preserved": true,
+    "pages": 9
+  },
+  "delivered_pdf": {
+    "path": "docs/submission/ECSE6969_2026/report/Final_Report.pdf",
+    "sha256": "94b6494ae8eff822efb8ee6b0f9dc2e579022937c5fd86d5cf8ee5822ebc585a",
+    "pages": 9
+  },
+  "latex_source": {
+    "path": "docs/submission/ECSE6969_2026/report/Final_Report.tex",
+    "status": "Editable reconstruction with reviewed citations and repository footnotes; six original vector extracts",
+    "original_tex_recovered": false
+  },
+  "intake_receipt": {
+    "path": "docs/submission/ECSE6969_2026/report/before_citation_review/build_receipt.json",
+    "sha256": "ab61a3157fe0e595ffb03a01b91631e463d461a925e5478352fd6068e4f0b612"
+  },
+  "rebuild": {
+    "command": "latexmk -pdf -silent -interaction=nonstopmode -halt-on-error -outdir=results/citation-review/build docs/submission/ECSE6969_2026/report/Final_Report.tex",
+    "output": "results/citation-review/build/Final_Report.pdf",
+    "sha256": "94b6494ae8eff822efb8ee6b0f9dc2e579022937c5fd86d5cf8ee5822ebc585a",
+    "log_sha256": "b5091f10c1813efc89d4402fd6fa9588c02324269d5d553594851ace71cab272"
+  },
+  "checks": {
+    "pages": 9,
+    "bibliography_entries": 20,
+    "all_citations_resolved_and_in_first_appearance_order": true,
+    "repository_footnotes": 5,
+    "repository_urls": [
+      "https://github.com/LFL-Lab/SQuADDS",
+      "https://github.com/awslabs/palace",
+      "https://github.com/qiskit-community/qiskit-metal",
+      "https://github.com/quantumgizmos/bp_osd",
+      "https://github.com/quantumgizmos/ldpc",
+      "https://github.com/quantumlib/Stim",
+      "https://github.com/sbravyi/BivariateBicycleCodes",
+      "https://github.com/thewill-i-am/qldpc_codes",
+      "https://gitlab.onelab.info/gmsh/gmsh"
+    ],
+    "latex_warnings": [],
+    "no_text_outside_page": true,
+    "no_invalid_internal_destinations": true,
+    "all_repository_urls_clickable": true,
+    "text_export_contains_all_repository_urls_and_reference_numbers": true,
+    "before_citation_review_hashes_verified": true,
+    "compatibility_build_text_equal": true,
+    "compatibility_build_no_latex_warnings": true,
+    "canonical_and_both_lecture22_pdfs_match_rebuild": true,
+    "text_export_distinguishes_footnotes_from_references": true,
+    "rendered_rebuild_pages_visually_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "evidence_check": "PASS: plotted values, current tables, gate metrics, abstract contrasts, BB72 aggregate values, EM sensitivities and all six vector-asset hashes."
+  },
+  "tools": {
+    "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "latexmk": "Latexmk, John Collins, 9 March 2026. Version 4.88",
+    "pandoc": "pandoc 3.11",
+    "pymupdf": "2.2"
+  },
+  "delivered_sha256": {
+    "Final_Report.pdf": "94b6494ae8eff822efb8ee6b0f9dc2e579022937c5fd86d5cf8ee5822ebc585a",
+    "Final_Report.tex": "cec2d286c161bdd458d9b10d45fa6ec26c91927232d7115c3b7644e6dc8728e2",
+    "Final_Report.txt": "c8cc16299f063c9adc3543da849ca328cb84622502cfcc91aaf987e6fade856e",
+    "README.md": "b308f1d56b9f09eb21086c797eb1297c3cd65b0b1a37d2de473052f521873de5",
+    "CITATION_REVIEW.md": "1517699eb5c98b4fcb54d72206c7d0146e5f9906dc3179b8e6e27a3413d550c2",
+    "check_evidence.py": "ee80552457e8151c8a2a5ec20d1a216cb27aa947ad7369b21acf6bac493d4b95",
+    "export_text.py": "0eb64d2349330f002bbe6dd47c51e4e783107f57689dfdd5d37b766ea78788c3",
+    "figures/provenance.json": "62bada412da6ffb5a9bef3477050de1ade1a435e46dcdb1bf8e6e27c413009cf",
+    "figures/figure1.pdf": "4fbd398aeea163bf46bba96f94339d5275a7e6e047b13c4ac52f7ac24f4d9473",
+    "figures/figure2.pdf": "c1b4768cf7d43954b0e325daf3630bd3ca26a429031860e6e6095fa7deb0c81e",
+    "figures/figure3.pdf": "9bc74a2e555705fee4b66642e5e4fc4aa6e3ee6675b6c25f0ee55810c9af85b4",
+    "figures/figure4.pdf": "6f00f5b4a3843656de7994e9ea06d4fcb42a55cc87eb23f50142b0579b84aa5c",
+    "figures/figure5.pdf": "775e68f4bf68dd10a0b61ae08ba9ec63cde25a96e36c4df6dc45c83c6d3e7fbb",
+    "figures/figure6.pdf": "c1d498f8fec5e0bef71106e21a32b26c2a17724db0a3cb6e03b7ed6bd61d0d96"
+  },
+  "scope": "Citation and repository-link review, local document rebuild and evidence readback; no new sampling, gate propagation or electromagnetic solve."
+}

@@ -1,4 +1,4 @@
-"""Typeset the method figure alone and crop to its vector artwork and caption."""
+"""Export the historical methodology diagram from the preserved pre-Fig6 source."""
 import re
 import shutil
 import subprocess
@@ -10,7 +10,7 @@ import pymupdf
 
 def export():
     here = Path(__file__).resolve().parent
-    tex = (here / 'Final_Report.tex').read_text(encoding='utf-8')
+    tex = (here / 'before_fig6_final/Final_Report.tex').read_text(encoding='utf-8')
     preamble, body = tex.split(r'\begin{document}', 1)
     figure, = (f for f in re.findall(r'\\begin\{figure\}.*?\\end\{figure\}', body, re.S)
                if r'\label{fig:pipeline}' in f)

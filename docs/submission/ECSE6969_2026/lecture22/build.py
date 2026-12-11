@@ -43,14 +43,12 @@ def deck():
         renderer,metrics=b.qa_deck.export_pdf(ppt,pdf,qa,'powerpoint')
         b.verify(selected,ppt,pdf,qa,renderer,metrics)
 
-def report():
-    text=(HERE.parent/'report/Final_Report.tex').read_text()
-    pages=text.split('\\newpage\n'); assert len(pages)==10
-    keep=[pages[i] for i in (0,2,3,4,5,6,9)]
-    keep[1]=keep[1].replace(r'\subsection{From two rows',r'\section{Method and assumptions}'+'\n'+r'\subsection{From two rows',1)
-    keep[-1]=keep[-1].replace('memory, recalibration lowered', 'memory, let $F$ denote a failed shot and $L$ any transmon outside the qubit space at the block endpoint. Recalibration lowered')
-    keep[-1]=keep[-1].replace('\\section{Contributions}', 'A next test would vary mesh and exterior boundaries at fixed geometry, then propagate the resulting matrices through the driven block and both decoded memories.\n\n\\section{Contributions}')
-    (HERE/'Course_Report.tex').write_text('\\newpage\n'.join(keep))
+def report(name='Course_Report'):
+    (HERE/f'{name}.tex').write_text(
+        '% Compatibility entry point for the current final report.\n'
+        '\\InputIfFileExists{docs/submission/ECSE6969_2026/report/Final_Report.tex}{}\n'
+        '{\\input{../report/Final_Report.tex}}\n')
+    (HERE/f'{name}.pdf').write_bytes((HERE.parent/'report/Final_Report.pdf').read_bytes())
 
 if __name__=='__main__':
     report(); deck()

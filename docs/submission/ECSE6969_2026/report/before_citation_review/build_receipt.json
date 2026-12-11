@@ -1,0 +1,141 @@
+{
+  "edition": "Owner-supplied final Fig6 report",
+  "base_commit": "fa74f73f02bbbafd805911c11ce9f5397679798c",
+  "authoritative_pdf": {
+    "supplied_filename": "ECSE6969_Final_Report_Fig6.pdf",
+    "path": "docs/submission/ECSE6969_2026/report/Final_Report.pdf",
+    "sha256": "cef22f77b915b54ac53134136762719c116ae4c6c054630a13ad3aecd5a93f44",
+    "byte_preserved": true,
+    "pages": 9
+  },
+  "latex_source": {
+    "path": "docs/submission/ECSE6969_2026/report/Final_Report.tex",
+    "status": "Reconstructed editable prose, equations, captions and tables; six original vector figure extracts",
+    "original_tex_recovered": false,
+    "pixel_identical_full_page_layout_claimed": false
+  },
+  "rebuild": {
+    "command": "latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=results/final-pdf-intake/build docs/submission/ECSE6969_2026/report/Final_Report.tex",
+    "output": "results/final-pdf-intake/build/Final_Report.pdf",
+    "sha256": "c8d6e05e90c91caf688c246448f88d5429d33001c9b0f8f9082af1b060698caf",
+    "log_sha256": "ab866deeaaf00c00fdeb8db2c9b3856a0d778877c20e021895578916a47b8e9a",
+    "warnings": []
+  },
+  "checks": {
+    "pages": 9,
+    "normalized_content_equal": true,
+    "normalization": "Unicode NFKC, whitespace and line-end hyphenation; ignore page-number footers",
+    "only_typographic_differences": [
+      {
+        "page": 7,
+        "kind": "line-end hyphenation",
+        "source": "­",
+        "rebuilt": ""
+      },
+      {
+        "page": 7,
+        "kind": "line-end hyphenation",
+        "source": "",
+        "rebuilt": "­"
+      },
+      {
+        "page": 7,
+        "kind": "line-end hyphenation",
+        "source": "",
+        "rebuilt": "­"
+      },
+      {
+        "page": 9,
+        "kind": "line-end hyphenation",
+        "source": "­",
+        "rebuilt": "-"
+      },
+      {
+        "page": 9,
+        "kind": "line-end hyphenation",
+        "source": "­",
+        "rebuilt": ""
+      },
+      {
+        "page": 9,
+        "kind": "line-end hyphenation",
+        "source": "­",
+        "rebuilt": ""
+      },
+      {
+        "page": 9,
+        "kind": "line-end hyphenation",
+        "source": "­",
+        "rebuilt": "-"
+      },
+      {
+        "page": 9,
+        "kind": "line-end hyphenation",
+        "source": "­",
+        "rebuilt": ""
+      },
+      {
+        "page": 9,
+        "kind": "line-end hyphenation",
+        "source": "­",
+        "rebuilt": "-"
+      },
+      {
+        "page": 9,
+        "kind": "line-end hyphenation",
+        "source": "­",
+        "rebuilt": ""
+      },
+      {
+        "page": 9,
+        "kind": "line-end hyphenation",
+        "source": "­",
+        "rebuilt": ""
+      }
+    ],
+    "compatibility_source_equal": true,
+    "no_text_outside_page": true,
+    "no_invalid_internal_destinations": true,
+    "no_latex_warnings": true,
+    "report_entry_point_generator_self_check": "PASS",
+    "rendered_rebuild_pages_visually_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "evidence_check": "Q1: 20 plotted points; 120 own-zero ratios; range 0.9909921047791489 1.0215490671259417\nQ2: 24 markers and six-rule ranges; 12/12 lowest at 160 µm at each resolution; 96 reference ratios; maximum 1.0194300160656\nVerified retuned curves, original/retuned four-gap rates and gate metrics, original reset cases and BB72.\nVerified nominal EM sensitivity table, percentage changes and abstract contrasts.\nVerified six vector extracts against their intake hashes; plot-number checks use the preserved plotting source.",
+    "prior_snapshot_hashes_verified": true,
+    "canonical_and_both_lecture22_pdfs_match_supplied_file": true,
+    "figure6_crop_pixel_identical_at_144_dpi": true
+  },
+  "tools": {
+    "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "latexmk": "Latexmk, John Collins, 9 March 2026. Version 4.88",
+    "pandoc": "pandoc 3.11",
+    "pymupdf": "2.2"
+  },
+  "delivered_sha256": {
+    "Final_Report.pdf": "cef22f77b915b54ac53134136762719c116ae4c6c054630a13ad3aecd5a93f44",
+    "Final_Report.tex": "713054db9562b210ca970ad8bf6b1b26f954c60da23714eb65511e8bd785b87a",
+    "Final_Report.txt": "d37d3ef01f85338c653e1326b45e02ad10ab29a6e379413a41605f53fa725c2f",
+    "README.md": "20a0fb44bb52f4924931c6ba636e9a4e3865a785bf9e883daee9aaeb2889d51d",
+    "REVISION_NOTES.md": "87c4f493fa7bb3edc8b2d7163cc39156cad52552ae7e8c903df94f81aaf4227b",
+    "check_evidence.py": "ee80552457e8151c8a2a5ec20d1a216cb27aa947ad7369b21acf6bac493d4b95",
+    "export_text.py": "69d871cd8ee60a492965f70d97c1f52f37318f15eda495957b830e45d297fba3",
+    "export_pipeline.py": "2296ccaa65a0bc5be5ccaefb0f6e1f0fb5fe3896fb76c5f9a3680007380e9651",
+    "figures/provenance.json": "62bada412da6ffb5a9bef3477050de1ade1a435e46dcdb1bf8e6e27c413009cf",
+    "figures/figure1.pdf": "4fbd398aeea163bf46bba96f94339d5275a7e6e047b13c4ac52f7ac24f4d9473",
+    "figures/figure2.pdf": "c1b4768cf7d43954b0e325daf3630bd3ca26a429031860e6e6095fa7deb0c81e",
+    "figures/figure3.pdf": "9bc74a2e555705fee4b66642e5e4fc4aa6e3ee6675b6c25f0ee55810c9af85b4",
+    "figures/figure4.pdf": "6f00f5b4a3843656de7994e9ea06d4fcb42a55cc87eb23f50142b0579b84aa5c",
+    "figures/figure5.pdf": "775e68f4bf68dd10a0b61ae08ba9ec63cde25a96e36c4df6dc45c83c6d3e7fbb",
+    "figures/figure6.pdf": "c1d498f8fec5e0bef71106e21a32b26c2a17724db0a3cb6e03b7ed6bd61d0d96"
+  },
+  "scope": "Document import, source reconstruction and archive readback only; no new scientific sampling or physics validation."
+}
